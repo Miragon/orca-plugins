@@ -1426,6 +1426,16 @@ html.cd-shell-reduce-motion .cd-shell-dialog * {
 .cd-shell-empty-state[hidden] {
   display: none;
 }
+:where(html.cd-shell-document) [data-cd-shell-prerendered] {
+  position: fixed;
+  inset: 0;
+}
+[data-cd-shell-prerendered][hidden] {
+  display: none;
+}
+.cd-shell-empty-state[data-continues-prerendered] {
+  animation: none;
+}
 .cd-shell-empty-state-mark {
   display: block;
   flex: none;
