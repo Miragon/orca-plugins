@@ -1,0 +1,1033 @@
+* {
+    box-sizing: border-box;
+}
+
+.djs-container svg {
+    user-select: none;
+}
+
+.djs-container svg:focus {
+    outline: none;
+}
+/*
+ * The editor page `mountPanelChrome` and `mountEditorCanvas` build: the canvas,
+ * the divider, the properties panel with its header and the edge button that
+ * reopens it. Each page that mounts them imports this sheet. It reads the
+ * modelers' roles, which every host defines on `<html>` with the page's theme
+ * attribute, so one rule set serves light, dark, high contrast, BPMN and DMN.
+ */
+
+* {
+    box-sizing: border-box;
+}
+
+body,
+html {
+    color: var(--modeler-text, CanvasText);
+    background-color: var(--modeler-canvas, Canvas);
+    font-family: var(--modeler-font, "Helvetica Neue", Helvetica, Arial, sans-serif);
+    font-size: 12px;
+    height: 100%;
+    max-height: 100%;
+    padding: 0;
+    margin: 0;
+}
+
+/* The page holds the focus on the body while the editor loads; it is no control to outline. */
+body:focus {
+    outline: none;
+}
+
+a:link {
+    text-decoration: none;
+}
+
+.editor-page {
+    height: 100%;
+}
+
+#js-properties-panel {
+    width: 400px;
+}
+
+.content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+}
+
+.content .canvas {
+    width: 100%;
+}
+
+.content .canvas:has(.dmn-decision-table-container) {
+    padding: 16px 20px;
+}
+
+.content .canvas,
+.content .panel-resizer,
+.content .properties-panel-parent {
+    display: none;
+}
+
+.content.with-diagram .canvas,
+.content.with-diagram .panel-resizer {
+    display: block;
+}
+
+/* More specific than the hide rule above, so the column wins whatever the order. */
+.content.with-diagram .properties-panel-parent:not(.panel-host) {
+    display: flex;
+}
+
+/* A DMN view the properties panel does not serve leaves the panel and its divider out. */
+.content.with-diagram .panel-resizer[hidden],
+.content.with-diagram .properties-panel-parent[hidden] {
+    display: none;
+}
+
+.panel-resizer {
+    width: 4px;
+    flex-shrink: 0;
+    cursor: col-resize;
+    background-color: transparent;
+    transition: background-color 0.15s ease;
+    position: relative;
+}
+
+.panel-resizer:hover {
+    background-color: color-mix(in srgb, var(--modeler-interaction) 30%, transparent);
+}
+
+.panel-resizer.collapsed {
+    width: 6px;
+}
+
+/* The template editor's divider keeps its own toggle: a pill that juts over the
+ * canvas, with the divider's accent line drawn as two segments around it while
+ * collapsed (Chromium can paint a border above the button's background). */
+.panel-resizer:has(> .panel-resizer-toggle) {
+    border-left: 1px solid var(--modeler-line);
+}
+
+.panel-resizer:has(> .panel-resizer-toggle:hover) {
+    background-color: transparent;
+}
+
+.panel-resizer.collapsed:has(> .panel-resizer-toggle) {
+    width: 8px;
+    border-left-width: 0;
+}
+
+/* The gap comes from the button's 40px height: 20px half-height plus 2px. */
+.panel-resizer.collapsed:has(> .panel-resizer-toggle)::before,
+.panel-resizer.collapsed:has(> .panel-resizer-toggle)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 1px;
+    background-color: var(--modeler-line);
+    pointer-events: none;
+}
+
+.panel-resizer.collapsed:has(> .panel-resizer-toggle)::before {
+    top: 0;
+    bottom: calc(50% + 22px);
+}
+
+.panel-resizer.collapsed:has(> .panel-resizer-toggle)::after {
+    top: calc(50% + 22px);
+    bottom: 0;
+}
+
+.panel-resizer.collapsed:has(> .panel-resizer-toggle):hover::before,
+.panel-resizer.collapsed:has(> .panel-resizer-toggle):hover::after {
+    background-color: var(--modeler-interaction);
+}
+
+/* Not `transform: translateY(-50%)`: a transform gives the button its own
+ * compositor layer, and Chromium then paints the divider through it. */
+.panel-resizer-toggle {
+    display: flex;
+    position: absolute;
+    top: 50%;
+    margin-top: -20px;
+    right: 0;
+    width: 14px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--modeler-line);
+    border-right: none;
+    border-radius: var(--modeler-radius-sm) 0 0 var(--modeler-radius-sm);
+    background-color: var(--modeler-surface-raised);
+    color: var(--modeler-text);
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+}
+
+.panel-resizer-toggle:hover {
+    background-color: var(--modeler-hover);
+    color: var(--modeler-interaction);
+}
+
+.properties-panel-parent {
+    flex-shrink: 0;
+    flex-direction: column;
+    background-color: var(--modeler-surface);
+    border-left: 1px solid var(--modeler-line);
+    overflow: hidden;
+    user-select: none;
+}
+
+/* Hidden as well as narrowed, so the header and the fields leave the tab order. */
+.properties-panel-parent.collapsed {
+    border-left-width: 0;
+    visibility: hidden;
+}
+
+.properties-panel-parent input,
+.properties-panel-parent textarea,
+.properties-panel-parent [contenteditable="true"] {
+    user-select: text;
+}
+
+.panel-header {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 44px;
+    padding: 0 8px 0 12px;
+    border-bottom: 1px solid var(--modeler-line);
+    color: var(--modeler-text);
+    white-space: nowrap;
+}
+
+/* A client's content (the mode tabs) shrinks inside it, so the close button never moves. */
+.panel-header-slot {
+    flex: 1;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.panel-header-title {
+    font-size: 13px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* The scrolling body under the header. `min-height: 0` lets it shrink inside the
+ * column; its flexed height is definite, so dmn-js-properties-panel's
+ * `height: 100%` container scrolls inside itself. */
+.panel-mount {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+}
+
+.panel-header-close,
+.panel-edge-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    color: var(--modeler-text);
+    cursor: pointer;
+}
+
+.panel-header-close {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: var(--modeler-radius-sm);
+    background: transparent;
+}
+
+/* Over the canvas's top right while the panel is collapsed: above the minimap
+ * (z-index 175) and the canvas overlays, below the form preview and the popups. */
+.panel-edge-toggle {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 177;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--modeler-line);
+    border-radius: var(--modeler-radius-md);
+    background-color: var(--modeler-surface-raised);
+    box-shadow: var(--modeler-shadow-1);
+}
+
+.panel-edge-toggle[hidden] {
+    display: none;
+}
+
+.panel-header-close:hover,
+.panel-edge-toggle:hover {
+    background-color: var(--modeler-hover);
+    color: var(--modeler-interaction);
+}
+
+.panel-header-close:focus-visible,
+.panel-edge-toggle:focus-visible,
+.panel-resizer-toggle:focus-visible {
+    outline: 2px solid var(--modeler-focus);
+    outline-offset: 2px;
+}
+
+.panel-header-close:focus-visible {
+    outline-offset: -2px;
+}
+
+/* VS Code webviews inherit a scrollbar-color that hides the native scrollbar. */
+@supports selector(::-webkit-scrollbar) {
+    html {
+        scrollbar-color: unset;
+    }
+}
+/*
+ * The Miragon look for the BPMN and DMN modelers, opt-in: only our hosts load it. It sets the
+ * packages' neutral roles from the brand tokens, keyed on each instance's theme and contrast
+ * attributes so every instance follows its own mode. Unlayered, so it wins over the packages'
+ * modeler-roles layer.
+ *//* geist-cyrillic-ext-wght-normal */
+@font-face {
+  font-family: 'Geist Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(./geist-cyrillic-ext-wght-normal-DjL33-gN.woff2) format('woff2-variations');
+  unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;
+}
+
+/* geist-cyrillic-wght-normal */
+@font-face {
+  font-family: 'Geist Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(./geist-cyrillic-wght-normal-BEAKL7Jp.woff2) format('woff2-variations');
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+
+/* geist-vietnamese-wght-normal */
+@font-face {
+  font-family: 'Geist Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(./geist-vietnamese-wght-normal-6IgcOCM7.woff2) format('woff2-variations');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+
+/* geist-latin-ext-wght-normal */
+@font-face {
+  font-family: 'Geist Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(./geist-latin-ext-wght-normal-DC-KSUi6.woff2) format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* geist-latin-wght-normal */
+@font-face {
+  font-family: 'Geist Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(./geist-latin-wght-normal-BgDaEnEv.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+/* geist-mono-cyrillic-ext-wght-normal */
+@font-face {
+  font-family: 'Geist Mono Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(./geist-mono-cyrillic-ext-wght-normal-X_5orZeX.woff2) format('woff2-variations');
+  unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;
+}
+
+/* geist-mono-cyrillic-wght-normal */
+@font-face {
+  font-family: 'Geist Mono Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(./geist-mono-cyrillic-wght-normal-DiZS0aHC.woff2) format('woff2-variations');
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+
+/* geist-mono-symbols2-wght-normal */
+@font-face {
+  font-family: 'Geist Mono Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(./geist-mono-symbols2-wght-normal-CO5SzqOn.woff2) format('woff2-variations');
+  unicode-range: U+2000-2001,U+2004-2008,U+200A,U+23B8-23BD,U+2500-259F;
+}
+
+/* geist-mono-vietnamese-wght-normal */
+@font-face {
+  font-family: 'Geist Mono Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(./geist-mono-vietnamese-wght-normal-DadHysG0.woff2) format('woff2-variations');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+
+/* geist-mono-latin-ext-wght-normal */
+@font-face {
+  font-family: 'Geist Mono Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(./geist-mono-latin-ext-wght-normal-Bwz-egvJ.woff2) format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* geist-mono-latin-wght-normal */
+@font-face {
+  font-family: 'Geist Mono Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(./geist-mono-latin-wght-normal-XN7g48iV.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+/* Derived from cd-tokens.generated.css by libs/editor-chrome/scripts/derive-modeler-brand-tokens.mjs. Do not edit; run the script. */
+[data-bpmn-theme], [data-dmn-theme] {
+  --cd-blau: #335DE5;
+  --cd-gruen: #00E676;
+  --cd-grau: #F9F7F7;
+  --cd-schwarz: #1D1D1D;
+  --cd-weiss: #FFFFFF;
+  --cd-blau-link: #2B50D4;
+  --cd-blau-hell: #6B8AFF;
+  --cd-success: #00E676;
+  --cd-success-soft: #DAFBEB;
+  --cd-success-hell: #00E676;
+  --cd-warning: #FFB000;
+  --cd-warning-soft: #FFF1D2;
+  --cd-warning-hell: #FFB000;
+  --cd-danger: #CD1839;
+  --cd-danger-soft: #FBEEF0;
+  --cd-danger-hell: #FB6D73;
+  --cd-info: #335DE5;
+  --cd-info-soft: #EEF1FD;
+  --cd-info-hell: #6B8AFF;
+  --cd-linie: #E6E2E2;
+  --cd-kontur: #8F8A8A;
+  --cd-text-leise: #6B6666;
+  --cd-gradient-brand: linear-gradient(120deg, #335DE5 30%, #00E676);
+  --cd-gradient-format: linear-gradient(135deg, #335DE5 0%, #00E676 140%);
+  --cd-space-1: 4px;
+  --cd-space-2: 8px;
+  --cd-space-3: 16px;
+  --cd-space-4: 24px;
+  --cd-space-5: 32px;
+  --cd-space-6: 48px;
+  --cd-space-7: 64px;
+  --cd-space-8: 96px;
+  --cd-radius-sm: 6px;
+  --cd-radius-md: 12px;
+  --cd-radius-lg: 16px;
+  --cd-radius-pill: 999px;
+  --cd-shadow-1: 0 1px 2px rgba(29, 29, 29, 0.06), 0 1px 3px rgba(29, 29, 29, 0.10);
+  --cd-shadow-2: 0 4px 12px rgba(29, 29, 29, 0.10);
+  --cd-shadow-3: 0 12px 32px rgba(29, 29, 29, 0.16);
+  --cd-motion-fast: 150ms;
+  --cd-motion-base: 250ms;
+  --cd-motion-slow: 400ms;
+  --cd-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --cd-ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --cd-shell-rand: 12px;
+  --cd-shell-luecke: 8px;
+  --cd-shell-zeile: 40px;
+  --cd-shell-ziel: 32px;
+  --cd-shell-eintrag: 36px;
+  --cd-shell-frei: 64px;
+  --cd-shell-menue-breite: 248px;
+  --cd-shell-inspector-breite: 288px;
+  --cd-shell-einpassen-oben: 88px;
+  --cd-shell-einpassen-oben-schmal: 140px;
+  --cd-shell-einpassen-seite: 24px;
+  --cd-shell-einpassen-unten: 64px;
+  --cd-shell-einpassen-unten-web: 92px;
+  --cd-shell-schmal: 760px;
+  --cd-shell-sehr-schmal: 440px;
+  --cd-shell-niedrig: 820px;
+  --cd-shell-ebene-inseln: 20;
+  --cd-shell-ebene-inspector: 25;
+  --cd-shell-ebene-reihe: 30;
+  --cd-shell-ebene-aufklapper: 40;
+  --cd-shell-ebene-dialog: 50;
+  --cd-shell-ebene-toast: 60;
+  --cd-kachel-glas: rgba(255, 255, 255, 0.08);
+  --cd-kachel-glas-kontur: rgba(255, 255, 255, 0.25);
+  --cd-kachel-glas-dunkel: rgba(29, 29, 29, 0.42);
+  --cd-kachel-glas-blur: 32px;
+  --cd-ui-grund: #F9F7F7;
+  --cd-ui-flaeche: #FFFFFF;
+  --cd-ui-flaeche-hoch: #FFFFFF;
+  --cd-ui-hover: #EEF1FD;
+  --cd-ui-plot: #FFFFFF;
+  --cd-ui-seite: #FFFFFF;
+  --cd-ui-abschnitt: #F9F7F7;
+  --cd-ui-linie: #E6E2E2;
+  --cd-ui-kontur: #8F8A8A;
+  --cd-ui-text: #1D1D1D;
+  --cd-ui-text-leise: #6B6666;
+  --cd-ui-link: #2B50D4;
+  --cd-ui-icon-akzent: #335DE5;
+  --cd-ui-fokus: #2B50D4;
+  --cd-ui-interaktion: #335DE5;
+  --cd-ui-success: #00E676;
+  --cd-ui-warning: #FFB000;
+  --cd-ui-danger: #CD1839;
+  --cd-ui-info: #335DE5;
+  --cd-ui-success-flaeche: #DAFBEB;
+  --cd-ui-warning-flaeche: #FFF1D2;
+  --cd-ui-danger-flaeche: #FBEEF0;
+  --cd-ui-info-flaeche: #EEF1FD;
+  --cd-ui-wortmarke: #00E676;
+  --cd-ui-backdrop: rgba(29, 29, 29, 0.42);
+  --cd-ui-chrome-deckkraft: 84%;
+}
+[data-bpmn-theme="light"], [data-dmn-theme="light"] {
+  --cd-ui-grund: #F9F7F7;
+  --cd-ui-flaeche: #FFFFFF;
+  --cd-ui-flaeche-hoch: #FFFFFF;
+  --cd-ui-hover: #EEF1FD;
+  --cd-ui-plot: #FFFFFF;
+  --cd-ui-seite: #FFFFFF;
+  --cd-ui-abschnitt: #F9F7F7;
+  --cd-ui-linie: #E6E2E2;
+  --cd-ui-kontur: #8F8A8A;
+  --cd-ui-text: #1D1D1D;
+  --cd-ui-text-leise: #6B6666;
+  --cd-ui-link: #2B50D4;
+  --cd-ui-icon-akzent: #335DE5;
+  --cd-ui-fokus: #2B50D4;
+  --cd-ui-interaktion: #335DE5;
+  --cd-ui-success: #00E676;
+  --cd-ui-warning: #FFB000;
+  --cd-ui-danger: #CD1839;
+  --cd-ui-info: #335DE5;
+  --cd-ui-success-flaeche: #DAFBEB;
+  --cd-ui-warning-flaeche: #FFF1D2;
+  --cd-ui-danger-flaeche: #FBEEF0;
+  --cd-ui-info-flaeche: #EEF1FD;
+  --cd-ui-wortmarke: #00E676;
+  --cd-ui-backdrop: rgba(29, 29, 29, 0.42);
+  --cd-ui-chrome-deckkraft: 84%;
+}
+[data-bpmn-theme="dark"], [data-dmn-theme="dark"] {
+  --cd-ui-grund: #1D1D1D;
+  --cd-ui-flaeche: #282828;
+  --cd-ui-flaeche-hoch: #2F2F2F;
+  --cd-ui-hover: #383838;
+  --cd-ui-plot: #1D1D1D;
+  --cd-ui-seite: #1D1D1D;
+  --cd-ui-abschnitt: #282828;
+  --cd-ui-linie: #464646;
+  --cd-ui-kontur: #8F8A8A;
+  --cd-ui-text: #FFFFFF;
+  --cd-ui-text-leise: #BBBBBB;
+  --cd-ui-link: #00E676;
+  --cd-ui-icon-akzent: #00E676;
+  --cd-ui-fokus: #6B8AFF;
+  --cd-ui-interaktion: #6B8AFF;
+  --cd-ui-success: #00E676;
+  --cd-ui-warning: #FFB000;
+  --cd-ui-danger: #FB6D73;
+  --cd-ui-info: #6B8AFF;
+  --cd-ui-success-flaeche: #282828;
+  --cd-ui-warning-flaeche: #282828;
+  --cd-ui-danger-flaeche: #282828;
+  --cd-ui-info-flaeche: #282828;
+  --cd-ui-wortmarke: #FFFFFF;
+  --cd-ui-backdrop: rgba(29, 29, 29, 0.6);
+  --cd-ui-chrome-deckkraft: 100%;
+}
+[data-bpmn-contrast="high"], [data-dmn-contrast="high"] {
+  --cd-ui-linie: #8F8A8A;
+  --cd-ui-kontur: #1D1D1D;
+  --cd-ui-text-leise: #1D1D1D;
+  --cd-ui-chrome-deckkraft: 100%;
+}
+[data-bpmn-theme="dark"][data-bpmn-contrast="high"], [data-dmn-theme="dark"][data-dmn-contrast="high"] {
+  --cd-ui-linie: #8F8A8A;
+  --cd-ui-kontur: #FFFFFF;
+  --cd-ui-text-leise: #FFFFFF;
+  --cd-ui-chrome-deckkraft: 100%;
+}
+@media (forced-colors: active) {
+  [data-bpmn-theme], [data-dmn-theme], [data-bpmn-theme][data-bpmn-contrast="high"], [data-dmn-theme][data-dmn-contrast="high"] {
+    --cd-ui-grund: Canvas;
+    --cd-ui-flaeche: Canvas;
+    --cd-ui-flaeche-hoch: Canvas;
+    --cd-ui-hover: Canvas;
+    --cd-ui-plot: Canvas;
+    --cd-ui-seite: Canvas;
+    --cd-ui-abschnitt: Canvas;
+    --cd-ui-linie: CanvasText;
+    --cd-ui-kontur: CanvasText;
+    --cd-ui-text: CanvasText;
+    --cd-ui-text-leise: CanvasText;
+    --cd-ui-link: LinkText;
+    --cd-ui-icon-akzent: CanvasText;
+    --cd-ui-fokus: Highlight;
+    --cd-ui-interaktion: Highlight;
+    --cd-ui-success: CanvasText;
+    --cd-ui-warning: CanvasText;
+    --cd-ui-danger: CanvasText;
+    --cd-ui-info: CanvasText;
+    --cd-ui-success-flaeche: Canvas;
+    --cd-ui-warning-flaeche: Canvas;
+    --cd-ui-danger-flaeche: Canvas;
+    --cd-ui-info-flaeche: Canvas;
+    --cd-ui-wortmarke: CanvasText;
+    --cd-ui-chrome-deckkraft: 100%;
+  }
+}
+/*
+ * The brand's canvas shape, after the design system's cd-canvas.css: interaction is an edge, never a
+ * fill, so handles are plot with an interaction edge and the lasso has no fill; the canvas shows the
+ * brand's ground in every mode. These choices would change the packages' neutral bpmn-io look, so
+ * they live in the theme and read only roles. The instance attribute in front of the doubled library
+ * class wins over the packages' mapping and dark sheets whatever the load order.
+ */
+:is([data-bpmn-theme], [data-dmn-theme]) .djs-parent.djs-parent {
+    --lasso-fill-color: transparent;
+    --resizer-fill-color: var(--modeler-plot);
+    --resizer-stroke-color: var(--modeler-interaction);
+    --bendpoint-fill-color: var(--modeler-plot);
+    --bendpoint-stroke-color: var(--modeler-interaction);
+    --snap-line-stroke-color: var(--modeler-outline);
+    --shape-connect-allowed-fill-color: var(--modeler-hover);
+    --shape-drop-allowed-fill-color: var(--modeler-hover);
+}
+
+:is([data-bpmn-theme], [data-dmn-theme]) .djs-container.djs-parent {
+    background-color: var(--canvas-fill-color) !important;
+}
+
+/* A refused drop or connection shows a dashed danger edge too: in dark its fill is barely visible. */
+:is([data-bpmn-theme], [data-dmn-theme])
+    .djs-parent.djs-parent
+    :is(.djs-shape.drop-not-ok, .djs-shape.connect-not-ok)
+    .djs-visual
+    > :nth-child(1) {
+    stroke: var(--modeler-danger) !important;
+    stroke-dasharray: 6 4 !important;
+}
+
+:is([data-bpmn-theme], [data-dmn-theme]) .djs-parent.djs-parent svg.drop-not-ok {
+    outline: 2px dashed var(--modeler-danger);
+    outline-offset: -2px;
+}
+
+/* diagram-js rests the error tooltip at 0.75 opacity, which tints its danger text below 4.5:1. */
+:is([data-bpmn-theme], [data-dmn-theme]) .djs-parent.djs-parent .djs-tooltip-error {
+    opacity: 1;
+}
+
+:is([data-bpmn-theme], [data-dmn-theme]) .bjs-container.bjs-container {
+    --breadcrumbs-background-color: var(--modeler-surface-raised);
+}
+
+/* The minimap's viewport frame in the brand's interaction colour, as the design system draws it. */
+:is([data-bpmn-theme], [data-dmn-theme]) .djs-minimap.djs-minimap {
+    --minimap-viewport-border-color: var(--modeler-interaction);
+}
+/*
+ * The brand's values for the bpmn-io theme tokens no neutral light role matches (`libraryTheme.css`
+ * maps the rest), after the design system's cd-canvas.css. Each component's restyle adds its root to
+ * the list. The instance attribute in front of the doubled library class wins over the packages'
+ * mapping whatever the load order.
+ */
+:is([data-bpmn-theme], [data-dmn-theme])
+    :is(
+        .bio-properties-panel.bio-theme-parent,
+        .bio-properties-panel-popup.bio-theme-parent,
+        .bio-properties-panel-tooltip.bio-theme-parent,
+        .djs-minimap.bio-theme-parent,
+        .dmn-decision-table-container.bio-theme-parent,
+        .dmn-literal-expression-container.bio-theme-parent,
+        .dmn-boxed-expression-container.bio-theme-parent
+    ) {
+    --bio-surface-subtle: var(--modeler-surface-raised);
+    --bio-surface-strong: var(--modeler-hover);
+    /* A dark tooltip would vanish on the dark surfaces. */
+    --bio-surface-inverted: var(--modeler-surface-raised);
+    --bio-text-subtlest: var(--modeler-text-subtle);
+    /* Text on the interaction fill: white on the light blue would fall below 4.5:1 in dark. */
+    --bio-text-on-primary: var(--modeler-plot);
+    --bio-text-on-inverted: var(--modeler-text);
+    --bio-border-subtle: var(--modeler-line);
+    --bio-border-disabled: var(--modeler-line);
+    --bio-border-input: var(--modeler-outline);
+    --bio-primary-hover: var(--modeler-focus);
+    --bio-primary-surface: var(--modeler-hover);
+    --bio-primary-surface-strong: var(--modeler-line);
+    --bio-danger-hover: var(--modeler-danger);
+    --bio-danger-surface: var(--modeler-danger-surface);
+    --bio-danger-text: var(--modeler-danger);
+    --bio-warning: var(--modeler-warning);
+    --bio-warning-hover: var(--modeler-warning);
+    --bio-warning-text: var(--modeler-text);
+    --bio-warning-surface: var(--modeler-warning-surface);
+    --bio-info-on-inverted: var(--modeler-info);
+    /* A solid ring: a blue-soft one would be a blue fill in dark. */
+    --bio-focus-ring: var(--modeler-focus);
+    --bio-focus-ring-danger: var(--modeler-danger);
+    --bio-focus-ring-warning: var(--modeler-warning);
+}
+/*
+ * The brand's properties panel, after the prototype: a docked panel on the surface with sunken
+ * fields, accent fills for checked controls and quiet entry buttons. These choices would change the
+ * packages' neutral bpmn-io look, so they live in the theme and read only roles. The instance
+ * attribute in front of the doubled library class wins over the packages' sheets whatever the load
+ * order.
+ */
+:is([data-bpmn-theme], [data-dmn-theme]) .bio-properties-panel.bio-theme-parent {
+    --text-size-base: 13px;
+    --text-size-small: 12px;
+    --text-size-smallest: 11px;
+
+    --header-background-color: var(--modeler-surface);
+    --header-icon-fill-color: var(--modeler-text);
+    --group-background-color: var(--modeler-surface);
+    --sticky-group-background-color: var(--modeler-surface);
+    --sticky-list-entry-background-color: var(--modeler-surface);
+    --placeholder-background-color: var(--modeler-surface);
+    --description-code-background-color: var(--modeler-canvas);
+    --description-code-border-color: var(--modeler-line);
+
+    --input-background-color: var(--modeler-canvas);
+    --input-focus-background-color: var(--modeler-canvas);
+    --input-border-color: var(--modeler-outline);
+    --input-focus-border-color: var(--modeler-interaction);
+    --input-disabled-background-color: var(--modeler-surface);
+    --input-disabled-border-color: var(--modeler-line);
+    --input-disabled-color: var(--modeler-text-subtle);
+
+    --checkbox-background-color: var(--modeler-canvas);
+    --checkbox-border-color: var(--modeler-outline);
+    --checkbox-checked-background-color: var(--modeler-accent);
+    --checkbox-checked-border-color: var(--modeler-accent);
+    --checkbox-border-radius: var(--modeler-radius-sm);
+    --toggle-switch-on-background-color: var(--modeler-accent);
+    --toggle-switch-off-background-color: var(--modeler-outline);
+
+    --accent-color: var(--modeler-interaction);
+    --accent-hover-color: var(--modeler-focus);
+    --accent-badge-background-color: var(--modeler-accent);
+    --accent-badge-hover-background-color: var(--modeler-accent);
+    --accent-badge-color: var(--modeler-on-accent);
+    --accent-badge-fill-color: var(--modeler-on-accent);
+    --list-entry-add-entry-label-color: var(--modeler-on-accent);
+    --list-entry-add-entry-fill-color: var(--modeler-on-accent);
+    --list-entry-add-entry-background-color: var(--modeler-accent);
+    --list-entry-add-entry-empty-background-color: var(--modeler-accent);
+    --list-entry-add-entry-empty-hover-background-color: var(--modeler-accent);
+    --list-badge-background-color: var(--modeler-hover);
+    --list-badge-color: var(--modeler-text);
+    --dot-color: var(--modeler-interaction);
+    --side-line-background-color: var(--modeler-line);
+    --side-line-extension-background-color: var(--modeler-line);
+    --focus-outline-color: var(--modeler-focus);
+
+    --feel-background-color: var(--modeler-canvas);
+    --feel-active-color: var(--modeler-text);
+    --feel-active-background-color: var(--modeler-hover);
+    --feel-inactive-color: var(--modeler-text-subtle);
+    --feel-hover-color: var(--modeler-text);
+    --feel-hover-background-color: var(--modeler-hover);
+    --feel-indicator-background-color: var(--modeler-hover);
+    --feel-required-color: var(--modeler-text-subtle);
+
+    --dropdown-item-background-color: var(--modeler-surface-raised);
+    --dropdown-item-hover-background-color: var(--modeler-hover);
+    --dropdown-separator-background-color: var(--modeler-line);
+    --add-entry-fill-color: var(--modeler-text-subtle);
+    --add-entry-hover-background-color: var(--modeler-hover);
+    --add-entry-hover-fill-color: var(--modeler-text);
+    --add-entry-label-color: var(--modeler-text);
+    --arrow-fill-color: var(--modeler-text-subtle);
+    --arrow-hover-background-color: var(--modeler-hover);
+    --remove-entry-fill-color: var(--modeler-text-subtle);
+    --remove-entry-hover-background-color: var(--modeler-hover);
+    --error-badge-background-color: var(--modeler-danger-surface);
+    --error-badge-color: var(--modeler-danger);
+}
+
+:is([data-bpmn-theme], [data-dmn-theme]) .bio-properties-panel-popup.bio-theme-parent {
+    --popup-background-color: var(--modeler-surface-raised);
+    --popup-header-background-color: var(--modeler-surface);
+    --popup-title-color: var(--modeler-text);
+    --popup-font-color: var(--modeler-text);
+}
+
+:is([data-bpmn-theme], [data-dmn-theme]) .bio-properties-panel .bio-properties-panel-header {
+    padding: 10px 12px;
+}
+
+:is([data-bpmn-theme], [data-dmn-theme]) .bio-properties-panel .bio-properties-panel-header-type {
+    color: var(--modeler-text-subtle);
+}
+
+:is([data-bpmn-theme], [data-dmn-theme])
+    .bio-properties-panel
+    :is(.bio-properties-panel-header-label, .bio-properties-panel-group-header-title) {
+    font-weight: 600;
+}
+
+:is([data-bpmn-theme], [data-dmn-theme])
+    .bio-properties-panel
+    :is(.bio-properties-panel-group-header:hover, .bio-properties-panel-group-header.open) {
+    background-color: transparent;
+}
+
+:is([data-bpmn-theme], [data-dmn-theme])
+    :is(.bio-properties-panel, .bio-properties-panel-popup)
+    .bio-properties-panel-input {
+    color: var(--modeler-text);
+}
+
+:is([data-bpmn-theme], [data-dmn-theme])
+    :is(.bio-properties-panel, .bio-properties-panel-popup)
+    .bio-properties-panel-feel-editor-container
+    .cm-editor {
+    background-color: var(--modeler-canvas);
+}
+
+/* CodeMirror's theme rules carry their own scope class; !important outranks them. */
+:is([data-bpmn-theme], [data-dmn-theme])
+    :is(.bio-properties-panel, .bio-properties-panel-popup)
+    .cm-gutters {
+    background-color: var(--modeler-canvas) !important;
+    border-color: var(--modeler-line) !important;
+}
+
+:is([data-bpmn-theme], [data-dmn-theme])
+    :is(
+        .bio-properties-panel,
+        .bio-properties-panel-popup,
+        .dmn-decision-table-container,
+        .dmn-literal-expression-container
+    )
+    :is(.cm-tooltip, .cm-tooltip-autocomplete) {
+    background-color: var(--modeler-surface-raised) !important;
+    border: 1px solid var(--modeler-line) !important;
+    border-radius: var(--modeler-radius-sm);
+    box-shadow: var(--modeler-shadow-2);
+    color: var(--modeler-text) !important;
+}
+
+/*
+ * The brand's shape of diagram-js's chrome on the canvas, after the design system's cd-canvas.css and
+ * the prototype: a light tooltip with an edge, the shortcut as a chip on the canvas colour, popups
+ * edged, the search's preselection on the hover surface. As package defaults these would change the
+ * neutral look. The instance attribute in front wins over the packages' mapping whatever the load
+ * order.
+ */
+:is([data-bpmn-theme], [data-dmn-theme]) :is(.bjs-container, .dmn-drd-container) .djs-parent.djs-parent {
+    --popup-border-color: var(--modeler-line);
+    --popup-scrollbar-thumb-color: var(--modeler-line);
+    --popup-search-focus-background-color: var(--modeler-hover);
+    --popup-tab-strip-border-color: var(--modeler-line);
+    --search-input-focus-background-color: var(--modeler-hover);
+    --search-preselected-background-color: var(--modeler-hover);
+    /* A dark tooltip would vanish on the dark canvas. */
+    --hover-tooltip-background-color: var(--modeler-surface-raised);
+    --hover-tooltip-color: var(--modeler-text);
+    --palette-tooltip-shortcut-background-color: var(--modeler-canvas);
+}
+
+:is([data-bpmn-theme], [data-dmn-theme]) :is(.bjs-container, .dmn-drd-container) .djs-hover-tooltip.djs-hover-tooltip {
+    border-color: var(--modeler-line);
+}
+
+:is([data-bpmn-theme], [data-dmn-theme])
+    :is(.bjs-container, .dmn-drd-container)
+    .djs-palette-tooltip-shortcut.djs-palette-tooltip-shortcut {
+    border-color: var(--modeler-line);
+    color: var(--modeler-text-subtle);
+}
+
+/* The prototype's decision table, from the roles; the doubled library class wins whatever the order. */
+[data-dmn-theme] .dmn-decision-table-container.dmn-decision-table-container {
+    --decision-table-background-color: var(--modeler-plot);
+    --table-row-alternative-background-color: var(--modeler-plot);
+    --table-border-radius: var(--modeler-radius-sm);
+    --add-column-icon-background-color: var(--modeler-text-subtle);
+    --add-column-icon-color: var(--modeler-plot);
+    --dmn-expression-language-background-color: var(--modeler-hover);
+    --dmn-expression-language-color: var(--modeler-text);
+    --dmn-expression-language-hover-background-color: var(--modeler-hover);
+}
+
+/* Menus and dropdowns take the md radius, not the 16px lg dmn-js gives its surfaces. */
+[data-dmn-theme]
+    :is(
+        .dmn-decision-table-container.dmn-decision-table-container,
+        .dmn-literal-expression-container.dmn-literal-expression-container
+    ) {
+    --surface-border-radius: var(--modeler-radius-md);
+}
+
+[data-dmn-theme] .dmn-decision-table-container .tjs-table,
+[data-dmn-theme] .dmn-literal-expression-container .textarea {
+    background-color: var(--modeler-plot);
+}
+
+[data-dmn-theme] .dmn-decision-table-container .decision-table-properties,
+[data-dmn-theme] .dmn-literal-expression-container .decision-properties {
+    background-color: var(--modeler-surface-raised);
+}
+
+[data-dmn-theme] .dmn-decision-table-container .decision-table-name {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+[data-dmn-theme] .dmn-decision-table-container th {
+    font-weight: 500;
+}
+
+[data-dmn-theme] .dmn-decision-table-container :is(th.index-column, td.rule-index) {
+    color: var(--modeler-text-subtle);
+}
+
+/* dmn-js keeps a cell selected after the caret leaves it: only the cell being edited is framed. */
+[data-dmn-theme] .dmn-decision-table-container td.selected:focus-within {
+    box-shadow: inset 0 0 0 2px var(--modeler-interaction);
+    outline: none;
+}
+
+/* The hover keeps the badge's fill, so the edge marks it. */
+[data-dmn-theme] .dmn-decision-table-container .cell:hover .dms-badge.dmn-expression-language {
+    box-shadow: inset 0 0 0 1px var(--modeler-interaction);
+}
+
+[data-dmn-theme]
+    .dmn-decision-table-container
+    :is(.context-menu, .edit-button, .simple-mode-button),
+[data-dmn-theme] .dms-select-options {
+    box-shadow: var(--modeler-shadow-2);
+}
+
+/* The modeler's cells are FEEL editors in the code font already; the diff's are plain text. */
+[data-dmn-theme] .dmn-diff .dmn-decision-table-container td:is(.input-cell, .output-cell),
+.dmn-diff[data-dmn-theme] .dmn-decision-table-container td:is(.input-cell, .output-cell) {
+    font-family: var(--modeler-font-mono);
+}
+/*
+ * The prototype's decision simulation, from the roles: the result badge a bordered chip in the code
+ * face, the fired decision outlined in the interaction colour, unfilled. Doubled classes win over
+ * the library and the package whatever the order.
+ */
+[data-dmn-theme] .djs-overlay .dmn-sim-badge.dmn-sim-badge {
+    padding: 2px 8px;
+    font: 600 12px/18px var(--modeler-font-mono, ui-monospace, monospace);
+    color: var(--modeler-text);
+    background: var(--modeler-surface-raised);
+    border: 1px solid var(--modeler-interaction);
+    border-radius: 999px;
+    box-shadow: var(--modeler-shadow-1);
+}
+
+[data-dmn-theme] .djs-element.dmn-sim-fired.dmn-sim-fired {
+    --dmn-sim-fired: var(--modeler-interaction);
+    --dmn-sim-success-soft: transparent;
+}
+
+[data-bpmn-theme],
+[data-dmn-theme] {
+    --modeler-canvas: var(--cd-ui-grund);
+    --modeler-surface: var(--cd-ui-flaeche);
+    --modeler-surface-raised: var(--cd-ui-flaeche-hoch);
+    --modeler-hover: var(--cd-ui-hover);
+    --modeler-plot: var(--cd-ui-plot);
+    --modeler-line: var(--cd-ui-linie);
+    --modeler-outline: var(--cd-ui-kontur);
+    --modeler-text: var(--cd-ui-text);
+    --modeler-text-subtle: var(--cd-ui-text-leise);
+    --modeler-link: var(--cd-ui-link);
+    --modeler-focus: var(--cd-ui-fokus);
+    --modeler-interaction: var(--cd-ui-interaktion);
+    --modeler-accent: var(--cd-blau);
+    --modeler-on-accent: var(--cd-weiss);
+    --modeler-success: var(--cd-ui-success);
+    --modeler-warning: var(--cd-ui-warning);
+    /* No cd token reaches 3:1 as a mark on white; amber darkened towards the text does. */
+    --modeler-warning-strong: color-mix(in srgb, var(--cd-ui-warning) 60%, var(--cd-ui-text));
+    --modeler-danger: var(--cd-ui-danger);
+    --modeler-info: var(--cd-ui-info);
+    --modeler-success-surface: var(--cd-ui-success-flaeche);
+    --modeler-warning-surface: var(--cd-ui-warning-flaeche);
+    --modeler-danger-surface: var(--cd-ui-danger-flaeche);
+    --modeler-info-surface: var(--cd-ui-info-flaeche);
+    --modeler-radius-sm: var(--cd-radius-sm);
+    --modeler-radius-md: var(--cd-radius-md);
+    --modeler-radius-lg: var(--cd-radius-lg);
+    --modeler-shadow-1: var(--cd-shadow-1);
+    --modeler-shadow-2: var(--cd-shadow-2);
+    --modeler-shadow-3: var(--cd-shadow-3);
+    --modeler-chrome-opacity: var(--cd-ui-chrome-deckkraft);
+    --modeler-chrome-backdrop: blur(8px);
+    --modeler-font: "Geist Variable", "Geist", ui-sans-serif, system-ui, sans-serif;
+    --modeler-font-mono:
+        "Geist Mono Variable", "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+/* The FEEL popup sits outside the panel, so it reads the font roles here, not from the package. */
+.bio-properties-panel-popup.bio-properties-panel-popup {
+    --font-family: var(--modeler-font);
+    --font-family-monospace: var(--modeler-font-mono);
+}
+
+/* Glass only where the islands let the canvas through: light, without high contrast. */
+[data-bpmn-theme="dark"],
+[data-dmn-theme="dark"],
+[data-bpmn-contrast="high"],
+[data-dmn-contrast="high"] {
+    --modeler-chrome-backdrop: none;
+}
+
+/* Amber reads as a mark on the dark surfaces as it is. */
+[data-bpmn-theme="dark"],
+[data-dmn-theme="dark"] {
+    --modeler-warning-strong: var(--cd-ui-warning);
+}
+
+/* The brand's high contrast draws no shadows: floating surfaces stand out by their outline. */
+[data-bpmn-contrast="high"],
+[data-dmn-contrast="high"] {
+    --modeler-shadow-1: none;
+    --modeler-shadow-2: none;
+    --modeler-shadow-3: none;
+}
+.orca-read-only-notice {
+    position: fixed;
+    top: 12px;
+    right: 24px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font: 12px sans-serif;
+    color: var(--orca-muted-foreground, #555);
+    background: var(--orca-muted, #eee);
+}

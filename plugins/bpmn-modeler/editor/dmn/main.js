@@ -1,31 +1,22 @@
 import { a as __toESM, t as __commonJSMin } from "../shared/rolldown-runtime-IU03mCrw.js";
-import { _ as extras, a as openOrcaSession, b as _defineProperty$3, d as isBlankDocument, h as createFlushableDebounceInput, i as followOrcaTheme, n as syncDocument, o as orcaLanguage, r as currentOrcaTheme, s as applyPageThemeScope, t as mountEditorLayout, u as fitCanvasToContent, v as TranslateModule, y as i18n } from "../shared/editorLayout-CJBzAE-M.js";
+import { $ as i18n, C as cancelPendingTooltip, N as EMPTY_DMN_DIAGRAM, P as isBlankDocument, Q as TranslateModule, S as islandIcon, Y as createFlushableDebounceInput, Z as extras, a as openOrcaSession, c as installZoomKeyGuard, d as ViewCorner, et as _defineProperty$3, f as ARROW_LEFT, g as PLAY, i as followOrcaTheme, j as CanvasCorner, n as syncDocument, o as orcaLanguage, r as currentOrcaTheme, s as applyPageThemeScope, t as mountEditorLayout, w as registerCornerTooltips, y as SQUARE } from "../shared/editorLayout-Dvq7WrJB.js";
 import { A as pick, C as isObject$1, D as map, E as keys, F as sortBy, I as throttle, P as some, S as isNumber$4, _ as init_dist, b as isFunction$2, c as every, d as findIndex, g as has$1, h as groupBy, i as assign, j as reduce, l as filter$1, o as debounce, p as forEach, r as domify, u as find, v as isArray$3, w as isString$3, x as isNil$1, y as isDefined } from "../shared/EscapeUtil-CIBlLsG4.js";
-import { $ as getOrientation, $t as observeCanvasSize, A as selection_default$1, At as innerSVG, B as Diagram, Ct as append, Dt as clear, Ft as Ids, G as ElementFactory$3, Gt as query, Ht as delegate, It as all, Jt as Writer, Kt as remove$1, M as hasPrimaryModifier, Mt as BaseRenderer, Nt as Injector$1, O as overlays_default, Ot as clone, P as isPrimaryButton, Pt as e, Q as getMid, Qt as installFitViewportButton, R as translate_default, Rt as attr$1, T as zoomscroll_default, Tt as attr, U as translate, Ut as event, Vt as closest, Wt as matches$1, Xt as EventBus, Y as asTRBL, Yt as Moddle, Zt as ThemeController, _ as isCmd$5, b as isUndo, c as X, d as outline_default$1, en as DisposableStore, f as change_support_default, ft as remove$2, g as CommandInterceptor, h as KeyboardBindings$1, i as R, kt as create$1, l as k, m as keyboard_default$4, p as keyboard_move_default, q as Refs, qt as Reader, rn as NoModelerError, tn as MutableDisposable, ut as add$1, x as movecanvas_default, xt as createLine, y as isRedo, z as Text, zt as classes } from "../shared/preact.module-DP5l_C-O.js";
-import { A as editor_actions_default$5, D as keyboard_move_selection_default, E as CommandStack, F as popup_menu_default$1, J as create_default, M as distribute_elements_default$1, N as connection_preview_default, O as grid_snapping_default, P as replace_default$1, Q as bendpoints_default, T as command_default, X as connect_default, Z as context_pad_default$1, _ as Modeling$5, _t as getConnectedDistance, c as hand_tool_default, ct as auto_scroll_default, dt as RuleProvider, f as palette_default$1, ft as rules_default$3, g as BaseLayouter, gt as generateGetNextPosition, h as CroppingConnectionDocking, ht as findFreePosition, i as resize_default, j as EditorActions$3, l as lasso_tool_default, lt as dragging_default, m as move_default, mt as auto_place_default$1, n as snapping_default$1, p as OrderingProvider, pt as AutoResize, t as clipboard_default, ut as AutoResizeProvider, vt as align_elements_default, w as lib_default$1, yt as search_pad_default } from "../shared/clipboard-BA2qr31w.js";
-import { A as u, F as x, I as FeelEditor$3, M as d, N as h, P as q, U as EditorView, b as isEdited, f as PropertiesPanel, g as TextfieldEntry, h as TextAreaEntry, j as T, p as SelectEntry, s as Group, v as index, x as isEdited$1, y as index$1$1 } from "../shared/index.esm-Dq9ls9oT.js";
-// ../../libs/modeler-types/src/documents/domain/emptyDmn.ts
-var EMPTY_DMN_DIAGRAM = `<?xml version="1.0" encoding="UTF-8"?>
-<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" id="Definitions_1y42u6n" name="DRD" namespace="http://camunda.org/schema/1.0/dmn" xmlns:modeler="http://camunda.org/schema/modeler/1.0" exporter="Camunda Modeler" exporterVersion="5.8.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.18.0">
-  <decision id="Decision_16wqg49" name="Decision 1">
-    <decisionTable id="DecisionTable_1wi1sbd">
-      <input id="Input_1">
-        <inputExpression id="InputExpression_1" typeRef="string">
-          <text></text>
-        </inputExpression>
-      </input>
-      <output id="Output_1" typeRef="string" />
-    </decisionTable>
-  </decision>
-  <dmndi:DMNDI>
-    <dmndi:DMNDiagram>
-      <dmndi:DMNShape dmnElementRef="Decision_16wqg49">
-        <dc:Bounds height="80" width="180" x="160" y="100" />
-      </dmndi:DMNShape>
-    </dmndi:DMNDiagram>
-  </dmndi:DMNDI>
-</definitions>
-`;
+import { $ as getMid, $t as DisposableStore, At as create$1, B as Text, Bt as classes, E as zoomscroll_default, Et as attr, F as isPrimaryButton, Ft as e, Gt as matches$1, Ht as closest, It as Ids, J as Refs, Jt as Reader, K as ElementFactory$3, Kt as query, Lt as all, N as hasPrimaryModifier, Nt as BaseRenderer, Ot as clear, Pt as Injector$1, Qt as ThemeController, S as movecanvas_default, St as createLine, Ut as delegate, V as Diagram, W as translate, Wt as event, X as asTRBL, Xt as Moddle, Yt as Writer, Zt as EventBus, _ as CommandInterceptor, b as isRedo, c as X, dt as add$1, en as MutableDisposable, et as getOrientation, f as outline_default$1, g as KeyboardBindings$1, h as keyboard_default$4, i as R, in as observeCanvasSize, j as selection_default$1, jt as innerSVG, k as overlays_default, kt as clone, l as k, m as keyboard_move_default, nn as NoModelerError, p as change_support_default, pt as remove$2, qt as remove$1, v as isCmd$5, wt as append, x as isUndo, z as translate_default, zt as attr$1 } from "../shared/preact.module-8nywC9IW.js";
+import { $ as AutoResizeProvider, A as editor_actions_default$5, B as context_pad_default$1, D as keyboard_move_selection_default, E as CommandStack, F as popup_menu_default$1, L as create_default, M as distribute_elements_default$1, N as connection_preview_default, O as grid_snapping_default, P as replace_default$1, Q as dragging_default, T as command_default, V as bendpoints_default, Z as auto_scroll_default, _ as Modeling$5, at as generateGetNextPosition, c as hand_tool_default, ct as search_pad_default, et as RuleProvider, f as palette_default$1, g as BaseLayouter, h as CroppingConnectionDocking, i as resize_default, it as findFreePosition, j as EditorActions$3, l as lasso_tool_default, m as move_default, n as snapping_default$1, nt as AutoResize, ot as getConnectedDistance, p as OrderingProvider, rt as auto_place_default$1, st as align_elements_default, t as clipboard_default, tt as rules_default$3, w as lib_default$1, z as connect_default } from "../shared/clipboard-DEBWed2N.js";
+import { A as u, F as x, I as FeelEditor$3, M as d, N as h, P as q, U as EditorView, b as isEdited, f as PropertiesPanel, g as TextfieldEntry, h as TextAreaEntry, j as T, p as SelectEntry, s as Group, v as index, x as isEdited$1, y as index$1$1 } from "../shared/index.esm-LmnJE0ul.js";
+// ../../libs/modeler-browser/src/dom/adapter/in/dom.ts
+function createElement$2(tag, className, text) {
+	const node = document.createElement(tag);
+	node.className = className;
+	if (text !== void 0) node.textContent = text;
+	return node;
+}
+function createButton(className, onClick, text) {
+	const node = createElement$2("button", className, text);
+	node.type = "button";
+	node.addEventListener("click", onClick);
+	return node;
+}
 // ../../node_modules/dmn-moddle/dist/index.js
 init_dist();
 function DmnModdle(packages, options) {
@@ -30032,9 +30023,9 @@ function readStringAsType(value, typeRef) {
 	if (kind === "boolean") {
 		if (value === "true") return true;
 		if (value === "false") return false;
-		return value;
+		return;
 	}
-	return coerceValue(value, typeRef) ?? value;
+	return coerceValue(value, typeRef);
 }
 function evaluateUnaryTest(text, value) {
 	try {
@@ -30431,6 +30422,24 @@ var DmnModdleReader = class {
 		return { kind: "none" };
 	}
 };
+var PAUSE_MS = 150;
+var InputDebounce = class {
+	constructor(callback) {
+		this.callback = callback;
+	}
+	schedule() {
+		this.cancel();
+		this.pending = setTimeout(() => {
+			this.pending = void 0;
+			this.callback();
+		}, PAUSE_MS);
+	}
+	cancel() {
+		if (this.pending === void 0) return;
+		clearTimeout(this.pending);
+		this.pending = void 0;
+	}
+};
 var Observable = class {
 	constructor() {
 		this.listeners = new Set();
@@ -30453,6 +30462,8 @@ var SimulationStore = class extends Observable {
 		this.result = null;
 		this.resultIsLocal = false;
 		this.bridge = null;
+		this.evaluateOn = "run";
+		this.inputDebounce = new InputDebounce(() => this.run());
 	}
 	getModel() {
 		return this.model;
@@ -30465,6 +30476,7 @@ var SimulationStore = class extends Observable {
 	}
 	setModel(model) {
 		if (model && this.model && this.sameModel(this.model, model)) return;
+		this.inputDebounce.cancel();
 		const previous = this.model;
 		const previousValues = this.values;
 		this.model = model;
@@ -30485,10 +30497,14 @@ var SimulationStore = class extends Observable {
 			this.bridge = null;
 		};
 	}
+	setEvaluateOn(evaluateOn) {
+		this.evaluateOn = evaluateOn;
+	}
 	setValue(index, value) {
 		if (index < 0 || index >= this.values.length) return;
 		this.values = this.values.map((v, i) => i === index ? value : v);
-		this.clearResult();
+		if (this.evaluateOn === "input") this.inputDebounce.schedule();
+		else this.clearResult();
 		this.notify();
 	}
 	run() {
@@ -30498,7 +30514,11 @@ var SimulationStore = class extends Observable {
 		this.notify();
 		return this.result;
 	}
+	cancelPendingRun() {
+		this.inputDebounce.cancel();
+	}
 	reset() {
+		this.inputDebounce.cancel();
 		this.values = this.values.map(() => "");
 		this.clearResult();
 		this.notify();
@@ -30530,9 +30550,25 @@ var SimulationStore = class extends Observable {
 		return JSON.stringify(a) === JSON.stringify(b);
 	}
 };
+var TOGGLE_EVENT = "dmnSimulation.toggle";
+var SimulationSwitch = class extends Observable {
+	adopt(initial) {
+		this.active ?? (this.active = initial);
+	}
+	isActive() {
+		return this.active ?? true;
+	}
+	set(active) {
+		if (this.active === active) return;
+		const changed = this.isActive() !== active;
+		this.active = active;
+		if (changed) this.notify();
+	}
+};
 var ModelerBridge = class ModelerBridge extends Observable {
 	constructor() {
 		super(...arguments);
+		this.simulationSwitch = new SimulationSwitch();
 		this.tableReflections = new Map();
 	}
 	static forParent(parent) {
@@ -30562,6 +30598,38 @@ var ModelerBridge = class ModelerBridge extends Observable {
 	}
 };
 ModelerBridge.bridgesByParent = new WeakMap();
+var AVAILABILITY_EVENT = "dmnSimulation.availability";
+var DmnSimulation = class {
+	constructor(eventBus, injector, config) {
+		this.available = true;
+		const bridge = ModelerBridge.forParent(injector.get("_parent", false));
+		this.simulationSwitch = bridge?.simulationSwitch ?? new SimulationSwitch();
+		this.simulationSwitch.adopt(config?.active ?? true);
+		const announce = () => {
+			const event = { active: this.isActive() };
+			eventBus.fire(TOGGLE_EVENT, event);
+		};
+		const unsubscribe = this.simulationSwitch.subscribe(announce);
+		eventBus.on("diagram.destroy", unsubscribe);
+		eventBus.on(AVAILABILITY_EVENT, (event) => {
+			this.available = event.available;
+		});
+	}
+	toggle(active = !this.isActive()) {
+		this.simulationSwitch.set(active);
+	}
+	isActive() {
+		return this.simulationSwitch.isActive();
+	}
+	isAvailable() {
+		return this.available;
+	}
+};
+DmnSimulation.$inject = [
+	"eventBus",
+	"injector",
+	"config.dmnSimulation"
+];
 function isNullOrUndef(o) {
 	return isUndefined(o) || isNull(o);
 }
@@ -30822,9 +30890,17 @@ var ResultBar = class extends Component {
 		return createElement("span", { className: "dmn-sim-rule" }, this.translate(template, { rules }));
 	}
 };
+function rootClassName(base, { layout, hosted }) {
+	return [
+		base,
+		layout === "inline" ? "dmn-sim--inline" : "",
+		hosted ? "dmn-sim--hosted" : ""
+	].filter(Boolean).join(" ");
+}
 var SimulationForm = class extends Component {
 	constructor(props, context) {
 		super(props, context);
+		this.rerender = () => this.setState({ tick: this.state.tick + 1 });
 		this.onSubmit = (event) => {
 			event.preventDefault();
 			this.store.run();
@@ -30833,23 +30909,25 @@ var SimulationForm = class extends Component {
 		this.onReset = () => this.store.reset();
 		this.store = context.injector.get("simulationStore");
 		this.translate = context.injector.get("translate", false) ?? untranslated;
+		this.activity = context.injector.get("dmnSimulation", false);
+		this.events = context.injector.get("eventBus", false);
 		this.state = { tick: 0 };
 	}
 	componentWillMount() {
-		this.unsubscribe = this.store.subscribe(() => this.setState({ tick: this.state.tick + 1 }));
+		this.unsubscribe = this.store.subscribe(this.rerender);
+		this.events?.on(TOGGLE_EVENT, this.rerender);
 	}
 	componentWillUnmount() {
 		this.unsubscribe?.();
+		this.events?.off(TOGGLE_EVENT, this.rerender);
 	}
 	render() {
 		const model = this.store.getModel();
-		if (!model) return null;
+		if (!model || this.activity?.isActive() === false) return null;
 		const values = this.store.getValues();
 		const result = this.store.getResult();
-		return createElement("div", { className: "dmn-sim" }, createElement("form", {
-			className: "dmn-sim-inputs",
-			onSubmit: this.onSubmit
-		}, model.inputs.map((input, i) => createElement("label", {
+		const inline = this.props.layout === "inline";
+		const fields = model.inputs.map((input, i) => createElement("label", {
 			className: "dmn-sim-field",
 			key: input.id
 		}, createElement("span", { className: "dmn-sim-field-label" }, input.label), createElement(InputField, {
@@ -30857,34 +30935,94 @@ var SimulationForm = class extends Component {
 			value: values[i],
 			onChange: (value) => this.store.setValue(i, value),
 			translate: this.translate
-		}))), createElement("button", {
+		})));
+		const run = this.props.evaluateOn === "input" ? null : createElement("button", {
 			type: "button",
 			className: "dmn-sim-run",
 			title: this.translate("Run the simulation"),
 			onClick: this.onRun
-		}, this.translate("Simulate")), createElement("button", {
+		}, this.translate("Simulate"));
+		const reset = createElement("button", {
 			type: "button",
 			className: "dmn-sim-reset",
 			onClick: this.onReset
-		}, this.translate("Reset"))), result ? createElement(ResultBar, {
+		}, this.translate("Reset"));
+		const resultBar = createElement("div", {
+			className: "dmn-sim-result-region",
+			role: "status"
+		}, result ? createElement(ResultBar, {
 			result,
 			translate: this.translate
 		}) : null);
+		return createElement("div", { className: rootClassName("dmn-sim", this.props) }, createElement("form", {
+			className: "dmn-sim-inputs",
+			onSubmit: this.onSubmit
+		}, fields, run, inline ? resultBar : null, reset), inline ? null : resultBar);
+	}
+};
+var InfernoMount = class {
+	isMounted() {
+		return !!this.host;
+	}
+	mount(parent, tree) {
+		if (this.host) return;
+		this.host = parent.appendChild(document.createElement("div"));
+		render(tree, this.host);
+	}
+	unmount() {
+		if (!this.host) return;
+		render(null, this.host);
+		this.host.remove();
+		this.host = void 0;
+	}
+};
+var ViewHost = class {
+	constructor(eventBus, container, viewType, onChange) {
+		this.eventBus = eventBus;
+		this.container = container;
+		this.viewType = viewType;
+		this.onChange = onChange;
+		this.attached = false;
+		this.onAttach = () => this.setAttached(true);
+		this.onDetach = () => this.setAttached(false);
+		eventBus.on("attach", this.onAttach);
+		eventBus.on("detach", this.onDetach);
+	}
+	element() {
+		if (!this.attached) return null;
+		return (typeof this.container === "function" ? this.container(this.viewType) : this.container) ?? null;
+	}
+	dispose() {
+		this.eventBus.off("attach", this.onAttach);
+		this.eventBus.off("detach", this.onDetach);
+	}
+	setAttached(attached) {
+		this.attached = attached;
+		this.onChange();
+	}
+};
+var InjectorContext = class extends Component {
+	getChildContext() {
+		return { injector: this.props.injector };
+	}
+	render() {
+		return this.props.children;
 	}
 };
 var RuleRowHighlighter = class {
-	constructor(renderer, store) {
+	constructor(renderer, store, isActive = () => true) {
 		this.renderer = renderer;
 		this.store = store;
+		this.isActive = isActive;
 		this.disposed = false;
-		this.unsubscribe = store.subscribe(() => this.apply());
+		this.unsubscribe = store.subscribe(() => this.refresh());
 	}
 	applyAfterRender() {
 		if (this.disposed) return;
 		this.scheduled?.cancel();
 		const apply = () => {
 			this.scheduled = void 0;
-			this.apply();
+			this.refresh();
 		};
 		this.scheduled = this.afterRender(apply);
 	}
@@ -30902,11 +31040,11 @@ var RuleRowHighlighter = class {
 		const timeout = setTimeout(callback, 0);
 		return { cancel: () => clearTimeout(timeout) };
 	}
-	apply() {
+	refresh() {
 		if (this.disposed) return;
 		const container = this.renderer.getContainer();
 		if (!container) return;
-		const result = this.store.getResult();
+		const result = this.isActive() ? this.store.getResult() : null;
 		const reported = new Set(result?.reportedRuleIndices ?? []);
 		const matched = new Set(result?.matchedRuleIndices ?? []);
 		this.ruleRows(container).forEach((row, index) => {
@@ -30929,14 +31067,29 @@ var RuleRowHighlighter = class {
 	}
 };
 var TableSimulation = class {
-	constructor(eventBus, sheet, renderer, components, store, injector) {
+	constructor(eventBus, sheet, renderer, components, store, injector, simulation, config) {
 		this.sheet = sheet;
 		this.store = store;
 		this.reader = new DmnModdleReader();
 		this.disposers = [];
-		components.onGetComponent("table.before", () => SimulationForm);
-		this.highlighter = new RuleRowHighlighter(renderer, store);
+		const formProps = {
+			layout: config?.layout,
+			evaluateOn: config?.evaluateOn
+		};
+		store.setEvaluateOn(config?.evaluateOn ?? "run");
+		if (config?.container) this.renderIntoHost(eventBus, injector, simulation, config.container, formProps);
+		else {
+			const SlotForm = () => createElement(SimulationForm, formProps);
+			components.onGetComponent("table.before", () => SlotForm);
+		}
+		this.highlighter = new RuleRowHighlighter(renderer, store, () => simulation.isActive());
 		this.disposers.push(() => this.highlighter.dispose());
+		const onToggle = () => {
+			if (!simulation.isActive()) store.cancelPendingRun();
+			this.highlighter.refresh();
+		};
+		eventBus.on(TOGGLE_EVENT, onToggle);
+		this.disposers.push(() => eventBus.off(TOGGLE_EVENT, onToggle));
 		const onRender = () => {
 			this.refreshModel();
 			this.highlighter.applyAfterRender();
@@ -30951,7 +31104,29 @@ var TableSimulation = class {
 		if (bridge) this.disposers.push(this.store.connectBridge(bridge));
 		eventBus.on("diagram.destroy", () => this.destroy());
 	}
+	renderIntoHost(eventBus, injector, simulation, container, formProps) {
+		const form = new InfernoMount();
+		const sync = () => {
+			const parent = simulation.isActive() ? viewHost.element() : null;
+			if (!parent) return form.unmount();
+			form.mount(parent, createElement(InjectorContext, { injector }, createElement(SimulationForm, {
+				...formProps,
+				hosted: true
+			})));
+		};
+		const viewHost = new ViewHost(eventBus, container, "decisionTable", () => {
+			form.unmount();
+			sync();
+		});
+		eventBus.on(TOGGLE_EVENT, sync);
+		this.disposers.push(() => {
+			eventBus.off(TOGGLE_EVENT, sync);
+			viewHost.dispose();
+			form.unmount();
+		});
+	}
 	destroy() {
+		this.store.cancelPendingRun();
 		for (const dispose of this.disposers.splice(0)) dispose();
 	}
 	refreshModel() {
@@ -30966,11 +31141,14 @@ TableSimulation.$inject = [
 	"renderer",
 	"components",
 	"simulationStore",
-	"injector"
+	"injector",
+	"dmnSimulation",
+	"config.dmnSimulation"
 ];
 var DmnSimulationTableModule = {
 	__init__: ["dmnSimulationTable"],
 	simulationStore: ["type", SimulationStore],
+	dmnSimulation: ["type", DmnSimulation],
 	dmnSimulationTable: ["type", TableSimulation]
 };
 var DecisionRequirementsDiagramStore = class extends Observable {
@@ -30980,6 +31158,8 @@ var DecisionRequirementsDiagramStore = class extends Observable {
 		this.model = null;
 		this.values = {};
 		this.result = null;
+		this.evaluateOn = "run";
+		this.inputDebounce = new InputDebounce(() => this.run());
 	}
 	getModel() {
 		return this.model;
@@ -30991,9 +31171,10 @@ var DecisionRequirementsDiagramStore = class extends Observable {
 		return this.result;
 	}
 	isSimulatable() {
-		return !!this.model && this.model.decisions.length > 1 && this.model.inputData.length > 0;
+		return !!this.model && this.model.decisions.length > 0 && this.model.inputData.length > 0;
 	}
 	setModel(model) {
+		this.inputDebounce.cancel();
 		this.model = model;
 		this.values = {};
 		this.clearResult();
@@ -31001,17 +31182,22 @@ var DecisionRequirementsDiagramStore = class extends Observable {
 	}
 	updateModel(model) {
 		if (this.sameModel(model)) return;
+		this.inputDebounce.cancel();
 		const keptIds = new Set(model?.inputData.map((input) => input.id));
 		this.model = model;
 		this.values = Object.fromEntries(Object.entries(this.values).filter(([inputId]) => keptIds.has(inputId)));
 		this.clearResult();
 		this.notify();
 	}
+	setEvaluateOn(evaluateOn) {
+		this.evaluateOn = evaluateOn;
+	}
 	setValue(inputId, value) {
 		this.values = {
 			...this.values,
 			[inputId]: value
 		};
+		if (this.evaluateOn === "input") this.inputDebounce.schedule();
 		this.notify();
 	}
 	run() {
@@ -31020,7 +31206,11 @@ var DecisionRequirementsDiagramStore = class extends Observable {
 		this.bridge?.publish(this.result);
 		this.notify();
 	}
+	cancelPendingRun() {
+		this.inputDebounce.cancel();
+	}
 	reset() {
+		this.inputDebounce.cancel();
 		this.values = {};
 		this.clearResult();
 		this.notify();
@@ -31061,7 +31251,11 @@ var DecisionRequirementsDiagramPanel = class extends Component {
 		const model = store.getModel();
 		if (!model) return null;
 		const values = store.getValues();
-		return createElement("div", { className: "dmn-sim-decision-requirements-diagram-panel" }, createElement("div", { className: "dmn-sim-decision-requirements-diagram-title" }, translate("Simulate DRD")), createElement("div", { className: "dmn-sim-decision-requirements-diagram-fields" }, model.inputData.map((input) => createElement("div", {
+		return createElement("div", {
+			className: rootClassName("dmn-sim-decision-requirements-diagram-panel", this.props),
+			role: "group",
+			"aria-label": translate("Simulate DRD")
+		}, this.props.layout === "inline" ? null : createElement("div", { className: "dmn-sim-decision-requirements-diagram-title" }, translate("Simulate DRD")), createElement("div", { className: "dmn-sim-decision-requirements-diagram-fields" }, model.inputData.map((input) => createElement("label", {
 			className: "dmn-sim-field",
 			key: input.id
 		}, createElement("span", { className: "dmn-sim-field-label" }, input.label), createElement(InputField, {
@@ -31069,7 +31263,7 @@ var DecisionRequirementsDiagramPanel = class extends Component {
 			value: values[input.id],
 			onChange: (value) => store.setValue(input.id, value),
 			translate
-		})))), createElement("div", { className: "dmn-sim-decision-requirements-diagram-actions" }, createElement("button", {
+		})))), createElement("div", { className: "dmn-sim-decision-requirements-diagram-actions" }, this.props.evaluateOn === "input" ? null : createElement("button", {
 			type: "button",
 			className: "dmn-sim-run",
 			onClick: this.onRun
@@ -31090,7 +31284,7 @@ var DecisionResultOverlays = class {
 		this.markedIds = [];
 	}
 	show(store) {
-		this.clear();
+		this.hide();
 		const result = store.getResult();
 		if (!result) return;
 		for (const decisionId of store.firedDecisionIds()) {
@@ -31110,7 +31304,7 @@ var DecisionResultOverlays = class {
 			});
 		}
 	}
-	clear() {
+	hide() {
 		for (const id of this.markedIds) {
 			const element = this.elementRegistry.get(id);
 			if (element) this.canvas.removeMarker(element, FIRED_MARKER);
@@ -31123,58 +31317,87 @@ var DecisionResultOverlays = class {
 	}
 };
 var DecisionRequirementsDiagramSimulation = class {
-	constructor(eventBus, canvas, elementRegistry, overlays, injector) {
+	constructor(eventBus, canvas, elementRegistry, overlays, injector, simulation, config) {
+		this.eventBus = eventBus;
 		this.canvas = canvas;
+		this.simulation = simulation;
+		this.config = config;
 		this.reader = new DmnModdleReader();
+		this.panel = new InfernoMount();
+		this.viewHost = config?.container ? new ViewHost(eventBus, config.container, "drd", () => {
+			this.unmountPanel();
+			this.syncPanel();
+		}) : null;
 		this.parent = injector.get("_parent", false);
 		this.translate = injector.get("translate", false) ?? void 0;
 		this.store = new DecisionRequirementsDiagramStore(ModelerBridge.forParent(this.parent));
+		this.store.setEvaluateOn(config?.evaluateOn ?? "run");
+		this.syncAvailability();
 		const resultOverlays = new DecisionResultOverlays(canvas, elementRegistry, overlays);
-		const drawLastRun = () => resultOverlays.show(this.store);
+		const drawLastRun = () => {
+			if (simulation.isActive()) resultOverlays.show(this.store);
+			else resultOverlays.hide();
+		};
 		const unsubscribe = this.store.subscribe(drawLastRun);
+		const onToggle = () => {
+			if (!simulation.isActive()) this.store.cancelPendingRun();
+			drawLastRun();
+			this.syncPanel();
+		};
 		const onImportDone = () => {
 			const definitions = this.parent?.getDefinitions?.();
 			if (!!definitions && definitions === this.lastImportedDefinitions) this.store.updateModel(this.readModel(definitions));
 			else this.store.setModel(this.readModel(definitions));
 			this.lastImportedDefinitions = definitions;
 			drawLastRun();
+			this.syncAvailability();
 			this.syncPanel();
 		};
 		const onElementsChanged = () => {
 			this.store.updateModel(this.readModel(this.parent?.getDefinitions?.()));
+			this.syncAvailability();
 			this.syncPanel();
 		};
 		eventBus.on("import.done", onImportDone);
 		eventBus.on("elements.changed", onElementsChanged);
+		eventBus.on(TOGGLE_EVENT, onToggle);
 		eventBus.on("diagram.destroy", () => {
 			eventBus.off("import.done", onImportDone);
 			eventBus.off("elements.changed", onElementsChanged);
+			eventBus.off(TOGGLE_EVENT, onToggle);
 			this.store.setModel(null);
 			unsubscribe();
+			this.viewHost?.dispose();
 			this.unmountPanel();
 		});
 	}
 	readModel(definitions) {
 		return definitions ? this.reader.readDecisionRequirementsDiagram(definitions) : null;
 	}
+	syncAvailability() {
+		const available = this.store.isSimulatable();
+		if (available === this.simulation.isAvailable()) return;
+		const event = { available };
+		this.eventBus.fire(AVAILABILITY_EVENT, event);
+	}
 	syncPanel() {
-		if (this.store.isSimulatable()) this.mountPanel();
+		if (this.simulation.isActive() && this.store.isSimulatable()) this.mountPanel();
 		else this.unmountPanel();
 	}
 	mountPanel() {
-		if (this.panelHost) return;
-		this.panelHost = document.createElement("div");
-		this.canvas.getContainer().appendChild(this.panelHost);
-		render(createElement(DecisionRequirementsDiagramPanel, {
+		if (this.panel.isMounted()) return;
+		const parent = this.viewHost ? this.viewHost.element() : this.canvas.getContainer();
+		if (!parent) return;
+		this.panel.mount(parent, createElement(DecisionRequirementsDiagramPanel, {
 			store: this.store,
-			translate: this.translate
-		}), this.panelHost);
+			translate: this.translate,
+			layout: this.config?.layout,
+			evaluateOn: this.config?.evaluateOn,
+			hosted: !!this.viewHost
+		}));
 	}
 	unmountPanel() {
-		if (!this.panelHost) return;
-		render(null, this.panelHost);
-		this.panelHost.remove();
-		this.panelHost = void 0;
+		this.panel.unmount();
 	}
 };
 DecisionRequirementsDiagramSimulation.$inject = [
@@ -31182,12 +31405,15 @@ DecisionRequirementsDiagramSimulation.$inject = [
 	"canvas",
 	"elementRegistry",
 	"overlays",
-	"injector"
+	"injector",
+	"dmnSimulation",
+	"config.dmnSimulation"
 ];
 var DmnSimulationModule = {
 	decisionTable: DmnSimulationTableModule,
 	decisionRequirementsDiagram: {
 		__init__: ["dmnSimulationDecisionRequirementsDiagram"],
+		dmnSimulation: ["type", DmnSimulation],
 		dmnSimulationDecisionRequirementsDiagram: ["type", DecisionRequirementsDiagramSimulation]
 	}
 };
@@ -31234,27 +31460,7 @@ var camunda_default = {
 	],
 	emumerations: []
 };
-// ../../packages/dmn-modeler/src/panelGroupLabels.ts
-var AFTER_DMN_PROVIDERS = 100;
-var PanelGroupLabels = class {
-	constructor(propertiesPanel, translate) {
-		_defineProperty$3(this, "translate", void 0);
-		this.translate = translate;
-		propertiesPanel.registerProvider(AFTER_DMN_PROVIDERS, this);
-	}
-	getGroups() {
-		return (groups) => groups.map((group) => group.label === void 0 ? group : {
-			...group,
-			label: this.translate(group.label)
-		});
-	}
-};
-_defineProperty$3(PanelGroupLabels, "$inject", ["propertiesPanel", "translate"]);
-var PanelGroupLabelsModule = {
-	__init__: ["panelGroupLabels"],
-	panelGroupLabels: ["type", PanelGroupLabels]
-};
-// ../../packages/dmn-modeler/src/modeler.ts
+// ../../packages/dmn-modeler/src/modeler/domain/modelerDefaults.ts
 var DEFAULT_EXPRESSION_LANGUAGES = {
 	options: [
 		{
@@ -31285,6 +31491,7 @@ var DEFAULT_EXPRESSION_LANGUAGES = {
 	defaults: { editor: "feel" }
 };
 var THEME_ATTRIBUTE = "data-dmn-theme";
+var CONTRAST_ATTRIBUTE = "data-dmn-contrast";
 var DEFAULT_DATA_TYPES = [
 	"string",
 	"boolean",
@@ -31293,23 +31500,290 @@ var DEFAULT_DATA_TYPES = [
 	"double",
 	"date"
 ];
-var PROPERTIES_PANEL_INPUT_DEBOUNCE_MS = 600;
-var VIEW_EDITOR_INPUT_DEBOUNCE_MS = 300;
-var DmnModeler = class {
+// ../../packages/dmn-modeler/src/modeler/domain/operationErrors.ts
+function enhanceOperationError(context, error) {
+	const originalMessage = error instanceof Error ? error.message : String(error);
+	const warningDetails = getWarnings(error).map(formatWarning).filter(Boolean);
+	const details = warningDetails.length > 0 ? `\n${warningDetails.join("\n")}` : "";
+	return new Error(`${context}: ${originalMessage}${details}`, { cause: error });
+}
+function inputFlushWarning(error) {
+	return {
+		message: "Unable to apply input waiting in the DMN view",
+		error: error instanceof Error ? error : { message: String(error) }
+	};
+}
+function getWarnings(error) {
+	if (typeof error !== "object" || error === null || !("warnings" in error)) return [];
+	const warnings = error.warnings;
+	return Array.isArray(warnings) ? warnings : [];
+}
+function formatWarning(warning) {
+	return [
+		warning.message,
+		warning.error?.message,
+		warning.error?.stack
+	].filter((part) => Boolean(part)).join("\n");
+}
+// ../../packages/dmn-modeler/src/viewDrd/adapter/in/vendorChrome.ts
+var NoViewDrdModule = { viewDrd: ["value", null] };
+var NoDefinitionsBoxModule = {
+	definitionPropertiesView: ["value", { update: () => void 0 }],
+	definitionPropertiesEdit: ["value", {}]
+};
+// ../../packages/dmn-modeler/src/viewDrd/adapter/in/viewDrdButton.ts
+var VIEW_CONTAINERS = ".dmn-decision-table-container, .dmn-literal-expression-container, .dmn-boxed-expression-container";
+var ViewDrdButton = class {
+	constructor(onBack) {
+		_defineProperty$3(this, "island", createElement$2("div", "dmn-view-drd modeler-island"));
+		_defineProperty$3(this, "label", createElement$2("span", "dmn-view-drd__label"));
+		_defineProperty$3(this, "link", void 0);
+		const button = createButton("dmn-view-drd__button modeler-island-button", () => {
+			if (this.link) onBack(this.link);
+		});
+		button.append(islandIcon(ARROW_LEFT), this.label);
+		this.island.append(button);
+	}
+	show(link, container, translate) {
+		const parent = container.querySelector(VIEW_CONTAINERS)?.parentElement;
+		if (!parent) {
+			this.hide();
+			return;
+		}
+		this.link = link;
+		this.label.textContent = translate("View DRD: {name}", { name: link.drdName });
+		if (parent.firstElementChild !== this.island) parent.prepend(this.island);
+	}
+	hide() {
+		this.link = void 0;
+		this.island.remove();
+	}
+};
+// ../../packages/dmn-modeler/src/viewDrd/domain/drdLink.ts
+function drdLinkOf(views, activeView) {
+	const drd = views.find((view) => view.type === "drd");
+	if (!drd || !activeView || activeView.type === "drd") return;
+	return {
+		drdName: drd.element.name || drd.element.id,
+		elementId: activeView.element.id,
+		drd
+	};
+}
+// ../../packages/dmn-modeler/src/propertiesPanel/adapter/in/panelGroupLabels.ts
+var AFTER_DMN_PROVIDERS = 100;
+var PanelGroupLabels = class {
+	constructor(propertiesPanel, translate) {
+		_defineProperty$3(this, "translate", void 0);
+		this.translate = translate;
+		propertiesPanel.registerProvider(AFTER_DMN_PROVIDERS, this);
+	}
+	getGroups() {
+		return (groups) => groups.map((group) => group.label === void 0 ? group : {
+			...group,
+			label: this.translate(group.label)
+		});
+	}
+};
+_defineProperty$3(PanelGroupLabels, "$inject", ["propertiesPanel", "translate"]);
+var PanelGroupLabelsModule = {
+	__init__: ["panelGroupLabels"],
+	panelGroupLabels: ["type", PanelGroupLabels]
+};
+// ../../packages/dmn-modeler/src/viewEditorInput/adapter/in/flushInputBeforeClear.ts
+var DECISION_TABLE_CLEAR_EVENT = "table.clear";
+var VIEWER_CLEAR_EVENT = "viewer.clear";
+var FLUSH_BEFORE_CLEAR_PRIORITY = 1e4;
+function flushInputBeforeClearModule(debounceInput, clearEvent, onFlushFailed) {
+	const flushBeforeClear = (eventBus) => eventBus.on(clearEvent, FLUSH_BEFORE_CLEAR_PRIORITY, () => {
+		try {
+			debounceInput.flush();
+		} catch (error) {
+			onFlushFailed(error);
+		}
+	});
+	return { __init__: [["eventBus", flushBeforeClear]] };
+}
+// ../../packages/dmn-modeler/src/simulation/domain/simulationTexts.ts
+var SIMULATION_TEXTS = {
+	start: "Simulate",
+	stop: "Stop",
+	tooltip: "Simulate the decisions"
+};
+// ../../packages/dmn-modeler/src/simulation/adapter/in/simulateIsland.ts
+var FOCUSABLE = "input, select, textarea, button";
+var DmnSimulateIsland = class {
+	constructor(translate) {
+		_defineProperty$3(this, "element", createElement$2("div", "modeler-island simulate-island dmn-simulate-island"));
+		_defineProperty$3(this, "bar", createElement$2("div", "dmn-simulation-bar"));
+		_defineProperty$3(this, "button", createElement$2("button", "modeler-island-button modeler-simulate"));
+		_defineProperty$3(this, "start", createElement$2("span", "simulate-start"));
+		_defineProperty$3(this, "stop", createElement$2("span", "simulate-stop"));
+		_defineProperty$3(this, "binding", new MutableDisposable());
+		_defineProperty$3(this, "simulation", void 0);
+		_defineProperty$3(this, "focusCanvas", void 0);
+		_defineProperty$3(this, "startedFromKeyboard", false);
+		_defineProperty$3(this, "pendingFocus", void 0);
+		this.button.type = "button";
+		this.button.addEventListener("click", (event) => this.handleClick(event));
+		this.button.setAttribute("aria-pressed", "false");
+		this.start.append(islandIcon(PLAY), createElement$2("span", "simulate-label"));
+		this.stop.append(islandIcon(SQUARE), createElement$2("span", "simulate-label"));
+		this.button.append(this.start, this.stop);
+		this.bar.addEventListener("keydown", (event) => this.handleBarKey(event));
+		this.element.append(this.button, createElement$2("span", "modeler-island-separator"), this.bar);
+		this.element.hidden = true;
+		this.relabel(translate);
+	}
+	bind({ viewer, shortcut, focusCanvas }) {
+		this.binding.set(void 0);
+		this.stopWaitingForTheRow();
+		this.focusCanvas = focusCanvas;
+		this.announceShortcut(shortcut);
+		const simulation = viewer?.get("dmnSimulation", false) ?? void 0;
+		const eventBus = viewer?.get("eventBus", false) ?? void 0;
+		this.simulation = simulation;
+		this.element.hidden = !simulation?.isAvailable();
+		this.showActive(simulation?.isActive() ?? false);
+		if (!simulation || !eventBus) return;
+		const onToggle = ({ active }) => this.showActive(Boolean(active));
+		const onAvailability = ({ available }) => {
+			this.element.hidden = !available;
+		};
+		eventBus.on("dmnSimulation.toggle", onToggle);
+		eventBus.on("dmnSimulation.availability", onAvailability);
+		this.binding.set(() => {
+			eventBus.off("dmnSimulation.toggle", onToggle);
+			eventBus.off("dmnSimulation.availability", onAvailability);
+		});
+	}
+	async keepFocusAcross(work) {
+		const focused = [...this.bar.querySelectorAll(FOCUSABLE)].indexOf(document.activeElement);
+		try {
+			return await work();
+		} finally {
+			if (focused >= 0) this.focusFieldOnceRendered(focused);
+		}
+	}
+	relabel(translate) {
+		this.start.lastElementChild.textContent = translate(SIMULATION_TEXTS.start);
+		this.stop.lastElementChild.textContent = translate(SIMULATION_TEXTS.stop);
+		this.button.dataset.tooltip = translate(SIMULATION_TEXTS.tooltip);
+	}
+	dispose() {
+		this.binding.dispose();
+		this.stopWaitingForTheRow();
+		this.simulation = void 0;
+		this.element.remove();
+	}
+	handleClick(event) {
+		const simulation = this.simulation;
+		if (!simulation) return;
+		const fromKeyboard = event.detail === 0;
+		this.startedFromKeyboard = fromKeyboard && !simulation.isActive();
+		simulation.toggle();
+		if (!fromKeyboard) this.focusCanvas?.();
+	}
+	showActive(active) {
+		this.button.setAttribute("aria-pressed", String(active));
+		if (active && this.startedFromKeyboard) this.focusFieldOnceRendered(0);
+		else if (!active) this.stopWaitingForTheRow();
+		this.startedFromKeyboard = false;
+	}
+	focusFieldOnceRendered(index) {
+		this.stopWaitingForTheRow();
+		const focusField = () => {
+			const field = this.bar.querySelectorAll(FOCUSABLE)[index];
+			field?.focus();
+			return Boolean(field);
+		};
+		if (focusField()) return;
+		this.pendingFocus = new MutationObserver(() => {
+			if (focusField()) this.stopWaitingForTheRow();
+		});
+		this.pendingFocus.observe(this.bar, {
+			childList: true,
+			subtree: true
+		});
+	}
+	stopWaitingForTheRow() {
+		this.pendingFocus?.disconnect();
+		this.pendingFocus = void 0;
+	}
+	handleBarKey(event) {
+		if (event.key !== "Escape") return;
+		event.preventDefault();
+		this.simulation?.toggle(false);
+		this.button.focus();
+	}
+	announceShortcut(shortcut) {
+		if (shortcut) {
+			this.button.setAttribute("aria-keyshortcuts", "T");
+			this.button.dataset.shortcut = "T";
+		} else {
+			this.button.removeAttribute("aria-keyshortcuts");
+			delete this.button.dataset.shortcut;
+		}
+	}
+};
+// ../../packages/dmn-modeler/src/simulation/adapter/in/simulationShortcut.ts
+var SimulationShortcut = class {
+	constructor(keyboard, simulation) {
+		keyboard.addListener(({ keyEvent }) => {
+			if (!isPlainT(keyEvent) || !simulation.isAvailable()) return;
+			simulation.toggle();
+			return true;
+		});
+	}
+};
+_defineProperty$3(SimulationShortcut, "$inject", ["keyboard", "dmnSimulation"]);
+function isPlainT(event) {
+	return event.key.toLowerCase() === "t" && !event.ctrlKey && !event.metaKey && !event.altKey;
+}
+var SimulationShortcutModule = {
+	__init__: ["dmnSimulationShortcut"],
+	dmnSimulationShortcut: ["type", SimulationShortcut]
+};
+// ../../packages/dmn-modeler/src/simulation/adapter/in/islandRoom.ts
+function followIslandSize(island, room) {
+	if (typeof ResizeObserver === "undefined") return () => void 0;
+	const observer = new ResizeObserver(() => {
+		const size = island.getBoundingClientRect()[room.dimension];
+		room.on.style.setProperty(room.property, `${size}px`);
+	});
+	observer.observe(island);
+	return () => {
+		observer.disconnect();
+		room.on.style.removeProperty(room.property);
+	};
+}
+// ../../packages/dmn-modeler/src/composition/modeler.ts
+var CORNER_LABEL = "Canvas tools";
+var SIMULATED_VIEWS = new Set(["drd", "decisionTable"]);
+var DmnModeler = class DmnModeler {
 	constructor(container, options) {
 		_defineProperty$3(this, "container", void 0);
 		_defineProperty$3(this, "options", void 0);
 		_defineProperty$3(this, "modeler", void 0);
 		_defineProperty$3(this, "store", new DisposableStore());
 		_defineProperty$3(this, "canvasOverlays", new MutableDisposable());
+		_defineProperty$3(this, "cornerPositioned", false);
+		_defineProperty$3(this, "importing", false);
 		_defineProperty$3(this, "commandStackBinding", new MutableDisposable());
-		_defineProperty$3(this, "propertiesPanelInput", createFlushableDebounceInput(PROPERTIES_PANEL_INPUT_DEBOUNCE_MS));
-		_defineProperty$3(this, "viewEditorInput", createFlushableDebounceInput(VIEW_EDITOR_INPUT_DEBOUNCE_MS));
+		_defineProperty$3(this, "propertiesPanelInput", createFlushableDebounceInput(600));
+		_defineProperty$3(this, "viewEditorInput", createFlushableDebounceInput(300));
 		_defineProperty$3(this, "activeEventBus", void 0);
 		_defineProperty$3(this, "themeController", void 0);
+		_defineProperty$3(this, "viewDrd", new ViewDrdButton((link) => void this.leadBackToDrd(link)));
+		_defineProperty$3(this, "corner", CanvasCorner.create({
+			corner: "bottom-left",
+			label: i18n.translate(CORNER_LABEL)
+		}));
+		_defineProperty$3(this, "simulateIsland", new DmnSimulateIsland((text) => i18n.translate(text)));
+		_defineProperty$3(this, "viewersWithTooltips", new WeakSet());
 		_defineProperty$3(this, "handleViewsChanged", (event) => {
 			if (this.store.isDisposed) return;
 			this.bindActiveViewer();
+			this.syncViewDrd(event);
 			this.options.onViewChanged?.(event);
 		});
 		_defineProperty$3(this, "handleContentChanged", () => {
@@ -31332,30 +31806,41 @@ var DmnModeler = class {
 					index$1,
 					PanelGroupLabelsModule,
 					DmnSimulationModule.decisionRequirementsDiagram,
+					SimulationShortcutModule,
 					debounceInputModule(this.propertiesPanelInput),
+					NoDefinitionsBoxModule,
 					...additionalModules.drd ?? []
 				]
 			},
 			decisionTable: { additionalModules: [
 				TranslateModule,
 				DmnSimulationModule.decisionTable,
-				debounceInputModule(this.viewEditorInput),
+				this.viewEditorInputModule(DECISION_TABLE_CLEAR_EVENT),
+				NoViewDrdModule,
 				...additionalModules.decisionTable ?? []
 			] },
 			literalExpression: { additionalModules: [
 				TranslateModule,
-				debounceInputModule(this.viewEditorInput),
+				this.viewEditorInputModule(VIEWER_CLEAR_EVENT),
+				NoViewDrdModule,
 				...additionalModules.literalExpression ?? []
 			] },
 			boxedExpression: { additionalModules: [
 				TranslateModule,
-				debounceInputModule(this.viewEditorInput),
+				this.viewEditorInputModule(VIEWER_CLEAR_EVENT),
+				NoViewDrdModule,
 				...additionalModules.boxedExpression ?? []
 			] },
 			common: {
 				expressionLanguages: options.expressionLanguages ?? DEFAULT_EXPRESSION_LANGUAGES,
 				dataTypes: options.dataTypes ?? DEFAULT_DATA_TYPES,
-				keyboard: options.keyboard
+				keyboard: options.keyboard,
+				dmnSimulation: {
+					active: false,
+					container: (view) => SIMULATED_VIEWS.has(view) ? this.simulateIsland.bar : null,
+					layout: "inline",
+					evaluateOn: "input"
+				}
 			},
 			moddleExtensions: {
 				camunda: camunda_default,
@@ -31363,6 +31848,16 @@ var DmnModeler = class {
 			}
 		});
 		this.store.add(() => this.modeler.destroy());
+		this.store.add(() => this.viewDrd.hide());
+		this.corner.add(this.simulateIsland.element, 0);
+		this.corner.attach(container);
+		this.store.add(followIslandSize(this.corner.element, {
+			property: "--modeler-bottom-left-height",
+			dimension: "height",
+			on: container
+		}));
+		this.positionCornerOnceInPage();
+		this.store.add(() => this.corner.dispose(), () => this.simulateIsland.dispose(), () => cancelPendingTooltip(this.corner.element));
 		this.modeler.on("views.changed", this.handleViewsChanged);
 		this.store.add(() => this.modeler.off("views.changed", this.handleViewsChanged));
 		this.store.add(observeCanvasSize({ resized: () => {
@@ -31376,7 +31871,10 @@ var DmnModeler = class {
 	async loadDiagram(xml) {
 		this.assertLive();
 		try {
-			const result = await this.modeler.importXML(xml);
+			this.importing = true;
+			const result = await this.simulateIsland.keepFocusAcross(() => this.modeler.importXML(xml)).finally(() => {
+				this.importing = false;
+			});
 			this.bindActiveViewer();
 			this.reportWarnings(result.warnings);
 			return result;
@@ -31426,6 +31924,8 @@ var DmnModeler = class {
 		const localeBefore = i18n.getLocale();
 		i18n.setLanguage(locale);
 		if (i18n.getLocale() === localeBefore) return;
+		this.corner.element.setAttribute("aria-label", i18n.translate(CORNER_LABEL));
+		this.simulateIsland.relabel((text) => i18n.translate(text));
 		const activeView = this.modeler.getActiveView();
 		if (!activeView) return;
 		const viewbox = this.isDrdViewActive() ? this.getActiveViewboxCanvas()?.viewbox() : void 0;
@@ -31433,13 +31933,19 @@ var DmnModeler = class {
 		if (viewbox) this.getActiveViewboxCanvas()?.viewbox(viewbox);
 	}
 	setTheme(theme) {
+		this.liveThemeController()?.setMode(theme);
+	}
+	setContrast(contrast) {
+		this.liveThemeController()?.setContrast(contrast);
+	}
+	liveThemeController() {
 		if (this.store.isDisposed) return;
 		if (!this.themeController) {
-			const controller = new ThemeController([this.container, this.options.propertiesPanel.parent], THEME_ATTRIBUTE);
+			const controller = new ThemeController([this.container, this.options.propertiesPanel.parent], THEME_ATTRIBUTE, CONTRAST_ATTRIBUTE);
 			this.themeController = controller;
 			this.store.add(() => controller.dispose());
 		}
-		this.themeController.setMode(theme);
+		return this.themeController;
 	}
 	getService(name) {
 		this.assertLive();
@@ -31461,6 +31967,37 @@ var DmnModeler = class {
 	destroy() {
 		this.store.dispose();
 	}
+	viewEditorInputModule(clearEvent) {
+		return {
+			...debounceInputModule(this.viewEditorInput),
+			...flushInputBeforeClearModule(this.viewEditorInput, clearEvent, (error) => this.reportWarnings([inputFlushWarning(error)]))
+		};
+	}
+	syncViewDrd({ views, activeView }) {
+		const link = drdLinkOf(views, activeView);
+		const viewer = this.getActiveViewer();
+		if (!link || !viewer) {
+			this.viewDrd.hide();
+			return;
+		}
+		this.viewDrd.show(link, this.container, viewer.get("translate"));
+	}
+	async leadBackToDrd({ drd, elementId }) {
+		try {
+			this.flushPendingInput();
+			await this.openView(drd);
+			if (this.store.isDisposed) return;
+			this.selectInDrd(elementId);
+			this.focusCanvas();
+		} catch (error) {
+			if (!this.store.isDisposed) this.options.onWarning?.(error instanceof Error ? error.message : String(error));
+		}
+	}
+	selectInDrd(id) {
+		const viewer = this.getActiveViewer();
+		const shape = viewer?.get("elementRegistry").get(id);
+		if (shape) viewer?.get("selection").select(shape);
+	}
 	bindActiveViewer() {
 		if (this.store.isDisposed) return;
 		const eventBus = this.getActiveViewer()?.get("eventBus");
@@ -31469,26 +32006,64 @@ var DmnModeler = class {
 			eventBus?.on("commandStack.changed", this.handleContentChanged);
 			this.commandStackBinding.set(eventBus && (() => eventBus.off("commandStack.changed", this.handleContentChanged)));
 			this.syncCanvasOverlays();
+			this.bindSimulation();
+		}
+	}
+	positionCornerOnceInPage() {
+		if (!this.cornerPositioned && this.container.isConnected) {
+			this.cornerPositioned = true;
+			this.store.add(positionForTheCorner(this.container));
+		}
+	}
+	bindSimulation() {
+		this.positionCornerOnceInPage();
+		if (this.importing && !this.getActiveViewer()) return;
+		const viewType = this.modeler.getActiveView()?.type;
+		const viewer = this.getActiveViewer();
+		this.corner.element.dataset.view = viewType ?? "";
+		const isDrd = viewType === "drd";
+		const canvas = isDrd ? viewer?.get("canvas", false) : void 0;
+		this.simulateIsland.bind({
+			viewer,
+			shortcut: isDrd && this.options.keyboard?.bind !== false,
+			focusCanvas: canvas && (() => canvas.focus())
+		});
+		const hoverTooltip = isDrd ? viewer?.get("hoverTooltip", false) : void 0;
+		if (viewer && hoverTooltip && !this.viewersWithTooltips.has(viewer)) {
+			this.viewersWithTooltips.add(viewer);
+			registerCornerTooltips(hoverTooltip, this.corner.element);
 		}
 	}
 	syncCanvasOverlays() {
 		this.canvasOverlays.set(void 0);
 		if (this.modeler.getActiveView()?.type !== "drd") return;
-		const viewer = this.getActiveViewer();
+		const viewCorner = DmnModeler.mountDrdViewCorner(this.getActiveViewer());
+		if (!viewCorner) return;
+		const stopFollowing = followIslandSize(viewCorner.island.element, {
+			property: "--modeler-view-island-width",
+			dimension: "width",
+			on: this.corner.element
+		});
+		this.canvasOverlays.set(() => {
+			stopFollowing();
+			viewCorner.dispose();
+		});
+	}
+	static mountDrdViewCorner(viewer) {
 		const canvas = viewer?.get("canvas", false);
 		const translate = viewer?.get("translate", false);
 		const eventBus = viewer?.get("eventBus", false);
-		if (!canvas || !translate || !eventBus) return;
-		const overlays = new DisposableStore();
-		overlays.add(installFitViewportButton({
-			parent: canvas.getContainer(),
-			label: translate("Fit diagram to view"),
-			fit: () => fitCanvasToContent(canvas),
-			focusCanvas: () => canvas.focus(),
-			isCanvasFocused: () => canvas.isFocused(),
-			onCanvasFocusChanged: (listener) => eventBus.on("canvas.focus.changed", (event) => listener(event.focused))
-		}));
-		this.canvasOverlays.set(() => overlays.dispose());
+		if (!viewer || !canvas || !translate || !eventBus) return;
+		const viewCorner = ViewCorner.create({
+			canvas,
+			eventBus,
+			translate,
+			keyboard: viewer.get("keyboard", false),
+			hoverTooltip: viewer.get("hoverTooltip", false)
+		});
+		viewCorner.attach();
+		viewCorner.syncView();
+		return viewCorner;
 	}
 	reportWarnings(warnings) {
 		if (this.store.isDisposed) return;
@@ -31514,30 +32089,18 @@ var DmnModeler = class {
 function debounceInputModule(debounceInput) {
 	return { debounceInput: ["value", debounceInput] };
 }
-function enhanceOperationError(context, error) {
-	const originalMessage = error instanceof Error ? error.message : String(error);
-	const warningDetails = getWarnings(error).map(formatWarning).filter(Boolean);
-	const details = warningDetails.length > 0 ? `\n${warningDetails.join("\n")}` : "";
-	return new Error(`${context}: ${originalMessage}${details}`, { cause: error });
+function positionForTheCorner(container) {
+	if (getComputedStyle(container).position !== "static") return () => void 0;
+	container.style.position = "relative";
+	return () => container.style.removeProperty("position");
 }
-function getWarnings(error) {
-	if (typeof error !== "object" || error === null || !("warnings" in error)) return [];
-	const warnings = error.warnings;
-	return Array.isArray(warnings) ? warnings : [];
-}
-function formatWarning(warning) {
-	return [
-		warning.message,
-		warning.error?.message,
-		warning.error?.stack
-	].filter((part) => Boolean(part)).join("\n");
-}
-// ../../packages/dmn-modeler/src/createModeler.ts
+// ../../packages/dmn-modeler/src/composition/createModeler.ts
 async function createModeler(container, options) {
 	i18n.extend(extras);
 	const modeler = new DmnModeler(container, options);
 	try {
 		modeler.setTheme(options.theme ?? "automatic");
+		modeler.setContrast(options.contrast ?? "normal");
 		if (options.locale) i18n.setLanguage(options.locale);
 	} catch (error) {
 		try {
@@ -31590,6 +32153,7 @@ function lockReadOnly(root, dropZone) {
 async function startDmnEditor(root) {
 	i18n.extend(extras);
 	i18n.setLanguage(orcaLanguage());
+	installZoomKeyGuard({ resetEverywhere: true });
 	const session = await openOrcaSession();
 	const shortcuts = {};
 	const layout = mountEditorLayout(root, "dmn", {

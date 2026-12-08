@@ -1,4 +1,21 @@
+import { D as R$1, E as m$1 } from "./editorLayout-Dvq7WrJB.js";
 import { A as pick, C as isObject, F as sortBy, M as set$2, O as matchPattern, S as isNumber, T as isUndefined$1, _ as init_dist, a as bind$1, b as isFunction, c as every, d as findIndex, g as has, h as groupBy, i as assign$1, j as reduce, l as filter, o as debounce, p as forEach, r as domify, u as find, v as isArray$2, w as isString, x as isNil, y as isDefined } from "./EscapeUtil-CIBlLsG4.js";
+// ../../libs/modeler-browser/src/canvas/service/canvasResize.ts
+function observeCanvasSize(canvas, container, options = {}) {
+	const createObserver = options.createObserver ?? defaultObserverFactory();
+	if (!createObserver) return () => void 0;
+	let applied = options.applyInitialViewport === void 0;
+	const observer = createObserver(() => {
+		canvas.resized();
+		if (!applied) applied = options.applyInitialViewport();
+	});
+	observer.observe(container);
+	return () => observer.disconnect();
+}
+function defaultObserverFactory() {
+	const Observer = globalThis.ResizeObserver;
+	return Observer ? (onResize) => new Observer(onResize) : void 0;
+}
 // ../../libs/modeler-types/src/surface/domain/errors.ts
 var NoModelerError = class extends Error {
 	constructor() {
@@ -69,48 +86,18 @@ function subscribe(bus, event, handler) {
 	bus.on(event, handler);
 	return () => bus.off(event, handler);
 }
-// ../../libs/modeler-browser/src/canvasResize.ts
-function observeCanvasSize(canvas, container, options = {}) {
-	const createObserver = options.createObserver ?? defaultObserverFactory();
-	if (!createObserver) return () => void 0;
-	let applied = options.applyInitialViewport === void 0;
-	const observer = createObserver(() => {
-		canvas.resized();
-		if (!applied) applied = options.applyInitialViewport();
-	});
-	observer.observe(container);
-	return () => observer.disconnect();
-}
-function defaultObserverFactory() {
-	const Observer = globalThis.ResizeObserver;
-	return Observer ? (onResize) => new Observer(onResize) : void 0;
-}
-// ../../libs/modeler-browser/src/fitViewportButton.ts
-var FIT_SCREEN_SVG = `<svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M800-600v-120H680v-80h120q33 0 56.5 23.5T880-720v120h-80Zm-720 0v-120q0-33 23.5-56.5T160-800h120v80H160v120H80Zm600 440v-80h120v-120h80v120q0 33-23.5 56.5T800-160H680Zm-520 0q-33 0-56.5-23.5T80-240v-120h80v120h120v80H160Zm80-160v-320h480v320H240Zm80-80h320v-160H320v160Zm0 0v-160 160Z"/></svg>`;
-function installFitViewportButton({ parent, label, fit, focusCanvas, isCanvasFocused, onCanvasFocusChanged }) {
-	const button = document.createElement("button");
-	button.type = "button";
-	button.className = "fit-viewport-button";
-	button.title = label;
-	button.setAttribute("aria-label", label);
-	button.innerHTML = FIT_SCREEN_SVG;
-	button.addEventListener("click", (event) => {
-		fit();
-		if (event.detail > 0) focusCanvas();
-	});
-	button.toggleAttribute("data-canvas-focused", isCanvasFocused());
-	onCanvasFocusChanged((focused) => {
-		button.toggleAttribute("data-canvas-focused", focused);
-	});
-	parent.append(button);
-	return () => button.remove();
-}
-// ../../libs/modeler-browser/src/surfaceTheme.ts
+// ../../libs/modeler-browser/src/theme/adapter/in/surfaceTheme.ts
 var ThemeController = class {
-	constructor(scopeRoots, attribute) {
+	constructor(scopeRoots, attribute, contrastAttribute) {
 		this.scopeRoots = scopeRoots;
 		this.attribute = attribute;
+		this.contrastAttribute = contrastAttribute;
 		this.disposed = false;
+	}
+	setContrast(contrast) {
+		if (this.disposed || this.contrastAttribute === void 0) return;
+		for (const root of this.scopeRoots) if (contrast === "high") root.setAttribute(this.contrastAttribute, contrast);
+		else root.removeAttribute(this.contrastAttribute);
 	}
 	setMode(mode) {
 		if (this.disposed || mode === this.mode) return;
@@ -124,7 +111,10 @@ var ThemeController = class {
 	dispose() {
 		this.disposed = true;
 		this.stopFollowingPreferredScheme();
-		for (const root of this.scopeRoots) root.removeAttribute(this.attribute);
+		for (const root of this.scopeRoots) {
+			root.removeAttribute(this.attribute);
+			if (this.contrastAttribute !== void 0) root.removeAttribute(this.contrastAttribute);
+		}
 	}
 	apply(kind) {
 		for (const root of this.scopeRoots) root.setAttribute(this.attribute, kind);
@@ -6816,6 +6806,69 @@ var outline_default = {
 	outline: ["type", Outline],
 	multiSelectionOutline: ["type", MultiSelectionOutline]
 };
+// ../../node_modules/diagram-js/lib/features/hover-tooltip/HoverTooltip.js
+var SHOW_DELAY = 300;
+function HoverTooltip(canvas) {
+	this._canvas = canvas;
+	this._mount = null;
+	this._current = null;
+	this._showTimer = null;
+}
+HoverTooltip.$inject = ["canvas"];
+HoverTooltip.prototype.add = function(config) {
+	const { container, selector, showDelay = SHOW_DELAY } = config;
+	delegate.bind(container, selector, "mouseover", (event) => this._show(event.delegateTarget, config, showDelay));
+	delegate.bind(container, selector, "mouseout", (event) => {
+		const { delegateTarget, relatedTarget } = event;
+		if (relatedTarget && delegateTarget.contains(relatedTarget)) return;
+		this._hide();
+	});
+};
+HoverTooltip.prototype._show = function(target, config, showDelay) {
+	const content = config.getContent(target);
+	if (!content) return;
+	this._current = {
+		target,
+		content,
+		getPosition: config.getPosition
+	};
+	clearTimeout(this._showTimer);
+	this._showTimer = setTimeout(() => this._render(), showDelay);
+};
+HoverTooltip.prototype._hide = function() {
+	clearTimeout(this._showTimer);
+	this._current = null;
+	this._render();
+};
+HoverTooltip.prototype._render = function() {
+	const mount = this._getMount();
+	if (!this._current) {
+		R$1(null, mount);
+		return;
+	}
+	const { target, content, getPosition } = this._current;
+	const { x, y, placement = "right" } = getPosition(target);
+	const style = {
+		left: `${x}px`,
+		top: `${y}px`
+	};
+	R$1(m$1`<div
+      class="djs-hover-tooltip djs-hover-tooltip--${placement}"
+      style=${style}
+    >${content}</div>`, mount);
+};
+HoverTooltip.prototype._getMount = function() {
+	if (!this._mount) {
+		this._mount = domify("<div class=\"djs-hover-tooltip-container\"></div>");
+		this._canvas.getContainer().appendChild(this._mount);
+	}
+	return this._mount;
+};
+// ../../node_modules/diagram-js/lib/features/hover-tooltip/index.js
+var hover_tooltip_default = {
+	__init__: ["hoverTooltip"],
+	hoverTooltip: ["type", HoverTooltip]
+};
 // ../../node_modules/@bpmn-io/properties-panel/preact/dist/preact.module.js
 var n;
 var l;
@@ -7121,4 +7174,4 @@ n = w.slice, l = { __e: function(n, l, u, t) {
 }, C.prototype.render = S, i = [], o = "function" == typeof Promise ? Promise.prototype.then.bind(Promise.resolve()) : setTimeout, e = function(n, l) {
 	return n.__v.__b - l.__v.__b;
 }, H.__r = 0, f = Math.random().toString(8), c = "__d" + f, a = "__a" + f, s = /(PointerCapture)$|Capture$/i, h = 0, p = V(!1), v = V(!0), y = 0;
-export { getOrientation as $, observeCanvasSize as $t, selection_default as A, innerSVG as At, Diagram as B, clear$1 as Bt, set as C, append as Ct, delta as D, clear as Dt, center as E, classes as Et, getOriginal as F, Ids as Ft, ElementFactory as G, query as Gt, transform as H, delegate as Ht, stopPropagation as I, all as It, asBounds as J, Writer as Jt, isModelElement as K, remove$2 as Kt, toPoint as L, assign as Lt, hasPrimaryModifier as M, BaseRenderer as Mt, hasSecondaryModifier as N, Injector as Nt, overlays_default as O, clone as Ot, isPrimaryButton as P, e$1 as Pt, getMid as Q, installFitViewportButton as Qt, translate_default as R, attr$1 as Rt, install as S, updateLine as St, zoomscroll_default as T, attr as Tt, translate$1 as U, event as Ut, rotate as V, closest as Vt, getVisual as W, matches as Wt, filterRedundantWaypoints as X, EventBus as Xt, asTRBL as Y, Moddle as Yt, getElementLineIntersection as Z, ThemeController as Zt, isCmd as _, getParents as _t, S as a, getMidPoint as at, isUndo as b, componentsToPath as bt, X as c, pointsAligned as ct, outline_default as d, indexOf as dt, DisposableStore as en, roundBounds as et, change_support_default as f, remove as ft, CommandInterceptor as g, getEnclosedElements as gt, KeyboardBindings as h, getClosure as ht, R as i, UnsupportedEngineError as in, findPathIntersections as it, interaction_events_default as j, remove$1 as jt, IdGenerator as k, create$1 as kt, k as l, pointsOnLine as lt, keyboard_default as m, getBBox as mt, F as n, subscribe as nn, isConnection as nt, U as o, pointDistance as ot, keyboard_move_default as p, eachElement as pt, Refs as q, Reader as qt, M as r, NoModelerError as rn, isLabel as rt, W as s, pointInRect as st, C as t, MutableDisposable as tn, roundPoint as tt, l as u, add as ut, isKey as v, selfAndAllChildren as vt, unset as w, appendTo as wt, movecanvas_default as x, createLine as xt, isRedo as y, selfAndChildren as yt, Text as z, classes$1 as zt };
+export { getMid as $, DisposableStore as $t, IdGenerator as A, create$1 as At, Text as B, classes$1 as Bt, install as C, updateLine as Ct, center as D, classes as Dt, zoomscroll_default as E, attr as Et, isPrimaryButton as F, e$1 as Ft, getVisual as G, matches as Gt, rotate as H, closest as Ht, getOriginal as I, Ids as It, Refs as J, Reader as Jt, ElementFactory as K, query as Kt, stopPropagation as L, all as Lt, interaction_events_default as M, remove$1 as Mt, hasPrimaryModifier as N, BaseRenderer as Nt, delta as O, clear as Ot, hasSecondaryModifier as P, Injector as Pt, getElementLineIntersection as Q, ThemeController as Qt, toPoint as R, assign as Rt, movecanvas_default as S, createLine as St, unset as T, appendTo as Tt, transform as U, delegate as Ut, Diagram as V, clear$1 as Vt, translate$1 as W, event as Wt, asTRBL as X, Moddle as Xt, asBounds as Y, Writer as Yt, filterRedundantWaypoints as Z, EventBus as Zt, CommandInterceptor as _, getEnclosedElements as _t, S as a, findPathIntersections as at, isRedo as b, selfAndChildren as bt, X as c, pointInRect as ct, hover_tooltip_default as d, add as dt, MutableDisposable as en, getOrientation as et, outline_default as f, indexOf as ft, KeyboardBindings as g, getClosure as gt, keyboard_default as h, getBBox as ht, R as i, observeCanvasSize as in, isLabel as it, selection_default as j, innerSVG as jt, overlays_default as k, clone as kt, k as l, pointsAligned as lt, keyboard_move_default as m, eachElement as mt, F as n, NoModelerError as nn, roundPoint as nt, U as o, getMidPoint as ot, change_support_default as p, remove as pt, isModelElement as q, remove$2 as qt, M as r, UnsupportedEngineError as rn, isConnection as rt, W as s, pointDistance as st, C as t, subscribe as tn, roundBounds as tt, l as u, pointsOnLine as ut, isCmd as v, getParents as vt, set as w, append as wt, isUndo as x, componentsToPath as xt, isKey as y, selfAndAllChildren as yt, translate_default as z, attr$1 as zt };

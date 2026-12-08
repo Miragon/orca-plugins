@@ -1,43 +1,12 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./c7EngineModules-DV5eQmMy.js","./domain-Cbf77LyR.js","./editorLayout-CJBzAE-M.js","./rolldown-runtime-IU03mCrw.js","./editorLayout-B6XCd1fi.css","./EscapeUtil-CIBlLsG4.js","./preact.module-DP5l_C-O.js","./upstreamPanel-COBkCHIC.js","./callerFeature-C9l203KY.js","../bpmn/main.js","./bpmn-C4TpD5F2.css","./index.esm-Dq9ls9oT.js","./dist-BNGNf8ae.js","./flushableDebounceInput-cRNPRBLS.js","./c8EngineModules-Dyj4QHva.js","./clipboard-BA2qr31w.js","./lib-DWPUr1p7.js"])))=>i.map(i=>d[i]);
-import { b as _defineProperty, u as fitCanvasToContent, y as i18n } from "./editorLayout-CJBzAE-M.js";
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./c7EngineModules-BgWwQjxy.js","./kernelNames-C1VLIu7P.js","./editorLayout-Dvq7WrJB.js","./rolldown-runtime-IU03mCrw.js","./editorLayout-CAHHCM__.css","../bpmn/main.js","./bpmn-BnJ17iCK.css","./EscapeUtil-CIBlLsG4.js","./preact.module-8nywC9IW.js","./upstreamPanel-Dfr-74B6.js","./callerFeature-CXBWMiHb.js","./index.esm-LmnJE0ul.js","./dist-BNGNf8ae.js","./flushableDebounceInput-DI9SPGg5.js","./c8EngineModules-D7IrsviU.js","./lib-DWPUr1p7.js"])))=>i.map(i=>d[i]);
+import { $ as i18n, J as getLatestVersion, M as fitCanvasToContent, et as _defineProperty } from "./editorLayout-Dvq7WrJB.js";
 import { S as isNumber, _ as init_dist, i as assign } from "./EscapeUtil-CIBlLsG4.js";
-import { S as elementIdSettingsOf, _ as elementIdsOf, a as layout, b as formatWithoutLayout, c as elementIds, d as createAppendAnything, f as appendMenu, g as wireContentSaved, h as layoutOf, i as POPUP_MENU_ANNOTATION_OVERRIDES, l as nativeCopyPaste, m as lintElementIdConvention, n as tokenSimulation, o as i18n$1, p as lintHandleOf, r as popupMenuAnnotations, s as flowNavigation, t as lint, u as clipboard, v as appendMenuOf, x as Modeler, y as cleanupWithoutLayout } from "./lintFeature-nPrtTvX8.js";
-import { c as propertiesPanel, d as createSurface, f as normalizeMode, g as initOrTeardown, l as minimap, m as DIAGRAM_TEMPLATE, p as createReporter, t as callerFeature, u as requireOneKeyPerModdlePrefix } from "./callerFeature-C9l203KY.js";
+import { S as elementIdSettingsOf, _ as elementIdsOf, a as layout, b as formatWithoutLayout, c as elementIds, d as createAppendAnything, f as appendMenu, g as wireContentSaved, h as layoutOf, i as POPUP_MENU_ANNOTATION_OVERRIDES, l as nativeCopyPaste, m as lintElementIdConvention, n as tokenSimulation, o as i18n$1, p as lintHandleOf, r as popupMenuAnnotations, s as flowNavigation, t as lint, u as clipboard, v as appendMenuOf, x as Modeler, y as cleanupWithoutLayout } from "./lintFeature-DAr8wBQC.js";
+import { a as DIAGRAM_TEMPLATE, c as getBusinessObject, d as isAny, u as is } from "./kernelNames-C1VLIu7P.js";
 import { f as isEngine, o as ENGINE_EXECUTION_PLATFORM, t as __vitePreload } from "../bpmn/main.js";
-import { i as isAny, r as is, t as getBusinessObject } from "./domain-Cbf77LyR.js";
-import { Ct as append, Dt as clear, Gt as query, Q as getMid, Tt as attr, en as DisposableStore, in as UnsupportedEngineError, kt as create, nn as subscribe } from "./preact.module-DP5l_C-O.js";
-import { k as quantize$1 } from "./clipboard-BA2qr31w.js";
-var VERSIONS = {
-	c7: [
-		"7.24.0",
-		"7.23.0",
-		"7.22.0",
-		"7.21.0",
-		"7.20.0",
-		"7.19.0",
-		"7.18.0",
-		"7.17.0"
-	],
-	c8: [
-		"8.10.0",
-		"8.9.0",
-		"8.8.0",
-		"8.7.0",
-		"8.6.0",
-		"8.5.0",
-		"8.4.0",
-		"8.3.0",
-		"8.2.0",
-		"8.1.0",
-		"8.0.0"
-	]
-};
-function getLatestVersion(platform) {
-	return getVersions(platform)[0];
-}
-function getVersions(platform) {
-	return VERSIONS[platform];
-}
+import { $ as getMid, $t as DisposableStore, At as create, Et as attr, Kt as query, Ot as clear, rn as UnsupportedEngineError, tn as subscribe, wt as append } from "./preact.module-8nywC9IW.js";
+import { k as quantize$1 } from "./clipboard-DEBWed2N.js";
+import { d as minimap, f as requireOneKeyPerModdlePrefix, g as initOrTeardown, h as createReporter, m as normalizeMode, p as createSurface, t as callerFeature, u as propertiesPanel } from "./callerFeature-CXBWMiHb.js";
 // ../../libs/modeler-types/src/scripting/domain/scriptSurface.ts
 var SCRIPT_SURFACES = {
 	"script-task": {
@@ -95,7 +64,7 @@ function resolveScriptWriteTarget(element, kind, listenerIndex, field) {
 function initialDiagram(engine, executionPlatformVersion) {
 	return `<?xml version="1.0" encoding="UTF-8"?><bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:modeler="http://camunda.org/schema/modeler/1.0" targetNamespace="http://bpmn.io/schema/bpmn" id="Definitions_1" modeler:executionPlatform="${ENGINE_EXECUTION_PLATFORM[engine]}" modeler:executionPlatformVersion="${executionPlatformVersion}"><bpmn:process id="Process_1" isExecutable="true"><bpmn:startEvent id="StartEvent_1"/></bpmn:process><bpmndi:BPMNDiagram id="BPMNDiagram_1"><bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_1"><bpmndi:BPMNShape id="_BPMNShape_StartEvent_2" bpmnElement="StartEvent_1"><dc:Bounds height="36.0" width="36.0" x="173.0" y="102.0"/></bpmndi:BPMNShape></bpmndi:BPMNPlane></bpmndi:BPMNDiagram></bpmn:definitions>`;
 }
-// ../../libs/inline-scripting/src/scriptModel.ts
+// ../../libs/inline-scripting/src/domain/scriptModel.ts
 var LEGACY_SCRIPT_TASK_FORMAT_ATTRIBUTE = "camunda:scriptFormat";
 function readScriptField(holder, kind, field) {
 	const propertyName = scriptPropertyName(kind, field);
@@ -119,9 +88,9 @@ function collectInlineScriptTasks(elementRegistry) {
 	}
 	return scripts;
 }
-// ../../libs/inline-scripting/src/scriptingNames.ts
+// ../../libs/inline-scripting/src/domain/scriptingNames.ts
 var OPEN_SCRIPT_EDITORS_STORE = "openScriptEditorsStore";
-// ../../libs/inline-scripting/src/surfaceScripts.ts
+// ../../libs/inline-scripting/src/service/surfaceScripts.ts
 function writeSurfaceScriptField(injector, { elementId, kind, listenerIndex }, field, value) {
 	const element = injector.get("elementRegistry").get(elementId);
 	if (!element) return "elementNotFound";
@@ -147,8 +116,9 @@ function alignToOriginOf(surface) {
 		service.align();
 	} };
 }
-// ../../libs/code-link/src/implementationStatus.ts
+// ../../libs/code-link/src/domain/codeLinkNames.ts
 var CODE_LINK_MAP_CLIENT = "codeLinkMapClient";
+// ../../libs/code-link/src/service/implementationStatus.ts
 function hasSurfaceCodeLink(injector) {
 	return injector.get(CODE_LINK_MAP_CLIENT, false) !== null;
 }
@@ -390,6 +360,9 @@ var BpmnModeler = class {
 	setTheme(theme) {
 		this.surface.setTheme(theme);
 	}
+	setContrast(contrast) {
+		this.surface.setContrast(contrast);
+	}
 	setMode(mode) {
 		this.surface.setMode(mode);
 	}
@@ -415,6 +388,7 @@ async function createModelerFrom(container, options, featureEntries) {
 		mode: normalizeMode(options.mode),
 		extraRoots: panelRoots(container, options.propertiesPanel),
 		theme: options.theme,
+		contrast: options.contrast,
 		reportMissingEngineModdle: false,
 		handleGlobalEscape: options.handleGlobalEscape,
 		onWarning: options.onWarning,
@@ -614,7 +588,7 @@ function engineFeature(id, engine, { modules, moddleExtensions, propertiesPanelD
 // ../../packages/bpmn-modeler/src/engines/adapter/in/camunda7Feature.ts
 async function camunda7(options = {}) {
 	const { c7EngineModules } = await __vitePreload(async () => {
-		const { c7EngineModules } = await import("./c7EngineModules-DV5eQmMy.js");
+		const { c7EngineModules } = await import("./c7EngineModules-BgWwQjxy.js");
 		return { c7EngineModules };
 	}, __vite__mapDeps([0,1,2,3,4,5,6,7,8,9,10,11,12,13]), import.meta.url);
 	return engineFeature("camunda7", "c7", c7EngineModules, C7_POPUP_MENU_ANNOTATIONS, options);
@@ -622,9 +596,9 @@ async function camunda7(options = {}) {
 // ../../packages/bpmn-modeler/src/engines/adapter/in/camunda8Feature.ts
 async function camunda8(options = {}) {
 	const { c8EngineModules } = await __vitePreload(async () => {
-		const { c8EngineModules } = await import("./c8EngineModules-Dyj4QHva.js");
+		const { c8EngineModules } = await import("./c8EngineModules-D7IrsviU.js");
 		return { c8EngineModules };
-	}, __vite__mapDeps([14,1,2,3,4,5,6,7,8,9,10,11,12,13,15]), import.meta.url);
+	}, __vite__mapDeps([14,1,2,3,4,5,6,7,8,9,10,11,12,13]), import.meta.url);
 	return engineFeature("camunda8", "c8", c8EngineModules, C8_POPUP_MENU_ANNOTATIONS, options);
 }
 // ../../node_modules/bpmn-js-executable-fix/src/ExecutableFix.js
@@ -778,7 +752,7 @@ async function transactionBoundaries() {
 	const { default: TransactionBoundariesModule } = await __vitePreload(async () => {
 		const { default: TransactionBoundariesModule } = await import("./lib-DWPUr1p7.js");
 		return { default: TransactionBoundariesModule };
-	}, __vite__mapDeps([16,5,3]), import.meta.url);
+	}, __vite__mapDeps([15,7,3]), import.meta.url);
 	return {
 		id: "transactionBoundaries",
 		modules: [TransactionBoundariesModule, TransactionBoundaryVisibilityModule]

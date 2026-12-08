@@ -1,13 +1,13 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./callerFeature-C9l203KY.js","./rolldown-runtime-IU03mCrw.js","./editorLayout-CJBzAE-M.js","./editorLayout-B6XCd1fi.css","../bpmn/main.js","./bpmn-C4TpD5F2.css","./preact.module-DP5l_C-O.js","./EscapeUtil-CIBlLsG4.js","./domain-Cbf77LyR.js","./dist-ZIQ_pH-B.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./callerFeature-CXBWMiHb.js","./rolldown-runtime-IU03mCrw.js","./editorLayout-Dvq7WrJB.js","./editorLayout-CAHHCM__.css","../bpmn/main.js","./bpmn-BnJ17iCK.css","./preact.module-8nywC9IW.js","./EscapeUtil-CIBlLsG4.js","./kernelNames-C1VLIu7P.js","./dist-DqnoZOi0.js"])))=>i.map(i=>d[i]);
 import { r as __exportAll } from "./rolldown-runtime-IU03mCrw.js";
-import { _ as extras, b as _defineProperty, c as isTextEditingSurface, g as asyncDebounce, v as TranslateModule, y as i18n$1 } from "./editorLayout-CJBzAE-M.js";
+import { $ as i18n$1, A as l, B as TEMPLATE_KEYS, D as R, G as propertyDisplayLabel, H as applyTemplatePreset, K as templatePropertyBadges, O as S, Q as TranslateModule, U as extractImplementationDetail, V as TEMPLATE_LIST_TEXTS, W as partitionVisibleProperties, X as asyncDebounce, Z as extras, et as _defineProperty, k, l as isTextEditingSurface, q as templatePropertyDisplayText, z as TEMPLATE_DETAIL_TEXTS } from "./editorLayout-Dvq7WrJB.js";
 import { t as __vitePreload } from "../bpmn/main.js";
-import { $ as getOrientation, A as selection_default, C as set, Ct as append, D as delta, Dt as clear, Et as classes, Ft as Ids, G as ElementFactory$1, Gt as query$1, Ht as delegate, It as all, Kt as remove$2, Lt as assign$1, M as hasPrimaryModifier, N as hasSecondaryModifier, Pt as e$1, Q as getMid, R as translate_default, Rt as attr$1, St as updateLine, T as zoomscroll_default, Tt as attr, U as translate, Ut as event, W as getVisual, Y as asTRBL, Z as getElementLineIntersection, _ as isCmd$1, _t as getParents$1, ct as pointsAligned, d as outline_default, dt as indexOf, en as DisposableStore, et as roundBounds, f as change_support_default, ft as remove, g as CommandInterceptor$1, gt as getEnclosedElements, h as KeyboardBindings$2, ht as getClosure, jt as remove$1, k as IdGenerator, kt as create, l as k, lt as pointsOnLine, m as keyboard_default$1, mt as getBBox, nn as subscribe, nt as isConnection$1, ot as pointDistance, p as keyboard_move_default, pt as eachElement, rt as isLabel$1, st as pointInRect, tt as roundPoint, ut as add, vt as selfAndAllChildren, x as movecanvas_default, xt as createLine, yt as selfAndChildren, zt as classes$1 } from "./preact.module-DP5l_C-O.js";
-import { A as getExternalLabelMid, B as isExpanded$1, C as isPlane, D as collectElementsAnnotations, E as getRoundRectPath, F as hasCompensateEventDefinition, H as isInterrupting, I as hasErrorEventDefinition, K as installForDiagramLifetime, L as hasEscalationEventDefinition, M as hasExternalLabel, N as isLabelExternal, O as getElementAnnotations, P as setLabel, R as hasEventDefinition$3, S as getShapeIdFromPlane, T as getCirclePath, U as BaseViewer, V as isHorizontal$1, _ as outline_default$1, a as TOGGLE_MODE_EVENT, b as Viewer, h as SURFACE_ROOTS, i as ToggleOnIcon, j as getLabel, k as DEFAULT_LABEL_SIZE, n as base_default, o as behaviors_default$1, r as ToggleOffIcon, s as behaviors_default, v as NavigatedViewer, w as toPlaneId, x as getPlaneIdFromShape, y as keep_selection_visible_default, z as isEventSubProcess } from "./callerFeature-C9l203KY.js";
+import { $ as getMid, $t as DisposableStore, A as IdGenerator, At as create, Bt as classes$1, Ct as updateLine, Dt as classes, E as zoomscroll_default, Et as attr, Ft as e$1, G as getVisual, It as Ids, K as ElementFactory$1, Kt as query$1, Lt as all, Mt as remove$1, N as hasPrimaryModifier, O as delta, Ot as clear, P as hasSecondaryModifier, Q as getElementLineIntersection, Rt as assign$1, S as movecanvas_default, St as createLine, Ut as delegate, W as translate, Wt as event, X as asTRBL, _ as CommandInterceptor$1, _t as getEnclosedElements, bt as selfAndChildren, ct as pointInRect, dt as add, et as getOrientation, f as outline_default, ft as indexOf, g as KeyboardBindings$2, gt as getClosure, h as keyboard_default$1, ht as getBBox, it as isLabel$1, j as selection_default, l as k$1, lt as pointsAligned, m as keyboard_move_default, mt as eachElement, nt as roundPoint, p as change_support_default, pt as remove, qt as remove$2, rt as isConnection$1, st as pointDistance, tn as subscribe, tt as roundBounds, ut as pointsOnLine, v as isCmd$1, vt as getParents$1, w as set, wt as append, yt as selfAndAllChildren, z as translate_default, zt as attr$1 } from "./preact.module-8nywC9IW.js";
+import { A as getExternalLabelMid, B as isExpanded$1, C as isPlane, D as collectElementsAnnotations, E as getRoundRectPath, F as hasCompensateEventDefinition, H as isInterrupting, I as hasErrorEventDefinition, K as installForDiagramLifetime, L as hasEscalationEventDefinition, M as hasExternalLabel, N as isLabelExternal, O as getElementAnnotations, P as setLabel, R as hasEventDefinition$3, S as getShapeIdFromPlane, T as getCirclePath, U as BaseViewer, V as isHorizontal$1, _ as outline_default$1, a as TOGGLE_MODE_EVENT, b as Viewer, c as SimulationControlsModule, i as ToggleOnIcon, j as getLabel, k as DEFAULT_LABEL_SIZE, l as SimulateIslandModule, n as base_default, o as behaviors_default$1, r as ToggleOffIcon, s as behaviors_default, v as NavigatedViewer, w as toPlaneId, x as getPlaneIdFromShape, y as keep_selection_visible_default, z as isEventSubProcess } from "./callerFeature-CXBWMiHb.js";
+import { $ as AutoResizeProvider, A as editor_actions_default$2, B as context_pad_default$1, C as saveClear, D as keyboard_move_selection_default, F as popup_menu_default$1, G as setSnapped, H as bottomRight, I as search_default$1, J as getDistancePointPoint, K as topLeft, L as create_default, M as distribute_elements_default$1, N as connection_preview_default, O as grid_snapping_default$1, P as replace_default$1, Q as dragging_default, R as preview_support_default, S as getNewAttachShapeDelta, T as command_default, U as isSnapped, V as bendpoints_default, W as mid$1, X as getApproxIntersection, Y as rotateVector, Z as auto_scroll_default, _ as Modeling$1, a as computeChildrenBBox, at as generateGetNextPosition, b as getResizedTargetAnchor, c as hand_tool_default, ct as search_pad_default, d as tool_manager_default, dt as _, et as RuleProvider$1, f as palette_default$1, ft as d, g as BaseLayouter, h as CroppingConnectionDocking, i as resize_default, it as findFreePosition, j as EditorActions$1, l as lasso_tool_default, lt as A, m as move_default, mt as q, n as snapping_default$1, nt as AutoResize, o as resizeTRBL, ot as getConnectedDistance, p as OrderingProvider, pt as h, q as getAngle, r as CreateMoveSnapping, rt as auto_place_default$1, s as substractTRBL, st as align_elements_default$1, t as clipboard_default, tt as rules_default$1, u as mouse_default, ut as T, v as getDirection, w as lib_default$2, x as getNewAttachPoint, y as getResizedSourceAnchor, z as connect_default } from "./clipboard-DEBWed2N.js";
 import { A as pick, B as without, C as isObject$1, D as map, E as keys, F as sortBy, L as unionBy, O as matchPattern, P as some$1, S as isNumber$1, T as isUndefined$3, _ as init_dist, c as every, d as findIndex, f as flatten, g as has$3, h as groupBy, i as assign$2, j as reduce, k as omit, l as filter, p as forEach$3, r as domify, t as escapeCSS, u as find$2, v as isArray$3, w as isString, x as isNil$3, y as isDefined, z as values } from "./EscapeUtil-CIBlLsG4.js";
-import { $ as bottomRight, A as editor_actions_default$2, B as d, C as saveClear, D as keyboard_move_selection_default, F as popup_menu_default$1, G as S, H as q, I as search_default$1, J as create_default, K as k$1, L as A, M as distribute_elements_default$1, N as connection_preview_default, O as grid_snapping_default$1, P as replace_default$1, Q as bendpoints_default, R as T, S as getNewAttachShapeDelta, T as command_default, V as h, W as R, X as connect_default, Y as preview_support_default, Z as context_pad_default$1, _ as Modeling$1, _t as getConnectedDistance, a as computeChildrenBBox, at as getDistancePointPoint, b as getResizedTargetAnchor, c as hand_tool_default, ct as auto_scroll_default, d as tool_manager_default, dt as RuleProvider$1, et as isSnapped, f as palette_default$1, ft as rules_default$1, g as BaseLayouter, gt as generateGetNextPosition, h as CroppingConnectionDocking, ht as findFreePosition, i as resize_default, it as getAngle, j as EditorActions$1, l as lasso_tool_default, lt as dragging_default, m as move_default, mt as auto_place_default$1, n as snapping_default$1, nt as setSnapped, o as resizeTRBL, ot as rotateVector, p as OrderingProvider, pt as AutoResize, q as l, r as CreateMoveSnapping, rt as topLeft, s as substractTRBL, st as getApproxIntersection, t as clipboard_default, tt as mid$1, u as mouse_default, ut as AutoResizeProvider, v as getDirection, vt as align_elements_default$1, w as lib_default$2, x as getNewAttachPoint, y as getResizedSourceAnchor, yt as search_pad_default, z as _ } from "./clipboard-BA2qr31w.js";
-import { i as isAny$1, n as getDi$1, r as is$1, t as getBusinessObject$1 } from "./domain-Cbf77LyR.js";
-import { r as LINT_SERVICE } from "./lintNames-BUkBW___.js";
+import { c as getBusinessObject$1, d as isAny$1, l as getDi$1, s as SURFACE_ROOTS, u as is$1 } from "./kernelNames-C1VLIu7P.js";
+import { i as LINT_SERVICE } from "./lintNames-Cfd_sm2v.js";
 // ../../libs/modeler-types/src/elements/domain/elementIds.ts
 function elementIdSettingsOf(settings) {
 	return settings?.elementIdsFollowName === void 0 ? {} : { followName: settings.elementIdsFollowName };
@@ -10528,10 +10528,13 @@ Modeler.prototype._modelingModules = [
 	outline_default$1
 ];
 Modeler.prototype._modules = [].concat(Viewer.prototype._modules, Modeler.prototype._interactionModules, Modeler.prototype._modelingModules);
-// ../../libs/bpmn-layout/src/apply/CleanupHandlers.ts
-var _CleanupApplyHandler;
+// ../../libs/bpmn-layout/src/domain/layoutNames.ts
+var LAYOUT_APPLY_COMMAND = "layout.apply";
+var LAYOUT_FORMATTED_EVENT = "layout.formatted";
 var CLEANUP_COMMAND = "layout.cleanup";
 var CLEANUP_MODDLE_COMMAND = "layout.cleanupModdle";
+// ../../libs/bpmn-layout/src/adapter/in/CleanupHandlers.ts
+var _CleanupApplyHandler;
 var TIDY_WAYPOINT_HINTS = {
 	createElementsBehavior: false,
 	labelBehavior: false
@@ -10602,7 +10605,231 @@ var CleanupModdleHandler = class {
 		return [];
 	}
 };
-// ../../libs/bpmn-layout/src/cleanup/rules.ts
+// ../../libs/bpmn-layout/src/adapter/in/LayoutApplyHandler.ts
+var _LayoutApplyHandler;
+var MOVE_HINTS = {
+	layout: false,
+	recurse: false
+};
+var RESIZE_HINTS = {
+	layout: false,
+	attachSupport: false
+};
+var WAYPOINT_HINTS = {
+	createElementsBehavior: false,
+	labelBehavior: false
+};
+var LayoutApplyHandler = class {
+	constructor(modeling, elementRegistry) {
+		this.modeling = modeling;
+		this.elementRegistry = elementRegistry;
+	}
+	preExecute(context) {
+		for (const operation of context.operations) {
+			const element = this.elementRegistry.get(operation.id);
+			if (!element) continue;
+			switch (operation.kind) {
+				case "move":
+					this.modeling.moveShape(element, operation.delta, void 0, MOVE_HINTS);
+					break;
+				case "resize":
+					this.modeling.resizeShape(element, operation.bounds, void 0, RESIZE_HINTS);
+					break;
+				case "waypoints":
+					this.modeling.updateWaypoints(element, operation.waypoints, WAYPOINT_HINTS);
+					break;
+				case "move-label": this.modeling.moveShape(element, operation.delta);
+			}
+		}
+	}
+};
+_LayoutApplyHandler = LayoutApplyHandler;
+_LayoutApplyHandler.$inject = ["modeling", "elementRegistry"];
+// ../../libs/bpmn-layout/src/adapter/in/LayoutKeyboard.ts
+var _LayoutKeyboard;
+var FORMAT_KEY = "l";
+var LayoutKeyboard = class {
+	constructor(keyboard, injector) {
+		this.injector = injector;
+		if (!this.injector.get("commandStack", false)) return;
+		keyboard.addListener(({ keyEvent }) => this.handle(keyEvent));
+	}
+	handle(event) {
+		if (event.key !== FORMAT_KEY) return;
+		if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+		const layouter = this.injector.get("bpmnLayouter", false);
+		if (!layouter) return;
+		layouter.format();
+		return true;
+	}
+};
+_LayoutKeyboard = LayoutKeyboard;
+_LayoutKeyboard.$inject = ["keyboard", "injector"];
+// ../../libs/bpmn-layout/src/adapter/in/LayoutPaletteProvider.ts
+var _LayoutPaletteProvider;
+var ANCHOR = "global-connect-tool";
+var FORMAT_ICON_HTML = `<div class="entry" draggable="false" style="display:flex;align-items:center;justify-content:center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="9" width="5" height="6" rx="1"/><rect x="17" y="3" width="5" height="5" rx="1"/><rect x="17" y="16" width="5" height="5" rx="1"/><path d="M7 12h4"/><path d="M11 12V5.5h6"/><path d="M11 12v6.5h6"/></svg></div>`;
+var LayoutPaletteProvider = class {
+	constructor(palette, translate, injector) {
+		this.translate = translate;
+		this.injector = injector;
+		if (!this.injector.get("commandStack", false)) return;
+		palette.registerProvider(this);
+	}
+	getPaletteEntries() {
+		const entry = {
+			group: "tools",
+			html: FORMAT_ICON_HTML,
+			title: this.translate("Format diagram"),
+			action: { click: () => {
+				const layouter = this.injector.get("bpmnLayouter", false);
+				if (layouter) layouter.format();
+			} }
+		};
+		return (entries) => {
+			const ids = Object.keys(entries);
+			const at = ids.indexOf(ANCHOR);
+			if (at < 0) return {
+				...entries,
+				"format-diagram": entry
+			};
+			const reordered = {};
+			ids.forEach((id, index) => {
+				reordered[id] = entries[id];
+				if (index === at) reordered["format-diagram"] = entry;
+			});
+			return reordered;
+		};
+	}
+};
+_LayoutPaletteProvider = LayoutPaletteProvider;
+_LayoutPaletteProvider.$inject = [
+	"palette",
+	"translate",
+	"injector"
+];
+// ../../libs/bpmn-diff/src/moddle/domain/bpmnModdleFactory.ts
+function resolveBpmnModdleFactory(module) {
+	const moddleModule = module;
+	const createBpmnModdle = moddleModule.default ?? moddleModule.BpmnModdle;
+	if (typeof createBpmnModdle !== "function") throw new Error("bpmn-moddle did not expose a factory under `default` or `BpmnModdle`.");
+	return createBpmnModdle;
+}
+// ../../libs/bpmn-diff/src/moddle/service/loadBpmnModdle.ts
+async function loadBpmnModdle() {
+	return resolveBpmnModdleFactory(await __vitePreload(() => import("./callerFeature-CXBWMiHb.js").then((n) => n.G), __vite__mapDeps([0,1,2,3,4,5,6,7,8]), import.meta.url));
+}
+// ../../libs/bpmn-layout/src/domain/layoutEngineError.ts
+var LayoutEngineError = class extends Error {
+	constructor(message, reason) {
+		super(message);
+		this.reason = reason;
+		this.name = "LayoutEngineError";
+	}
+};
+// ../../libs/bpmn-layout/src/adapter/out/autoLayoutEngine.ts
+function asArray$1(value) {
+	return Array.isArray(value) ? value : [];
+}
+function refId$1(value) {
+	if (typeof value === "string") return value;
+	if (value && typeof value === "object") {
+		const id = value.id;
+		return typeof id === "string" ? id : void 0;
+	}
+}
+function toNumber(value) {
+	return typeof value === "number" && Number.isFinite(value) ? value : void 0;
+}
+async function parse(xml) {
+	const { rootElement } = await (await loadBpmnModdle())().fromXML(xml);
+	return rootElement;
+}
+function collectGeometry(definitions) {
+	const shapes = [];
+	const edges = [];
+	for (const diagram of asArray$1(definitions.diagrams)) {
+		const plane = diagram.plane;
+		if (!plane) continue;
+		for (const element of asArray$1(plane.planeElement)) {
+			const id = refId$1(element.bpmnElement);
+			if (!id) continue;
+			if (element.$type === "bpmndi:BPMNShape") {
+				const bounds = element.bounds;
+				const x = toNumber(bounds?.x);
+				const y = toNumber(bounds?.y);
+				const width = toNumber(bounds?.width);
+				const height = toNumber(bounds?.height);
+				if (x === void 0 || y === void 0 || width === void 0 || height === void 0) continue;
+				shapes.push({
+					id,
+					x,
+					y,
+					width,
+					height
+				});
+				continue;
+			}
+			if (element.$type === "bpmndi:BPMNEdge") {
+				const waypoints = asArray$1(element.waypoint).map((point) => ({
+					x: toNumber(point.x),
+					y: toNumber(point.y)
+				})).filter((point) => point.x !== void 0 && point.y !== void 0);
+				if (waypoints.length >= 2) edges.push({
+					id,
+					waypoints
+				});
+			}
+		}
+	}
+	return {
+		shapes,
+		edges
+	};
+}
+function toDiagnostic(warning) {
+	return {
+		message: warning.message || warning.code || "Layout warning",
+		elementId: warning.elementId
+	};
+}
+var BpmnAutoLayoutEngine = class {
+	async computeLayout(xml) {
+		let laidOutXml;
+		let diagnostics;
+		const autoLayout = await __vitePreload(() => import("./dist-DqnoZOi0.js"), __vite__mapDeps([9,0,1,2,3,4,5,6,7,8]), import.meta.url).catch((error) => {
+			throw new LayoutEngineError(`Could not load the layout engine: ${messageOf$1(error)}`, error);
+		});
+		try {
+			const { xml: result, warnings } = await autoLayout.layoutProcess(xml);
+			laidOutXml = result;
+			diagnostics = warnings.map(toDiagnostic);
+		} catch (error) {
+			throw new LayoutEngineError(describeFailure(error, autoLayout.LayoutError), error);
+		}
+		try {
+			const { shapes, edges } = collectGeometry(await parse(laidOutXml));
+			return {
+				shapes,
+				edges,
+				diagnostics
+			};
+		} catch (error) {
+			throw new LayoutEngineError(`Could not read the generated diagram interchange: ${messageOf$1(error)}`, error);
+		}
+	}
+};
+function describeFailure(error, layoutErrorClass) {
+	if (error instanceof layoutErrorClass) {
+		const where = error.elementId ? ` (${error.elementId})` : "";
+		return `${error.message || error.code}${where}`;
+	}
+	return messageOf$1(error);
+}
+function messageOf$1(error) {
+	return error instanceof Error ? error.message : String(error);
+}
+// ../../libs/bpmn-layout/src/domain/cleanupRules.ts
 var CLEANUP_BEND_TOLERANCE = {
 	collinear: 1,
 	beyond: .5
@@ -10661,10 +10888,10 @@ function forEachChild(node, visit) {
 		else if (value && typeof value === "object") visit(value);
 	}
 }
-function asArray$1(value) {
+function asArray(value) {
 	return Array.isArray(value) ? value : [];
 }
-function refId$1(value) {
+function refId(value) {
 	if (typeof value === "string") return value;
 	if (value && typeof value === "object") {
 		const id = value.id;
@@ -10674,7 +10901,7 @@ function refId$1(value) {
 function referencedIds(node, property) {
 	const value = node[property];
 	if (value === void 0 || value === null) return [];
-	return (Array.isArray(value) ? value : [value]).map(refId$1).filter((id) => id !== void 0);
+	return (Array.isArray(value) ? value : [value]).map(refId).filter((id) => id !== void 0);
 }
 function isSingleValued(node, property) {
 	const descriptor = descriptorProperties(node)?.find((entry) => entry.name === property);
@@ -10713,13 +10940,13 @@ function connectedIds(index) {
 }
 function idsWithDi(definitions) {
 	const withDi = new Set();
-	for (const diagram of asArray$1(definitions.diagrams)) {
+	for (const diagram of asArray(definitions.diagrams)) {
 		const plane = diagram.plane;
 		if (!plane) continue;
-		const planeElementId = refId$1(plane.bpmnElement);
+		const planeElementId = refId(plane.bpmnElement);
 		if (planeElementId) withDi.add(planeElementId);
-		for (const element of asArray$1(plane.planeElement)) {
-			const id = refId$1(element.bpmnElement);
+		for (const element of asArray(plane.planeElement)) {
+			const id = refId(element.bpmnElement);
 			if (id) withDi.add(id);
 		}
 	}
@@ -10729,7 +10956,7 @@ function tidyWaypoints(waypoints) {
 	return withoutRedundantBends(waypoints, CLEANUP_BEND_TOLERANCE);
 }
 function inspectWaypoints(edge, elementId, label) {
-	const waypoints = asArray$1(edge.waypoint);
+	const waypoints = asArray(edge.waypoint);
 	if (waypoints.length < 2) return [];
 	const findings = [];
 	const tidied = tidyWaypoints(waypoints);
@@ -10760,11 +10987,11 @@ function inspectWaypoints(edge, elementId, label) {
 }
 function inspectDi(definitions, index) {
 	const findings = [];
-	const diagrams = asArray$1(definitions.diagrams);
+	const diagrams = asArray(definitions.diagrams);
 	for (const diagram of diagrams) {
 		const plane = diagram.plane;
 		if (!plane) continue;
-		const planeElementId = refId$1(plane.bpmnElement);
+		const planeElementId = refId(plane.bpmnElement);
 		if (!planeElementId || !index.has(planeElementId)) {
 			const action = spliceAction(diagrams, diagram);
 			findings.push({
@@ -10777,10 +11004,10 @@ function inspectDi(definitions, index) {
 			});
 			continue;
 		}
-		const planeElements = asArray$1(plane.planeElement);
+		const planeElements = asArray(plane.planeElement);
 		const seen = new Set();
 		for (const element of planeElements) {
-			const id = refId$1(element.bpmnElement);
+			const id = refId(element.bpmnElement);
 			if (!id || !index.has(id)) {
 				const action = spliceAction(planeElements, element);
 				findings.push({
@@ -10853,9 +11080,9 @@ function inspectSemantics(definitions, index, connected, withDi) {
 			continue;
 		}
 		if (node.$type === "bpmn:Lane") {
-			const refs = asArray$1(node.flowNodeRef);
+			const refs = asArray(node.flowNodeRef);
 			const stale = refs.filter((ref) => {
-				const id = refId$1(ref);
+				const id = refId(ref);
 				return !id || !index.has(id);
 			});
 			if (stale.length > 0) findings.push({
@@ -10868,9 +11095,9 @@ function inspectSemantics(definitions, index, connected, withDi) {
 			});
 			continue;
 		}
-		if (node.$type === "bpmn:LaneSet" && asArray$1(node.lanes).length === 0) {
+		if (node.$type === "bpmn:LaneSet" && asArray(node.lanes).length === 0) {
 			const owner = node.$parent;
-			const action = owner ? spliceAction(asArray$1(owner.laneSets), node) : void 0;
+			const action = owner ? spliceAction(asArray(owner.laneSets), node) : void 0;
 			findings.push({
 				item: {
 					kind: "empty-container",
@@ -10882,7 +11109,7 @@ function inspectSemantics(definitions, index, connected, withDi) {
 			continue;
 		}
 		if (!node.id || STANDALONE_ALLOWED.has(node.$type)) continue;
-		if (node.$type === "bpmn:BoundaryEvent" && refId$1(node.attachedToRef)) continue;
+		if (node.$type === "bpmn:BoundaryEvent" && refId(node.attachedToRef)) continue;
 		if (connected.has(node.id)) continue;
 		if (withDi.has(node.id)) continue;
 		if (!isFlowNode(node)) continue;
@@ -10905,7 +11132,7 @@ function inspectEmptyExtensions(definitions) {
 	const findings = [];
 	const visit = (node) => {
 		const extensions = node.extensionElements;
-		if (extensions && asArray$1(extensions.values).length === 0) findings.push({
+		if (extensions && asArray(extensions.values).length === 0) findings.push({
 			item: {
 				kind: "empty-container",
 				id: node.id,
@@ -10937,7 +11164,7 @@ function findCleanupCandidates(definitions) {
 function planCleanupActions(definitions) {
 	return collectFindings(definitions).flatMap((finding) => finding.actions);
 }
-// ../../libs/bpmn-layout/src/apply/CleanupService.ts
+// ../../libs/bpmn-layout/src/service/CleanupService.ts
 var _CleanupService;
 var CleanupService = class {
 	constructor(elementRegistry, commandStack, bpmnjs) {
@@ -11005,110 +11232,7 @@ _CleanupService.$inject = [
 	"commandStack",
 	"bpmnjs"
 ];
-// ../../libs/bpmn-layout/src/apply/LayoutApplyHandler.ts
-var _LayoutApplyHandler;
-var MOVE_HINTS = {
-	layout: false,
-	recurse: false
-};
-var RESIZE_HINTS = {
-	layout: false,
-	attachSupport: false
-};
-var WAYPOINT_HINTS = {
-	createElementsBehavior: false,
-	labelBehavior: false
-};
-var LayoutApplyHandler = class {
-	constructor(modeling, elementRegistry) {
-		this.modeling = modeling;
-		this.elementRegistry = elementRegistry;
-	}
-	preExecute(context) {
-		for (const operation of context.operations) {
-			const element = this.elementRegistry.get(operation.id);
-			if (!element) continue;
-			switch (operation.kind) {
-				case "move":
-					this.modeling.moveShape(element, operation.delta, void 0, MOVE_HINTS);
-					break;
-				case "resize":
-					this.modeling.resizeShape(element, operation.bounds, void 0, RESIZE_HINTS);
-					break;
-				case "waypoints":
-					this.modeling.updateWaypoints(element, operation.waypoints, WAYPOINT_HINTS);
-					break;
-				case "move-label": this.modeling.moveShape(element, operation.delta);
-			}
-		}
-	}
-};
-_LayoutApplyHandler = LayoutApplyHandler;
-_LayoutApplyHandler.$inject = ["modeling", "elementRegistry"];
-// ../../libs/bpmn-layout/src/apply/LayoutKeyboard.ts
-var _LayoutKeyboard;
-var FORMAT_KEY = "l";
-var LayoutKeyboard = class {
-	constructor(keyboard, injector) {
-		this.injector = injector;
-		if (!this.injector.get("commandStack", false)) return;
-		keyboard.addListener(({ keyEvent }) => this.handle(keyEvent));
-	}
-	handle(event) {
-		if (event.key !== FORMAT_KEY) return;
-		if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-		const layouter = this.injector.get("bpmnLayouter", false);
-		if (!layouter) return;
-		layouter.format();
-		return true;
-	}
-};
-_LayoutKeyboard = LayoutKeyboard;
-_LayoutKeyboard.$inject = ["keyboard", "injector"];
-// ../../libs/bpmn-layout/src/apply/LayoutPaletteProvider.ts
-var _LayoutPaletteProvider;
-var ANCHOR = "global-connect-tool";
-var FORMAT_ICON_HTML = `<div class="entry" draggable="false" style="display:flex;align-items:center;justify-content:center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="9" width="5" height="6" rx="1"/><rect x="17" y="3" width="5" height="5" rx="1"/><rect x="17" y="16" width="5" height="5" rx="1"/><path d="M7 12h4"/><path d="M11 12V5.5h6"/><path d="M11 12v6.5h6"/></svg></div>`;
-var LayoutPaletteProvider = class {
-	constructor(palette, translate, injector) {
-		this.translate = translate;
-		this.injector = injector;
-		if (!this.injector.get("commandStack", false)) return;
-		palette.registerProvider(this);
-	}
-	getPaletteEntries() {
-		const entry = {
-			group: "tools",
-			html: FORMAT_ICON_HTML,
-			title: this.translate("Format diagram"),
-			action: { click: () => {
-				const layouter = this.injector.get("bpmnLayouter", false);
-				if (layouter) layouter.format();
-			} }
-		};
-		return (entries) => {
-			const ids = Object.keys(entries);
-			const at = ids.indexOf(ANCHOR);
-			if (at < 0) return {
-				...entries,
-				"format-diagram": entry
-			};
-			const reordered = {};
-			ids.forEach((id, index) => {
-				reordered[id] = entries[id];
-				if (index === at) reordered["format-diagram"] = entry;
-			});
-			return reordered;
-		};
-	}
-};
-_LayoutPaletteProvider = LayoutPaletteProvider;
-_LayoutPaletteProvider.$inject = [
-	"palette",
-	"translate",
-	"injector"
-];
-// ../../libs/bpmn-layout/src/plan.ts
+// ../../libs/bpmn-layout/src/domain/plan.ts
 var EPSILON = .5;
 function samePoint(a, b) {
 	return Math.abs(a.x - b.x) < EPSILON && Math.abs(a.y - b.y) < EPSILON;
@@ -11217,20 +11341,18 @@ function clampSize(bounds) {
 		height: Math.max(10, bounds.height)
 	};
 }
-// ../../libs/bpmn-layout/src/preflight.ts
+// ../../libs/bpmn-layout/src/domain/preflight.ts
 function analyzeLayoutability(model) {
 	if (!model.editable) return "UNSUPPORTED_SURFACE";
 	if (model.elementCount === 0) return "EMPTY_DIAGRAM";
 }
-// ../../libs/bpmn-layout/src/apply/Layouter.ts
+// ../../libs/bpmn-layout/src/service/Layouter.ts
 var _Layouter;
 var INVALIDATING_EVENTS = [
 	"commandStack.changed",
 	"import.done",
 	"diagram.clear"
 ];
-var LAYOUT_APPLY_COMMAND = "layout.apply";
-var LAYOUT_FORMATTED_EVENT = "layout.formatted";
 var STALE_OUTCOME = {
 	status: "failed",
 	code: "DIAGRAM_CHANGED",
@@ -11268,7 +11390,7 @@ var Layouter = class {
 			outcome = {
 				status: "failed",
 				code: "APPLY_FAILED",
-				message: messageOf$1(error),
+				message: messageOf(error),
 				diagnostics: []
 			};
 		}
@@ -11292,7 +11414,7 @@ var Layouter = class {
 			return {
 				status: "failed",
 				code: "ENGINE_FAILED",
-				message: messageOf$1(error),
+				message: messageOf(error),
 				diagnostics: []
 			};
 		}
@@ -11305,7 +11427,7 @@ var Layouter = class {
 			return {
 				status: "failed",
 				code: "ENGINE_FAILED",
-				message: messageOf$1(error),
+				message: messageOf(error),
 				diagnostics: []
 			};
 		}
@@ -11356,131 +11478,10 @@ _Layouter.$inject = [
 	"layoutEngine",
 	"bpmnjs"
 ];
-function messageOf$1(error) {
-	return error instanceof Error ? error.message : String(error);
-}
-// ../../libs/bpmn-diff/src/moddle/domain/bpmnModdleFactory.ts
-function resolveBpmnModdleFactory(module) {
-	const moddleModule = module;
-	const createBpmnModdle = moddleModule.default ?? moddleModule.BpmnModdle;
-	if (typeof createBpmnModdle !== "function") throw new Error("bpmn-moddle did not expose a factory under `default` or `BpmnModdle`.");
-	return createBpmnModdle;
-}
-// ../../libs/bpmn-diff/src/moddle/service/loadBpmnModdle.ts
-async function loadBpmnModdle() {
-	return resolveBpmnModdleFactory(await __vitePreload(() => import("./callerFeature-C9l203KY.js").then((n) => n.G), __vite__mapDeps([0,1,2,3,4,5,6,7,8]), import.meta.url));
-}
-// ../../libs/bpmn-layout/src/port.ts
-var LayoutEngineError = class extends Error {
-	constructor(message, reason) {
-		super(message);
-		this.reason = reason;
-		this.name = "LayoutEngineError";
-	}
-};
-// ../../libs/bpmn-layout/src/engine/autoLayoutEngine.ts
-function asArray(value) {
-	return Array.isArray(value) ? value : [];
-}
-function refId(value) {
-	if (typeof value === "string") return value;
-	if (value && typeof value === "object") {
-		const id = value.id;
-		return typeof id === "string" ? id : void 0;
-	}
-}
-function toNumber(value) {
-	return typeof value === "number" && Number.isFinite(value) ? value : void 0;
-}
-async function parse(xml) {
-	const { rootElement } = await (await loadBpmnModdle())().fromXML(xml);
-	return rootElement;
-}
-function collectGeometry(definitions) {
-	const shapes = [];
-	const edges = [];
-	for (const diagram of asArray(definitions.diagrams)) {
-		const plane = diagram.plane;
-		if (!plane) continue;
-		for (const element of asArray(plane.planeElement)) {
-			const id = refId(element.bpmnElement);
-			if (!id) continue;
-			if (element.$type === "bpmndi:BPMNShape") {
-				const bounds = element.bounds;
-				const x = toNumber(bounds?.x);
-				const y = toNumber(bounds?.y);
-				const width = toNumber(bounds?.width);
-				const height = toNumber(bounds?.height);
-				if (x === void 0 || y === void 0 || width === void 0 || height === void 0) continue;
-				shapes.push({
-					id,
-					x,
-					y,
-					width,
-					height
-				});
-				continue;
-			}
-			if (element.$type === "bpmndi:BPMNEdge") {
-				const waypoints = asArray(element.waypoint).map((point) => ({
-					x: toNumber(point.x),
-					y: toNumber(point.y)
-				})).filter((point) => point.x !== void 0 && point.y !== void 0);
-				if (waypoints.length >= 2) edges.push({
-					id,
-					waypoints
-				});
-			}
-		}
-	}
-	return {
-		shapes,
-		edges
-	};
-}
-function toDiagnostic(warning) {
-	return {
-		message: warning.message || warning.code || "Layout warning",
-		elementId: warning.elementId
-	};
-}
-var BpmnAutoLayoutEngine = class {
-	async computeLayout(xml) {
-		let laidOutXml;
-		let diagnostics;
-		const autoLayout = await __vitePreload(() => import("./dist-ZIQ_pH-B.js"), __vite__mapDeps([9,0,1,2,3,4,5,6,7,8]), import.meta.url).catch((error) => {
-			throw new LayoutEngineError(`Could not load the layout engine: ${messageOf(error)}`, error);
-		});
-		try {
-			const { xml: result, warnings } = await autoLayout.layoutProcess(xml);
-			laidOutXml = result;
-			diagnostics = warnings.map(toDiagnostic);
-		} catch (error) {
-			throw new LayoutEngineError(describeFailure(error, autoLayout.LayoutError), error);
-		}
-		try {
-			const { shapes, edges } = collectGeometry(await parse(laidOutXml));
-			return {
-				shapes,
-				edges,
-				diagnostics
-			};
-		} catch (error) {
-			throw new LayoutEngineError(`Could not read the generated diagram interchange: ${messageOf(error)}`, error);
-		}
-	}
-};
-function describeFailure(error, layoutErrorClass) {
-	if (error instanceof layoutErrorClass) {
-		const where = error.elementId ? ` (${error.elementId})` : "";
-		return `${error.message || error.code}${where}`;
-	}
-	return messageOf(error);
-}
 function messageOf(error) {
 	return error instanceof Error ? error.message : String(error);
 }
-// ../../libs/bpmn-layout/src/module.ts
+// ../../libs/bpmn-layout/src/composition/layoutModule.ts
 var HANDLERS = {
 	[LAYOUT_APPLY_COMMAND]: LayoutApplyHandler,
 	[CLEANUP_COMMAND]: CleanupApplyHandler,
@@ -11521,7 +11522,7 @@ function createBpmnLayoutModule(engine) {
 		]
 	};
 }
-// ../../libs/bpmn-layout/src/apply/surfaceLayout.ts
+// ../../libs/bpmn-layout/src/domain/layoutOutcomes.ts
 var WITHOUT_LAYOUT = "this surface was created without the layout module";
 function formatWithoutLayout() {
 	return {
@@ -11537,6 +11538,7 @@ function cleanupWithoutLayout() {
 		message: WITHOUT_LAYOUT
 	};
 }
+// ../../libs/bpmn-layout/src/service/surfaceLayout.ts
 function hasSurfaceLayout(injector) {
 	return layouterOf(injector) !== null;
 }
@@ -11567,134 +11569,7 @@ function layoutOutcomeOf({ status, code, message, diagnostics }) {
 	if (message !== void 0) outcome.message = message;
 	return outcome;
 }
-// ../../libs/element-template-chooser/src/templateProperties.ts
-function applyTemplatePreset(template, presetId) {
-	const preset = presetId ? template.presets?.find(({ id }) => id === presetId) : void 0;
-	if (!preset) return template;
-	return {
-		...template,
-		properties: template.properties.map((property) => property.id !== void 0 && Object.prototype.hasOwnProperty.call(preset.properties, property.id) ? {
-			...property,
-			value: preset.properties[property.id]
-		} : property)
-	};
-}
-function templatePropertyValue(property) {
-	const { choices, optional, type, value } = property;
-	if (value === void 0 && type === "Dropdown" && !optional && choices?.length) return choices[0].value;
-	return value;
-}
-function templatePropertyDisplayText(property) {
-	const value = templatePropertyValue(property);
-	return value === void 0 || value === "" ? void 0 : String(value);
-}
-var IMPLEMENTATION_BINDINGS = [
-	{
-		label: "Topic",
-		bindingType: "property",
-		bindingName: "camunda:topic"
-	},
-	{
-		label: "Delegate",
-		bindingType: "property",
-		bindingName: "camunda:delegateExpression"
-	},
-	{
-		label: "Java class",
-		bindingType: "property",
-		bindingName: "camunda:class"
-	},
-	{
-		label: "Expression",
-		bindingType: "property",
-		bindingName: "camunda:expression"
-	},
-	{
-		label: "Called element",
-		bindingType: "property",
-		bindingName: "calledElement"
-	},
-	{
-		label: "Task Type",
-		bindingType: "zeebe:taskDefinition:type"
-	},
-	{
-		label: "Task Type",
-		bindingType: "zeebe:taskDefinition",
-		bindingProperty: "type"
-	}
-];
-var IMPLEMENTATION_LABELS = [...new Set(IMPLEMENTATION_BINDINGS.map(({ label }) => label))];
-function extractImplementationDetail(properties) {
-	for (const { label, bindingType, bindingName, bindingProperty } of IMPLEMENTATION_BINDINGS) {
-		const value = properties.filter((p) => p.binding.type === bindingType && (!bindingName || p.binding.name === bindingName) && (!bindingProperty || p.binding.property === bindingProperty)).map(templatePropertyDisplayText).find((text) => text !== void 0);
-		if (value) return {
-			label,
-			value
-		};
-	}
-}
-function classifyBinding(binding) {
-	const type = binding.type;
-	if (type === "camunda:out" || type === "camunda:outputParameter" || type === "zeebe:output") return "output";
-	if (type === "camunda:in" || type === "camunda:inputParameter" || type === "camunda:in:businessKey" || type === "zeebe:input") return "input";
-	if (type === "property" || type === "zeebe:property") return "property";
-	if (type === "zeebe:taskHeader") return "property";
-	return "hidden";
-}
-function partitionVisibleProperties(properties) {
-	const visible = properties.filter((property) => property.type !== "Hidden");
-	const inDirection = (direction) => visible.filter((property) => classifyBinding(property.binding) === direction);
-	return {
-		properties: inDirection("property"),
-		inputs: inDirection("input"),
-		outputs: inDirection("output")
-	};
-}
-function propertyDisplayLabel(property) {
-	return property.label ?? property.binding.name ?? property.binding.key;
-}
-function templatePropertyBadges(property) {
-	const badges = [];
-	if (property.constraints?.notEmpty) badges.push("required");
-	if (property.editable === false) badges.push("readOnly");
-	if (property.optional) badges.push("optional");
-	return badges;
-}
-// ../../libs/element-template-chooser/src/chooserTexts.ts
-var TEMPLATE_LIST_TEXTS = {
-	clearSearch: "Clear search",
-	allCategories: "All",
-	noTemplates: "No templates found",
-	noTemplatesHint: "Try a different search term"
-};
-var TEMPLATE_DETAIL_TEXTS = {
-	documentation: "Documentation",
-	properties: "Properties",
-	inputParameters: "Input Parameters",
-	outputParameters: "Output Parameters",
-	noVisibleParameters: "No visible parameters",
-	unnamedProperty: "Unnamed",
-	required: "required",
-	readOnly: "read-only",
-	optional: "optional"
-};
-var CHOOSER_TEXTS = {
-	title: "Element Templates",
-	close: "Close",
-	search: "Search templates...",
-	oneProperty: "{count} property",
-	manyProperties: "{count} properties",
-	noSelection: "Select a template to see its details",
-	apply: "Apply Template"
-};
-var TEMPLATE_KEYS = [
-	...Object.values(TEMPLATE_LIST_TEXTS),
-	...Object.values(TEMPLATE_DETAIL_TEXTS),
-	...IMPLEMENTATION_LABELS
-];
-[...Object.values(CHOOSER_TEXTS), ...TEMPLATE_KEYS];
-// ../../libs/append-menu/src/appendMenuTexts.ts
+// ../../libs/append-menu/src/domain/appendMenuTexts.ts
 var APPEND_MENU_TEXTS = {
 	search: "Search...",
 	paletteTitle: "BPMN",
@@ -11704,7 +11579,7 @@ var APPEND_MENU_TEXTS = {
 	otherGroup: "Other"
 };
 [...Object.values(APPEND_MENU_TEXTS), ...TEMPLATE_KEYS];
-// ../../libs/append-menu/src/templatePopupEntry.ts
+// ../../libs/append-menu/src/domain/templatePopupEntry.ts
 var TEMPLATE_MARKER = "template-";
 function templateMarkerIndex(key) {
 	if (key.startsWith(TEMPLATE_MARKER)) return 0;
@@ -11721,7 +11596,7 @@ var TEMPLATES_GROUP_ID = "templates";
 function isTemplatePopupEntry(key, entry) {
 	return templateIdOfEntryKey(key) !== void 0 || entry?.group?.id === TEMPLATES_GROUP_ID;
 }
-// ../../libs/append-menu/src/types.ts
+// ../../libs/append-menu/src/domain/popupMenuEntries.ts
 function flattenTemplateEntry(id, entry, template, node = template) {
 	if (!entry.entries) return [{
 		id,
@@ -11854,7 +11729,7 @@ function bpmnTypeOfPlainEntry(entryId) {
 	const action = UPSTREAM_ENTRY_ID.exec(entryId)?.[1];
 	return action === void 0 ? void 0 : BPMN_TYPE_BY_PLAIN_ACTION.get(action);
 }
-// ../../libs/append-menu/src/filtering.ts
+// ../../libs/append-menu/src/domain/filtering.ts
 function bpmnTypeToLabel(bpmnType) {
 	return (bpmnType.split(":")[1] ?? bpmnType).replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase();
 }
@@ -11949,7 +11824,7 @@ function flattenPaletteItems(processed) {
 	});
 	return items;
 }
-// ../../libs/append-menu/src/navigation.ts
+// ../../libs/append-menu/src/domain/navigation.ts
 function indexInColumn(h, column) {
 	return h?.column === column ? h.index : -1;
 }
@@ -12010,7 +11885,7 @@ function moveHorizontal(h, dir, cols) {
 		index
 	};
 }
-// ../../libs/append-menu/src/positioning.ts
+// ../../libs/append-menu/src/domain/positioning.ts
 var EDGE_GAP = 8;
 var HOVER_CARD_WIDTH = 300;
 var HOVER_CARD_MIN_HEIGHT = 200;
@@ -12040,25 +11915,9 @@ function hoverCardLeft({ panelLeft, panelRight }, viewportWidth) {
 	if (panelRight !== void 0 && panelRight + HOVER_CARD_WIDTH + 16 <= viewportWidth) return panelRight + EDGE_GAP;
 	return EDGE_GAP;
 }
-// ../../libs/append-menu/src/templateTypeAction.ts
+// ../../libs/append-menu/src/domain/templateTypePick.ts
 function offersTypePick(template) {
 	return !!template && !template.elementType && template.appliesTo.length > 1;
-}
-var NON_AUTO_PLACEABLE = new Set(["bpmn:BoundaryEvent"]);
-function executeTemplateTypeAction(services, context, template, bpmnType, event, presetId) {
-	const { elementTemplates, autoPlace, create, mouse } = services;
-	const { providerId, target } = context;
-	const typed = {
-		...template,
-		elementType: { value: bpmnType }
-	};
-	const newElement = elementTemplates.createElement(typed, { presetId });
-	if (providerId === "bpmn-append" && autoPlace && !NON_AUTO_PLACEABLE.has(bpmnType)) {
-		autoPlace.append(target, newElement);
-		return;
-	}
-	const startEvent = event instanceof KeyboardEvent ? mouse?.getLastMoveEvent() ?? event : event;
-	create.start(startEvent, newElement, providerId === "bpmn-append" ? { source: target } : void 0);
 }
 // ../../node_modules/preact/jsx-runtime/dist/jsxRuntime.module.js
 var f = 0;
@@ -12087,7 +11946,7 @@ function u(e, t, n, o, i, u) {
 	if ("function" == typeof e && (a = e.defaultProps)) for (c in a) void 0 === p[c] && (p[c] = a[c]);
 	return l.vnode && l.vnode(l$1), l$1;
 }
-// ../../libs/append-menu/src/components/ExpandableTemplateCard.tsx
+// ../../libs/append-menu/src/adapter/in/components/ExpandableTemplateCard.tsx
 function ExpandableTemplateCard({ enrichedEntry, focused, selected, onClick, onHoverChange }) {
 	const { entry, template } = enrichedEntry;
 	const appliesTo = template?.appliesTo ?? [];
@@ -12123,7 +11982,7 @@ function ExpandableTemplateCard({ enrichedEntry, focused, selected, onClick, onH
 		})
 	});
 }
-// ../../libs/element-template-chooser/src/components/ParameterSection.tsx
+// ../../libs/element-template-chooser/src/adapter/in/components/ParameterSection.tsx
 var BADGE_MODIFIERS = {
 	required: "required",
 	readOnly: "readonly",
@@ -12170,7 +12029,7 @@ function ParameterSection({ title, items, translate, variant }) {
 		})]
 	});
 }
-// ../../libs/append-menu/src/components/HoverCard.tsx
+// ../../libs/append-menu/src/adapter/in/components/HoverCard.tsx
 function HoverCard({ position, id, role, onHoverChange, children }) {
 	return u("div", {
 		id,
@@ -12190,7 +12049,7 @@ function HoverCard({ position, id, role, onHoverChange, children }) {
 		})
 	});
 }
-// ../../libs/append-menu/src/components/TemplateHoverCard.tsx
+// ../../libs/append-menu/src/adapter/in/components/TemplateHoverCard.tsx
 var HOVER_CARD_PARAMETERS = {
 	classPrefix: "am-hover-param",
 	badgeClass: "am-badge",
@@ -12284,7 +12143,7 @@ function TemplateHoverCard({ enrichedEntry, translate, position, onHoverChange }
 		]
 	});
 }
-// ../../libs/append-menu/src/components/useHoverCardPosition.ts
+// ../../libs/append-menu/src/adapter/in/components/useHoverCardPosition.ts
 function useHoverCardPosition(anchorRef, scrollRef, findPreviewed, { mayOpenRight = false } = {}) {
 	const [position, setPosition] = d(null);
 	const findPreviewedRef = A(findPreviewed);
@@ -12319,7 +12178,7 @@ function useHoverCardPosition(anchorRef, scrollRef, findPreviewed, { mayOpenRigh
 function isSamePosition(a, b) {
 	return a?.top === b?.top && a?.left === b?.left && a?.maxHeight === b?.maxHeight;
 }
-// ../../libs/append-menu/src/components/TemplatePanel.tsx
+// ../../libs/append-menu/src/adapter/in/components/TemplatePanel.tsx
 function TemplatePanel({ entries, categories, translate, search, activeCategory, selectedTemplateId, highlightedIndex, previewIndex, onCategoryChange, onTemplateClick, onCardHover, onPreviewHover }) {
 	const panelRef = A(null);
 	const listRef = A(null);
@@ -12375,7 +12234,7 @@ function TemplatePanel({ entries, categories, translate, search, activeCategory,
 		]
 	});
 }
-// ../../libs/append-menu/src/components/ElementDescriptionCard.tsx
+// ../../libs/append-menu/src/adapter/in/components/ElementDescriptionCard.tsx
 function ElementDescriptionCard({ id, entry, position, onHoverChange }) {
 	return u(HoverCard, {
 		id,
@@ -12391,7 +12250,7 @@ function ElementDescriptionCard({ id, entry, position, onHoverChange }) {
 		})]
 	});
 }
-// ../../libs/append-menu/src/components/BpmnElementPalette.tsx
+// ../../libs/append-menu/src/adapter/in/components/BpmnElementPalette.tsx
 var descriptionCardCount = 0;
 function BpmnElementPalette({ favouriteEntries, groups, translate, expanded, highlightedKey, previewedItem, previewAnchorRef, onToggleExpand, onPeekChange, onEntryHover, onPreviewHover, onSelect }) {
 	const contentRef = A(null);
@@ -12485,7 +12344,7 @@ function PaletteButton({ processed, navKey, expanded, focused, describedBy, onHo
 		})]
 	});
 }
-// ../../libs/append-menu/src/components/useHoverPreview.ts
+// ../../libs/append-menu/src/adapter/in/components/useHoverPreview.ts
 var HOVER_HIDE_DELAY = 150;
 function useHoverPreview() {
 	const [hovered, setHovered] = d(null);
@@ -12521,7 +12380,7 @@ function useHoverPreview() {
 		clear
 	]);
 }
-// ../../libs/append-menu/src/components/AppendMenuOverlay.tsx
+// ../../libs/append-menu/src/adapter/in/components/AppendMenuOverlay.tsx
 function AppendMenuOverlay({ templateEntries, bpmnGroups, favourites, translate, position, canvasBounds, onSelect, onTemplateTypeSelect, onCancel }) {
 	const hasTemplates = templateEntries.length > 0;
 	const [search, setSearch] = d("");
@@ -12760,7 +12619,24 @@ function AppendMenuOverlay({ templateEntries, bpmnGroups, favourites, translate,
 		})
 	});
 }
-// ../../libs/append-menu/src/upstreamInternals/popupMenuInternals.ts
+// ../../libs/append-menu/src/adapter/in/templateTypeAction.ts
+var NON_AUTO_PLACEABLE = new Set(["bpmn:BoundaryEvent"]);
+function executeTemplateTypeAction(services, context, template, bpmnType, event, presetId) {
+	const { elementTemplates, autoPlace, create, mouse } = services;
+	const { providerId, target } = context;
+	const typed = {
+		...template,
+		elementType: { value: bpmnType }
+	};
+	const newElement = elementTemplates.createElement(typed, { presetId });
+	if (providerId === "bpmn-append" && autoPlace && !NON_AUTO_PLACEABLE.has(bpmnType)) {
+		autoPlace.append(target, newElement);
+		return;
+	}
+	const startEvent = event instanceof KeyboardEvent ? mouse?.getLastMoveEvent() ?? event : event;
+	create.start(startEvent, newElement, providerId === "bpmn-append" ? { source: target } : void 0);
+}
+// ../../libs/append-menu/src/adapter/in/upstreamInternals/popupMenuInternals.ts
 function getPopupMenuContext(popupMenu, target, providerId) {
 	const getContext = popupMenu?._getContext;
 	if (typeof getContext !== "function") throw new Error("diagram-js popupMenu internal shape changed: expected `popupMenu._getContext` to be a function. Update popupMenuInternals.ts and its shape test.");
@@ -12768,9 +12644,9 @@ function getPopupMenuContext(popupMenu, target, providerId) {
 	if (!context || typeof context.entries !== "object" || context.entries === null) throw new Error("diagram-js popupMenu._getContext result shape changed: expected an object carrying `entries`. Update popupMenuInternals.ts and its shape test.");
 	return context;
 }
-// ../../libs/element-template-chooser/src/translate.ts
-var fallbackTranslate$1 = (template, replacements = {}) => template.replace(/{([^}]+)}/g, (_, key) => replacements[key] ?? `{${key}}`);
-// ../../libs/append-menu/src/AppendMenuOverride.ts
+// ../../libs/element-template-chooser/src/domain/translate.ts
+var fallbackTranslate$1 = (template, replacements = {}) => template.replace(/{([^{}]+)}/g, (_, key) => replacements[key] ?? `{${key}}`);
+// ../../libs/append-menu/src/adapter/in/AppendMenuOverride.ts
 var _AppendMenuOverride;
 var INTERCEPTED_PROVIDERS = new Set(["bpmn-append", "bpmn-create"]);
 var MAX_FAVOURITES = 6;
@@ -12851,7 +12727,7 @@ var AppendMenuOverride = class {
 				canvas.focus();
 			};
 			const canvasBounds = canvasContainer.getBoundingClientRect();
-			R(k$1(AppendMenuOverlay, {
+			R(k(AppendMenuOverlay, {
 				templateEntries: classified.templates,
 				bpmnGroups: classified.bpmnGroups,
 				favourites: this.favourites,
@@ -12896,7 +12772,7 @@ _AppendMenuOverride.$inject = [
 	"eventBus",
 	"injector"
 ];
-// ../../libs/append-menu/src/favourites.ts
+// ../../libs/append-menu/src/service/favourites.ts
 function appendMenuOverrideOf(injector) {
 	return injector.get("appendMenuOverride", false);
 }
@@ -12919,239 +12795,10 @@ function appendMenuOf(surface) {
 		applyFavouriteBpmnElements(injector, types);
 	} };
 }
-// ../../libs/element-ids/src/elementKinds.ts
-var KIND_OF_TYPE = {
-	Process: "process",
-	Participant: "participant",
-	Lane: "lane",
-	...Object.fromEntries([
-		...[
-			"Task",
-			"UserTask",
-			"ServiceTask",
-			"SendTask",
-			"ReceiveTask",
-			"ManualTask",
-			"BusinessRuleTask",
-			"ScriptTask"
-		],
-		"SubProcess",
-		"Transaction",
-		"AdHocSubProcess",
-		"CallActivity"
-	].map((type) => [type, "activity"])),
-	...Object.fromEntries([
-		"StartEvent",
-		"EndEvent",
-		"IntermediateCatchEvent",
-		"IntermediateThrowEvent",
-		"BoundaryEvent"
-	].map((type) => [type, "event"])),
-	...Object.fromEntries([
-		"ExclusiveGateway",
-		"ParallelGateway",
-		"InclusiveGateway",
-		"ComplexGateway",
-		"EventBasedGateway"
-	].map((type) => [type, "gateway"])),
-	SequenceFlow: "flow",
-	MessageFlow: "flow"
-};
-function localType(bpmnType) {
-	return bpmnType.replace(/^[^:]*:/, "");
-}
-function elementKindOf(bpmnType) {
-	return KIND_OF_TYPE[localType(bpmnType)] ?? "other";
-}
-function keepsIdUnlessAsked(bpmnType) {
-	return elementKindOf(bpmnType) === "process";
-}
-var SHARED_PREFIX = {
-	activity: "Activity",
-	event: "Event",
-	gateway: "Gateway",
-	flow: "Flow"
-};
-function defaultIdPrefixesOf(bpmnType) {
-	const kind = elementKindOf(bpmnType);
-	const shared = SHARED_PREFIX[kind];
-	if (shared === void 0) return [localType(bpmnType)];
-	return [shared, ...Object.keys(KIND_OF_TYPE).filter((type) => KIND_OF_TYPE[type] === kind)];
-}
-// ../../libs/element-ids/src/candidates.ts
-var UNNAMED_TYPES = new Set([
-	"bpmn:Association",
-	"bpmn:DataInputAssociation",
-	"bpmn:DataOutputAssociation",
-	"bpmn:TextAnnotation",
-	"bpmn:Group",
-	"bpmn:Collaboration"
-]);
-function collectCandidates(registry) {
-	const seen = new Set();
-	const candidates = [];
-	const add = (businessObject, target, shown, name) => {
-		if (seen.has(businessObject) || businessObject.id === void 0) return;
-		seen.add(businessObject);
-		candidates.push({
-			id: businessObject.id,
-			name: name ?? businessObject.name ?? "",
-			type: businessObject.$type,
-			element: businessObject,
-			kind: elementKindOf(businessObject.$type),
-			target,
-			shown
-		});
-	};
-	for (const element of registry.getAll()) {
-		const businessObject = element.businessObject;
-		if (!businessObject || element.labelTarget || element.id !== businessObject.id) continue;
-		if (UNNAMED_TYPES.has(businessObject.$type)) continue;
-		add(businessObject, {
-			kind: "element",
-			element
-		}, element);
-		const process = businessObject.processRef;
-		if (businessObject.$type === "bpmn:Participant" && process) add(process, {
-			kind: "process",
-			participant: element,
-			process
-		}, element, process.name || businessObject.name);
-	}
-	return candidates;
-}
-// ../../libs/element-ids/src/convention.ts
-var lowerFirst = (word) => word.charAt(0).toLowerCase() + word.slice(1);
-var FALLBACK_CONVENTION = {
-	prefixesFor: (element) => keepsIdUnlessAsked(element.$type) ? [] : [`${lowerFirst(localType(element.$type))}_`],
-	case: {
-		label: "camelCase",
-		pattern: /^[a-z][A-Za-z0-9]*$/
-	}
-};
-// ../../libs/element-ids/src/technicalId.ts
-var TRANSLITERATIONS = {
-	ä: "ae",
-	ö: "oe",
-	ü: "ue",
-	Ä: "Ae",
-	Ö: "Oe",
-	Ü: "Ue",
-	ß: "ss",
-	æ: "ae",
-	Æ: "Ae",
-	ø: "o",
-	Ø: "O",
-	œ: "oe",
-	Œ: "Oe",
-	ł: "l",
-	Ł: "L",
-	đ: "d",
-	Đ: "D",
-	ð: "d",
-	þ: "th"
-};
-function nameWords(name) {
-	return name.replace(/[äöüÄÖÜßæÆøØœŒłŁđĐðþ]/g, (letter) => TRANSLITERATIONS[letter] ?? letter).normalize("NFD").replace(/\p{M}/gu, "").replace(/['’]/g, "").split(/[^A-Za-z0-9]+/).filter((word) => word !== "");
-}
-var humps = (word) => word.replace(/([a-z0-9])([A-Z])/g, "$1 $2").replace(/([A-Z])([A-Z][a-z])/g, "$1 $2").split(" ");
-var capitalize = (part) => part.charAt(0).toUpperCase() + part.slice(1);
-var camelCase = (parts) => parts.map((part, index) => index === 0 ? part : capitalize(part)).join("");
-var CASE_SPELLINGS = {
-	"camelCase": camelCase,
-	"PascalCase": (parts) => parts.map(capitalize).join(""),
-	"snake_case": (parts) => parts.join("_"),
-	"kebab-case": (parts) => parts.join("-"),
-	"any": camelCase
-};
-var COUNTER_SEPARATORS = {
-	"snake_case": "_",
-	"kebab-case": "-"
-};
-function counterSeparatorOf(convention) {
-	return COUNTER_SEPARATORS[convention.case.label] ?? "";
-}
-var digitMask = (convention) => convention.case.label === "PascalCase" ? "N" : "n";
-function nameInCase(name, convention) {
-	const parts = nameWords(name).flatMap(humps).map((part) => part.toLowerCase());
-	if (parts.length === 0) return;
-	const spelled = (CASE_SPELLINGS[convention.case.label] ?? camelCase)(parts);
-	return convention.case.pattern.test(spelled) ? spelled : `${digitMask(convention)}${spelled}`;
-}
-function technicalIdFor(name, element, convention) {
-	const spelled = nameInCase(name, convention);
-	if (spelled === void 0) return;
-	const id = `${convention.prefixesFor(element)[0] ?? ""}${spelled}`;
-	return /^\d/.test(id) ? `${digitMask(convention)}${id}` : id;
-}
-// ../../libs/element-ids/src/proposals.ts
-var escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-function followsName(id, base, element, convention) {
-	const prefixes = convention.prefixesFor(element);
-	const name = base.slice((prefixes[0] ?? "").length);
-	const spellings = (prefixes.length > 0 ? prefixes : [""]).map((prefix) => escapeRegExp(`${prefix}${name}`));
-	const counter = `${escapeRegExp(counterSeparatorOf(convention))}\\d+`;
-	return new RegExp(`^(?:${spellings.join("|")})(?:${counter})?$`).test(id);
-}
-function idFollowsName(id, name, element, convention) {
-	const base = technicalIdFor(name, element, convention);
-	return base !== void 0 && followsName(id, base, element, convention);
-}
-function firstFree(base, separator, isFree) {
-	if (isFree(base)) return base;
-	let counter = 2;
-	while (!isFree(`${base}${separator}${counter}`)) counter++;
-	return `${base}${separator}${counter}`;
-}
-function proposeIds(candidates, options) {
-	const { convention, unchecked, isTakenElsewhere } = options;
-	const separator = counterSeparatorOf(convention);
-	const bases = candidates.map((candidate) => technicalIdFor(candidate.name, candidate.element, convention));
-	const follows = candidates.map((candidate, index) => {
-		const base = bases[index];
-		return base !== void 0 && followsName(candidate.id, base, candidate.element, convention);
-	});
-	const kept = new Set();
-	candidates.forEach((candidate, index) => {
-		if (bases[index] === void 0 || follows[index] || unchecked.has(candidate.id)) kept.add(candidate.id);
-	});
-	const assigned = new Set();
-	const isFree = (id) => !kept.has(id) && !assigned.has(id) && !isTakenElsewhere(id);
-	return candidates.map((candidate, index) => {
-		const base = bases[index];
-		if (base === void 0) return {
-			candidate,
-			status: "skipped",
-			newId: void 0,
-			clash: false
-		};
-		if (follows[index]) return {
-			candidate,
-			status: "matches",
-			newId: candidate.id,
-			clash: false
-		};
-		if (unchecked.has(candidate.id)) return {
-			candidate,
-			status: "unchecked",
-			newId: base,
-			clash: false
-		};
-		const newId = firstFree(base, separator, isFree);
-		assigned.add(newId);
-		return {
-			candidate,
-			status: "rename",
-			newId,
-			clash: newId !== base
-		};
-	}).map((proposal) => proposal.status === "unchecked" && proposal.newId !== void 0 ? {
-		...proposal,
-		newId: firstFree(proposal.newId, separator, isFree),
-		clash: !isFree(proposal.newId)
-	} : proposal);
-}
-// ../../libs/element-ids/src/renameOrder.ts
+// ../../libs/element-ids/src/domain/commandNames.ts
+var RENAME_ELEMENT_IDS_COMMAND = "elementIds.rename";
+var UPDATE_LABEL_ID_COMMAND = "elementIds.updateLabelId";
+// ../../libs/element-ids/src/domain/renameOrder.ts
 function orderRenames(renames, isTakenElsewhere) {
 	const pending = renames.filter((rename) => rename.from !== rename.to);
 	const held = new Set(pending.map((rename) => rename.from));
@@ -13197,11 +12844,9 @@ function dropBlockedRenames(renames, isHeld) {
 		current = next;
 	}
 }
-// ../../libs/element-ids/src/RenameElementIdsHandler.ts
+// ../../libs/element-ids/src/adapter/in/RenameElementIdsHandler.ts
 var _RenameElementIdsHandler;
 var _UpdateLabelIdHandler;
-var RENAME_ELEMENT_IDS_COMMAND = "elementIds.rename";
-var UPDATE_LABEL_ID_COMMAND = "elementIds.updateLabelId";
 var RenameElementIdsHandler = class {
 	constructor(modeling, moddle, elementRegistry, commandStack) {
 		this.modeling = modeling;
@@ -13283,7 +12928,361 @@ var UpdateLabelIdHandler = class {
 };
 _UpdateLabelIdHandler = UpdateLabelIdHandler;
 _UpdateLabelIdHandler.$inject = ["elementRegistry"];
-// ../../libs/element-ids/src/ElementIdsService.ts
+// ../../libs/element-ids/src/adapter/in/ElementIdCommands.ts
+function ElementIdCommands(eventBus, injector) {
+	const commandStack = injector.get("commandStack", false);
+	if (!commandStack) return;
+	eventBus.on("diagram.init", () => {
+		commandStack.registerHandler(RENAME_ELEMENT_IDS_COMMAND, RenameElementIdsHandler);
+		commandStack.registerHandler(UPDATE_LABEL_ID_COMMAND, UpdateLabelIdHandler);
+	});
+}
+ElementIdCommands.$inject = ["eventBus", "injector"];
+// ../../libs/element-ids/src/domain/elementKinds.ts
+var KIND_OF_TYPE = {
+	Process: "process",
+	Participant: "participant",
+	Lane: "lane",
+	...Object.fromEntries([
+		...[
+			"Task",
+			"UserTask",
+			"ServiceTask",
+			"SendTask",
+			"ReceiveTask",
+			"ManualTask",
+			"BusinessRuleTask",
+			"ScriptTask"
+		],
+		"SubProcess",
+		"Transaction",
+		"AdHocSubProcess",
+		"CallActivity"
+	].map((type) => [type, "activity"])),
+	...Object.fromEntries([
+		"StartEvent",
+		"EndEvent",
+		"IntermediateCatchEvent",
+		"IntermediateThrowEvent",
+		"BoundaryEvent"
+	].map((type) => [type, "event"])),
+	...Object.fromEntries([
+		"ExclusiveGateway",
+		"ParallelGateway",
+		"InclusiveGateway",
+		"ComplexGateway",
+		"EventBasedGateway"
+	].map((type) => [type, "gateway"])),
+	SequenceFlow: "flow",
+	MessageFlow: "flow"
+};
+function localType(bpmnType) {
+	return bpmnType.replace(/^[^:]*:/, "");
+}
+function elementKindOf(bpmnType) {
+	return KIND_OF_TYPE[localType(bpmnType)] ?? "other";
+}
+function keepsIdUnlessAsked(bpmnType) {
+	return elementKindOf(bpmnType) === "process";
+}
+var SHARED_PREFIX = {
+	activity: "Activity",
+	event: "Event",
+	gateway: "Gateway",
+	flow: "Flow"
+};
+function defaultIdPrefixesOf(bpmnType) {
+	const kind = elementKindOf(bpmnType);
+	const shared = SHARED_PREFIX[kind];
+	if (shared === void 0) return [localType(bpmnType)];
+	return [shared, ...Object.keys(KIND_OF_TYPE).filter((type) => KIND_OF_TYPE[type] === kind)];
+}
+// ../../libs/element-ids/src/domain/technicalId.ts
+var TRANSLITERATIONS = {
+	ä: "ae",
+	ö: "oe",
+	ü: "ue",
+	Ä: "Ae",
+	Ö: "Oe",
+	Ü: "Ue",
+	ß: "ss",
+	æ: "ae",
+	Æ: "Ae",
+	ø: "o",
+	Ø: "O",
+	œ: "oe",
+	Œ: "Oe",
+	ł: "l",
+	Ł: "L",
+	đ: "d",
+	Đ: "D",
+	ð: "d",
+	þ: "th"
+};
+function nameWords(name) {
+	return name.replace(/[äöüÄÖÜßæÆøØœŒłŁđĐðþ]/g, (letter) => TRANSLITERATIONS[letter] ?? letter).normalize("NFD").replace(/\p{M}/gu, "").replace(/['’]/g, "").split(/[^A-Za-z0-9]+/).filter((word) => word !== "");
+}
+var humps = (word) => word.replace(/([a-z0-9])([A-Z])/g, "$1 $2").replace(/([A-Z])([A-Z][a-z])/g, "$1 $2").split(" ");
+var capitalize = (part) => part.charAt(0).toUpperCase() + part.slice(1);
+var camelCase = (parts) => parts.map((part, index) => index === 0 ? part : capitalize(part)).join("");
+var CASE_SPELLINGS = {
+	"camelCase": camelCase,
+	"PascalCase": (parts) => parts.map(capitalize).join(""),
+	"snake_case": (parts) => parts.join("_"),
+	"kebab-case": (parts) => parts.join("-"),
+	"any": camelCase
+};
+var COUNTER_SEPARATORS = {
+	"snake_case": "_",
+	"kebab-case": "-"
+};
+function counterSeparatorOf(convention) {
+	return COUNTER_SEPARATORS[convention.case.label] ?? "";
+}
+var digitMask = (convention) => convention.case.label === "PascalCase" ? "N" : "n";
+function nameInCase(name, convention) {
+	const parts = nameWords(name).flatMap(humps).map((part) => part.toLowerCase());
+	if (parts.length === 0) return;
+	const spelled = (CASE_SPELLINGS[convention.case.label] ?? camelCase)(parts);
+	return convention.case.pattern.test(spelled) ? spelled : `${digitMask(convention)}${spelled}`;
+}
+function technicalIdFor(name, element, convention) {
+	const spelled = nameInCase(name, convention);
+	if (spelled === void 0) return;
+	const id = `${convention.prefixesFor(element)[0] ?? ""}${spelled}`;
+	return /^\d/.test(id) ? `${digitMask(convention)}${id}` : id;
+}
+// ../../libs/element-ids/src/domain/proposals.ts
+var escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function followsName(id, base, element, convention) {
+	const prefixes = convention.prefixesFor(element);
+	const name = base.slice((prefixes[0] ?? "").length);
+	const spellings = (prefixes.length > 0 ? prefixes : [""]).map((prefix) => escapeRegExp(`${prefix}${name}`));
+	const counter = `${escapeRegExp(counterSeparatorOf(convention))}\\d+`;
+	return new RegExp(`^(?:${spellings.join("|")})(?:${counter})?$`).test(id);
+}
+function idFollowsName(id, name, element, convention) {
+	const base = technicalIdFor(name, element, convention);
+	return base !== void 0 && followsName(id, base, element, convention);
+}
+function firstFree(base, separator, isFree) {
+	if (isFree(base)) return base;
+	let counter = 2;
+	while (!isFree(`${base}${separator}${counter}`)) counter++;
+	return `${base}${separator}${counter}`;
+}
+function proposeIds(candidates, options) {
+	const { convention, unchecked, isTakenElsewhere } = options;
+	const separator = counterSeparatorOf(convention);
+	const bases = candidates.map((candidate) => technicalIdFor(candidate.name, candidate.element, convention));
+	const follows = candidates.map((candidate, index) => {
+		const base = bases[index];
+		return base !== void 0 && followsName(candidate.id, base, candidate.element, convention);
+	});
+	const kept = new Set();
+	candidates.forEach((candidate, index) => {
+		if (bases[index] === void 0 || follows[index] || unchecked.has(candidate.id)) kept.add(candidate.id);
+	});
+	const assigned = new Set();
+	const isFree = (id) => !kept.has(id) && !assigned.has(id) && !isTakenElsewhere(id);
+	return candidates.map((candidate, index) => {
+		const base = bases[index];
+		if (base === void 0) return {
+			candidate,
+			status: "skipped",
+			newId: void 0,
+			clash: false
+		};
+		if (follows[index]) return {
+			candidate,
+			status: "matches",
+			newId: candidate.id,
+			clash: false
+		};
+		if (unchecked.has(candidate.id)) return {
+			candidate,
+			status: "unchecked",
+			newId: base,
+			clash: false
+		};
+		const newId = firstFree(base, separator, isFree);
+		assigned.add(newId);
+		return {
+			candidate,
+			status: "rename",
+			newId,
+			clash: newId !== base
+		};
+	}).map((proposal) => proposal.status === "unchecked" && proposal.newId !== void 0 ? {
+		...proposal,
+		newId: firstFree(proposal.newId, separator, isFree),
+		clash: !isFree(proposal.newId)
+	} : proposal);
+}
+// ../../libs/element-ids/src/domain/followName.ts
+var RANDOM_TOKEN = "(?=[0-9a-z]*[a-z])(?=[0-9a-z]*\\d)[0-9a-z]{6,8}";
+var COUNTER = "\\d+";
+function isDefaultId(id, type) {
+	const prefixes = defaultIdPrefixesOf(type).join("|");
+	return new RegExp(`^(?:${prefixes})_(?:${COUNTER}|${RANDOM_TOKEN})$`).test(id);
+}
+function followsChange({ id, oldName, oldElement, convention }) {
+	if (isDefaultId(id, oldElement.$type)) return true;
+	return oldName !== void 0 && idFollowsName(id, oldName, oldElement, convention);
+}
+// ../../libs/element-ids/src/adapter/in/FollowNameBehavior.ts
+var _FollowNameBehavior;
+var FollowNameBehavior = class {
+	constructor(eventBus, elementIds) {
+		this.elementIds = elementIds;
+		eventBus.on("commandStack.element.updateLabel.postExecute", ({ context }) => {
+			this.follow(context.element, context.oldLabel);
+		});
+		eventBus.on("commandStack.element.updateProperties.postExecute", ({ context }) => {
+			if (context.properties && "name" in context.properties) this.follow(context.element, context.oldProperties?.name);
+		});
+		eventBus.on("commandStack.element.updateModdleProperties.postExecute", ({ context }) => {
+			if (context.properties && "name" in context.properties && context.moddleElement === context.element.businessObject) this.follow(context.element, context.oldProperties?.name);
+		});
+		eventBus.on("commandStack.shape.replace.postExecuted", ({ context }) => {
+			const { oldShape, newShape } = context;
+			this.follow(newShape, newShape.businessObject?.name, oldShape.businessObject);
+		});
+	}
+	follow(element, oldName, oldElement) {
+		const { followName } = this.elementIds.getSettings();
+		const target = element.labelTarget ?? element;
+		const businessObject = target.businessObject;
+		if (!followName || businessObject?.id === void 0 || keepsIdUnlessAsked(businessObject.$type)) return;
+		if (followsChange({
+			id: businessObject.id,
+			oldName: typeof oldName === "string" && oldName !== "" ? oldName : void 0,
+			oldElement: oldElement ?? businessObject,
+			convention: this.elementIds.getConvention()
+		})) this.elementIds.renameFromName(target);
+	}
+};
+_FollowNameBehavior = FollowNameBehavior;
+_FollowNameBehavior.$inject = ["eventBus", "elementIds"];
+// ../../libs/element-ids/src/domain/translate.ts
+var fallbackTranslate = (template, replacements = {}) => template.replace(/{([^}]+)}/g, (_, key) => replacements[key] ?? `{${key}}`);
+// ../../libs/element-ids/src/domain/idFromNameTexts.ts
+var ID_FROM_NAME_TEXTS = {
+	generate: "Generate from name",
+	review: "Review all IDs…",
+	rename: "Rename the ID to {id}",
+	nameMissing: "Add a name to generate the ID from it.",
+	alreadyFollowsName: "The ID already follows the name."
+};
+Object.values(ID_FROM_NAME_TEXTS);
+// ../../libs/element-ids/src/adapter/in/IdFromNameEntry.ts
+var DISABLED_REASONS = {
+	none: ID_FROM_NAME_TEXTS.nameMissing,
+	skipped: ID_FROM_NAME_TEXTS.nameMissing,
+	matches: ID_FROM_NAME_TEXTS.alreadyFollowsName
+};
+function IdFromNameEntry({ element, proposalFor, renameFromName, openReview, translate }) {
+	const proposal = proposalFor(element);
+	const disabledReason = DISABLED_REASONS[proposal?.status ?? "none"];
+	return k$1("div", {
+		"class": "bio-properties-panel-entry eid-id-actions",
+		"data-entry-id": "idFromName"
+	}, k$1("button", {
+		type: "button",
+		class: "eid-link",
+		disabled: disabledReason !== void 0,
+		title: disabledReason ? translate(disabledReason) : translate(ID_FROM_NAME_TEXTS.rename, { id: proposal?.newId ?? "" }),
+		onClick: () => renameFromName(element)
+	}, translate(ID_FROM_NAME_TEXTS.generate)), openReview && k$1("span", {
+		"class": "eid-separator",
+		"aria-hidden": "true"
+	}, "·"), openReview && k$1("button", {
+		type: "button",
+		class: "eid-link",
+		onClick: openReview
+	}, translate(ID_FROM_NAME_TEXTS.review)));
+}
+// ../../libs/element-ids/src/adapter/in/IdFromNamePropertiesProvider.ts
+var _IdFromNamePropertiesProvider;
+var ID_FROM_NAME_PRIORITY = 200;
+var IdFromNamePropertiesProvider = class {
+	constructor(injector, elementIds) {
+		this.elementIds = elementIds;
+		this.translate = injector.get("translate", false) ?? fallbackTranslate;
+		injector.get("propertiesPanel", false)?.registerProvider(ID_FROM_NAME_PRIORITY, this);
+	}
+	getGroups(element) {
+		return (groups) => {
+			const entries = groups.find((group) => group?.id === "general")?.entries;
+			const idIndex = entries?.findIndex((entry) => entry?.id === "id") ?? -1;
+			if (entries && idIndex >= 0) entries.splice(idIndex + 1, 0, {
+				id: "idFromName",
+				component: IdFromNameEntry,
+				isEdited: () => false,
+				element,
+				proposalFor: (target) => this.elementIds.proposalFor(target),
+				renameFromName: (target) => this.elementIds.renameFromName(target),
+				openReview: this.elementIds.hostReview(),
+				translate: this.translate
+			});
+			return groups;
+		};
+	}
+};
+_IdFromNamePropertiesProvider = IdFromNamePropertiesProvider;
+_IdFromNamePropertiesProvider.$inject = ["injector", "elementIds"];
+// ../../libs/element-ids/src/domain/candidates.ts
+var UNNAMED_TYPES = new Set([
+	"bpmn:Association",
+	"bpmn:DataInputAssociation",
+	"bpmn:DataOutputAssociation",
+	"bpmn:TextAnnotation",
+	"bpmn:Group",
+	"bpmn:Collaboration"
+]);
+function collectCandidates(elements) {
+	const seen = new Set();
+	const candidates = [];
+	const add = (businessObject, target, shown, name) => {
+		if (seen.has(businessObject) || businessObject.id === void 0) return;
+		seen.add(businessObject);
+		candidates.push({
+			id: businessObject.id,
+			name: name ?? businessObject.name ?? "",
+			type: businessObject.$type,
+			element: businessObject,
+			kind: elementKindOf(businessObject.$type),
+			target,
+			shown
+		});
+	};
+	for (const element of elements) {
+		const businessObject = element.businessObject;
+		if (!businessObject || element.labelTarget || element.id !== businessObject.id) continue;
+		if (UNNAMED_TYPES.has(businessObject.$type)) continue;
+		add(businessObject, {
+			kind: "element",
+			element
+		}, element);
+		const process = businessObject.processRef;
+		if (businessObject.$type === "bpmn:Participant" && process) add(process, {
+			kind: "process",
+			participant: element,
+			process
+		}, element, process.name || businessObject.name);
+	}
+	return candidates;
+}
+// ../../libs/element-ids/src/domain/convention.ts
+var lowerFirst = (word) => word.charAt(0).toLowerCase() + word.slice(1);
+var FALLBACK_CONVENTION = {
+	prefixesFor: (element) => keepsIdUnlessAsked(element.$type) ? [] : [`${lowerFirst(localType(element.$type))}_`],
+	case: {
+		label: "camelCase",
+		pattern: /^[a-z][A-Za-z0-9]*$/
+	}
+};
+// ../../libs/element-ids/src/service/ElementIdsService.ts
 var _ElementIdsService;
 var rowOf = ({ candidate, status, newId, clash }) => ({
 	id: candidate.id,
@@ -13319,7 +13318,7 @@ var ElementIdsService = class {
 		return this.convention;
 	}
 	propose(unchecked = new Set()) {
-		const candidates = collectCandidates(this.elementRegistry);
+		const candidates = collectCandidates(this.elementRegistry.getAll());
 		return proposeIds(candidates, {
 			convention: this.convention,
 			unchecked,
@@ -13330,14 +13329,14 @@ var ElementIdsService = class {
 		return { rows: this.propose(unchecked).map(rowOf) };
 	}
 	initiallyUnchecked() {
-		return new Set(collectCandidates(this.elementRegistry).filter((candidate) => keepsIdUnlessAsked(candidate.type)).map((candidate) => candidate.id));
+		return new Set(collectCandidates(this.elementRegistry.getAll()).filter((candidate) => keepsIdUnlessAsked(candidate.type)).map((candidate) => candidate.id));
 	}
 	rename(unchecked = new Set()) {
 		return this.apply(this.propose(unchecked));
 	}
 	proposalFor(element) {
 		const target = element.labelTarget ?? element;
-		const candidate = collectCandidates(this.elementRegistry).find((each) => each.target.kind === "element" && each.target.element === target);
+		const candidate = collectCandidates(this.elementRegistry.getAll()).find((each) => each.target.kind === "element" && each.target.element === target);
 		if (!candidate) return;
 		const [proposal] = proposeIds([candidate], {
 			convention: this.convention,
@@ -13385,119 +13384,19 @@ _ElementIdsService.$inject = [
 	"moddle",
 	"commandStack"
 ];
-// ../../libs/element-ids/src/followName.ts
-var RANDOM_TOKEN = "(?=[0-9a-z]*[a-z])(?=[0-9a-z]*\\d)[0-9a-z]{6,8}";
-var COUNTER = "\\d+";
-function isDefaultId(id, type) {
-	const prefixes = defaultIdPrefixesOf(type).join("|");
-	return new RegExp(`^(?:${prefixes})_(?:${COUNTER}|${RANDOM_TOKEN})$`).test(id);
-}
-function followsChange({ id, oldName, oldElement, convention }) {
-	if (isDefaultId(id, oldElement.$type)) return true;
-	return oldName !== void 0 && idFollowsName(id, oldName, oldElement, convention);
-}
-// ../../libs/element-ids/src/FollowNameBehavior.ts
-var _FollowNameBehavior;
-var FollowNameBehavior = class {
-	constructor(eventBus, elementIds) {
-		this.elementIds = elementIds;
-		eventBus.on("commandStack.element.updateLabel.postExecute", ({ context }) => {
-			this.follow(context.element, context.oldLabel);
-		});
-		eventBus.on("commandStack.element.updateProperties.postExecute", ({ context }) => {
-			if (context.properties && "name" in context.properties) this.follow(context.element, context.oldProperties?.name);
-		});
-		eventBus.on("commandStack.element.updateModdleProperties.postExecute", ({ context }) => {
-			if (context.properties && "name" in context.properties && context.moddleElement === context.element.businessObject) this.follow(context.element, context.oldProperties?.name);
-		});
-		eventBus.on("commandStack.shape.replace.postExecuted", ({ context }) => {
-			const { oldShape, newShape } = context;
-			this.follow(newShape, newShape.businessObject?.name, oldShape.businessObject);
-		});
-	}
-	follow(element, oldName, oldElement) {
-		const { followName } = this.elementIds.getSettings();
-		const target = element.labelTarget ?? element;
-		const businessObject = target.businessObject;
-		if (!followName || businessObject?.id === void 0 || keepsIdUnlessAsked(businessObject.$type)) return;
-		if (followsChange({
-			id: businessObject.id,
-			oldName: typeof oldName === "string" && oldName !== "" ? oldName : void 0,
-			oldElement: oldElement ?? businessObject,
-			convention: this.elementIds.getConvention()
-		})) this.elementIds.renameFromName(target);
-	}
+// ../../libs/element-ids/src/composition/ElementIdsModule.ts
+var ElementIdsModule = {
+	__init__: [
+		"elementIdCommands",
+		"followNameBehavior",
+		"idFromNamePropertiesProvider"
+	],
+	elementIdCommands: ["type", ElementIdCommands],
+	elementIds: ["type", ElementIdsService],
+	followNameBehavior: ["type", FollowNameBehavior],
+	idFromNamePropertiesProvider: ["type", IdFromNamePropertiesProvider]
 };
-_FollowNameBehavior = FollowNameBehavior;
-_FollowNameBehavior.$inject = ["eventBus", "elementIds"];
-// ../../libs/element-ids/src/idFromNameTexts.ts
-var ID_FROM_NAME_TEXTS = {
-	generate: "Generate from name",
-	review: "Review all IDs…",
-	rename: "Rename the ID to {id}",
-	nameMissing: "Add a name to generate the ID from it.",
-	alreadyFollowsName: "The ID already follows the name."
-};
-Object.values(ID_FROM_NAME_TEXTS);
-// ../../libs/element-ids/src/IdFromNameEntry.ts
-var DISABLED_REASONS = {
-	none: ID_FROM_NAME_TEXTS.nameMissing,
-	skipped: ID_FROM_NAME_TEXTS.nameMissing,
-	matches: ID_FROM_NAME_TEXTS.alreadyFollowsName
-};
-function IdFromNameEntry({ element, proposalFor, renameFromName, openReview, translate }) {
-	const proposal = proposalFor(element);
-	const disabledReason = DISABLED_REASONS[proposal?.status ?? "none"];
-	return k("div", {
-		"class": "bio-properties-panel-entry eid-id-actions",
-		"data-entry-id": "idFromName"
-	}, k("button", {
-		type: "button",
-		class: "eid-link",
-		disabled: disabledReason !== void 0,
-		title: disabledReason ? translate(disabledReason) : translate(ID_FROM_NAME_TEXTS.rename, { id: proposal?.newId ?? "" }),
-		onClick: () => renameFromName(element)
-	}, translate(ID_FROM_NAME_TEXTS.generate)), openReview && k("span", {
-		"class": "eid-separator",
-		"aria-hidden": "true"
-	}, "·"), openReview && k("button", {
-		type: "button",
-		class: "eid-link",
-		onClick: openReview
-	}, translate(ID_FROM_NAME_TEXTS.review)));
-}
-// ../../libs/element-ids/src/translate.ts
-var fallbackTranslate = (template, replacements = {}) => template.replace(/{([^}]+)}/g, (_, key) => replacements[key] ?? `{${key}}`);
-// ../../libs/element-ids/src/IdFromNamePropertiesProvider.ts
-var _IdFromNamePropertiesProvider;
-var ID_FROM_NAME_PRIORITY = 200;
-var IdFromNamePropertiesProvider = class {
-	constructor(injector, elementIds) {
-		this.elementIds = elementIds;
-		this.translate = injector.get("translate", false) ?? fallbackTranslate;
-		injector.get("propertiesPanel", false)?.registerProvider(ID_FROM_NAME_PRIORITY, this);
-	}
-	getGroups(element) {
-		return (groups) => {
-			const entries = groups.find((group) => group?.id === "general")?.entries;
-			const idIndex = entries?.findIndex((entry) => entry?.id === "id") ?? -1;
-			if (entries && idIndex >= 0) entries.splice(idIndex + 1, 0, {
-				id: "idFromName",
-				component: IdFromNameEntry,
-				isEdited: () => false,
-				element,
-				proposalFor: (target) => this.elementIds.proposalFor(target),
-				renameFromName: (target) => this.elementIds.renameFromName(target),
-				openReview: this.elementIds.hostReview(),
-				translate: this.translate
-			});
-			return groups;
-		};
-	}
-};
-_IdFromNamePropertiesProvider = IdFromNamePropertiesProvider;
-_IdFromNamePropertiesProvider.$inject = ["injector", "elementIds"];
-// ../../libs/element-ids/src/surfaceElementIds.ts
+// ../../libs/element-ids/src/service/surfaceElementIds.ts
 var NO_ELEMENT_IDS = { rows: [] };
 function elementIdsOf$1(injector) {
 	return injector.get("elementIds", false);
@@ -13514,27 +13413,6 @@ function renameSurfaceElementIds(injector, unchecked) {
 function applyElementIdSettings(injector, options) {
 	elementIdsOf$1(injector)?.configure(options);
 }
-// ../../libs/element-ids/src/index.ts
-function ElementIdCommands(eventBus, injector) {
-	const commandStack = injector.get("commandStack", false);
-	if (!commandStack) return;
-	eventBus.on("diagram.init", () => {
-		commandStack.registerHandler(RENAME_ELEMENT_IDS_COMMAND, RenameElementIdsHandler);
-		commandStack.registerHandler(UPDATE_LABEL_ID_COMMAND, UpdateLabelIdHandler);
-	});
-}
-ElementIdCommands.$inject = ["eventBus", "injector"];
-var ElementIdsModule = {
-	__init__: [
-		"elementIdCommands",
-		"followNameBehavior",
-		"idFromNamePropertiesProvider"
-	],
-	elementIdCommands: ["type", ElementIdCommands],
-	elementIds: ["type", ElementIdsService],
-	followNameBehavior: ["type", FollowNameBehavior],
-	idFromNamePropertiesProvider: ["type", IdFromNamePropertiesProvider]
-};
 // ../../packages/bpmn-modeler/src/elementIds/service/elementIdsAccessor.ts
 function elementIdsOf(surface) {
 	const injector = surface.getService("injector");
@@ -15663,6 +15541,12 @@ function createAppendAnything() {
 		modules: [index$1]
 	};
 }
+// ../../libs/bpmn-clipboard/src/adapter/in/upstreamInternals/directEditingInternals.ts
+function getDirectEditingContent(directEditing) {
+	const content = directEditing?._textbox?.content;
+	if (!(content instanceof HTMLElement)) throw new Error("diagram-js-direct-editing internal shape changed: expected `directEditing._textbox.content` to be an HTMLElement. Update directEditingInternals.ts and its shape test.");
+	return content;
+}
 // ../../node_modules/bpmn-js-native-copy-paste/lib/PasteUtil.js
 init_dist();
 function createReviver(moddle) {
@@ -15682,7 +15566,7 @@ function createReviver(moddle) {
 		return object;
 	};
 }
-// ../../libs/bpmn-clipboard/src/BridgedClipboardModule.ts
+// ../../libs/bpmn-clipboard/src/adapter/in/BridgedClipboardModule.ts
 var _BridgedClipboard;
 var CLIP_PREFIX = "bpmn-js-clip----";
 function isTextEditingElement(element) {
@@ -15752,13 +15636,7 @@ var BridgedClipboardModule = {
 	__init__: ["bridgedClipboard"],
 	bridgedClipboard: ["type", BridgedClipboard]
 };
-// ../../libs/bpmn-clipboard/src/upstreamInternals/directEditingInternals.ts
-function getDirectEditingContent(directEditing) {
-	const content = directEditing?._textbox?.content;
-	if (!(content instanceof HTMLElement)) throw new Error("diagram-js-direct-editing internal shape changed: expected `directEditing._textbox.content` to be an HTMLElement. Update directEditingInternals.ts and its shape test.");
-	return content;
-}
-// ../../libs/bpmn-clipboard/src/LabelClipboardModule.ts
+// ../../libs/bpmn-clipboard/src/adapter/in/LabelClipboardModule.ts
 var _LabelClipboard;
 function dispatchPasteOrInsert$1(text) {
 	const target = document.activeElement;
@@ -15825,7 +15703,7 @@ var LabelClipboardModule = {
 	__init__: ["labelClipboard"],
 	labelClipboard: ["type", LabelClipboard]
 };
-// ../../libs/bpmn-clipboard/src/createClipboardModules.ts
+// ../../libs/bpmn-clipboard/src/composition/createClipboardModules.ts
 function createClipboardModules(bridges) {
 	return [
 		BridgedClipboardModule,
@@ -16049,7 +15927,7 @@ function elementIds() {
 		modules: [ElementIdsModule]
 	};
 }
-// ../../libs/flow-navigation/src/contextPadMenu.ts
+// ../../libs/flow-navigation/src/domain/contextPadMenu.ts
 var SHORTCUT_HINTS = {
 	"append": "A",
 	"replace": "R",
@@ -16078,7 +15956,7 @@ function hasClickAction(entry) {
 	if (entry.action && typeof entry.action === "object" && typeof entry.action.click === "function") return true;
 	return false;
 }
-// ../../libs/flow-navigation/src/ContextPadKeyboard.ts
+// ../../libs/flow-navigation/src/adapter/in/ContextPadKeyboard.ts
 var _ContextPadKeyboard;
 var ContextPadKeyboard = class {
 	constructor(keyboard, selection, contextPad, popupMenu, _canvas, injector, translate) {
@@ -16127,7 +16005,7 @@ _ContextPadKeyboard.$inject = [
 	"injector",
 	"translate"
 ];
-// ../../libs/flow-navigation/src/traversal.ts
+// ../../libs/flow-navigation/src/domain/traversal.ts
 function normalize(el) {
 	if (el.type === "label" && el.labelTarget) return el.labelTarget;
 	return el;
@@ -16263,7 +16141,7 @@ function resolveEntry(rootChildren, direction) {
 	if (noOutgoing.length > 0) return noOutgoing[0];
 	return [...nodes].sort(byBounds)[0];
 }
-// ../../libs/flow-navigation/src/DeleteSelectionBehavior.ts
+// ../../libs/flow-navigation/src/adapter/in/DeleteSelectionBehavior.ts
 var _DeleteSelectionBehavior;
 var DeleteSelectionBehavior = class {
 	constructor(eventBus, selection, canvas, elementRegistry) {
@@ -16288,7 +16166,7 @@ _DeleteSelectionBehavior.$inject = [
 	"canvas",
 	"elementRegistry"
 ];
-// ../../libs/flow-navigation/src/FlowNavigation.ts
+// ../../libs/flow-navigation/src/adapter/in/FlowNavigation.ts
 var _FlowNavigation;
 var FlowNavigation = class {
 	constructor(keyboard, selection, canvas, injector, eventBus) {
@@ -16359,7 +16237,7 @@ _FlowNavigation.$inject = [
 	"injector",
 	"eventBus"
 ];
-// ../../libs/flow-navigation/src/LinkNavigation.ts
+// ../../libs/flow-navigation/src/adapter/in/LinkNavigation.ts
 var _LinkNavigation;
 var LINK_ENTRY_IDS = ["navigate-to-referenced-model", "go-to-implementation"];
 var LinkNavigation = class {
@@ -16389,7 +16267,7 @@ _LinkNavigation.$inject = [
 	"contextPad",
 	"injector"
 ];
-// ../../libs/flow-navigation/src/PlaneNavigation.ts
+// ../../libs/flow-navigation/src/adapter/in/PlaneNavigation.ts
 var _PlaneNavigation;
 var PLANE_SUFFIX = "_plane";
 var PlaneNavigation = class {
@@ -16949,7 +16827,11 @@ var TokenSimulationBehaviorNamesModule = {
 function tokenSimulation() {
 	return {
 		id: "tokenSimulation",
-		modules: [TokenSimulationBehaviorNamesModule]
+		modules: [
+			TokenSimulationBehaviorNamesModule,
+			SimulateIslandModule,
+			SimulationControlsModule
+		]
 	};
 }
 // ../../packages/bpmn-modeler/src/bpmnlint/adapter/in/lintFeature.ts

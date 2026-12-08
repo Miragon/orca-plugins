@@ -1,18 +1,18 @@
 import { a as __toESM, r as __exportAll, t as __commonJSMin } from "./rolldown-runtime-IU03mCrw.js";
-import { b as _defineProperty, l as focusCanvasFromKeystroke, m as isUsableViewbox, p as isCanvasSized, u as fitCanvasToContent } from "./editorLayout-CJBzAE-M.js";
+import { C as cancelPendingTooltip, L as isCanvasSized, M as fitCanvasToContent, R as isUsableViewbox, S as islandIcon, _ as ROTATE_CCW, d as ViewCorner, et as _defineProperty, g as PLAY, h as PAUSE, j as CanvasCorner, m as MAP, u as focusCanvasFromKeystroke, v as SCROLL_TEXT, w as registerCornerTooltips, x as X, y as SQUARE } from "./editorLayout-Dvq7WrJB.js";
 import { a as surfaceModeSupports, c as ENGINE_NAMESPACE, i as parseEditableMode, n as SURFACE_MODE_CHANGED, r as SURFACE_MODE_SERVICE, s as ENGINE_LABEL, u as detectEngine } from "../bpmn/main.js";
-import { $t as observeCanvasSize, A as selection_default, At as innerSVG, B as Diagram, Bt as clear$1, Ct as append, Dt as clear, Et as classes$1, Ft as Ids, Gt as query, H as transform, Ht as delegate, It as all, J as asBounds, Jt as Writer, Kt as remove, Lt as assign, Mt as BaseRenderer, O as overlays_default, Ot as clone, Pt as e, Q as getMid, Qt as installFitViewportButton, R as translate_default, Rt as attr$1, T as zoomscroll_default, Tt as attr, U as translate, Ut as event, V as rotate, W as getVisual, Y as asTRBL, Yt as Moddle, Zt as ThemeController, bt as componentsToPath, d as outline_default$1, en as DisposableStore, f as change_support_default, g as CommandInterceptor, jt as remove$1, k as IdGenerator, kt as create, mt as getBBox, nn as subscribe, p as keyboard_move_default, qt as Reader, rn as NoModelerError, rt as isLabel$3, tn as MutableDisposable, wt as appendTo, x as movecanvas_default, xt as createLine, yt as selfAndChildren, z as Text, zt as classes } from "./preact.module-DP5l_C-O.js";
+import { $ as getMid, $t as DisposableStore, A as IdGenerator, At as create, B as Text, Bt as classes, Dt as classes$1, E as zoomscroll_default, Et as attr, Ft as e, G as getVisual, H as rotate, It as Ids, Jt as Reader, Kt as query, Lt as all, Mt as remove$1, Nt as BaseRenderer, Ot as clear, Qt as ThemeController, Rt as assign, S as movecanvas_default, St as createLine, Tt as appendTo, U as transform, Ut as delegate, V as Diagram, Vt as clear$1, W as translate, Wt as event, X as asTRBL, Xt as Moddle, Y as asBounds, Yt as Writer, _ as CommandInterceptor, bt as selfAndChildren, d as hover_tooltip_default, en as MutableDisposable, f as outline_default$1, ht as getBBox, in as observeCanvasSize, it as isLabel$3, j as selection_default, jt as innerSVG, k as overlays_default, kt as clone, m as keyboard_move_default, nn as NoModelerError, p as change_support_default, qt as remove, tn as subscribe, wt as append, xt as componentsToPath, z as translate_default, zt as attr$1 } from "./preact.module-8nywC9IW.js";
 import { C as isObject, D as map$1, P as some, S as isNumber, _ as init_dist, c as every, g as has, i as assign$1, k as omit, l as filter, n as escapeHTML, o as debounce, p as forEach, r as domify, t as escapeCSS, u as find, w as isString } from "./EscapeUtil-CIBlLsG4.js";
-import { i as isAny$1, n as getDi, r as is$1, t as getBusinessObject } from "./domain-Cbf77LyR.js";
-// ../../libs/modeler-browser/src/diagramLifetime.ts
-var AFTER_EVERY_MODULE = -1e3;
-var BEFORE_THE_CANVAS = 1500;
+import { a as DIAGRAM_TEMPLATE, c as getBusinessObject, d as isAny$1, i as DEBOUNCE_INPUT, l as getDi, n as BOTTOM_LEFT_CORNER_TEXTS, o as RESERVED_KERNEL_NAMES, r as BOTTOM_RIGHT_CORNER, s as SURFACE_ROOTS, t as BOTTOM_LEFT_CORNER, u as is$1 } from "./kernelNames-C1VLIu7P.js";
+// ../../libs/modeler-browser/src/canvas/service/diagramLifetime.ts
+var AFTER_EVERY_MODULE$1 = -1e3;
+var BEFORE_THE_CANVAS$2 = 1500;
 function installForDiagramLifetime(eventBus, install) {
 	let dispose;
-	eventBus.on("diagram.init", AFTER_EVERY_MODULE, () => {
+	eventBus.on("diagram.init", AFTER_EVERY_MODULE$1, () => {
 		dispose = install();
 	});
-	eventBus.on("diagram.destroy", BEFORE_THE_CANVAS, () => {
+	eventBus.on("diagram.destroy", BEFORE_THE_CANVAS$2, () => {
 		dispose?.();
 		dispose = void 0;
 	});
@@ -6867,11 +6867,6 @@ function mergeFeatures(builtIns, plugins, vocabulary) {
 		droppedPlugins: dropped
 	};
 }
-// ../../packages/bpmn-modeler/src/kernel/domain/kernelNames.ts
-var SURFACE_ROOTS = "surfaceRoots";
-var DEBOUNCE_INPUT = "debounceInput";
-var DIAGRAM_TEMPLATE = "diagramTemplate";
-var RESERVED_KERNEL_NAMES = [SURFACE_MODE_SERVICE, SURFACE_ROOTS];
 // ../../packages/bpmn-modeler/src/kernel/domain/surfaceBase.ts
 function isBaseConstructor(value) {
 	return typeof value === "function" && typeof value.prototype?.importXML === "function";
@@ -7218,6 +7213,7 @@ var SurfaceView = class {
 // ../../packages/bpmn-modeler/src/kernel/service/surfaceCore.ts
 var SWALLOW_ALL_ERRORS = 1e4;
 var THEME_ATTRIBUTE = "data-bpmn-theme";
+var CONTRAST_ATTRIBUTE = "data-bpmn-contrast";
 var SurfaceCore = class {
 	constructor(container, roots) {
 		_defineProperty(this, "container", void 0);
@@ -7298,15 +7294,21 @@ var SurfaceCore = class {
 		this.liveView().diagramLoaded();
 	}
 	setTheme(store, theme) {
+		this.themeControllerOf(store)?.setMode(theme);
+	}
+	setContrast(store, contrast) {
+		this.themeControllerOf(store)?.setContrast(contrast);
+	}
+	themeControllerOf(store) {
 		if (store.isDisposed) return;
 		if (!this.themeController) {
-			this.themeController = new ThemeController(this.roots, THEME_ATTRIBUTE);
+			this.themeController = new ThemeController(this.roots, THEME_ATTRIBUTE, CONTRAST_ATTRIBUTE);
 			store.add(() => {
 				this.themeController?.dispose();
 				this.themeController = void 0;
 			});
 		}
-		this.themeController.setMode(theme);
+		return this.themeController;
 	}
 	panelInput() {
 		const input = this.liveInstance?.get(DEBOUNCE_INPUT, false);
@@ -7471,6 +7473,7 @@ var KernelSurface = class {
 			if (onModeChanged) store.add(subscribeModeChanged(eventBus, onModeChanged));
 		}
 		this.core.setTheme(store, this.options.theme ?? "automatic");
+		this.core.setContrast(store, this.options.contrast ?? "normal");
 	}
 	modeOn(kind) {
 		const { mode, onModeChanged } = this.options;
@@ -7541,6 +7544,9 @@ var KernelSurface = class {
 	setTheme(theme) {
 		this.core.setTheme(this.store, theme);
 	}
+	setContrast(contrast) {
+		this.core.setContrast(this.store, contrast);
+	}
 	hasPendingInput() {
 		return this.core.hasPendingInput();
 	}
@@ -7571,6 +7577,7 @@ function surfaceHandleOf(kernel) {
 		captureViewState: () => kernel.captureViewState(),
 		applyViewState: (state) => kernel.applyViewState(state),
 		setTheme: (theme) => kernel.setTheme(theme),
+		setContrast: (contrast) => kernel.setContrast(contrast),
 		destroy: () => kernel.destroy(),
 		hasPendingInput: () => kernel.hasPendingInput(),
 		flushPendingInput: () => kernel.flushPendingInput(),
@@ -7669,31 +7676,71 @@ function createKeyboardFocusModule({ handleGlobalEscape = false }) {
 		surfaceKeyboardFocus: ["factory", surfaceKeyboardFocus]
 	};
 }
-// ../../packages/bpmn-modeler/src/kernel/adapter/in/fitViewportButtonModule.ts
-var FitViewportButton = class {
-	constructor(eventBus, canvas, translate) {
-		installForDiagramLifetime(eventBus, () => installFitViewportButton({
-			parent: canvas.getContainer(),
-			label: translate("Fit diagram to view"),
-			fit: () => fitCanvasToContent(canvas),
-			focusCanvas: () => canvas.focus(),
-			isCanvasFocused: () => canvas.isFocused(),
-			onCanvasFocusChanged: (listener) => eventBus.on("canvas.focus.changed", (event) => listener(event.focused))
-		}));
-	}
-};
-_defineProperty(FitViewportButton, "$inject", [
+// ../../packages/bpmn-modeler/src/kernel/adapter/in/bottomLeftCornerModule.ts
+var AFTER_EVERY_MODULE = -1e3;
+var BEFORE_THE_CANVAS$1 = 1500;
+function createBottomLeftCorner(eventBus, canvas, translate, hoverTooltip) {
+	const corner = CanvasCorner.create({
+		corner: "bottom-left",
+		label: translate(BOTTOM_LEFT_CORNER_TEXTS.label)
+	});
+	registerCornerTooltips(hoverTooltip, corner.element);
+	eventBus.on("diagram.init", AFTER_EVERY_MODULE, () => {
+		const container = canvas.getContainer();
+		corner.attach(container, container.querySelector(":scope > [data-corner=\"bottom-right\"]"));
+	});
+	eventBus.on("diagram.destroy", BEFORE_THE_CANVAS$1, () => {
+		cancelPendingTooltip(corner.element);
+		corner.dispose();
+	});
+	return corner;
+}
+createBottomLeftCorner.$inject = [
 	"eventBus",
 	"canvas",
-	"translate"
-]);
-var FitViewportButtonModule = {
-	__init__: ["fitViewportButton"],
-	fitViewportButton: ["type", FitViewportButton]
+	"translate",
+	"hoverTooltip"
+];
+var BottomLeftCornerModule = {
+	__depends__: [hover_tooltip_default],
+	__init__: [BOTTOM_LEFT_CORNER],
+	[BOTTOM_LEFT_CORNER]: ["factory", createBottomLeftCorner]
+};
+// ../../packages/bpmn-modeler/src/kernel/adapter/in/bottomRightCornerModule.ts
+var AFTER_THE_LEFT_CORNER = -1001;
+var BEFORE_THE_CANVAS = 1500;
+function createBottomRightCorner(eventBus, canvas, translate, hoverTooltip, injector) {
+	const corner = ViewCorner.create({
+		canvas,
+		eventBus,
+		translate,
+		hoverTooltip,
+		keyboard: injector.get("keyboard", false)
+	});
+	eventBus.on("diagram.init", AFTER_THE_LEFT_CORNER, () => corner.attach());
+	eventBus.on("attach", () => corner.syncKeyHints());
+	eventBus.on("diagram.destroy", BEFORE_THE_CANVAS, () => corner.dispose());
+	return corner.island;
+}
+createBottomRightCorner.$inject = [
+	"eventBus",
+	"canvas",
+	"translate",
+	"hoverTooltip",
+	"injector"
+];
+var BottomRightCornerModule = {
+	__depends__: [hover_tooltip_default],
+	__init__: [BOTTOM_RIGHT_CORNER],
+	[BOTTOM_RIGHT_CORNER]: ["factory", createBottomRightCorner]
 };
 // ../../packages/bpmn-modeler/src/composition/kernelDefaults.ts
 function kernelDefaultModules(options = {}) {
-	return [createKeyboardFocusModule(options), FitViewportButtonModule];
+	return [
+		createKeyboardFocusModule(options),
+		BottomLeftCornerModule,
+		BottomRightCornerModule
+	];
 }
 // ../../packages/bpmn-modeler/src/composition/createSurface.ts
 async function createSurface(container, options) {
@@ -8301,11 +8348,51 @@ var index = {
 	__init__: ["minimap"],
 	minimap: ["type", Minimap]
 };
+// ../../packages/bpmn-modeler/src/minimap/adapter/in/minimapToggleTool.ts
+var BEFORE_THE_CORNERS = 0;
+var VIEW_TOOLS_FIRST = 10;
+var MinimapToggleTool = class {
+	constructor(eventBus, canvas, injector) {
+		const island = injector.get(BOTTOM_RIGHT_CORNER, false);
+		if (!island) return;
+		eventBus.on("diagram.init", BEFORE_THE_CORNERS, () => {
+			const toggle = canvas.getContainer().querySelector(":scope > .djs-minimap > .toggle");
+			if (!toggle) return;
+			toggle.classList.add("modeler-island-button");
+			toggle.append(islandIcon(MAP));
+			const nameFromTitle = () => {
+				const name = toggle.getAttribute("title");
+				if (name === null) return;
+				toggle.setAttribute("aria-label", name);
+				toggle.dataset.tooltip = name;
+				toggle.removeAttribute("title");
+			};
+			nameFromTitle();
+			eventBus.on("minimap.toggle", () => {
+				nameFromTitle();
+				toggle.dispatchEvent(new MouseEvent("mouseout", { bubbles: true }));
+			});
+			toggle.addEventListener("click", (event) => {
+				if (event.detail > 0) canvas.focus();
+			});
+			island.addTool(toggle, VIEW_TOOLS_FIRST);
+		});
+	}
+};
+_defineProperty(MinimapToggleTool, "$inject", [
+	"eventBus",
+	"canvas",
+	"injector"
+]);
+var MinimapToggleToolModule = {
+	__init__: ["minimapToggleTool"],
+	minimapToggleTool: ["type", MinimapToggleTool]
+};
 // ../../packages/bpmn-modeler/src/minimap/adapter/in/minimapFeature.ts
 function minimap({ open } = {}) {
 	return {
 		id: "minimap",
-		modules: [index],
+		modules: [index, MinimapToggleToolModule],
 		...open !== void 0 && { config: { minimap: { open } } }
 	};
 }
@@ -8479,6 +8566,439 @@ function propertiesPanel({ parent, feelPopupContainer = parent, mode }) {
 		requires: ["propertiesPanel"]
 	};
 }
+// ../../packages/bpmn-modeler/src/tokenSimulation/domain/simulateTexts.ts
+var SIMULATE_TEXTS = {
+	start: "Simulate",
+	stop: "Stop",
+	tooltip: "Token simulation",
+	controls: "Simulation",
+	play: "Start at the start event",
+	pause: "Pause",
+	resume: "Resume",
+	reset: "Reset",
+	speed: "Speed",
+	log: "Simulation log",
+	closeLog: "Close",
+	emptyLog: "Nothing yet. ▶ starts at the start event."
+};
+Object.values(SIMULATE_TEXTS);
+// ../../packages/bpmn-modeler/src/tokenSimulation/adapter/in/simulateIsland.ts
+var AFTER_THE_TOGGLE = 500;
+var CORNER_ORDER$1 = 10;
+var SimulateIsland = class {
+	constructor(eventBus, canvas, translate, injector) {
+		_defineProperty(this, "canvas", void 0);
+		_defineProperty(this, "translate", void 0);
+		_defineProperty(this, "injector", void 0);
+		_defineProperty(this, "button", void 0);
+		this.canvas = canvas;
+		this.translate = translate;
+		this.injector = injector;
+		eventBus.on("diagram.init", AFTER_THE_TOGGLE, () => this.rehostToggle());
+		eventBus.on("tokenSimulation.toggleMode", ({ active }) => this.showSimulating(active));
+	}
+	rehostToggle() {
+		const corner = this.injector.get(BOTTOM_LEFT_CORNER, false);
+		const toggle = this.canvas.getContainer().querySelector(":scope > .bts-toggle-mode");
+		if (!corner || !toggle) return;
+		const island = document.createElement("div");
+		island.className = "modeler-island simulate-island";
+		island.append(toggle);
+		corner.add(island, CORNER_ORDER$1);
+		this.button = toggle;
+		toggle.classList.add("modeler-island-button", "modeler-simulate");
+		toggle.setAttribute("role", "button");
+		toggle.tabIndex = 0;
+		toggle.setAttribute("aria-pressed", "false");
+		toggle.dataset.tooltip = this.translate(SIMULATE_TEXTS.tooltip);
+		const hasShortcut = Boolean(this.injector.get("editorActions", false));
+		if (hasShortcut) {
+			toggle.setAttribute("aria-keyshortcuts", "T");
+			toggle.dataset.shortcut = "T";
+		}
+		toggle.append(this.label("simulate-start", PLAY, this.translate(SIMULATE_TEXTS.start)), this.label("simulate-stop", SQUARE, this.translate(SIMULATE_TEXTS.stop)));
+		toggle.addEventListener("keydown", (event) => {
+			if (event.key === "Enter" || event.key === " " || hasShortcut && isPlainT(event)) {
+				event.preventDefault();
+				toggle.click();
+			}
+		});
+		toggle.addEventListener("click", (event) => {
+			if (event.detail > 0) this.canvas.focus();
+		});
+	}
+	label(className, icon, text) {
+		const label = document.createElement("span");
+		label.className = className;
+		const name = document.createElement("span");
+		name.textContent = text;
+		label.append(islandIcon(icon), name);
+		return label;
+	}
+	showSimulating(active) {
+		this.button?.setAttribute("aria-pressed", String(active));
+	}
+};
+_defineProperty(SimulateIsland, "$inject", [
+	"eventBus",
+	"canvas",
+	"translate",
+	"injector"
+]);
+function isPlainT(event) {
+	return event.key.toLowerCase() === "t" && !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey;
+}
+var SimulateIslandModule = {
+	__init__: ["simulateIsland"],
+	simulateIsland: ["type", SimulateIsland]
+};
+// ../../packages/bpmn-modeler/src/tokenSimulation/domain/simulationTrail.ts
+var NOT_A_STEP = /^bpmn:(SequenceFlow|MessageFlow|Process|Participant)$/;
+var SimulationTrail = class SimulationTrail {
+	constructor() {
+		_defineProperty(this, "recorded", []);
+		_defineProperty(this, "count", 0);
+	}
+	get steps() {
+		return this.recorded;
+	}
+	record(trace, color) {
+		if (!SimulationTrail.isStep(trace)) return false;
+		const { element } = trace;
+		this.count += 1;
+		const step = {
+			number: this.count,
+			name: SimulationTrail.nameOf(element),
+			kind: SimulationTrail.kindOf(element.type),
+			color
+		};
+		this.recorded = [...this.recorded.slice(-499), step];
+		return true;
+	}
+	clear() {
+		this.recorded = [];
+		this.count = 0;
+	}
+	static isStep({ action, element, parentScope }) {
+		if (NOT_A_STEP.test(element.type)) return false;
+		return action === "enter" || action === "signal" && Boolean(parentScope);
+	}
+	static nameOf(element) {
+		const name = element.businessObject?.name;
+		return typeof name === "string" && name.trim() ? name : element.id;
+	}
+	static kindOf(type) {
+		if (type.endsWith("Event")) return "event";
+		return type.endsWith("Gateway") ? "gateway" : "activity";
+	}
+};
+// ../../packages/bpmn-modeler/src/tokenSimulation/adapter/in/simulationRun.ts
+var SPEEDS$1 = [
+	.5,
+	1,
+	2
+];
+var PROCESS_LEVEL = /^bpmn:(Process|Participant)$/;
+var IMPLICIT_START = /^bpmn:(Task|\w+Task|SubProcess|CallActivity|Transaction)$/;
+var SimulationRun = class SimulationRun {
+	constructor(eventBus, injector) {
+		_defineProperty(this, "injector", void 0);
+		_defineProperty(this, "trail", new SimulationTrail());
+		_defineProperty(this, "listeners", []);
+		_defineProperty(this, "instances", []);
+		_defineProperty(this, "active", false);
+		_defineProperty(this, "running", false);
+		_defineProperty(this, "paused", false);
+		_defineProperty(this, "speed", void 0);
+		this.injector = injector;
+		this.speed = this.service("animation")?.getAnimationSpeed() ?? 1;
+		eventBus.on("tokenSimulation.toggleMode", ({ active }) => {
+			this.active = active;
+			this.clearRun();
+		});
+		eventBus.on("tokenSimulation.resetSimulation", () => this.clearRun());
+		eventBus.on("tokenSimulation.playSimulation", () => this.update(() => this.paused = false));
+		eventBus.on("tokenSimulation.pauseSimulation", () => this.update(() => this.paused = true));
+		eventBus.on("tokenSimulation.animationSpeedChanged", ({ speed }) => this.update(() => this.speed = speed));
+		eventBus.on("tokenSimulation.simulator.createScope", ({ scope }) => this.scopeCreated(scope));
+		eventBus.on("tokenSimulation.simulator.destroyScope", () => this.update(() => this.updateRunning()));
+		eventBus.on("tokenSimulation.simulator.trace", (trace) => this.update(() => {
+			this.updateRunning();
+			if (trace.element && trace.action) this.trail.record({
+				action: trace.action,
+				element: trace.element,
+				parentScope: trace.parentScope
+			}, SimulationRun.colorOf(trace.scope));
+		}));
+	}
+	get state() {
+		return {
+			active: this.active,
+			running: this.running,
+			paused: this.paused,
+			canReset: this.instances.length > 0,
+			speed: this.speed,
+			steps: this.trail.steps
+		};
+	}
+	onChange(listener) {
+		this.listeners.push(listener);
+	}
+	playPause() {
+		if (this.running) this.service("pauseSimulation")?.toggle();
+		else this.start();
+	}
+	reset() {
+		this.service("resetSimulation")?.resetSimulation();
+	}
+	cycleSpeed() {
+		const next = SPEEDS$1[(SPEEDS$1.indexOf(this.speed) + 1) % SPEEDS$1.length];
+		this.service("animation")?.setAnimationSpeed(next);
+	}
+	start() {
+		if (!this.active) this.service("toggleMode")?.toggleMode(true);
+		const contextPads = this.service("contextPads");
+		const scopeFilter = this.service("scopeFilter");
+		for (const startEvent of this.startCandidates()) for (const handler of contextPads?.getHandlers(startEvent) ?? []) for (const pad of [handler.createContextPads(startEvent) ?? []].flat()) {
+			const contexts = pad.contexts?.().filter((context) => scopeFilter?.isShown(context.scope) ?? true);
+			if (pad.action && contexts?.length) {
+				pad.action(contexts);
+				return;
+			}
+		}
+	}
+	startCandidates() {
+		const registry = this.service("elementRegistry");
+		const atProcessLevel = (element) => PROCESS_LEVEL.test(element.parent?.type ?? "");
+		const isPlain = (element) => !element.businessObject?.eventDefinitions?.length;
+		const byPosition = (first, second) => (first.x ?? 0) - (second.x ?? 0);
+		const startEvents = (registry?.filter((element) => element.type === "bpmn:StartEvent" && atProcessLevel(element)) ?? []).sort((first, second) => Number(isPlain(second)) - Number(isPlain(first)) || byPosition(first, second));
+		if (startEvents.length) return startEvents;
+		return (registry?.filter((element) => atProcessLevel(element) && IMPLICIT_START.test(element.type) && !element.incoming?.some((flow) => flow.type === "bpmn:SequenceFlow")) ?? []).sort(byPosition);
+	}
+	scopeCreated(scope) {
+		if (scope.parent || scope.element?.type === "bpmn:MessageFlow") return;
+		this.update(() => {
+			this.instances.push(scope);
+			this.running = true;
+		});
+	}
+	updateRunning() {
+		if (this.instances.length) this.running = this.instances.some((instance) => instance.running);
+	}
+	clearRun() {
+		this.update(() => {
+			this.instances = [];
+			this.running = false;
+			this.paused = false;
+			this.trail.clear();
+		});
+	}
+	update(change) {
+		change();
+		const state = this.state;
+		this.listeners.forEach((listener) => listener(state));
+	}
+	service(name) {
+		return this.injector.get(name, false);
+	}
+	static colorOf(scope) {
+		for (let current = scope; current; current = current.parent ?? void 0) if (current.colors?.primary) return current.colors.primary;
+		return null;
+	}
+};
+_defineProperty(SimulationRun, "$inject", ["eventBus", "injector"]);
+// ../../packages/bpmn-modeler/src/tokenSimulation/adapter/in/simulationControls.ts
+var CORNER_ORDER = 15;
+var ABOVE_THE_PLUGIN_KEYS = 10001;
+var SVG = "http://www.w3.org/2000/svg";
+var KIND_SHAPES = {
+	event: ["circle", {
+		cx: "12",
+		cy: "12",
+		r: "8"
+	}],
+	gateway: ["path", { d: "M12 3 21 12 12 21 3 12Z" }],
+	activity: ["rect", {
+		x: "3",
+		y: "6",
+		width: "18",
+		height: "12",
+		rx: "3"
+	}]
+};
+var SimulationControls = class SimulationControls {
+	constructor(run, canvas, translate, injector) {
+		_defineProperty(this, "run", void 0);
+		_defineProperty(this, "canvas", void 0);
+		_defineProperty(this, "translate", void 0);
+		_defineProperty(this, "toolbar", document.createElement("div"));
+		_defineProperty(this, "play", void 0);
+		_defineProperty(this, "reset", void 0);
+		_defineProperty(this, "speed", void 0);
+		_defineProperty(this, "logButton", void 0);
+		_defineProperty(this, "log", document.createElement("section"));
+		_defineProperty(this, "rows", document.createElement("div"));
+		_defineProperty(this, "logOpen", false);
+		_defineProperty(this, "hasKeys", void 0);
+		this.run = run;
+		this.canvas = canvas;
+		this.translate = translate;
+		this.hasKeys = Boolean(injector.get("editorActions", false));
+		this.play = this.button("simulation-play", () => run.playPause());
+		this.reset = this.button("simulation-reset", () => run.reset(), ROTATE_CCW, SIMULATE_TEXTS.reset, "R");
+		this.speed = this.button("simulation-speed", () => run.cycleSpeed());
+		this.speed.dataset.tooltip = translate(SIMULATE_TEXTS.speed);
+		this.logButton = this.button("simulation-log-toggle", () => this.showLog(!this.logOpen), SCROLL_TEXT, SIMULATE_TEXTS.log, "L");
+		this.buildToolbar();
+		this.buildLog();
+		const corner = injector.get(BOTTOM_LEFT_CORNER, false);
+		if (corner) corner.add(this.toolbar, CORNER_ORDER);
+		else canvas.getContainer().append(this.toolbar);
+		canvas.getContainer().append(this.log);
+		injector.get("keyboard", false)?.addListener(ABOVE_THE_PLUGIN_KEYS, ({ keyEvent }) => this.onKey(keyEvent));
+		run.onChange((state) => this.render(state));
+		this.render(run.state);
+	}
+	buildToolbar() {
+		this.toolbar.className = "modeler-island simulation-controls";
+		this.toolbar.setAttribute("role", "toolbar");
+		this.toolbar.setAttribute("aria-label", this.translate(SIMULATE_TEXTS.controls));
+		const divider = document.createElement("span");
+		divider.className = "simulation-divider";
+		this.toolbar.append(this.play, this.reset, this.speed, divider, this.logButton);
+		this.toolbar.addEventListener("click", (event) => {
+			if (event.detail > 0 && event.target.closest("button")) this.canvas.focus();
+		});
+	}
+	buildLog() {
+		this.log.className = "simulation-log";
+		this.log.setAttribute("aria-label", this.translate(SIMULATE_TEXTS.log));
+		const head = document.createElement("header");
+		const title = document.createElement("span");
+		title.textContent = this.translate(SIMULATE_TEXTS.log);
+		const close = document.createElement("button");
+		close.type = "button";
+		close.className = "simulation-log-close";
+		close.setAttribute("aria-label", this.translate(SIMULATE_TEXTS.closeLog));
+		close.title = this.translate(SIMULATE_TEXTS.closeLog);
+		close.append(islandIcon(X));
+		close.addEventListener("click", () => {
+			this.showLog(false);
+			this.canvas.focus();
+		});
+		head.append(islandIcon(SCROLL_TEXT), title, close);
+		this.rows.className = "simulation-log-rows";
+		this.rows.setAttribute("role", "log");
+		this.log.append(head, this.rows);
+	}
+	button(className, onClick, icon, label, shortcut) {
+		const button = document.createElement("button");
+		button.type = "button";
+		button.className = `modeler-island-button ${className}`;
+		if (icon) button.append(islandIcon(icon));
+		if (label) this.name(button, label, shortcut);
+		button.addEventListener("click", onClick);
+		return button;
+	}
+	name(button, label, shortcut) {
+		const text = this.translate(label);
+		button.setAttribute("aria-label", text);
+		button.dataset.tooltip = text;
+		if (shortcut && this.hasKeys) {
+			button.dataset.shortcut = shortcut;
+			button.setAttribute("aria-keyshortcuts", shortcut);
+		} else {
+			delete button.dataset.shortcut;
+			button.removeAttribute("aria-keyshortcuts");
+		}
+	}
+	render(state) {
+		if (!state.active) this.logOpen = false;
+		this.toolbar.hidden = !state.active;
+		this.canvas.getContainer().classList.toggle("simulation-paused", state.active && state.paused);
+		this.log.hidden = !(state.active && this.logOpen);
+		this.renderPlay(state);
+		this.reset.disabled = !state.canReset;
+		const speed = `${state.speed === .5 ? "½" : state.speed}×`;
+		this.speed.textContent = speed;
+		this.speed.setAttribute("aria-label", `${this.translate(SIMULATE_TEXTS.speed)} ${speed}`);
+		this.logButton.setAttribute("aria-pressed", String(this.logOpen));
+		if (!this.log.hidden) this.renderSteps(state.steps);
+	}
+	renderPlay(state) {
+		const playing = state.running && !state.paused;
+		this.play.replaceChildren(islandIcon(playing ? PAUSE : PLAY));
+		if (!state.running) this.name(this.play, SIMULATE_TEXTS.play);
+		else this.name(this.play, state.paused ? SIMULATE_TEXTS.resume : SIMULATE_TEXTS.pause, "Space");
+	}
+	renderSteps(steps) {
+		if (!steps.length) {
+			const empty = document.createElement("div");
+			empty.className = "simulation-log-empty";
+			empty.textContent = this.translate(SIMULATE_TEXTS.emptyLog);
+			this.rows.replaceChildren(empty);
+			return;
+		}
+		this.rows.replaceChildren(...steps.map((step, index) => SimulationControls.row(step, index === steps.length - 1)));
+		this.rows.scrollTop = this.rows.scrollHeight;
+	}
+	showLog(open) {
+		this.logOpen = open;
+		this.render(this.run.state);
+	}
+	onKey(keyEvent) {
+		if (!this.run.state.active) return;
+		if (keyEvent.key === "l" || keyEvent.key === "L") {
+			if (!keyEvent.metaKey && !keyEvent.ctrlKey && !keyEvent.altKey) this.showLog(!this.logOpen);
+			return true;
+		}
+		if (keyEvent.key === "Escape" && this.logOpen) {
+			this.showLog(false);
+			return true;
+		}
+	}
+	static row(step, current) {
+		const row = document.createElement("div");
+		row.className = current ? "simulation-log-row is-current" : "simulation-log-row";
+		const number = document.createElement("span");
+		number.className = "simulation-log-number";
+		number.textContent = String(step.number);
+		const name = document.createElement("span");
+		name.className = "simulation-log-name";
+		name.textContent = step.name;
+		row.append(number, SimulationControls.kindIcon(step.kind), name);
+		if (step.color) {
+			const instance = document.createElement("span");
+			instance.className = "simulation-log-instance";
+			instance.style.background = step.color;
+			row.append(instance);
+		}
+		return row;
+	}
+	static kindIcon(kind) {
+		const icon = document.createElementNS(SVG, "svg");
+		icon.setAttribute("class", "simulation-log-kind");
+		icon.setAttribute("viewBox", "0 0 24 24");
+		icon.setAttribute("aria-hidden", "true");
+		const [tag, attributes] = KIND_SHAPES[kind];
+		const shape = document.createElementNS(SVG, tag);
+		Object.entries(attributes).forEach(([name, value]) => shape.setAttribute(name, value));
+		icon.append(shape);
+		return icon;
+	}
+};
+_defineProperty(SimulationControls, "$inject", [
+	"simulationRun",
+	"canvas",
+	"translate",
+	"injector"
+]);
+var SimulationControlsModule = {
+	__init__: ["simulationControls"],
+	simulationRun: ["type", SimulationRun],
+	simulationControls: ["type", SimulationControls]
+};
 var ScopeTraits = Object.freeze({
 	ACTIVATED: 1,
 	RUNNING: 2,
@@ -12496,4 +13016,4 @@ function callerFeature({ additionalModules, moddleExtensions }) {
 		...moddleExtensions != null && { moddleExtensions: packagesOf(moddleExtensions) }
 	};
 }
-export { getExternalLabelMid as A, isExpanded as B, isPlane as C, collectElementsAnnotations as D, getRoundRectPath as E, hasCompensateEventDefinition as F, dist_exports as G, isInterrupting$1 as H, hasErrorEventDefinition as I, installForDiagramLifetime as K, hasEscalationEventDefinition as L, hasExternalLabel as M, isLabelExternal as N, getElementAnnotations as O, setLabel as P, hasEventDefinition as R, getShapeIdFromPlane as S, getCirclePath as T, BaseViewer as U, isHorizontal as V, SimpleBpmnModdle as W, outline_default as _, TOGGLE_MODE_EVENT as a, Viewer as b, propertiesPanel as c, createSurface as d, normalizeMode as f, initOrTeardown as g, SURFACE_ROOTS as h, ToggleOnIcon as i, getLabel as j, DEFAULT_LABEL_SIZE as k, minimap as l, DIAGRAM_TEMPLATE as m, base_default as n, behaviors_default as o, createReporter as p, ToggleOffIcon as r, behaviors_default$1 as s, callerFeature as t, requireOneKeyPerModdlePrefix as u, NavigatedViewer as v, toPlaneId as w, getPlaneIdFromShape as x, keep_selection_visible_default as y, isEventSubProcess$1 as z };
+export { getExternalLabelMid as A, isExpanded as B, isPlane as C, collectElementsAnnotations as D, getRoundRectPath as E, hasCompensateEventDefinition as F, dist_exports as G, isInterrupting$1 as H, hasErrorEventDefinition as I, installForDiagramLifetime as K, hasEscalationEventDefinition as L, hasExternalLabel as M, isLabelExternal as N, getElementAnnotations as O, setLabel as P, hasEventDefinition as R, getShapeIdFromPlane as S, getCirclePath as T, BaseViewer as U, isHorizontal as V, SimpleBpmnModdle as W, outline_default as _, TOGGLE_MODE_EVENT as a, Viewer as b, SimulationControlsModule as c, minimap as d, requireOneKeyPerModdlePrefix as f, initOrTeardown as g, createReporter as h, ToggleOnIcon as i, getLabel as j, DEFAULT_LABEL_SIZE as k, SimulateIslandModule as l, normalizeMode as m, base_default as n, behaviors_default as o, createSurface as p, ToggleOffIcon as r, behaviors_default$1 as s, callerFeature as t, propertiesPanel as u, NavigatedViewer as v, toPlaneId as w, getPlaneIdFromShape as x, keep_selection_visible_default as y, isEventSubProcess$1 as z };
