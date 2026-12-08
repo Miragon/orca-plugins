@@ -13190,7 +13190,6 @@ var extras = {
 	"de": {
 		"The linked form is missing or invalid. Check the form reference.": "Das verknüpfte Formular fehlt oder ist ungültig. Prüfen Sie den Formularverweis.",
 		"Preview linked form": "Verknüpftes Formular vorschauen",
-		"Fit diagram to view": "Diagramm einpassen",
 		"Linked form preview": "Vorschau des verknüpften Formulars",
 		"Refresh": "Aktualisieren",
 		"Close form preview": "Formularvorschau schließen",
@@ -13662,7 +13661,6 @@ var extras = {
 		"Must match PnYnM": "Muss PnYnM entsprechen",
 		"Simulate": "Simulieren",
 		"Reset": "Zurücksetzen",
-		"Run the simulation": "Simulation ausführen",
 		"Simulate DRD": "DRD simulieren",
 		"no matching rule": "keine zutreffende Regel",
 		"Rule {rules}": "Regel {rules}",
@@ -13675,12 +13673,33 @@ var extras = {
 		"Minutes": "Minuten",
 		"UNIQUE hit policy violated: {count} rules matched (expected at most one)": "Trefferregel UNIQUE verletzt: {count} Regeln treffen zu (höchstens eine erwartet)",
 		"ANY hit policy violated: matching rules produced different outputs": "Trefferregel ANY verletzt: Die zutreffenden Regeln liefern unterschiedliche Ausgaben",
-		"{policy} hit policy: no output values defined to order by — falling back to rule order": "Trefferregel {policy}: Keine Ausgabewerte zum Sortieren definiert — es wird auf die Regelreihenfolge zurückgegriffen"
+		"{policy} hit policy: no output values defined to order by — falling back to rule order": "Trefferregel {policy}: Keine Ausgabewerte zum Sortieren definiert — es wird auf die Regelreihenfolge zurückgegriffen",
+		"Canvas tools": "Canvas-Werkzeuge",
+		"Token simulation": "Token-Simulation",
+		"Stop": "Stopp",
+		"Simulation": "Simulation",
+		"Start at the start event": "Am Start-Event starten",
+		"Pause": "Pausieren",
+		"Resume": "Fortsetzen",
+		"Speed": "Tempo",
+		"Simulation log": "Simulationsprotokoll",
+		"Nothing yet. ▶ starts at the start event.": "Noch nichts. ▶ startet am Start-Event.",
+		"Lint": "Lint",
+		"Lint while editing": "Beim Bearbeiten prüfen",
+		"Lint off": "Lint aus",
+		"Zoom": "Zoom",
+		"Zoom out": "Verkleinern",
+		"Zoom in": "Vergrößern",
+		"Zoom to 100%": "Auf 100 % zoomen",
+		"Zoom to 100% (now {percent})": "Auf 100 % zoomen (jetzt {percent})",
+		"{value}%": "{value}\xA0%",
+		"Fit to view": "Ins Fenster einpassen",
+		"View DRD: {name}": "DRD anzeigen: {name}",
+		"Simulate the decisions": "Entscheidungen simulieren"
 	},
 	"en": {
 		"The linked form is missing or invalid. Check the form reference.": "The linked form is missing or invalid. Check the form reference.",
 		"Preview linked form": "Preview linked form",
-		"Fit diagram to view": "Fit diagram to view",
 		"Linked form preview": "Linked form preview",
 		"Refresh": "Refresh",
 		"Close form preview": "Close form preview",
@@ -14152,7 +14171,6 @@ var extras = {
 		"Must match PnYnM": "Must match PnYnM",
 		"Simulate": "Simulate",
 		"Reset": "Reset",
-		"Run the simulation": "Run the simulation",
 		"Simulate DRD": "Simulate DRD",
 		"no matching rule": "no matching rule",
 		"Rule {rules}": "Rule {rules}",
@@ -14165,12 +14183,33 @@ var extras = {
 		"Minutes": "Minutes",
 		"UNIQUE hit policy violated: {count} rules matched (expected at most one)": "UNIQUE hit policy violated: {count} rules matched (expected at most one)",
 		"ANY hit policy violated: matching rules produced different outputs": "ANY hit policy violated: matching rules produced different outputs",
-		"{policy} hit policy: no output values defined to order by — falling back to rule order": "{policy} hit policy: no output values defined to order by — falling back to rule order"
+		"{policy} hit policy: no output values defined to order by — falling back to rule order": "{policy} hit policy: no output values defined to order by — falling back to rule order",
+		"Canvas tools": "Canvas tools",
+		"Token simulation": "Token simulation",
+		"Stop": "Stop",
+		"Simulation": "Simulation",
+		"Start at the start event": "Start at the start event",
+		"Pause": "Pause",
+		"Resume": "Resume",
+		"Speed": "Speed",
+		"Simulation log": "Simulation log",
+		"Nothing yet. ▶ starts at the start event.": "Nothing yet. ▶ starts at the start event.",
+		"Lint": "Lint",
+		"Lint while editing": "Lint while editing",
+		"Lint off": "Lint off",
+		"Zoom": "Zoom",
+		"Zoom out": "Zoom out",
+		"Zoom in": "Zoom in",
+		"Zoom to 100%": "Zoom to 100%",
+		"Zoom to 100% (now {percent})": "Zoom to 100% (now {percent})",
+		"{value}%": "{value}%",
+		"Fit to view": "Fit to view",
+		"View DRD: {name}": "View DRD: {name}",
+		"Simulate the decisions": "Simulate the decisions"
 	},
 	"es": {
 		"The linked form is missing or invalid. Check the form reference.": "El formulario vinculado no existe o no es válido. Compruebe la referencia al formulario.",
 		"Preview linked form": "Previsualizar formulario vinculado",
-		"Fit diagram to view": "Ajustar el diagrama a la vista",
 		"Linked form preview": "Vista previa del formulario vinculado",
 		"Refresh": "Actualizar",
 		"Close form preview": "Cerrar vista previa del formulario",
@@ -14642,7 +14681,6 @@ var extras = {
 		"Must match PnYnM": "Debe coincidir con PnYnM",
 		"Simulate": "Simular",
 		"Reset": "Restablecer",
-		"Run the simulation": "Ejecutar la simulación",
 		"Simulate DRD": "Simular DRD",
 		"no matching rule": "ninguna regla coincide",
 		"Rule {rules}": "Regla {rules}",
@@ -14655,12 +14693,33 @@ var extras = {
 		"Minutes": "Minutos",
 		"UNIQUE hit policy violated: {count} rules matched (expected at most one)": "Política de aciertos UNIQUE infringida: coincidieron {count} reglas (se esperaba como máximo una)",
 		"ANY hit policy violated: matching rules produced different outputs": "Política de aciertos ANY infringida: las reglas coincidentes produjeron salidas distintas",
-		"{policy} hit policy: no output values defined to order by — falling back to rule order": "Política de aciertos {policy}: no hay valores de salida definidos por los que ordenar; se usa el orden de las reglas"
+		"{policy} hit policy: no output values defined to order by — falling back to rule order": "Política de aciertos {policy}: no hay valores de salida definidos por los que ordenar; se usa el orden de las reglas",
+		"Canvas tools": "Herramientas del lienzo",
+		"Token simulation": "Simulación de tokens",
+		"Stop": "Detener",
+		"Simulation": "Simulación",
+		"Start at the start event": "Iniciar en el evento de inicio",
+		"Pause": "Pausar",
+		"Resume": "Reanudar",
+		"Speed": "Velocidad",
+		"Simulation log": "Registro de simulación",
+		"Nothing yet. ▶ starts at the start event.": "Nada todavía. ▶ empieza en el evento de inicio.",
+		"Lint": "Lint",
+		"Lint while editing": "Validar al editar",
+		"Lint off": "Lint desactivado",
+		"Zoom": "Zoom",
+		"Zoom out": "Alejar",
+		"Zoom in": "Acercar",
+		"Zoom to 100%": "Zoom al 100 %",
+		"Zoom to 100% (now {percent})": "Zoom al 100 % (ahora {percent})",
+		"{value}%": "{value}\xA0%",
+		"Fit to view": "Ajustar a la vista",
+		"View DRD: {name}": "Ver DRD: {name}",
+		"Simulate the decisions": "Simular las decisiones"
 	},
 	"fr": {
 		"The linked form is missing or invalid. Check the form reference.": "Le formulaire lié est introuvable ou invalide. Vérifiez la référence au formulaire.",
 		"Preview linked form": "Prévisualiser le formulaire lié",
-		"Fit diagram to view": "Ajuster le diagramme à la vue",
 		"Linked form preview": "Aperçu du formulaire lié",
 		"Refresh": "Actualiser",
 		"Close form preview": "Fermer l’aperçu du formulaire",
@@ -15132,7 +15191,6 @@ var extras = {
 		"Must match PnYnM": "Doit correspondre à PnYnM",
 		"Simulate": "Simuler",
 		"Reset": "Réinitialiser",
-		"Run the simulation": "Lancer la simulation",
 		"Simulate DRD": "Simuler le DRD",
 		"no matching rule": "aucune règle correspondante",
 		"Rule {rules}": "Règle {rules}",
@@ -15145,12 +15203,33 @@ var extras = {
 		"Minutes": "Minutes",
 		"UNIQUE hit policy violated: {count} rules matched (expected at most one)": "Politique de correspondance UNIQUE non respectée : {count} règles correspondent (au plus une attendue)",
 		"ANY hit policy violated: matching rules produced different outputs": "Politique de correspondance ANY non respectée : les règles correspondantes ont produit des sorties différentes",
-		"{policy} hit policy: no output values defined to order by — falling back to rule order": "Politique de correspondance {policy} : aucune valeur de sortie définie pour le tri — repli sur l'ordre des règles"
+		"{policy} hit policy: no output values defined to order by — falling back to rule order": "Politique de correspondance {policy} : aucune valeur de sortie définie pour le tri — repli sur l'ordre des règles",
+		"Canvas tools": "Outils du canevas",
+		"Token simulation": "Simulation de jetons",
+		"Stop": "Arrêter",
+		"Simulation": "Simulation",
+		"Start at the start event": "Démarrer à l'événement de début",
+		"Pause": "Pause",
+		"Resume": "Reprendre",
+		"Speed": "Vitesse",
+		"Simulation log": "Journal de simulation",
+		"Nothing yet. ▶ starts at the start event.": "Rien pour l'instant. ▶ démarre à l'événement de début.",
+		"Lint": "Lint",
+		"Lint while editing": "Vérifier pendant l'édition",
+		"Lint off": "Lint désactivé",
+		"Zoom": "Zoom",
+		"Zoom out": "Zoom arrière",
+		"Zoom in": "Zoom avant",
+		"Zoom to 100%": "Zoom à 100 %",
+		"Zoom to 100% (now {percent})": "Zoom à 100 % (actuellement {percent})",
+		"{value}%": "{value} %",
+		"Fit to view": "Ajuster à la vue",
+		"View DRD: {name}": "Afficher le DRD : {name}",
+		"Simulate the decisions": "Simuler les décisions"
 	},
 	"it": {
 		"The linked form is missing or invalid. Check the form reference.": "Il modulo collegato è mancante o non valido. Controllare il riferimento al modulo.",
 		"Preview linked form": "Visualizza anteprima del modulo collegato",
-		"Fit diagram to view": "Adatta il diagramma alla vista",
 		"Linked form preview": "Anteprima del modulo collegato",
 		"Refresh": "Aggiorna",
 		"Close form preview": "Chiudi anteprima del modulo",
@@ -15622,7 +15701,6 @@ var extras = {
 		"Must match PnYnM": "Deve corrispondere a PnYnM",
 		"Simulate": "Simula",
 		"Reset": "Reimposta",
-		"Run the simulation": "Esegui la simulazione",
 		"Simulate DRD": "Simula DRD",
 		"no matching rule": "nessuna regola corrispondente",
 		"Rule {rules}": "Regola {rules}",
@@ -15635,12 +15713,33 @@ var extras = {
 		"Minutes": "Minuti",
 		"UNIQUE hit policy violated: {count} rules matched (expected at most one)": "Politica di hit UNIQUE violata: {count} regole corrispondenti (prevista al massimo una)",
 		"ANY hit policy violated: matching rules produced different outputs": "Politica di hit ANY violata: le regole corrispondenti hanno prodotto output diversi",
-		"{policy} hit policy: no output values defined to order by — falling back to rule order": "Politica di hit {policy}: nessun valore di output definito per l'ordinamento — si ricorre all'ordine delle regole"
+		"{policy} hit policy: no output values defined to order by — falling back to rule order": "Politica di hit {policy}: nessun valore di output definito per l'ordinamento — si ricorre all'ordine delle regole",
+		"Canvas tools": "Strumenti dell'area di disegno",
+		"Token simulation": "Simulazione dei token",
+		"Stop": "Interrompi",
+		"Simulation": "Simulazione",
+		"Start at the start event": "Avvia dall'evento di inizio",
+		"Pause": "Pausa",
+		"Resume": "Riprendi",
+		"Speed": "Velocità",
+		"Simulation log": "Registro della simulazione",
+		"Nothing yet. ▶ starts at the start event.": "Ancora niente. ▶ avvia dall'evento di inizio.",
+		"Lint": "Lint",
+		"Lint while editing": "Verifica durante la modifica",
+		"Lint off": "Lint disattivato",
+		"Zoom": "Zoom",
+		"Zoom out": "Riduci zoom",
+		"Zoom in": "Aumenta zoom",
+		"Zoom to 100%": "Zoom al 100%",
+		"Zoom to 100% (now {percent})": "Zoom al 100% (ora {percent})",
+		"{value}%": "{value}%",
+		"Fit to view": "Adatta alla vista",
+		"View DRD: {name}": "Visualizza DRD: {name}",
+		"Simulate the decisions": "Simula le decisioni"
 	},
 	"ja": {
 		"The linked form is missing or invalid. Check the form reference.": "リンクされたフォームが見つからないか無効です。フォームの参照を確認してください。",
 		"Preview linked form": "リンクされたフォームをプレビュー",
-		"Fit diagram to view": "ダイアグラムを画面に合わせる",
 		"Linked form preview": "リンクされたフォームのプレビュー",
 		"Refresh": "更新",
 		"Close form preview": "フォームのプレビューを閉じる",
@@ -16112,7 +16211,6 @@ var extras = {
 		"Must match PnYnM": "PnYnM と一致する必要があります",
 		"Simulate": "シミュレート",
 		"Reset": "リセット",
-		"Run the simulation": "シミュレーションを実行",
 		"Simulate DRD": "DRDをシミュレート",
 		"no matching rule": "一致するルールなし",
 		"Rule {rules}": "ルール {rules}",
@@ -16125,12 +16223,33 @@ var extras = {
 		"Minutes": "分",
 		"UNIQUE hit policy violated: {count} rules matched (expected at most one)": "UNIQUE ヒットポリシー違反：{count} 件のルールが一致しました（一致できるルールは最大 1 件です）",
 		"ANY hit policy violated: matching rules produced different outputs": "ANY ヒットポリシー違反：一致したルールが異なる出力を生成しました",
-		"{policy} hit policy: no output values defined to order by — falling back to rule order": "{policy} ヒットポリシー：順序付けに使う出力値が定義されていません — 代わりにルールの順序を使用します"
+		"{policy} hit policy: no output values defined to order by — falling back to rule order": "{policy} ヒットポリシー：順序付けに使う出力値が定義されていません — 代わりにルールの順序を使用します",
+		"Canvas tools": "キャンバスツール",
+		"Token simulation": "トークンシミュレーション",
+		"Stop": "停止",
+		"Simulation": "シミュレーション",
+		"Start at the start event": "開始イベントから開始",
+		"Pause": "一時停止",
+		"Resume": "再開",
+		"Speed": "速度",
+		"Simulation log": "シミュレーションログ",
+		"Nothing yet. ▶ starts at the start event.": "まだ何もありません。▶ で開始イベントから開始します。",
+		"Lint": "Lint",
+		"Lint while editing": "編集中にチェック",
+		"Lint off": "Lint オフ",
+		"Zoom": "ズーム",
+		"Zoom out": "縮小",
+		"Zoom in": "拡大",
+		"Zoom to 100%": "100% で表示",
+		"Zoom to 100% (now {percent})": "100% で表示 (現在 {percent})",
+		"{value}%": "{value}%",
+		"Fit to view": "画面に合わせる",
+		"View DRD: {name}": "DRD を表示: {name}",
+		"Simulate the decisions": "決定をシミュレート"
 	},
 	"ko": {
 		"The linked form is missing or invalid. Check the form reference.": "연결된 양식이 없거나 유효하지 않습니다. 양식 참조를 확인하세요.",
 		"Preview linked form": "연결된 양식 미리보기",
-		"Fit diagram to view": "다이어그램을 화면에 맞추기",
 		"Linked form preview": "연결된 양식 미리보기",
 		"Refresh": "새로 고침",
 		"Close form preview": "양식 미리보기 닫기",
@@ -16602,7 +16721,6 @@ var extras = {
 		"Must match PnYnM": "PnYnM과(와) 일치해야 합니다",
 		"Simulate": "시뮬레이션",
 		"Reset": "초기화",
-		"Run the simulation": "시뮬레이션 실행",
 		"Simulate DRD": "DRD 시뮬레이션",
 		"no matching rule": "일치하는 규칙 없음",
 		"Rule {rules}": "규칙 {rules}",
@@ -16615,12 +16733,33 @@ var extras = {
 		"Minutes": "분",
 		"UNIQUE hit policy violated: {count} rules matched (expected at most one)": "UNIQUE 히트 정책 위반: 규칙 {count}개가 일치했습니다(최대 하나만 일치해야 함)",
 		"ANY hit policy violated: matching rules produced different outputs": "ANY 히트 정책 위반: 일치하는 규칙들의 출력이 서로 다릅니다",
-		"{policy} hit policy: no output values defined to order by — falling back to rule order": "{policy} 히트 정책: 정렬 기준이 될 출력 값이 정의되지 않았습니다 — 규칙 순서를 대신 사용합니다"
+		"{policy} hit policy: no output values defined to order by — falling back to rule order": "{policy} 히트 정책: 정렬 기준이 될 출력 값이 정의되지 않았습니다 — 규칙 순서를 대신 사용합니다",
+		"Canvas tools": "캔버스 도구",
+		"Token simulation": "토큰 시뮬레이션",
+		"Stop": "중지",
+		"Simulation": "시뮬레이션",
+		"Start at the start event": "시작 이벤트에서 시작",
+		"Pause": "일시 정지",
+		"Resume": "계속",
+		"Speed": "속도",
+		"Simulation log": "시뮬레이션 로그",
+		"Nothing yet. ▶ starts at the start event.": "아직 없습니다. ▶ 를 누르면 시작 이벤트에서 시작합니다.",
+		"Lint": "Lint",
+		"Lint while editing": "편집 중 검사",
+		"Lint off": "Lint 꺼짐",
+		"Zoom": "확대/축소",
+		"Zoom out": "축소",
+		"Zoom in": "확대",
+		"Zoom to 100%": "100%로 보기",
+		"Zoom to 100% (now {percent})": "100%로 보기 (현재 {percent})",
+		"{value}%": "{value}%",
+		"Fit to view": "화면에 맞추기",
+		"View DRD: {name}": "DRD 보기: {name}",
+		"Simulate the decisions": "결정 시뮬레이션"
 	},
 	"nl-nl": {
 		"The linked form is missing or invalid. Check the form reference.": "Het gekoppelde formulier ontbreekt of is ongeldig. Controleer de formulierverwijzing.",
 		"Preview linked form": "Gekoppeld formulier bekijken",
-		"Fit diagram to view": "Diagram passend maken",
 		"Linked form preview": "Voorbeeld van gekoppeld formulier",
 		"Refresh": "Vernieuwen",
 		"Close form preview": "Formuliervoorbeeld sluiten",
@@ -17092,7 +17231,6 @@ var extras = {
 		"Must match PnYnM": "Moet overeenkomen met PnYnM",
 		"Simulate": "Simuleren",
 		"Reset": "Resetten",
-		"Run the simulation": "Voer de simulatie uit",
 		"Simulate DRD": "DRD simuleren",
 		"no matching rule": "geen overeenkomende regel",
 		"Rule {rules}": "Regel {rules}",
@@ -17105,12 +17243,33 @@ var extras = {
 		"Minutes": "Minuten",
 		"UNIQUE hit policy violated: {count} rules matched (expected at most one)": "Hit policy UNIQUE geschonden: {count} regels komen overeen (verwacht: maximaal één)",
 		"ANY hit policy violated: matching rules produced different outputs": "Hit policy ANY geschonden: overeenkomende regels leveren verschillende outputs op",
-		"{policy} hit policy: no output values defined to order by — falling back to rule order": "Hit policy {policy}: geen outputwaarden gedefinieerd om op te sorteren — er wordt teruggevallen op de regelvolgorde"
+		"{policy} hit policy: no output values defined to order by — falling back to rule order": "Hit policy {policy}: geen outputwaarden gedefinieerd om op te sorteren — er wordt teruggevallen op de regelvolgorde",
+		"Canvas tools": "Canvashulpmiddelen",
+		"Token simulation": "Tokensimulatie",
+		"Stop": "Stoppen",
+		"Simulation": "Simulatie",
+		"Start at the start event": "Starten bij de startgebeurtenis",
+		"Pause": "Pauzeren",
+		"Resume": "Hervatten",
+		"Speed": "Snelheid",
+		"Simulation log": "Simulatielogboek",
+		"Nothing yet. ▶ starts at the start event.": "Nog niets. ▶ start bij de startgebeurtenis.",
+		"Lint": "Lint",
+		"Lint while editing": "Controleren tijdens bewerken",
+		"Lint off": "Lint uit",
+		"Zoom": "Zoom",
+		"Zoom out": "Uitzoomen",
+		"Zoom in": "Inzoomen",
+		"Zoom to 100%": "Zoomen naar 100%",
+		"Zoom to 100% (now {percent})": "Zoomen naar 100% (nu {percent})",
+		"{value}%": "{value}%",
+		"Fit to view": "Passend maken",
+		"View DRD: {name}": "DRD bekijken: {name}",
+		"Simulate the decisions": "De beslissingen simuleren"
 	},
 	"pt-br": {
 		"The linked form is missing or invalid. Check the form reference.": "O formulário vinculado está ausente ou é inválido. Verifique a referência ao formulário.",
 		"Preview linked form": "Visualizar formulário vinculado",
-		"Fit diagram to view": "Ajustar o diagrama à visualização",
 		"Linked form preview": "Prévia do formulário vinculado",
 		"Refresh": "Atualizar",
 		"Close form preview": "Fechar prévia do formulário",
@@ -17582,7 +17741,6 @@ var extras = {
 		"Must match PnYnM": "Deve corresponder a PnYnM",
 		"Simulate": "Simular",
 		"Reset": "Redefinir",
-		"Run the simulation": "Executar a simulação",
 		"Simulate DRD": "Simular DRD",
 		"no matching rule": "nenhuma regra correspondente",
 		"Rule {rules}": "Regra {rules}",
@@ -17595,12 +17753,33 @@ var extras = {
 		"Minutes": "Minutos",
 		"UNIQUE hit policy violated: {count} rules matched (expected at most one)": "Política de acerto UNIQUE violada: {count} regras corresponderam (era esperada no máximo uma)",
 		"ANY hit policy violated: matching rules produced different outputs": "Política de acerto ANY violada: as regras correspondentes produziram saídas diferentes",
-		"{policy} hit policy: no output values defined to order by — falling back to rule order": "Política de acerto {policy}: nenhum valor de saída definido para ordenar — usando a ordem das regras"
+		"{policy} hit policy: no output values defined to order by — falling back to rule order": "Política de acerto {policy}: nenhum valor de saída definido para ordenar — usando a ordem das regras",
+		"Canvas tools": "Ferramentas da tela",
+		"Token simulation": "Simulação de tokens",
+		"Stop": "Parar",
+		"Simulation": "Simulação",
+		"Start at the start event": "Iniciar no evento de início",
+		"Pause": "Pausar",
+		"Resume": "Retomar",
+		"Speed": "Velocidade",
+		"Simulation log": "Registro da simulação",
+		"Nothing yet. ▶ starts at the start event.": "Nada ainda. ▶ inicia no evento de início.",
+		"Lint": "Lint",
+		"Lint while editing": "Verificar durante a edição",
+		"Lint off": "Lint desativado",
+		"Zoom": "Zoom",
+		"Zoom out": "Diminuir zoom",
+		"Zoom in": "Aumentar zoom",
+		"Zoom to 100%": "Zoom em 100%",
+		"Zoom to 100% (now {percent})": "Zoom em 100% (agora {percent})",
+		"{value}%": "{value}%",
+		"Fit to view": "Ajustar à tela",
+		"View DRD: {name}": "Ver DRD: {name}",
+		"Simulate the decisions": "Simular as decisões"
 	},
 	"ru": {
 		"The linked form is missing or invalid. Check the form reference.": "Связанная форма отсутствует или недействительна. Проверьте ссылку на форму.",
 		"Preview linked form": "Просмотреть связанную форму",
-		"Fit diagram to view": "Вписать диаграмму в окно",
 		"Linked form preview": "Предпросмотр связанной формы",
 		"Refresh": "Обновить",
 		"Close form preview": "Закрыть предпросмотр формы",
@@ -18072,7 +18251,6 @@ var extras = {
 		"Must match PnYnM": "Должно соответствовать PnYnM",
 		"Simulate": "Симулировать",
 		"Reset": "Сбросить",
-		"Run the simulation": "Запустить симуляцию",
 		"Simulate DRD": "Симуляция DRD",
 		"no matching rule": "нет подходящего правила",
 		"Rule {rules}": "Правило {rules}",
@@ -18085,12 +18263,33 @@ var extras = {
 		"Minutes": "Минуты",
 		"UNIQUE hit policy violated: {count} rules matched (expected at most one)": "Нарушена политика срабатывания UNIQUE: совпало правил: {count} (ожидалось не более одного)",
 		"ANY hit policy violated: matching rules produced different outputs": "Нарушена политика срабатывания ANY: совпавшие правила дали разные выходные значения",
-		"{policy} hit policy: no output values defined to order by — falling back to rule order": "Политика срабатывания {policy}: не заданы выходные значения для упорядочивания — используется порядок правил"
+		"{policy} hit policy: no output values defined to order by — falling back to rule order": "Политика срабатывания {policy}: не заданы выходные значения для упорядочивания — используется порядок правил",
+		"Canvas tools": "Инструменты холста",
+		"Token simulation": "Симуляция токенов",
+		"Stop": "Остановить",
+		"Simulation": "Симуляция",
+		"Start at the start event": "Запустить с начального события",
+		"Pause": "Пауза",
+		"Resume": "Продолжить",
+		"Speed": "Скорость",
+		"Simulation log": "Журнал симуляции",
+		"Nothing yet. ▶ starts at the start event.": "Пока ничего. ▶ запускает с начального события.",
+		"Lint": "Lint",
+		"Lint while editing": "Проверять при редактировании",
+		"Lint off": "Lint выкл.",
+		"Zoom": "Масштаб",
+		"Zoom out": "Уменьшить",
+		"Zoom in": "Увеличить",
+		"Zoom to 100%": "Масштаб 100 %",
+		"Zoom to 100% (now {percent})": "Масштаб 100 % (сейчас {percent})",
+		"{value}%": "{value}\xA0%",
+		"Fit to view": "Вписать в окно",
+		"View DRD: {name}": "Показать DRD: {name}",
+		"Simulate the decisions": "Смоделировать решения"
 	},
 	"zh-Hans": {
 		"The linked form is missing or invalid. Check the form reference.": "关联的表单不存在或无效。请检查表单引用。",
 		"Preview linked form": "预览关联表单",
-		"Fit diagram to view": "使图表适合视图",
 		"Linked form preview": "关联表单预览",
 		"Refresh": "刷新",
 		"Close form preview": "关闭表单预览",
@@ -18562,7 +18761,6 @@ var extras = {
 		"Must match PnYnM": "必须匹配 PnYnM",
 		"Simulate": "模拟",
 		"Reset": "重置",
-		"Run the simulation": "运行模拟",
 		"Simulate DRD": "模拟 DRD",
 		"no matching rule": "无匹配规则",
 		"Rule {rules}": "规则 {rules}",
@@ -18575,12 +18773,33 @@ var extras = {
 		"Minutes": "分钟",
 		"UNIQUE hit policy violated: {count} rules matched (expected at most one)": "违反 UNIQUE 命中策略：匹配了 {count} 条规则（最多应匹配一条）",
 		"ANY hit policy violated: matching rules produced different outputs": "违反 ANY 命中策略：匹配的规则产生了不同的输出",
-		"{policy} hit policy: no output values defined to order by — falling back to rule order": "{policy} 命中策略：未定义可用于排序的输出值，改按规则顺序排列"
+		"{policy} hit policy: no output values defined to order by — falling back to rule order": "{policy} 命中策略：未定义可用于排序的输出值，改按规则顺序排列",
+		"Canvas tools": "画布工具",
+		"Token simulation": "令牌模拟",
+		"Stop": "停止",
+		"Simulation": "模拟",
+		"Start at the start event": "从开始事件启动",
+		"Pause": "暂停",
+		"Resume": "继续",
+		"Speed": "速度",
+		"Simulation log": "模拟日志",
+		"Nothing yet. ▶ starts at the start event.": "暂无内容。▶ 从开始事件启动。",
+		"Lint": "Lint",
+		"Lint while editing": "编辑时检查",
+		"Lint off": "Lint 已关闭",
+		"Zoom": "缩放",
+		"Zoom out": "缩小",
+		"Zoom in": "放大",
+		"Zoom to 100%": "缩放至 100%",
+		"Zoom to 100% (now {percent})": "缩放至 100%（当前 {percent}）",
+		"{value}%": "{value}%",
+		"Fit to view": "适应视图",
+		"View DRD: {name}": "查看 DRD：{name}",
+		"Simulate the decisions": "模拟决策"
 	},
 	"zh-Hant": {
 		"The linked form is missing or invalid. Check the form reference.": "連結的表單不存在或無效。請檢查表單參照。",
 		"Preview linked form": "預覽關聯表單",
-		"Fit diagram to view": "使圖表適合檢視",
 		"Linked form preview": "關聯表單預覽",
 		"Refresh": "重新整理",
 		"Close form preview": "關閉表單預覽",
@@ -19052,7 +19271,6 @@ var extras = {
 		"Must match PnYnM": "必須匹配 PnYnM",
 		"Simulate": "模擬",
 		"Reset": "重設",
-		"Run the simulation": "執行模擬",
 		"Simulate DRD": "模擬 DRD",
 		"no matching rule": "沒有相符的規則",
 		"Rule {rules}": "規則 {rules}",
@@ -19065,7 +19283,29 @@ var extras = {
 		"Minutes": "分鐘",
 		"UNIQUE hit policy violated: {count} rules matched (expected at most one)": "違反 UNIQUE 命中策略：有 {count} 條規則相符（最多應只有一條）",
 		"ANY hit policy violated: matching rules produced different outputs": "違反 ANY 命中策略：相符的規則產生了不同的輸出",
-		"{policy} hit policy: no output values defined to order by — falling back to rule order": "{policy} 命中策略：未定義可用於排序的輸出值——改依規則順序"
+		"{policy} hit policy: no output values defined to order by — falling back to rule order": "{policy} 命中策略：未定義可用於排序的輸出值——改依規則順序",
+		"Canvas tools": "畫布工具",
+		"Token simulation": "令牌模擬",
+		"Stop": "停止",
+		"Simulation": "模擬",
+		"Start at the start event": "從開始事件啟動",
+		"Pause": "暫停",
+		"Resume": "繼續",
+		"Speed": "速度",
+		"Simulation log": "模擬記錄",
+		"Nothing yet. ▶ starts at the start event.": "尚無內容。▶ 從開始事件啟動。",
+		"Lint": "Lint",
+		"Lint while editing": "編輯時檢查",
+		"Lint off": "Lint 已關閉",
+		"Zoom": "縮放",
+		"Zoom out": "縮小",
+		"Zoom in": "放大",
+		"Zoom to 100%": "縮放至 100%",
+		"Zoom to 100% (now {percent})": "縮放至 100%（目前 {percent}）",
+		"{value}%": "{value}%",
+		"Fit to view": "符合檢視",
+		"View DRD: {name}": "檢視 DRD：{name}",
+		"Simulate the decisions": "模擬決策"
 	}
 };
 // ../../node_modules/lodash/isObject.js
@@ -19357,6 +19597,154 @@ function createFlushableDebounceInput(delayMs) {
 		}
 	});
 }
+var VERSIONS = {
+	c7: [
+		"7.24.0",
+		"7.23.0",
+		"7.22.0",
+		"7.21.0",
+		"7.20.0",
+		"7.19.0",
+		"7.18.0",
+		"7.17.0"
+	],
+	c8: [
+		"8.10.0",
+		"8.9.0",
+		"8.8.0",
+		"8.7.0",
+		"8.6.0",
+		"8.5.0",
+		"8.4.0",
+		"8.3.0",
+		"8.2.0",
+		"8.1.0",
+		"8.0.0"
+	]
+};
+function getLatestVersion(platform) {
+	return getVersions(platform)[0];
+}
+function getVersions(platform) {
+	return VERSIONS[platform];
+}
+// ../../libs/modeler-types/src/elements/domain/elementTemplateProperties.ts
+function applyTemplatePreset(template, presetId) {
+	const preset = presetId ? template.presets?.find(({ id }) => id === presetId) : void 0;
+	if (!preset) return template;
+	return {
+		...template,
+		properties: template.properties.map((property) => property.id !== void 0 && Object.prototype.hasOwnProperty.call(preset.properties, property.id) ? {
+			...property,
+			value: preset.properties[property.id]
+		} : property)
+	};
+}
+function templatePropertyValue(property) {
+	const { choices, optional, type, value } = property;
+	if (value === void 0 && type === "Dropdown" && !optional && choices?.length) return choices[0].value;
+	return value;
+}
+function templatePropertyDisplayText(property) {
+	const value = templatePropertyValue(property);
+	return value === void 0 || value === "" ? void 0 : String(value);
+}
+var IMPLEMENTATION_BINDINGS = [
+	{
+		label: "Topic",
+		bindingType: "property",
+		bindingName: "camunda:topic"
+	},
+	{
+		label: "Delegate",
+		bindingType: "property",
+		bindingName: "camunda:delegateExpression"
+	},
+	{
+		label: "Java class",
+		bindingType: "property",
+		bindingName: "camunda:class"
+	},
+	{
+		label: "Expression",
+		bindingType: "property",
+		bindingName: "camunda:expression"
+	},
+	{
+		label: "Called element",
+		bindingType: "property",
+		bindingName: "calledElement"
+	},
+	{
+		label: "Task Type",
+		bindingType: "zeebe:taskDefinition:type"
+	},
+	{
+		label: "Task Type",
+		bindingType: "zeebe:taskDefinition",
+		bindingProperty: "type"
+	}
+];
+var IMPLEMENTATION_LABELS = [...new Set(IMPLEMENTATION_BINDINGS.map(({ label }) => label))];
+function extractImplementationDetail(properties) {
+	for (const { label, bindingType, bindingName, bindingProperty } of IMPLEMENTATION_BINDINGS) {
+		const value = properties.filter((p) => p.binding.type === bindingType && (!bindingName || p.binding.name === bindingName) && (!bindingProperty || p.binding.property === bindingProperty)).map(templatePropertyDisplayText).find((text) => text !== void 0);
+		if (value) return {
+			label,
+			value
+		};
+	}
+}
+function classifyBinding(binding) {
+	const type = binding.type;
+	if (type === "camunda:out" || type === "camunda:outputParameter" || type === "zeebe:output") return "output";
+	if (type === "camunda:in" || type === "camunda:inputParameter" || type === "camunda:in:businessKey" || type === "zeebe:input") return "input";
+	if (type === "property" || type === "zeebe:property") return "property";
+	if (type === "zeebe:taskHeader") return "property";
+	return "hidden";
+}
+function partitionVisibleProperties(properties) {
+	const visible = properties.filter((property) => property.type !== "Hidden");
+	const inDirection = (direction) => visible.filter((property) => classifyBinding(property.binding) === direction);
+	return {
+		properties: inDirection("property"),
+		inputs: inDirection("input"),
+		outputs: inDirection("output")
+	};
+}
+function propertyDisplayLabel(property) {
+	return property.label ?? property.binding.name ?? property.binding.key;
+}
+function templatePropertyBadges(property) {
+	const badges = [];
+	if (property.constraints?.notEmpty) badges.push("required");
+	if (property.editable === false) badges.push("readOnly");
+	if (property.optional) badges.push("optional");
+	return badges;
+}
+// ../../libs/modeler-types/src/elements/domain/elementTemplateTexts.ts
+var TEMPLATE_LIST_TEXTS = {
+	clearSearch: "Clear search",
+	allCategories: "All",
+	noTemplates: "No templates found",
+	noTemplatesHint: "Try a different search term"
+};
+var TEMPLATE_DETAIL_TEXTS = {
+	documentation: "Documentation",
+	properties: "Properties",
+	inputParameters: "Input Parameters",
+	outputParameters: "Output Parameters",
+	noVisibleParameters: "No visible parameters",
+	unnamedProperty: "Unnamed",
+	required: "required",
+	readOnly: "read-only",
+	optional: "optional"
+};
+var TEMPLATE_KEYS = [
+	...Object.values(TEMPLATE_LIST_TEXTS),
+	...Object.values(TEMPLATE_DETAIL_TEXTS),
+	...IMPLEMENTATION_LABELS
+];
 // ../../libs/modeler-types/src/diff/domain/diffVocabulary.ts
 var DIFF_CATEGORIES = [
 	"added",
@@ -19398,11 +19786,841 @@ function isCanvasSized(canvas) {
 }
 // ../../libs/modeler-types/src/surface/domain/surfaceThemeMode.ts
 var DEFAULT_THEME_MODE = "automatic";
+var DEFAULT_CONTRAST = "normal";
 // ../../libs/modeler-types/src/documents/domain/blankDocument.ts
 function isBlankDocument(text) {
 	return text === void 0 || text.trim() === "";
 }
-// ../../libs/shared/src/lib/diffPaneCommands.ts
+// ../../libs/modeler-types/src/engine/domain/emptyDmn.ts
+var EMPTY_DMN_DIAGRAM = `<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:camunda="http://camunda.org/schema/1.0/dmn" id="Definitions_1y42u6n" name="DRD" namespace="http://camunda.org/schema/1.0/dmn" xmlns:modeler="http://camunda.org/schema/modeler/1.0" exporter="Camunda Modeler" exporterVersion="5.8.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="${getLatestVersion("c7")}">
+  <decision id="Decision_16wqg49" name="Decision 1" camunda:historyTimeToLive="180">
+    <decisionTable id="DecisionTable_1wi1sbd">
+      <input id="Input_1">
+        <inputExpression id="InputExpression_1" typeRef="string">
+          <text></text>
+        </inputExpression>
+      </input>
+      <output id="Output_1" typeRef="string" />
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram>
+      <dmndi:DMNShape dmnElementRef="Decision_16wqg49">
+        <dc:Bounds height="80" width="180" x="160" y="100" />
+      </dmndi:DMNShape>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>
+`;
+// ../../libs/modeler-browser/src/canvas/service/fitCanvas.ts
+var FIT_MARGIN = 40;
+var BOTTOM_ROW_MARGIN = 64;
+var UNMEASURED_PALETTE_EDGE = 30;
+function fitCanvasToContent(canvas) {
+	if (!isCanvasSized(canvas)) return false;
+	const { inner, outer } = canvas.viewbox();
+	if (!inner.width || !inner.height) {
+		canvas.zoom("fit-viewport");
+		return true;
+	}
+	const maxInsetX = outer.width / 4;
+	const maxInsetY = outer.height / 4;
+	const inset = {
+		top: Math.min(FIT_MARGIN, maxInsetY),
+		right: Math.min(FIT_MARGIN, maxInsetX),
+		bottom: Math.min(BOTTOM_ROW_MARGIN, maxInsetY),
+		left: Math.min(paletteRightEdge(canvas.getContainer()) + FIT_MARGIN, maxInsetX)
+	};
+	const availableWidth = outer.width - inset.left - inset.right;
+	const availableHeight = outer.height - inset.top - inset.bottom;
+	const scale = Math.min(1, availableWidth / inner.width, availableHeight / inner.height);
+	const marginX = inset.left + (availableWidth - inner.width * scale) / 2;
+	const marginY = inset.top + (availableHeight - inner.height * scale) / 2;
+	canvas.viewbox({
+		x: inner.x - marginX / scale,
+		y: inner.y - marginY / scale,
+		width: outer.width / scale,
+		height: outer.height / scale
+	});
+	return true;
+}
+function paletteRightEdge(container) {
+	const palette = container.querySelector(".djs-palette");
+	if (!palette) return UNMEASURED_PALETTE_EDGE;
+	return palette.getBoundingClientRect().right - container.getBoundingClientRect().left;
+}
+// ../../libs/modeler-browser/src/canvas/service/zoomSteps.ts
+var STEPS = [
+	.22,
+	.3,
+	.41,
+	.55,
+	.74,
+	1,
+	1.35,
+	1.82,
+	2.46,
+	3.31
+];
+var ZOOM_LIMITS = {
+	min: .2,
+	max: 4
+};
+function nextZoom(current, direction) {
+	const last = STEPS[STEPS.length - 1];
+	if (direction === -1 && current > last) return last;
+	const next = STEPS[STEPS.reduce((best, step, index) => Math.abs(step - current) < Math.abs(STEPS[best] - current) ? index : best, 0) + direction];
+	if (next === void 0) return direction === 1 ? ZOOM_LIMITS.max : ZOOM_LIMITS.min;
+	return next;
+}
+function canZoomOut(current) {
+	return current > ZOOM_LIMITS.min;
+}
+function canZoomIn(current) {
+	return current < ZOOM_LIMITS.max;
+}
+// ../../libs/modeler-browser/src/diff/adapter/in/diffLegendView.ts
+var SLOT_MODIFIERS = {
+	added: "added",
+	removed: "removed",
+	changed: "changed",
+	layoutChanged: "layout"
+};
+DIFF_CATEGORIES.map((category) => ({
+	key: category,
+	label: DIFF_CATEGORY_LABELS[category],
+	modifier: SLOT_MODIFIERS[category]
+}));
+// ../../libs/modeler-browser/src/island/adapter/in/canvasCorner.ts
+var CanvasCorner = class CanvasCorner {
+	constructor({ corner, label }) {
+		this.orderOf = new WeakMap();
+		this.element = document.createElement("div");
+		this.element.className = "modeler-canvas-corner";
+		this.element.dataset.corner = corner;
+		this.element.setAttribute("role", "group");
+		this.element.setAttribute("aria-label", label);
+	}
+	static create(options) {
+		return new CanvasCorner(options);
+	}
+	add(element, order) {
+		this.orderOf.set(element, order);
+		const next = [...this.element.children].find((child) => (this.orderOf.get(child) ?? 1e400) > order);
+		this.element.insertBefore(element, next ?? null);
+		return () => element.remove();
+	}
+	attach(parent, before = null) {
+		parent.insertBefore(this.element, before);
+	}
+	dispose() {
+		this.element.remove();
+	}
+};
+// ../../node_modules/preact/dist/preact.module.js
+var n$1;
+var l;
+var u;
+var i;
+var r;
+var o;
+var e;
+var f;
+var c;
+var a;
+var s;
+var h;
+var p;
+var v;
+var d = {};
+var w = [];
+var _ = /acit|ex(?:s|g|n|p|$)|rph|grid|ows|mnc|ntw|ine[ch]|zoo|^ord|itera/i;
+var g = Array.isArray;
+function m$1(n, l) {
+	for (var u in l) n[u] = l[u];
+	return n;
+}
+function b(n) {
+	n && n.parentNode && n.parentNode.removeChild(n);
+}
+function k(l, u, t) {
+	var i, r, o, e = {};
+	for (o in u) "key" == o ? i = u[o] : "ref" == o ? r = u[o] : e[o] = u[o];
+	if (arguments.length > 2 && (e.children = arguments.length > 3 ? n$1.call(arguments, 2) : t), "function" == typeof l && null != l.defaultProps) for (o in l.defaultProps) void 0 === e[o] && (e[o] = l.defaultProps[o]);
+	return x(l, e, i, r, null);
+}
+function x(n, t, i, r, o) {
+	var e = {
+		type: n,
+		props: t,
+		key: i,
+		ref: r,
+		__k: null,
+		__: null,
+		__b: 0,
+		__e: null,
+		__c: null,
+		constructor: void 0,
+		__v: null == o ? ++u : o,
+		__i: -1,
+		__u: 0
+	};
+	return null == o && null != l.vnode && l.vnode(e), e;
+}
+function S(n) {
+	return n.children;
+}
+function C(n, l) {
+	this.props = n, this.context = l;
+}
+function $(n, l) {
+	if (null == l) return n.__ ? $(n.__, n.__i + 1) : null;
+	for (var u; l < n.__k.length; l++) if (null != (u = n.__k[l]) && null != u.__e) return u.__e;
+	return "function" == typeof n.type ? $(n) : null;
+}
+function I(n) {
+	if (n.__P && n.__d) {
+		var u = n.__v, t = u.__e, i = [], r = [], o = m$1({}, u);
+		o.__v = u.__v + 1, l.vnode && l.vnode(o), q(n.__P, o, u, n.__n, n.__P.namespaceURI, 32 & u.__u ? [t] : null, i, null == t ? $(u) : t, !!(32 & u.__u), r), o.__v = u.__v, o.__.__k[o.__i] = o, D(i, o, r), u.__e = u.__ = null, o.__e != t && P(o);
+	}
+}
+function P(n) {
+	if (null != (n = n.__) && null != n.__c) return n.__e = n.__c.base = null, n.__k.some(function(l) {
+		if (null != l && null != l.__e) return n.__e = n.__c.base = l.__e;
+	}), P(n);
+}
+function A(n) {
+	(!n.__d && (n.__d = !0) && i.push(n) && !H.__r++ || r != l.debounceRendering) && ((r = l.debounceRendering) || o)(H);
+}
+function H() {
+	try {
+		for (var n, l = 1; i.length;) i.length > l && i.sort(e), n = i.shift(), l = i.length, I(n);
+	} finally {
+		i.length = H.__r = 0;
+	}
+}
+function L(n, l, u, t, i, r, o, e, f, c, a) {
+	var s, h, p, v, y, _, g = t && t.__k || w, m = l.length;
+	for (f = T(u, l, g, f, m), s = 0; s < m; s++) null != (p = u.__k[s]) && (h = -1 != p.__i && g[p.__i] || d, p.__i = s, _ = q(n, p, h, i, r, o, e, f, c, a), v = p.__e, p.ref && h.ref != p.ref && (h.ref && J(h.ref, null, p), a.push(p.ref, p.__c || v, p)), null == y && null != v && (y = v), 4 & p.__u ? (f = j(p, f, n), h.__e && (h.__e = null)) : "function" == typeof p.type && void 0 !== _ ? f = _ : v && (f = v.nextSibling), p.__u &= -7);
+	return u.__e = y, f;
+}
+function T(n, l, u, t, i) {
+	var r, o, e, f, c, a = u.length, s = a, h = 0;
+	for (n.__k = new Array(i), r = 0; r < i; r++) null != (o = l[r]) && "boolean" != typeof o && "function" != typeof o ? ("string" == typeof o || "number" == typeof o || "bigint" == typeof o || o.constructor == String ? o = n.__k[r] = x(null, o, null, null, null) : g(o) ? o = n.__k[r] = x(S, { children: o }, null, null, null) : void 0 === o.constructor && o.__b > 0 ? o = n.__k[r] = x(o.type, o.props, o.key, o.ref ? o.ref : null, o.__v) : n.__k[r] = o, f = r + h, o.__ = n, o.__b = n.__b + 1, e = null, -1 != (c = o.__i = O(o, u, f, s)) && (s--, (e = u[c]) && (e.__u |= 2)), null == e || null == e.__v ? (-1 == c && (i > a ? h-- : i < a && h++), "function" != typeof o.type && (o.__u |= 4)) : c != f && (c == f - 1 ? h-- : c == f + 1 ? h++ : (c > f ? h-- : h++, o.__u |= 4))) : n.__k[r] = null;
+	if (s) for (r = 0; r < a; r++) null != (e = u[r]) && 0 == (2 & e.__u) && (e.__e == t && (t = $(e)), K(e, e));
+	return t;
+}
+function j(n, l, u) {
+	var t, i;
+	if ("function" == typeof n.type) {
+		for (t = n.__k, i = 0; t && i < t.length; i++) t[i] && (t[i].__ = n, l = j(t[i], l, u));
+		return l;
+	}
+	n.__e != l && (l && n.type && !l.parentNode && (l = $(n)), l = u.insertBefore(n.__e, l || null));
+	do
+		l = l && l.nextSibling;
+	while (null != l && 8 == l.nodeType);
+	return l;
+}
+function O(n, l, u, t) {
+	var i, r, o, e = n.key, f = n.type, c = l[u], a = null != c && 0 == (2 & c.__u);
+	if (null === c && null == e || a && e == c.key && f == c.type) return u;
+	if (t > (a ? 1 : 0)) {
+		for (i = u - 1, r = u + 1; i >= 0 || r < l.length;) if (null != (c = l[o = i >= 0 ? i-- : r++]) && 0 == (2 & c.__u) && e == c.key && f == c.type) return o;
+	}
+	return -1;
+}
+function z(n, l, u) {
+	"-" == l[0] ? n.setProperty(l, null == u ? "" : u) : n[l] = null == u ? "" : "number" != typeof u || _.test(l) ? u : u + "px";
+}
+function N(n, l, u, t, i) {
+	var r, o;
+	n: if ("style" == l) if ("string" == typeof u) n.style.cssText = u;
+	else {
+		if ("string" == typeof t && (n.style.cssText = t = ""), t) for (l in t) u && l in u || z(n.style, l, "");
+		if (u) for (l in u) t && u[l] == t[l] || z(n.style, l, u[l]);
+	}
+	else if ("o" == l[0] && "n" == l[1]) r = l != (l = l.replace(s, "$1")), o = l.toLowerCase(), l = o in n || "onFocusOut" == l || "onFocusIn" == l ? o.slice(2) : l.slice(2), n.l || (n.l = {}), n.l[l + r] = u, u ? t ? u[a] = t[a] : (u[a] = h, n.addEventListener(l, r ? v : p, r)) : n.removeEventListener(l, r ? v : p, r);
+	else {
+		if ("http://www.w3.org/2000/svg" == i) l = l.replace(/xlink(H|:h)/, "h").replace(/sName$/, "s");
+		else if ("width" != l && "height" != l && "href" != l && "list" != l && "form" != l && "tabIndex" != l && "download" != l && "rowSpan" != l && "colSpan" != l && "role" != l && "popover" != l && l in n) try {
+			n[l] = null == u ? "" : u;
+			break n;
+		} catch (n) {}
+		"function" == typeof u || (null == u || !1 === u && "-" != l[4] ? n.removeAttribute(l) : n.setAttribute(l, "popover" == l && 1 == u ? "" : u));
+	}
+}
+function V(n) {
+	return function(u) {
+		if (this.l) {
+			var t = this.l[u.type + n];
+			if (null == u[c]) u[c] = h++;
+			else if (u[c] < t[a]) return;
+			return t(l.event ? l.event(u) : u);
+		}
+	};
+}
+function q(n, u, t, i, r, o, e, f, c, a) {
+	var s, h, p, v, y, d, _, k, x, M, I, P, A, H, T, j, F = u.type;
+	if (void 0 !== u.constructor) return null;
+	128 & t.__u && (c = !!(32 & t.__u), o = [f = u.__e = t.__e]), (s = l.__b) && s(u);
+	n: if ("function" == typeof F) {
+		h = e.length;
+		try {
+			if (x = u.props, M = F.prototype && F.prototype.render, I = (s = F.contextType) && i[s.__c], P = s ? I ? I.props.value : s.__ : i, t.__c ? k = (p = u.__c = t.__c).__ = p.__E : (M ? u.__c = p = new F(x, P) : (u.__c = p = new C(x, P), p.constructor = F, p.render = Q), I && I.sub(p), p.state || (p.state = {}), p.__n = i, v = p.__d = !0, p.__h = [], p._sb = []), M && null == p.__s && (p.__s = p.state), M && null != F.getDerivedStateFromProps && (p.__s == p.state && (p.__s = m$1({}, p.__s)), m$1(p.__s, F.getDerivedStateFromProps(x, p.__s))), y = p.props, d = p.state, p.__v = u, v) M && null == F.getDerivedStateFromProps && null != p.componentWillMount && p.componentWillMount(), M && null != p.componentDidMount && p.__h.push(p.componentDidMount);
+			else {
+				if (M && null == F.getDerivedStateFromProps && x !== y && null != p.componentWillReceiveProps && p.componentWillReceiveProps(x, P), u.__v == t.__v || !p.__e && null != p.shouldComponentUpdate && !1 === p.shouldComponentUpdate(x, p.__s, P)) {
+					u.__v != t.__v && (p.props = x, p.state = p.__s, p.__d = !1), u.__e = t.__e, u.__k = t.__k, u.__k.some(function(n) {
+						n && (n.__ = u);
+					}), w.push.apply(p.__h, p._sb), p._sb = [], p.__h.length && e.push(p), f = $(t);
+					break n;
+				}
+				null != p.componentWillUpdate && p.componentWillUpdate(x, p.__s, P), M && null != p.componentDidUpdate && p.__h.push(function() {
+					p.componentDidUpdate(y, d, _);
+				});
+			}
+			if (p.context = P, p.props = x, p.__P = n, p.__e = !1, A = l.__r, H = 0, M) p.state = p.__s, p.__d = !1, A && A(u), s = p.render(p.props, p.state, p.context), w.push.apply(p.__h, p._sb), p._sb = [];
+			else do
+				p.__d = !1, A && A(u), s = p.render(p.props, p.state, p.context), p.state = p.__s;
+			while (p.__d && ++H < 25);
+			p.state = p.__s, null != p.getChildContext && (i = m$1(m$1({}, i), p.getChildContext())), M && !v && null != p.getSnapshotBeforeUpdate && (_ = p.getSnapshotBeforeUpdate(y, d)), T = null != s && s.type === S && null == s.key ? E(s.props.children) : s, f = L(n, g(T) ? T : [T], u, t, i, r, o, e, f, c, a), p.base = u.__e, u.__u &= -161, p.__h.length && e.push(p), k && (p.__E = p.__ = null);
+		} catch (n) {
+			if (e.length = h, u.__v = null, c || null != o) {
+				if (n.then) {
+					for (u.__u |= c ? 160 : 128; f && 8 == f.nodeType && f.nextSibling;) f = f.nextSibling;
+					null != o && (o[o.indexOf(f)] = null), u.__e = f;
+				} else if (null != o) for (j = o.length; j--;) b(o[j]);
+			} else u.__e = t.__e;
+			u.__k ??= t.__k || [], n.then || B(u), l.__e(n, u, t);
+		}
+	} else null == o && u.__v == t.__v ? (u.__k = t.__k, u.__e = t.__e) : f = u.__e = G(t.__e, u, t, i, r, o, e, c, a);
+	return (s = l.diffed) && s(u), 128 & u.__u ? void 0 : f;
+}
+function B(n) {
+	n && (n.__c && (n.__c.__e = !0), n.__k && n.__k.some(B));
+}
+function D(n, u, t) {
+	for (var i = 0; i < t.length; i++) J(t[i], t[++i], t[++i]);
+	l.__c && l.__c(u, n), n.some(function(u) {
+		try {
+			n = u.__h, u.__h = [], n.some(function(n) {
+				n.call(u);
+			});
+		} catch (n) {
+			l.__e(n, u.__v);
+		}
+	});
+}
+function E(n) {
+	return "object" != typeof n || null == n || n.__b > 0 ? n : g(n) ? n.map(E) : void 0 !== n.constructor ? null : m$1({}, n);
+}
+function G(u, t, i, r, o, e, f, c, a) {
+	var s, h, p, v, y, w, _, m = i.props || d, k = t.props, x = t.type;
+	if ("svg" == x ? o = "http://www.w3.org/2000/svg" : "math" == x ? o = "http://www.w3.org/1998/Math/MathML" : o || (o = "http://www.w3.org/1999/xhtml"), null != e) {
+		for (s = 0; s < e.length; s++) if ((y = e[s]) && "setAttribute" in y == !!x && (x ? y.localName == x : 3 == y.nodeType)) {
+			u = y, e[s] = null;
+			break;
+		}
+	}
+	if (null == u) {
+		if (null == x) return document.createTextNode(k);
+		u = document.createElementNS(o, x, k.is && k), c && (l.__m && l.__m(t, e), c = !1), e = null;
+	}
+	if (null == x) m === k || c && u.data == k || (u.data = k);
+	else {
+		if (e = "textarea" == x && null != k.defaultValue ? null : e && n$1.call(u.childNodes), !c && null != e) for (m = {}, s = 0; s < u.attributes.length; s++) m[(y = u.attributes[s]).name] = y.value;
+		for (s in m) y = m[s], "dangerouslySetInnerHTML" == s ? p = y : "children" == s || s in k || "value" == s && "defaultValue" in k || "checked" == s && "defaultChecked" in k || N(u, s, null, y, o);
+		for (s in k) y = k[s], "children" == s ? v = y : "dangerouslySetInnerHTML" == s ? h = y : "value" == s ? w = y : "checked" == s ? _ = y : c && "function" != typeof y || m[s] === y || N(u, s, y, m[s], o);
+		if (h) c || p && (h.__html == p.__html || h.__html == u.innerHTML) || (u.innerHTML = h.__html), t.__k = [];
+		else if (p && (u.innerHTML = ""), L("template" == t.type ? u.content : u, g(v) ? v : [v], t, i, r, "foreignObject" == x ? "http://www.w3.org/1999/xhtml" : o, e, f, e ? e[0] : i.__k && $(i, 0), c, a), null != e) for (s = e.length; s--;) b(e[s]);
+		c && "textarea" != x || (s = "value", "progress" == x && null == w ? u.removeAttribute("value") : null != w && (w !== u[s] || "progress" == x && !w || "option" == x && w != m[s]) && N(u, s, w, m[s], o), s = "checked", null != _ && _ != u[s] && N(u, s, _, m[s], o));
+	}
+	return u;
+}
+function J(n, u, t) {
+	try {
+		if ("function" == typeof n) {
+			var i = "function" == typeof n.__u;
+			i && n.__u(), i && null == u || (n.__u = n(u));
+		} else n.current = u;
+	} catch (n) {
+		l.__e(n, t);
+	}
+}
+function K(n, u, t) {
+	var i, r;
+	if (l.unmount && l.unmount(n), (i = n.ref) && (i.current && i.current != n.__e || J(i, null, u)), null != (i = n.__c)) {
+		if (i.componentWillUnmount) try {
+			i.componentWillUnmount();
+		} catch (n) {
+			l.__e(n, u);
+		}
+		i.base = i.__P = i.__n = null;
+	}
+	if (i = n.__k) for (r = 0; r < i.length; r++) i[r] && K(i[r], u, t || "function" != typeof n.type);
+	t || b(n.__e), n.__c = n.__ = n.__e = void 0;
+}
+function Q(n, l, u) {
+	return this.constructor(n, u);
+}
+function R(u, t, i) {
+	var r, o, e, f;
+	t == document && (t = document.documentElement), l.__ && l.__(u, t), o = (r = "function" == typeof i) ? null : i && i.__k || t.__k, e = [], f = [], q(t, u = (!r && i || t).__k = k(S, null, [u]), o || d, d, t.namespaceURI, !r && i ? [i] : o ? null : t.firstChild ? n$1.call(t.childNodes) : null, e, !r && i ? i : o ? o.__e : t.firstChild, r, f), D(e, u, f), u.props.children = null;
+}
+n$1 = w.slice, l = { __e: function(n, l, u, t) {
+	for (var i, r, o; l = l.__;) if ((i = l.__c) && !i.__) try {
+		if ((r = i.constructor) && null != r.getDerivedStateFromError && (i.setState(r.getDerivedStateFromError(n)), o = i.__d), null != i.componentDidCatch && (i.componentDidCatch(n, t || {}), o = i.__d), o) return i.__E = i;
+	} catch (l) {
+		n = l;
+	}
+	throw n;
+} }, u = 0, C.prototype.setState = function(n, l) {
+	var u = null != this.__s && this.__s != this.state ? this.__s : this.__s = m$1({}, this.state);
+	"function" == typeof n && (n = n(m$1({}, u), this.props)), n && m$1(u, n), null != n && this.__v && (l && this._sb.push(l), A(this));
+}, C.prototype.forceUpdate = function(n) {
+	this.__v && (this.__e = !0, n && this.__h.push(n), A(this));
+}, C.prototype.render = S, i = [], o = "function" == typeof Promise ? Promise.prototype.then.bind(Promise.resolve()) : setTimeout, e = function(n, l) {
+	return n.__v.__b - l.__v.__b;
+}, H.__r = 0, f = Math.random().toString(8), c = "__d" + f, a = "__a" + f, s = /(PointerCapture)$|Capture$/i, h = 0, p = V(!1), v = V(!0);
+// ../../node_modules/htm/dist/htm.module.js
+var n = function(t, s, r, e) {
+	var u;
+	s[0] = 0;
+	for (var h = 1; h < s.length; h++) {
+		var p = s[h++], a = s[h] ? (s[0] |= p ? 1 : 2, r[s[h++]]) : s[++h];
+		3 === p ? e[0] = a : 4 === p ? e[1] = Object.assign(e[1] || {}, a) : 5 === p ? (e[1] = e[1] || {})[s[++h]] = a : 6 === p ? e[1][s[++h]] += a + "" : p ? (u = t.apply(a, n(t, a, r, ["", null])), e.push(u), a[0] ? s[0] |= 2 : (s[h - 2] = 0, s[h] = u)) : e.push(a);
+	}
+	return e;
+};
+var t = new Map();
+function htm_module_default(s) {
+	var r = t.get(this);
+	return r || (r = new Map(), t.set(this, r)), (r = n(this, r.get(s) || (r.set(s, r = function(n) {
+		for (var t, s, r = 1, e = "", u = "", h = [0], p = function(n) {
+			1 === r && (n || (e = e.replace(/^\s*\n\s*|\s*\n\s*$/g, ""))) ? h.push(0, n, e) : 3 === r && (n || e) ? (h.push(3, n, e), r = 2) : 2 === r && "..." === e && n ? h.push(4, n, 0) : 2 === r && e && !n ? h.push(5, 0, !0, e) : r >= 5 && ((e || !n && 5 === r) && (h.push(r, 0, e, s), r = 6), n && (h.push(r, n, 0, s), r = 6)), e = "";
+		}, a = 0; a < n.length; a++) {
+			a && (1 === r && p(), p(a));
+			for (var l = 0; l < n[a].length; l++) t = n[a][l], 1 === r ? "<" === t ? (p(), h = [h], r = 3) : e += t : 4 === r ? "--" === e && ">" === t ? (r = 1, e = "") : e = t + e[0] : u ? t === u ? u = "" : e += t : "\"" === t || "'" === t ? u = t : ">" === t ? (p(), r = 1) : r && ("=" === t ? (r = 5, s = e, e = "") : "/" === t && (r < 5 || ">" === n[a][l + 1]) ? (p(), 3 === r && (h = h[0]), r = h, (h = h[0]).push(2, 0, r), r = 0) : " " === t || "	" === t || "\n" === t || "\r" === t ? (p(), r = 2) : e += t), 3 === r && "!--" === e && (r = 4, h = h[0]);
+		}
+		return p(), h;
+	}(s)), r), arguments, [])).length > 1 ? r : r[0];
+}
+// ../../node_modules/htm/preact/index.module.js
+var m = htm_module_default.bind(k);
+// ../../node_modules/diagram-js/lib/features/palette/PaletteTooltipComponent.js
+function PaletteTooltipComponent(props) {
+	const { title, shortcut } = props;
+	return m`
+    <span class="djs-palette-tooltip-label">${title}</span>
+    ${shortcut ? m`<kbd class="djs-palette-tooltip-shortcut">${shortcut}</kbd>` : null}
+  `;
+}
+// ../../libs/modeler-browser/src/island/adapter/in/cornerTooltips.ts
+var TOOLTIP_GAP = 8;
+function registerCornerTooltips(hoverTooltip, corner) {
+	hoverTooltip.add({
+		container: corner,
+		selector: "[data-tooltip]",
+		getContent: (target) => m`<${PaletteTooltipComponent}
+                title=${target.dataset.tooltip}
+                shortcut=${target.dataset.shortcut}
+            />`,
+		getPosition: (target) => {
+			const button = target.getBoundingClientRect();
+			const island = (target.closest(".modeler-island, .modeler-island-chip") ?? target).getBoundingClientRect();
+			return {
+				x: button.left + button.width / 2,
+				y: island.top - TOOLTIP_GAP,
+				placement: "top"
+			};
+		}
+	});
+}
+function cancelPendingTooltip(corner) {
+	corner.querySelector("[data-tooltip]")?.dispatchEvent(new MouseEvent("mouseout", { bubbles: true }));
+}
+// ../../libs/modeler-browser/src/island/adapter/in/islandIcon.ts
+var SVG = "http://www.w3.org/2000/svg";
+function islandIcon(node) {
+	const icon = document.createElementNS(SVG, "svg");
+	Object.entries({
+		"width": "16",
+		"height": "16",
+		"viewBox": "0 0 24 24",
+		"fill": "none",
+		"stroke": "currentColor",
+		"stroke-width": "2.5",
+		"stroke-linecap": "round",
+		"stroke-linejoin": "round",
+		"aria-hidden": "true",
+		"focusable": "false"
+	}).forEach(([name, value]) => icon.setAttribute(name, value));
+	for (const [tag, childAttributes] of node) {
+		const child = document.createElementNS(SVG, tag);
+		Object.entries(childAttributes).forEach(([name, value]) => child.setAttribute(name, value));
+		icon.append(child);
+	}
+	return icon;
+}
+// ../../libs/modeler-browser/src/island/adapter/in/lucideIcons.ts
+var PLAY = [["path", { d: "M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" }]];
+var SQUARE = [["rect", {
+	width: "18",
+	height: "18",
+	x: "3",
+	y: "3",
+	rx: "2"
+}]];
+var CIRCLE_X = [
+	["circle", {
+		cx: "12",
+		cy: "12",
+		r: "10"
+	}],
+	["path", { d: "m15 9-6 6" }],
+	["path", { d: "m9 9 6 6" }]
+];
+var TRIANGLE_ALERT = [
+	["path", { d: "m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" }],
+	["path", { d: "M12 9v4" }],
+	["path", { d: "M12 17h.01" }]
+];
+var PAUSE = [["rect", {
+	x: "14",
+	y: "3",
+	width: "5",
+	height: "18",
+	rx: "1"
+}], ["rect", {
+	x: "5",
+	y: "3",
+	width: "5",
+	height: "18",
+	rx: "1"
+}]];
+var ROTATE_CCW = [["path", { d: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" }], ["path", { d: "M3 3v5h5" }]];
+var SCROLL_TEXT = [
+	["path", { d: "M15 12h-5" }],
+	["path", { d: "M15 8h-5" }],
+	["path", { d: "M19 17V5a2 2 0 0 0-2-2H4" }],
+	["path", { d: "M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" }]
+];
+var X = [["path", { d: "M18 6 6 18" }], ["path", { d: "m6 6 12 12" }]];
+var MINUS = [["path", { d: "M5 12h14" }]];
+var PLUS = [["path", { d: "M5 12h14" }], ["path", { d: "M12 5v14" }]];
+var MAXIMIZE = [
+	["path", { d: "M8 3H5a2 2 0 0 0-2 2v3" }],
+	["path", { d: "M21 8V5a2 2 0 0 0-2-2h-3" }],
+	["path", { d: "M3 16v3a2 2 0 0 0 2 2h3" }],
+	["path", { d: "M16 21h3a2 2 0 0 0 2-2v-3" }]
+];
+var MAP = [
+	["path", { d: "M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" }],
+	["path", { d: "M15 5.764v15" }],
+	["path", { d: "M9 3.236v15" }]
+];
+var ARROW_LEFT = [["path", { d: "m12 19-7-7 7-7" }], ["path", { d: "M19 12H5" }]];
+// ../../libs/modeler-browser/src/keyboard/adapter/in/zoomKeys.ts
+var ZOOM_CHARACTERS = {
+	"+": "zoomIn",
+	"=": "zoomIn",
+	"-": "zoomOut",
+	"_": "zoomOut"
+};
+function currentZoomKeyPlatform() {
+	const platform = navigator.userAgentData?.platform ?? navigator.platform;
+	return /mac/i.test(platform) ? "mac" : "other";
+}
+function zoomKeyAction(event, platform = currentZoomKeyPlatform()) {
+	if (event.altKey || event.isComposing) return void 0;
+	const [command, otherModifier] = platform === "mac" ? [event.metaKey, event.ctrlKey] : [event.ctrlKey, event.metaKey];
+	if (otherModifier) return void 0;
+	return command ? commandZoomAction(event) : fitAction(event);
+}
+function commandZoomAction(event) {
+	if (event.code === "Digit0") return event.shiftKey ? void 0 : "zoomReset";
+	if (event.code === "Numpad0") return event.key === "0" ? "zoomReset" : void 0;
+	return ZOOM_CHARACTERS[event.key];
+}
+function fitAction(event) {
+	return event.shiftKey && event.code === "Digit1" ? "fit" : void 0;
+}
+var ZOOM_KEY_HINTS_ATTRIBUTE = "data-zoom-key-hints";
+function hostKeepsZoomKeys(canvasContainer) {
+	return canvasContainer.closest(`[${ZOOM_KEY_HINTS_ATTRIBUTE}="off"]`) !== null;
+}
+// ../../libs/modeler-browser/src/island/adapter/in/viewIsland.ts
+var VIEW_ISLAND_TEXTS = {
+	corner: "View",
+	label: "Zoom",
+	zoomOut: "Zoom out",
+	zoomIn: "Zoom in",
+	zoomReset: "Zoom to 100%",
+	zoomLevel: "Zoom to 100% (now {percent})",
+	percent: "{value}%",
+	fit: "Fit to view"
+};
+var KEY_HINTS = {
+	mac: {
+		zoomOut: {
+			label: "⌘−",
+			aria: "Meta+Minus"
+		},
+		zoomReset: {
+			label: "⌘0",
+			aria: "Meta+0"
+		},
+		zoomIn: {
+			label: "⌘+",
+			aria: "Meta+Plus"
+		},
+		fit: {
+			label: "⇧1",
+			aria: "Shift+1"
+		}
+	},
+	other: {
+		zoomOut: {
+			label: "Ctrl+Minus",
+			aria: "Control+Minus"
+		},
+		zoomReset: {
+			label: "Ctrl+0",
+			aria: "Control+0"
+		},
+		zoomIn: {
+			label: "Ctrl+Plus",
+			aria: "Control+Plus"
+		},
+		fit: {
+			label: "Shift+1",
+			aria: "Shift+1"
+		}
+	}
+};
+var ViewIsland = class ViewIsland {
+	constructor(options) {
+		this.options = options;
+		this.disposers = [];
+		this.orderOf = new WeakMap();
+		this.keyOf = new Map();
+		this.zoom = 1;
+		this.disposed = false;
+		const { translate } = options;
+		this.element = document.createElement("div");
+		this.element.className = "modeler-island view-island";
+		this.element.setAttribute("role", "group");
+		this.element.setAttribute("aria-label", translate(VIEW_ISLAND_TEXTS.label));
+		this.toolsEnd = ViewIsland.separator("view-island-tools-end");
+		this.toolsEnd.hidden = true;
+		this.zoomOutButton = this.button("zoom-out", "zoomOut", VIEW_ISLAND_TEXTS.zoomOut, MINUS);
+		this.levelButton = this.button("zoom-level", "zoomReset", VIEW_ISLAND_TEXTS.zoomReset);
+		this.zoomInButton = this.button("zoom-in", "zoomIn", VIEW_ISLAND_TEXTS.zoomIn, PLUS);
+		this.fitButton = this.button("fit-viewport-button", "fit", VIEW_ISLAND_TEXTS.fit, MAXIMIZE);
+		this.element.append(this.toolsEnd, this.zoomOutButton, this.levelButton, this.zoomInButton, ViewIsland.separator(), this.fitButton);
+		this.fitButton.toggleAttribute("data-canvas-focused", options.isCanvasFocused());
+		this.disposers.push(options.onCanvasFocusChanged((focused) => this.fitButton.toggleAttribute("data-canvas-focused", focused)), options.onZoomChanged((zoom) => this.show(zoom)), options.onContentChanged(() => this.refresh()));
+		this.refresh();
+	}
+	static create(options) {
+		return new ViewIsland(options);
+	}
+	addTool(tool, order) {
+		this.orderOf.set(tool, order);
+		const next = [...this.element.children].find((child) => child === this.toolsEnd || (this.orderOf.get(child) ?? 1e400) > order);
+		this.element.insertBefore(tool, next ?? this.toolsEnd);
+		this.toolsEnd.hidden = false;
+		return () => {
+			tool.remove();
+			this.toolsEnd.hidden = this.element.firstElementChild === this.toolsEnd;
+		};
+	}
+	showKeyHints(hints) {
+		const platform = this.options.platform ?? currentZoomKeyPlatform();
+		for (const [button, action] of this.keyOf) {
+			const hint = KEY_HINTS[platform][action];
+			if (action === "fit" ? hints.fit : hints.zoom) {
+				button.dataset.shortcut = hint.label;
+				button.setAttribute("aria-keyshortcuts", hint.aria);
+			} else {
+				delete button.dataset.shortcut;
+				button.removeAttribute("aria-keyshortcuts");
+			}
+		}
+	}
+	show(zoom) {
+		this.zoom = zoom;
+		this.refresh();
+	}
+	perform(action) {
+		const { canvas } = this.options;
+		const current = canvas.zoom();
+		if (action === "zoomIn" && canZoomIn(current)) canvas.zoom(nextZoom(current, 1), "auto");
+		else if (action === "zoomOut" && canZoomOut(current)) canvas.zoom(nextZoom(current, -1), "auto");
+		else if (action === "zoomReset") canvas.zoom(1, "auto");
+		else if (action === "fit" && this.options.canFit()) this.options.fit();
+		this.show(canvas.zoom());
+	}
+	dispose() {
+		if (this.disposed) return;
+		this.disposed = true;
+		this.disposers.forEach((dispose) => dispose());
+		this.element.remove();
+	}
+	refresh() {
+		const { translate, canFit } = this.options;
+		const { zoom } = this;
+		const percent = translate(VIEW_ISLAND_TEXTS.percent, { value: String(Math.round(zoom * 100)) });
+		this.levelButton.textContent = percent;
+		this.levelButton.setAttribute("aria-label", translate(VIEW_ISLAND_TEXTS.zoomLevel, { percent }));
+		ViewIsland.disable(this.zoomOutButton, !canZoomOut(zoom));
+		ViewIsland.disable(this.zoomInButton, !canZoomIn(zoom));
+		ViewIsland.disable(this.fitButton, !canFit());
+	}
+	button(className, action, label, icon) {
+		const { translate } = this.options;
+		const button = document.createElement("button");
+		button.type = "button";
+		button.className = `modeler-island-button ${className}`;
+		const name = translate(label);
+		button.dataset.tooltip = name;
+		if (icon) {
+			button.setAttribute("aria-label", name);
+			button.append(islandIcon(icon));
+		}
+		this.keyOf.set(button, action);
+		button.addEventListener("click", (event) => {
+			if (button.getAttribute("aria-disabled") === "true") return;
+			this.perform(action);
+			if (event.detail > 0) this.options.focusCanvas();
+		});
+		return button;
+	}
+	static disable(button, disabled) {
+		if (disabled) button.setAttribute("aria-disabled", "true");
+		else button.removeAttribute("aria-disabled");
+	}
+	static separator(extraClass) {
+		const separator = document.createElement("span");
+		separator.className = ["modeler-island-separator", extraClass].filter(Boolean).join(" ");
+		separator.setAttribute("aria-hidden", "true");
+		return separator;
+	}
+};
+// ../../libs/modeler-browser/src/island/adapter/in/viewCorner.ts
+var BEFORE_THE_ZOOM_BINDINGS = 2e3;
+var CONTENT_EVENTS = [
+	"elements.changed",
+	"import.done",
+	"root.set"
+];
+var BINDING_EVENTS = ["keyboard.bind", "keyboard.unbind"];
+var VIEW_ISLAND_ORDER = 10;
+function subscribe(eventBus, events, listener) {
+	events.forEach((event) => eventBus.on(event, listener));
+	return () => events.forEach((event) => eventBus.off(event, listener));
+}
+var ViewCorner = class ViewCorner {
+	constructor(services) {
+		this.services = services;
+		this.onBindingChanged = () => this.syncKeyHints();
+		this.onRootSet = (event) => {
+			this.root = event.element;
+		};
+		const { canvas, eventBus, translate, keyboard, hoverTooltip } = services;
+		this.corner = CanvasCorner.create({
+			corner: "bottom-right",
+			label: translate(VIEW_ISLAND_TEXTS.corner)
+		});
+		eventBus.on("root.set", this.onRootSet);
+		this.island = ViewIsland.create({
+			canvas,
+			fit: () => fitCanvasToContent(canvas),
+			canFit: () => (this.root?.children?.length ?? 0) > 0,
+			focusCanvas: () => canvas.focus(),
+			isCanvasFocused: () => canvas.isFocused(),
+			onCanvasFocusChanged: (listener) => {
+				const onChange = (event) => listener(event.focused);
+				eventBus.on("canvas.focus.changed", onChange);
+				return () => eventBus.off("canvas.focus.changed", onChange);
+			},
+			onZoomChanged: (listener) => {
+				const onChange = (event) => listener(event.viewbox.scale);
+				eventBus.on("canvas.viewbox.changed", onChange);
+				return () => eventBus.off("canvas.viewbox.changed", onChange);
+			},
+			onContentChanged: (listener) => subscribe(eventBus, CONTENT_EVENTS, listener),
+			translate
+		});
+		this.corner.add(this.island.element, VIEW_ISLAND_ORDER);
+		if (hoverTooltip) registerCornerTooltips(hoverTooltip, this.corner.element);
+		this.onKey = ({ keyEvent }) => {
+			const action = zoomKeyAction(keyEvent);
+			if (!action) return void 0;
+			this.island.perform(action);
+			return true;
+		};
+		keyboard?.addListener(BEFORE_THE_ZOOM_BINDINGS, this.onKey);
+		BINDING_EVENTS.forEach((event) => eventBus.on(event, this.onBindingChanged));
+	}
+	static create(services) {
+		return new ViewCorner(services);
+	}
+	attach() {
+		this.corner.attach(this.services.canvas.getContainer());
+		this.syncKeyHints();
+	}
+	syncView() {
+		const { canvas } = this.services;
+		this.root = canvas.getRootElement();
+		this.island.show(canvas.zoom());
+	}
+	syncKeyHints() {
+		const { keyboard, canvas } = this.services;
+		const bound = Boolean(keyboard?.getBinding());
+		this.island.showKeyHints({
+			zoom: bound && !hostKeepsZoomKeys(canvas.getContainer()),
+			fit: bound
+		});
+	}
+	dispose() {
+		cancelPendingTooltip(this.corner.element);
+		this.services.eventBus.off("root.set", this.onRootSet);
+		BINDING_EVENTS.forEach((event) => this.services.eventBus.off(event, this.onBindingChanged));
+		this.services.keyboard?.removeListener(this.onKey);
+		this.island.dispose();
+		this.corner.dispose();
+	}
+};
+// ../../libs/modeler-browser/src/keyboard/adapter/in/focusCanvasFromKeystroke.ts
+function focusCanvasFromKeystroke(focusCanvas) {
+	focusCanvas();
+	setTimeout(() => {
+		if (document.activeElement === null || document.activeElement === document.body) focusCanvas();
+	});
+}
+// ../../libs/modeler-browser/src/keyboard/adapter/in/textEditingSurface.ts
+function isTextEditingSurface(el) {
+	if (el instanceof HTMLInputElement) return true;
+	if (el instanceof HTMLTextAreaElement) return true;
+	if (el instanceof HTMLElement && el.contentEditable === "true") return true;
+	return false;
+}
+// ../../libs/editor-chrome/src/host/adapter/in/zoomKeyGuard.ts
+var MODAL = "[aria-modal=\"true\"], dialog[open]";
+function installZoomKeyGuard({ resetEverywhere = false, platform } = {}) {
+	const swallow = (event) => {
+		const action = zoomKeyAction(event, platform);
+		if (!action || action === "fit" || document.querySelector(MODAL)) return;
+		if (action === "zoomReset" && !resetEverywhere && !event.defaultPrevented) return;
+		event.preventDefault();
+		event.stopPropagation();
+	};
+	document.addEventListener("keydown", swallow);
+	return () => document.removeEventListener("keydown", swallow);
+}
+// ../../libs/shared/src/surfaces/domain/diffPaneCommands.ts
 var DIFF_PANE_COMMAND_TYPES = [
 	"DiffReadyCommand",
 	"ViewportChangedCommand",
@@ -19431,6 +20649,44 @@ var DIFF_PANE_HANDSHAKE_COMMAND_TYPES = [
 ];
 [...DIFF_PANE_COMMAND_TYPES];
 [...DIFF_PANE_HANDSHAKE_COMMAND_TYPES, ...BPMN_DIFF_PANE_COMMAND_TYPES];
+// ../../libs/editor-chrome/src/panel/domain/panelVisibility.ts
+var UNDECIDED = { decided: false };
+function shown(visible) {
+	return {
+		state: {
+			decided: true,
+			visible
+		},
+		effects: [{
+			kind: "show",
+			visible
+		}]
+	};
+}
+function initialPanelVisibility(saved) {
+	return saved === void 0 ? {
+		state: UNDECIDED,
+		effects: []
+	} : shown(saved);
+}
+function panelVisibilityAfter(state, event) {
+	switch (event.kind) {
+		case "userToggled": return {
+			state: {
+				decided: true,
+				visible: event.visible
+			},
+			effects: [{
+				kind: "remember",
+				visible: event.visible
+			}]
+		};
+		case "hostDefaultSettled": return state.decided ? {
+			state,
+			effects: []
+		} : shown(event.visible ?? true);
+	}
+}
 var MAX_PANEL_WIDTH = 1600;
 function clampPanelWidth(width) {
 	return Math.max(200, Math.min(MAX_PANEL_WIDTH, width));
@@ -19438,7 +20694,265 @@ function clampPanelWidth(width) {
 function restorablePanelWidth(saved) {
 	return saved !== void 0 && Number.isFinite(saved) ? clampPanelWidth(saved) : void 0;
 }
-// ../../libs/shared/src/lib/propertiesPanelResizer.ts
+// ../../libs/editor-chrome/src/panel/service/panelVisibilityBinding.ts
+function bindPanelVisibility(handle, store, report) {
+	let applying = false;
+	const initial = initialPanelVisibility(store.read()?.panelVisible);
+	let state = initial.state;
+	function perform(effects) {
+		for (const effect of effects) if (effect.kind === "show") {
+			applying = true;
+			try {
+				handle.setVisible(effect.visible);
+			} finally {
+				applying = false;
+			}
+		} else {
+			store.merge({ panelVisible: effect.visible });
+			report(effect.visible);
+		}
+	}
+	function dispatch(event) {
+		const next = panelVisibilityAfter(state, event);
+		state = next.state;
+		perform(next.effects);
+	}
+	handle.onVisibilityChanged((visible) => {
+		if (!applying) dispatch({
+			kind: "userToggled",
+			visible
+		});
+	});
+	perform(initial.effects);
+	return {
+		isDecided: () => state.decided,
+		hostDefaultSettled: (visible) => dispatch({
+			kind: "hostDefaultSettled",
+			visible
+		})
+	};
+}
+// ../../libs/editor-chrome/src/panel/service/propertiesPanelWidthBinding.ts
+function bindPanelWidth(handle, store) {
+	const savedWidth = restorablePanelWidth(store.read()?.panelWidth);
+	if (savedWidth !== void 0) handle.setOpenWidth(savedWidth);
+	handle.onOpenWidthChanged((panelWidth) => store.merge({ panelWidth }));
+}
+// ../../node_modules/lucide/dist/esm/defaultAttributes.mjs
+/**
+* @license lucide v1.81.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var defaultAttributes = {
+	xmlns: "http://www.w3.org/2000/svg",
+	width: 24,
+	height: 24,
+	viewBox: "0 0 24 24",
+	fill: "none",
+	stroke: "currentColor",
+	"stroke-width": 2,
+	"stroke-linecap": "round",
+	"stroke-linejoin": "round"
+};
+// ../../node_modules/lucide/dist/esm/createElement.mjs
+/**
+* @license lucide v1.81.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var createSVGElement = ([tag, attrs, children]) => {
+	const element = document.createElementNS("http://www.w3.org/2000/svg", tag);
+	Object.keys(attrs).forEach((name) => {
+		element.setAttribute(name, String(attrs[name]));
+	});
+	if (children?.length) children.forEach((child) => {
+		const childElement = createSVGElement(child);
+		element.appendChild(childElement);
+	});
+	return element;
+};
+var createElement = (iconNode, customAttrs = {}) => {
+	return createSVGElement([
+		"svg",
+		{
+			...defaultAttributes,
+			...customAttrs
+		},
+		iconNode
+	]);
+};
+// ../../node_modules/lucide/dist/esm/icons/panel-right-close.mjs
+/**
+* @license lucide v1.81.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var PanelRightClose = [
+	["rect", {
+		width: "18",
+		height: "18",
+		x: "3",
+		y: "3",
+		rx: "2"
+	}],
+	["path", { d: "M15 3v18" }],
+	["path", { d: "m8 9 3 3-3 3" }]
+];
+// ../../node_modules/lucide/dist/esm/icons/panel-right-open.mjs
+/**
+* @license lucide v1.81.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var PanelRightOpen = [
+	["rect", {
+		width: "18",
+		height: "18",
+		x: "3",
+		y: "3",
+		rx: "2"
+	}],
+	["path", { d: "M15 3v18" }],
+	["path", { d: "m10 15-3-3 3-3" }]
+];
+// ../../libs/editor-chrome/src/panel/adapter/in/panelHeader.ts
+var SHORTCUT = "Shift+P";
+var PanelHeader = class PanelHeader {
+	constructor(options) {
+		this.options = options;
+		this.listeners = new AbortController();
+		this.hiddenWithPanel = false;
+		this.title = PanelHeader.element("span", "panel-header-title");
+		this.slot = PanelHeader.element("div", "panel-header-slot");
+		this.slot.append(this.title);
+		this.closeButton = this.iconButton("panel-header-close", PanelRightClose, () => options.panel.setVisible(false));
+		this.header = PanelHeader.element("header", "panel-header");
+		this.header.append(this.slot, this.closeButton);
+		this.edgeButton = this.iconButton("panel-edge-toggle", PanelRightOpen, () => options.panel.setVisible(true));
+		this.edgeButton.id = "js-panel-edge-toggle";
+		this.edgeButton.setAttribute("aria-expanded", "false");
+		this.edgeButton.setAttribute("aria-controls", options.panelHost.id);
+		options.panelHost.setAttribute("role", "complementary");
+		options.panel.onVisibilityChanged((visible) => this.followVisibility(visible));
+		this.showEdgeButtonPerState();
+		this.applyLabels();
+		this.stopRelabelling = options.onLanguageChange(() => this.applyLabels());
+	}
+	hideWithPanel(hidden) {
+		const hadFocus = document.activeElement === this.edgeButton;
+		this.hiddenWithPanel = hidden;
+		this.showEdgeButtonPerState();
+		if (hidden && hadFocus) this.options.focusCanvas();
+	}
+	dispose() {
+		if (this.listeners.signal.aborted) return;
+		this.listeners.abort();
+		this.stopRelabelling();
+	}
+	followVisibility(visible) {
+		if (this.listeners.signal.aborted) return;
+		this.showEdgeButtonPerState();
+		if (visible) {
+			if (document.activeElement === this.edgeButton) this.closeButton.focus();
+			return;
+		}
+		queueMicrotask(() => {
+			if (this.options.panelHost.contains(document.activeElement)) this.edgeButton.focus();
+		});
+	}
+	showEdgeButtonPerState() {
+		this.edgeButton.hidden = this.hiddenWithPanel || this.options.panel.isVisible();
+	}
+	applyLabels() {
+		const { translate, panelHost } = this.options;
+		const title = translate("Properties");
+		this.title.textContent = title;
+		panelHost.setAttribute("aria-label", title);
+		PanelHeader.label(this.closeButton, translate("Close properties panel"));
+		PanelHeader.label(this.edgeButton, translate("Open properties panel"));
+	}
+	iconButton(className, icon, onClick) {
+		const button = PanelHeader.element("button", className);
+		button.type = "button";
+		button.setAttribute("aria-keyshortcuts", SHORTCUT);
+		button.append(createElement(icon, {
+			"width": 16,
+			"height": 16,
+			"stroke-width": 2.5,
+			"aria-hidden": "true",
+			"focusable": "false"
+		}));
+		button.addEventListener("click", onClick, { signal: this.listeners.signal });
+		return button;
+	}
+	static label(button, action) {
+		button.setAttribute("aria-label", action);
+		button.title = `${action} (${SHORTCUT})`;
+	}
+	static element(tag, className) {
+		const created = document.createElement(tag);
+		created.className = className;
+		return created;
+	}
+};
+// ../../libs/editor-chrome/src/panel/adapter/in/propertiesPanelFocus.ts
+var FOCUSABLE = "input:not([disabled]):not([type=\"hidden\"]), select:not([disabled]), textarea:not([disabled]), [contenteditable=\"true\"], button:not([disabled])";
+function schedule(cb, opts) {
+	(opts.schedule ?? requestAnimationFrame)(cb);
+}
+function focusPropertiesPanel(handle, opts) {
+	const panel = opts.getPanelRoot();
+	if (!panel || panel.childElementCount === 0) return;
+	if (!handle.isVisible()) handle.setVisible(true);
+	schedule(() => {
+		const scrollContainer = panel.querySelector(".bio-properties-panel-scroll-container") ?? panel;
+		const candidates = scrollContainer.querySelectorAll(FOCUSABLE);
+		const target = Array.from(candidates).find((el) => el.offsetParent !== null) ?? candidates[0];
+		if (target) target.focus();
+		else {
+			scrollContainer.tabIndex = -1;
+			scrollContainer.focus();
+		}
+	}, opts);
+}
+function togglePropertiesPanel(handle, focusCanvas, opts) {
+	if (handle.isVisible()) {
+		const hadFocusInside = opts.getPanelRoot()?.contains(document.activeElement) ?? false;
+		handle.setVisible(false);
+		if (hadFocusInside) focusCanvas();
+	} else handle.setVisible(true);
+}
+function installPanelShortcuts(deps, opts) {
+	const listenerScope = new AbortController();
+	document.addEventListener("keydown", (e) => {
+		if (deps.isEnabled && !deps.isEnabled()) return;
+		if (e.key === "Escape" && deps.escapeToCanvas) {
+			if (e.defaultPrevented) return;
+			focusCanvasFromKeystroke(deps.focusCanvas);
+			return;
+		}
+		if (e.defaultPrevented) return;
+		if (e.metaKey || e.ctrlKey || e.altKey) return;
+		if (e.shiftKey && e.key === "P") {
+			if (isTextEditingSurface(document.activeElement)) return;
+			togglePropertiesPanel(deps.handle, deps.focusCanvas, opts);
+			e.preventDefault();
+			return;
+		}
+		if (!e.shiftKey && e.key === "p") {
+			if (!deps.isCanvasFocused()) return;
+			focusPropertiesPanel(deps.handle, opts);
+			e.preventDefault();
+		}
+	}, { signal: listenerScope.signal });
+	return () => listenerScope.abort();
+}
+// ../../libs/editor-chrome/src/panel/adapter/in/propertiesPanelResizer.ts
 var COLLAPSED_CLASS$1 = "collapsed";
 var CHEVRON_LEFT_SVG = `
     <svg xmlns="http://www.w3.org/2000/svg" width="10" height="14" viewBox="0 0 10 14" aria-hidden="true" focusable="false">
@@ -19463,7 +20977,7 @@ function initResizer(opts) {
 	const listenerScope = new AbortController();
 	const { signal } = listenerScope;
 	function notifyVisibilityChange() {
-		applyToggleButtonState();
+		applyToggleButtonState?.();
 		notifyAll(visibilityListeners, !isCollapsed, "Visibility");
 	}
 	function notifyAll(listeners, value, kind) {
@@ -19481,25 +20995,32 @@ function initResizer(opts) {
 		expand();
 		applyWidth(openWidth);
 	}
-	const button = document.createElement("button");
-	button.type = "button";
-	button.className = "panel-resizer-toggle";
-	function applyToggleButtonState() {
-		button.innerHTML = isCollapsed ? CHEVRON_LEFT_SVG : CHEVRON_RIGHT_SVG;
-		const label = opts.getToggleLabel(isCollapsed ? "collapsed" : "open");
-		button.setAttribute("aria-label", label);
-		button.title = label;
+	const toggleButton = opts.getToggleLabel && appendToggleButton(opts.getToggleLabel);
+	const applyToggleButtonState = toggleButton?.applyState;
+	const unsubscribeLabelChange = toggleButton && opts.onLabelChange?.(toggleButton.applyState);
+	function appendToggleButton(getLabel) {
+		const button = document.createElement("button");
+		button.type = "button";
+		button.className = "panel-resizer-toggle";
+		const applyState = () => {
+			button.innerHTML = isCollapsed ? CHEVRON_LEFT_SVG : CHEVRON_RIGHT_SVG;
+			const label = getLabel(isCollapsed ? "collapsed" : "open");
+			button.setAttribute("aria-label", label);
+			button.title = label;
+		};
+		button.addEventListener("mousedown", (e) => e.stopPropagation(), { signal });
+		button.addEventListener("click", (e) => {
+			e.stopPropagation();
+			if (isCollapsed) reveal();
+			else collapse();
+		}, { signal });
+		resizer.appendChild(button);
+		applyState();
+		return {
+			applyState,
+			remove: () => button.remove()
+		};
 	}
-	function toggleFromButton(e) {
-		e.stopPropagation();
-		if (isCollapsed) reveal();
-		else collapse();
-	}
-	button.addEventListener("mousedown", (e) => e.stopPropagation(), { signal });
-	button.addEventListener("click", toggleFromButton, { signal });
-	resizer.appendChild(button);
-	applyToggleButtonState();
-	const unsubscribeLabelChange = opts.onLabelChange?.(applyToggleButtonState);
 	function collapse() {
 		if (isCollapsed) return;
 		isCollapsed = true;
@@ -19577,205 +21098,11 @@ function initResizer(opts) {
 			listenerScope.abort();
 			unsubscribeLabelChange?.();
 			visibilityListeners.length = 0;
-			button.remove();
+			toggleButton?.remove();
 		}
 	};
 }
-// ../../libs/modeler-browser/src/diffLegendView.ts
-var SLOT_MODIFIERS = {
-	added: "added",
-	removed: "removed",
-	changed: "changed",
-	layoutChanged: "layout"
-};
-DIFF_CATEGORIES.map((category) => ({
-	key: category,
-	label: DIFF_CATEGORY_LABELS[category],
-	modifier: SLOT_MODIFIERS[category]
-}));
-// ../../libs/modeler-browser/src/fitCanvas.ts
-var FIT_MARGIN = 40;
-var UNMEASURED_PALETTE_EDGE = 30;
-function fitCanvasToContent(canvas) {
-	if (!isCanvasSized(canvas)) return false;
-	const { inner, outer } = canvas.viewbox();
-	if (!inner.width || !inner.height) {
-		canvas.zoom("fit-viewport");
-		return true;
-	}
-	const maxInsetX = outer.width / 4;
-	const maxInsetY = outer.height / 4;
-	const inset = {
-		top: Math.min(FIT_MARGIN, maxInsetY),
-		right: Math.min(FIT_MARGIN, maxInsetX),
-		bottom: Math.min(FIT_MARGIN, maxInsetY),
-		left: Math.min(paletteRightEdge(canvas.getContainer()) + FIT_MARGIN, maxInsetX)
-	};
-	const availableWidth = outer.width - inset.left - inset.right;
-	const availableHeight = outer.height - inset.top - inset.bottom;
-	const scale = Math.min(1, availableWidth / inner.width, availableHeight / inner.height);
-	const marginX = inset.left + (availableWidth - inner.width * scale) / 2;
-	const marginY = inset.top + (availableHeight - inner.height * scale) / 2;
-	canvas.viewbox({
-		x: inner.x - marginX / scale,
-		y: inner.y - marginY / scale,
-		width: outer.width / scale,
-		height: outer.height / scale
-	});
-	return true;
-}
-function paletteRightEdge(container) {
-	const palette = container.querySelector(".djs-palette");
-	if (!palette) return UNMEASURED_PALETTE_EDGE;
-	return palette.getBoundingClientRect().right - container.getBoundingClientRect().left;
-}
-// ../../libs/modeler-browser/src/focusCanvasFromKeystroke.ts
-function focusCanvasFromKeystroke(focusCanvas) {
-	focusCanvas();
-	setTimeout(() => {
-		if (document.activeElement === null || document.activeElement === document.body) focusCanvas();
-	});
-}
-// ../../libs/modeler-browser/src/textEditingSurface.ts
-function isTextEditingSurface(el) {
-	if (el instanceof HTMLInputElement) return true;
-	if (el instanceof HTMLTextAreaElement) return true;
-	if (el instanceof HTMLElement && el.contentEditable === "true") return true;
-	return false;
-}
-// ../../libs/shared/src/lib/propertiesPanelFocus.ts
-var FOCUSABLE = "input:not([disabled]):not([type=\"hidden\"]), select:not([disabled]), textarea:not([disabled]), [contenteditable=\"true\"], button:not([disabled])";
-function schedule(cb, opts) {
-	(opts.schedule ?? requestAnimationFrame)(cb);
-}
-function focusPropertiesPanel(handle, opts) {
-	const panel = opts.getPanelRoot();
-	if (!panel || panel.childElementCount === 0) return;
-	if (!handle.isVisible()) handle.setVisible(true);
-	schedule(() => {
-		const scrollContainer = panel.querySelector(".bio-properties-panel-scroll-container") ?? panel;
-		const candidates = scrollContainer.querySelectorAll(FOCUSABLE);
-		const target = Array.from(candidates).find((el) => el.offsetParent !== null) ?? candidates[0];
-		if (target) target.focus();
-		else {
-			scrollContainer.tabIndex = -1;
-			scrollContainer.focus();
-		}
-	}, opts);
-}
-function togglePropertiesPanel(handle, focusCanvas, opts) {
-	if (handle.isVisible()) {
-		const hadFocusInside = opts.getPanelRoot()?.contains(document.activeElement) ?? false;
-		handle.setVisible(false);
-		if (hadFocusInside) focusCanvas();
-	} else handle.setVisible(true);
-}
-function installPanelShortcuts(deps, opts) {
-	const listenerScope = new AbortController();
-	document.addEventListener("keydown", (e) => {
-		if (deps.isEnabled && !deps.isEnabled()) return;
-		if (e.key === "Escape" && deps.escapeToCanvas) {
-			if (e.defaultPrevented) return;
-			focusCanvasFromKeystroke(deps.focusCanvas);
-			return;
-		}
-		if (e.defaultPrevented) return;
-		if (e.metaKey || e.ctrlKey || e.altKey) return;
-		if (e.shiftKey && e.key === "P") {
-			if (isTextEditingSurface(document.activeElement)) return;
-			togglePropertiesPanel(deps.handle, deps.focusCanvas, opts);
-			e.preventDefault();
-			return;
-		}
-		if (!e.shiftKey && e.key === "p") {
-			if (!deps.isCanvasFocused()) return;
-			focusPropertiesPanel(deps.handle, opts);
-			e.preventDefault();
-		}
-	}, { signal: listenerScope.signal });
-	return () => listenerScope.abort();
-}
-// ../../libs/shared/src/lib/propertiesPanelVisibility.ts
-var UNDECIDED = { decided: false };
-function shown(visible) {
-	return {
-		state: {
-			decided: true,
-			visible
-		},
-		effects: [{
-			kind: "show",
-			visible
-		}]
-	};
-}
-function initialPanelVisibility(saved) {
-	return saved === void 0 ? {
-		state: UNDECIDED,
-		effects: []
-	} : shown(saved);
-}
-function panelVisibilityAfter(state, event) {
-	switch (event.kind) {
-		case "userToggled": return {
-			state: {
-				decided: true,
-				visible: event.visible
-			},
-			effects: [{
-				kind: "remember",
-				visible: event.visible
-			}]
-		};
-		case "hostDefaultSettled": return state.decided ? {
-			state,
-			effects: []
-		} : shown(event.visible ?? true);
-	}
-}
-function bindPanelVisibility(handle, store, report) {
-	let applying = false;
-	const initial = initialPanelVisibility(store.read()?.panelVisible);
-	let state = initial.state;
-	function perform(effects) {
-		for (const effect of effects) if (effect.kind === "show") {
-			applying = true;
-			try {
-				handle.setVisible(effect.visible);
-			} finally {
-				applying = false;
-			}
-		} else {
-			store.merge({ panelVisible: effect.visible });
-			report(effect.visible);
-		}
-	}
-	function dispatch(event) {
-		const next = panelVisibilityAfter(state, event);
-		state = next.state;
-		perform(next.effects);
-	}
-	handle.onVisibilityChanged((visible) => {
-		if (!applying) dispatch({
-			kind: "userToggled",
-			visible
-		});
-	});
-	perform(initial.effects);
-	return {
-		isDecided: () => state.decided,
-		hostDefaultSettled: (visible) => dispatch({
-			kind: "hostDefaultSettled",
-			visible
-		})
-	};
-}
-// ../../libs/shared/src/lib/propertiesPanelWidthBinding.ts
-function bindPanelWidth(handle, store) {
-	const savedWidth = restorablePanelWidth(store.read()?.panelWidth);
-	if (savedWidth !== void 0) handle.setOpenWidth(savedWidth);
-	handle.onOpenWidthChanged((panelWidth) => store.merge({ panelWidth }));
-}
+// ../../libs/editor-chrome/src/panel/adapter/in/panelChrome.ts
 var COLLAPSED_CLASS = "collapsed";
 function element(className, id) {
 	const node = document.createElement("div");
@@ -19804,14 +21131,19 @@ function mountPanelChrome(root, options) {
 		panelHost.classList.add(COLLAPSED_CLASS);
 		panelHost.style.width = "0";
 	}
-	panelHost.append(panelMount);
-	dropZone.append(resizer, panelHost);
 	const panel = initResizer({
 		resizer,
-		panel: panelHost,
-		getToggleLabel: (state) => options.translate(state === "collapsed" ? "Open properties panel" : "Close properties panel") + " (Shift+P)",
-		onLabelChange: options.onLanguageChange
+		panel: panelHost
 	});
+	const header = new PanelHeader({
+		panelHost,
+		panel,
+		translate: options.translate,
+		onLanguageChange: options.onLanguageChange,
+		focusCanvas: options.focusCanvas
+	});
+	panelHost.append(header.header, panelMount);
+	dropZone.append(header.edgeButton, resizer, panelHost);
 	bindPanelWidth(panel, options.store);
 	const visibility = bindPanelVisibility(panel, options.store, (visible) => options.onVisibilityChosen?.(visible));
 	const removeShortcuts = installPanelShortcuts({
@@ -19827,19 +21159,22 @@ function mountPanelChrome(root, options) {
 		resizer,
 		panelHost,
 		panelMount,
+		headerSlot: header.slot,
 		panel,
 		visibility,
 		hidePanel(hidden) {
 			panelHost.hidden = hidden;
 			resizer.hidden = hidden;
+			header.hideWithPanel(hidden);
 		},
 		dispose() {
 			removeShortcuts();
+			header.dispose();
 			panel.dispose();
 		}
 	};
 }
-// ../../libs/shared/src/lib/hostTheme.ts
+// ../../libs/editor-chrome/src/theme/adapter/in/hostTheme.ts
 function applyPageThemeScope(attribute, kind) {
 	document.documentElement.setAttribute(attribute, kind);
 }
@@ -19967,4 +21302,4 @@ function mountEditorLayout(root, editorKind, focus) {
 	chrome.visibility.hostDefaultSettled(void 0);
 	return chrome;
 }
-export { extras as _, openOrcaSession as a, _defineProperty as b, isTextEditingSurface as c, isBlankDocument as d, DEFAULT_THEME_MODE as f, asyncDebounce as g, createFlushableDebounceInput as h, followOrcaTheme as i, focusCanvasFromKeystroke as l, isUsableViewbox as m, syncDocument as n, orcaLanguage as o, isCanvasSized as p, currentOrcaTheme as r, applyPageThemeScope as s, mountEditorLayout as t, fitCanvasToContent as u, TranslateModule as v, i18n as y };
+export { i18n as $, l as A, TEMPLATE_KEYS as B, cancelPendingTooltip as C, R as D, m as E, DEFAULT_CONTRAST as F, propertyDisplayLabel as G, applyTemplatePreset as H, DEFAULT_THEME_MODE as I, getLatestVersion as J, templatePropertyBadges as K, isCanvasSized as L, fitCanvasToContent as M, EMPTY_DMN_DIAGRAM as N, S as O, isBlankDocument as P, TranslateModule as Q, isUsableViewbox as R, islandIcon as S, PaletteTooltipComponent as T, extractImplementationDetail as U, TEMPLATE_LIST_TEXTS as V, partitionVisibleProperties as W, asyncDebounce as X, createFlushableDebounceInput as Y, extras as Z, ROTATE_CCW as _, openOrcaSession as a, TRIANGLE_ALERT as b, installZoomKeyGuard as c, ViewCorner as d, _defineProperty as et, ARROW_LEFT as f, PLAY as g, PAUSE as h, followOrcaTheme as i, CanvasCorner as j, k, isTextEditingSurface as l, MAP as m, syncDocument as n, orcaLanguage as o, CIRCLE_X as p, templatePropertyDisplayText as q, currentOrcaTheme as r, applyPageThemeScope as s, mountEditorLayout as t, focusCanvasFromKeystroke as u, SCROLL_TEXT as v, registerCornerTooltips as w, X as x, SQUARE as y, TEMPLATE_DETAIL_TEXTS as z };

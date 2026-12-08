@@ -1,8 +1,8 @@
-import { _ as outline_default, a as TOGGLE_MODE_EVENT, c as propertiesPanel, d as createSurface, i as ToggleOnIcon, l as minimap, n as base_default, r as ToggleOffIcon, t as callerFeature, u as requireOneKeyPerModdlePrefix, v as NavigatedViewer } from "./callerFeature-C9l203KY.js";
-import { b as _defineProperty } from "./editorLayout-CJBzAE-M.js";
-import { t as neutralPanel } from "./neutralPanelFeature-DCwrciuR.js";
+import { _ as outline_default, a as TOGGLE_MODE_EVENT, c as SimulationControlsModule, d as minimap, f as requireOneKeyPerModdlePrefix, i as ToggleOnIcon, l as SimulateIslandModule, n as base_default, p as createSurface, r as ToggleOffIcon, t as callerFeature, u as propertiesPanel, v as NavigatedViewer } from "./callerFeature-CXBWMiHb.js";
+import { et as _defineProperty } from "./editorLayout-Dvq7WrJB.js";
+import { t as neutralPanel } from "./neutralPanelFeature-DUuUrIC2.js";
 import { r as domify } from "./EscapeUtil-CIBlLsG4.js";
-import { Gt as query, Ut as event, zt as classes } from "./preact.module-DP5l_C-O.js";
+import { Bt as classes, Kt as query, Wt as event } from "./preact.module-8nywC9IW.js";
 // ../../packages/bpmn-modeler/src/composition/presets/bpmnViewer.ts
 var _BpmnViewer;
 var viewerOver;
@@ -44,6 +44,9 @@ var BpmnViewer = class {
 	setTheme(theme) {
 		this.surface.setTheme(theme);
 	}
+	setContrast(contrast) {
+		this.surface.setContrast(contrast);
+	}
 	getService(name) {
 		return this.surface.getService(name);
 	}
@@ -61,7 +64,8 @@ async function createViewerFrom(container, options, features) {
 		base: NavigatedViewer,
 		features,
 		extraRoots: panel ? [panel.parent] : [],
-		theme: options.theme
+		theme: options.theme,
+		contrast: options.contrast
 	}));
 }
 // ../../packages/bpmn-modeler/src/outline/adapter/in/outlineFeature.ts
@@ -127,7 +131,11 @@ var viewer_default = { __depends__: [base_default, {
 function readonlyTokenSimulation() {
 	return {
 		id: "tokenSimulation",
-		modules: [viewer_default]
+		modules: [
+			viewer_default,
+			SimulateIslandModule,
+			SimulationControlsModule
+		]
 	};
 }
 // ../../packages/bpmn-modeler/src/composition/presets/viewerFeatures.ts

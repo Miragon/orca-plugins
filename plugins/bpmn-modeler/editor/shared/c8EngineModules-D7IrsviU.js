@@ -1,9 +1,9 @@
-import { i as isAny, r as is, t as getBusinessObject } from "./domain-Cbf77LyR.js";
-import { Ft as Ids, g as CommandInterceptor } from "./preact.module-DP5l_C-O.js";
+import { c as getBusinessObject, d as isAny, u as is } from "./kernelNames-C1VLIu7P.js";
+import { It as Ids, _ as CommandInterceptor } from "./preact.module-8nywC9IW.js";
 import { B as without, C as isObject, P as some, T as isUndefined, _ as init_dist, g as has, u as find, y as isDefined } from "./EscapeUtil-CIBlLsG4.js";
-import { a as VariableProvider, d as useService, f as DeleteParticipantBehaviour, i as ZeebeVariableResolverModule, l as index$1, m as removeExtensionElements, n as colors_default, p as getExtensionElementsList, s as TooltipProvider$1, t as UpstreamPropertiesPanelModule, u as index$2 } from "./upstreamPanel-COBkCHIC.js";
-import { U as m } from "./clipboard-BA2qr31w.js";
-import { T as isEdited$8, l as JsonEditorEntry, s as Group } from "./index.esm-Dq9ls9oT.js";
+import { a as VariableProvider, d as useService, f as DeleteParticipantBehaviour, i as ZeebeVariableResolverModule, l as index$1, m as removeExtensionElements, n as colors_default, p as getExtensionElementsList, s as TooltipProvider$1, t as UpstreamPropertiesPanelModule, u as index$2 } from "./upstreamPanel-Dfr-74B6.js";
+import { E as m } from "./editorLayout-Dvq7WrJB.js";
+import { T as isEdited$8, l as JsonEditorEntry, s as Group } from "./index.esm-LmnJE0ul.js";
 var zeebe_default = {
 	name: "zeebe",
 	prefix: "zeebe",

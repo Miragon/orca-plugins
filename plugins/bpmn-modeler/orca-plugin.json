@@ -3,7 +3,7 @@
   "manifestVersion": 2,
   "id": "bpmn-modeler",
   "name": "BPMN & DMN Modeler (Experimental)",
-  "version": "0.8.1",
+  "version": "0.9.0",
   "description": "Experimental. Open .bpmn and .dmn files as diagrams: view, simulate and lightly model BPMN processes and DMN decisions, and see an agent's changes to the file as they happen. No deployment, code links or Form editor yet.",
   "author": {
     "name": "Miragon GmbH",
@@ -30,12 +30,12 @@
     },
     {
       "path": "images/feature-simulation.webp",
-      "alt": "The order fulfilment process in token simulation, a token waiting after Pack order and the log listing In stock? and Pack order",
+      "alt": "Token simulation of the order fulfilment process: a token leaving Pack order, the simulation toolbar beside Stop, and the log listing the first four steps",
       "caption": "Play a process through with token simulation"
     },
     {
       "path": "images/feature-linting.webp",
-      "alt": "return-handling.bpmn with red error markers on a service task without a job type and on two flows without a condition, and 3 Errors at the bottom",
+      "alt": "return-handling.bpmn with red error markers on a service task without a job type and on two flows without a condition, and 3 errors in the lint chip",
       "caption": "Linting flags what Camunda would reject"
     },
     {

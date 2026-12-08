@@ -1,8 +1,8 @@
-import { _ as elementIdsOf, a as layout, b as formatWithoutLayout, c as elementIds, d as createAppendAnything, f as appendMenu, g as wireContentSaved, h as layoutOf, l as nativeCopyPaste, m as lintElementIdConvention, n as tokenSimulation, o as i18n, p as lintHandleOf, r as popupMenuAnnotations, s as flowNavigation, t as lint, u as clipboard, v as appendMenuOf, x as Modeler, y as cleanupWithoutLayout } from "./lintFeature-nPrtTvX8.js";
-import { b as _defineProperty, y as i18n$1 } from "./editorLayout-CJBzAE-M.js";
-import { en as DisposableStore } from "./preact.module-DP5l_C-O.js";
-import { c as propertiesPanel, d as createSurface, g as initOrTeardown, l as minimap, p as createReporter, t as callerFeature, u as requireOneKeyPerModdlePrefix } from "./callerFeature-C9l203KY.js";
-import { t as neutralPanel } from "./neutralPanelFeature-DCwrciuR.js";
+import { _ as elementIdsOf, a as layout, b as formatWithoutLayout, c as elementIds, d as createAppendAnything, f as appendMenu, g as wireContentSaved, h as layoutOf, l as nativeCopyPaste, m as lintElementIdConvention, n as tokenSimulation, o as i18n, p as lintHandleOf, r as popupMenuAnnotations, s as flowNavigation, t as lint, u as clipboard, v as appendMenuOf, x as Modeler, y as cleanupWithoutLayout } from "./lintFeature-DAr8wBQC.js";
+import { $t as DisposableStore } from "./preact.module-8nywC9IW.js";
+import { $ as i18n$1, et as _defineProperty } from "./editorLayout-Dvq7WrJB.js";
+import { d as minimap, f as requireOneKeyPerModdlePrefix, g as initOrTeardown, h as createReporter, p as createSurface, t as callerFeature, u as propertiesPanel } from "./callerFeature-CXBWMiHb.js";
+import { t as neutralPanel } from "./neutralPanelFeature-DUuUrIC2.js";
 // ../../packages/bpmn-modeler/src/composition/presets/bpmnDesigner.ts
 var _BpmnDesigner;
 var NO_SUBSCRIPTION = () => void 0;
@@ -89,6 +89,9 @@ var BpmnDesigner = class {
 	setTheme(theme) {
 		this.surface.setTheme(theme);
 	}
+	setContrast(contrast) {
+		this.surface.setContrast(contrast);
+	}
 	getService(name) {
 		return this.surface.getService(name);
 	}
@@ -132,6 +135,7 @@ async function createDesignerFrom(container, options, features) {
 		plugins: options.plugins,
 		extraRoots: [options.propertiesPanel.parent],
 		theme: options.theme,
+		contrast: options.contrast,
 		reportMissingEngineModdle: false,
 		onWarning: options.onWarning,
 		onError: options.onError

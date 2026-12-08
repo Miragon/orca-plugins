@@ -1,5 +1,5 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["../shared/lint-BGcxZYG-.js","../shared/rolldown-runtime-IU03mCrw.js","../shared/editorLayout-CJBzAE-M.js","../shared/editorLayout-B6XCd1fi.css","../shared/EscapeUtil-CIBlLsG4.js","../shared/domain-Cbf77LyR.js","../shared/dist-BNGNf8ae.js","../shared/lintNames-BUkBW___.js","../shared/lint-DoI7vgqE.css","../shared/viewFeatures-CPm5PXh2.js","../shared/callerFeature-C9l203KY.js","../shared/preact.module-DP5l_C-O.js","../shared/neutralPanelFeature-DCwrciuR.js","../shared/index.esm-Dq9ls9oT.js","../shared/flushableDebounceInput-cRNPRBLS.js","../shared/designFeatures-BBVZXq46.js","../shared/lintFeature-nPrtTvX8.js","../shared/clipboard-BA2qr31w.js","../shared/lintFeature-CXXJGwBE.css","../shared/designFeatures-D1RNuUMy.css","../shared/implementFeatures-B733VTRV.js"])))=>i.map(i=>d[i]);
-import { _ as extras, a as openOrcaSession, d as isBlankDocument, i as followOrcaTheme, n as syncDocument, o as orcaLanguage, r as currentOrcaTheme, s as applyPageThemeScope, t as mountEditorLayout, y as i18n } from "../shared/editorLayout-CJBzAE-M.js";
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["../shared/lint-Ctx-ObbJ.js","../shared/rolldown-runtime-IU03mCrw.js","../shared/editorLayout-Dvq7WrJB.js","../shared/editorLayout-CAHHCM__.css","../shared/EscapeUtil-CIBlLsG4.js","../shared/kernelNames-C1VLIu7P.js","../shared/dist-BNGNf8ae.js","../shared/lintNames-Cfd_sm2v.js","../shared/lint-XhK15vK4.css","../shared/viewFeatures-1px_28U-.js","../shared/callerFeature-CXBWMiHb.js","../shared/preact.module-8nywC9IW.js","../shared/neutralPanelFeature-DUuUrIC2.js","../shared/index.esm-LmnJE0ul.js","../shared/flushableDebounceInput-DI9SPGg5.js","../shared/designFeatures-CvBs1xLh.js","../shared/lintFeature-DAr8wBQC.js","../shared/clipboard-DEBWed2N.js","../shared/lintFeature-CiuwAOSN.css","../shared/designFeatures-D1RNuUMy.css","../shared/implementFeatures-DabfYSq1.js"])))=>i.map(i=>d[i]);
+import { $ as i18n, P as isBlankDocument, Z as extras, a as openOrcaSession, c as installZoomKeyGuard, i as followOrcaTheme, n as syncDocument, o as orcaLanguage, r as currentOrcaTheme, s as applyPageThemeScope, t as mountEditorLayout } from "../shared/editorLayout-Dvq7WrJB.js";
 // ../../libs/modeler-types/src/engine/domain/engine.ts
 var ENGINES = ["c7", "c8"];
 function isEngine(value) {
@@ -224,6 +224,7 @@ async function createModeSession(options) {
 async function openModeSession(options, entryName) {
 	const { container, engine, surfaces } = options;
 	let theme = options.theme ?? "automatic";
+	let contrast = options.contrast ?? "normal";
 	const serving = servingSurfaces(SURFACE_MODES.filter((mode) => surfaces[mode] !== void 0), engine);
 	const available = SURFACE_MODES.filter((mode) => isModeAvailable(mode, engine) && serving[mode] !== void 0);
 	if (available.length === 0) throw new Error(`${entryName}: no surface factory is available for this engine — supply at least one of view / design / implement.`);
@@ -258,12 +259,18 @@ async function openModeSession(options, entryName) {
 			if (!disposed) options.onError?.(error);
 		}
 	}
-	function buildSurface(mode) {
+	async function buildSurface(mode) {
+		const surface = await callFactory(mode);
+		surface.setContrast(contrast);
+		return surface;
+	}
+	function callFactory(mode) {
 		const servedBy = serving[mode];
 		const context = {
 			container,
 			engine,
-			theme
+			theme,
+			contrast
 		};
 		if (servedBy.kind === "modeler") return surfaces.implement({
 			...context,
@@ -341,6 +348,7 @@ async function openModeSession(options, entryName) {
 			handle = candidate;
 			currentMode = target;
 			handle.setTheme(theme);
+			handle.setContrast(contrast);
 			bindSurface(handle, target);
 			await handle.loadDiagram(xml);
 			if (disposed) {
@@ -368,6 +376,7 @@ async function openModeSession(options, entryName) {
 			handle = surface;
 			currentMode = fallback;
 			handle.setTheme(theme);
+			handle.setContrast(contrast);
 			bindSurface(handle, fallback);
 			await handle.loadDiagram(xml);
 			if (disposed) {
@@ -399,6 +408,11 @@ async function openModeSession(options, entryName) {
 			if (disposed) return;
 			theme = next;
 			handle.setTheme(next);
+		},
+		setContrast: (next) => {
+			if (disposed) return;
+			contrast = next;
+			handle.setContrast(next);
 		},
 		destroy: async () => {
 			if (disposed) return;
@@ -524,11 +538,11 @@ var __vitePreload = function preload(baseModule, deps, importerUrl) {
 };
 // src/adapter/out/bpmnCanvas.ts
 function surfaceFactories(panelParent, clipboard) {
-	const linting = async () => ({ linting: { module: await __vitePreload(() => import("../shared/lint-BGcxZYG-.js"), __vite__mapDeps([0,1,2,3,4,5,6,7,8]), import.meta.url) } });
+	const linting = async () => ({ linting: { module: await __vitePreload(() => import("../shared/lint-Ctx-ObbJ.js"), __vite__mapDeps([0,1,2,3,4,5,6,7,8]), import.meta.url) } });
 	return {
 		view: async ({ container, theme }) => {
 			const { createViewModeler } = await __vitePreload(async () => {
-				const { createViewModeler } = await import("../shared/viewFeatures-CPm5PXh2.js");
+				const { createViewModeler } = await import("../shared/viewFeatures-1px_28U-.js");
 				return { createViewModeler };
 			}, __vite__mapDeps([9,10,1,2,3,11,4,5,12,13,6,14]), import.meta.url);
 			return createViewModeler(container, {
@@ -538,7 +552,7 @@ function surfaceFactories(panelParent, clipboard) {
 		},
 		design: async ({ container, theme }) => {
 			const { createDesignModeler } = await __vitePreload(async () => {
-				const { createDesignModeler } = await import("../shared/designFeatures-BBVZXq46.js");
+				const { createDesignModeler } = await import("../shared/designFeatures-CvBs1xLh.js");
 				return { createDesignModeler };
 			}, __vite__mapDeps([15,16,1,2,3,11,4,10,5,17,7,18,12,13,6,14,19]), import.meta.url);
 			return createDesignModeler(container, {
@@ -550,7 +564,7 @@ function surfaceFactories(panelParent, clipboard) {
 		},
 		implement: async ({ container, theme, mode, engine }) => {
 			const { createImplementModeler } = await __vitePreload(async () => {
-				const { createImplementModeler } = await import("../shared/implementFeatures-B733VTRV.js");
+				const { createImplementModeler } = await import("../shared/implementFeatures-DabfYSq1.js");
 				return { createImplementModeler };
 			}, __vite__mapDeps([20,2,1,3,4,16,11,10,5,17,7,18]), import.meta.url);
 			return createImplementModeler(container, {
@@ -625,6 +639,7 @@ function createBpmnCanvas(options) {
 async function startBpmnEditor(root) {
 	i18n.extend(extras);
 	i18n.setLanguage(orcaLanguage());
+	installZoomKeyGuard({ resetEverywhere: true });
 	const session = await openOrcaSession();
 	const shortcuts = {};
 	const layout = mountEditorLayout(root, "bpmn", {

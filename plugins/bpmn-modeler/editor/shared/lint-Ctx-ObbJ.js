@@ -1,9 +1,9 @@
 import { a as __toESM, i as __toCommonJS, n as __esmMin, r as __exportAll, t as __commonJSMin } from "./rolldown-runtime-IU03mCrw.js";
-import { b as _defineProperty } from "./editorLayout-CJBzAE-M.js";
+import { S as islandIcon, b as TRIANGLE_ALERT, et as _defineProperty, p as CIRCLE_X } from "./editorLayout-Dvq7WrJB.js";
 import { D as map, T as isUndefined, _ as init_dist$2, g as has, h as groupBy, i as assign, j as reduce, n as escapeHTML, r as domify, s as dist_exports$2, w as isString, x as isNil } from "./EscapeUtil-CIBlLsG4.js";
-import { r as is$1 } from "./domain-Cbf77LyR.js";
+import { t as BOTTOM_LEFT_CORNER, u as is$1 } from "./kernelNames-C1VLIu7P.js";
 import { a as dist_exports$3, d as styleTags, i as init_dist$3, n as ExternalTokenizer, o as init_dist$5, p as tags, r as LRParser, t as ContextTracker, u as init_dist$4 } from "./dist-BNGNf8ae.js";
-import { i as LINT_TIER, n as LINT_RULES, r as LINT_SERVICE, t as LINT_CALLBACKS } from "./lintNames-BUkBW___.js";
+import { a as LINT_TIER, i as LINT_SERVICE, n as LINT_CHIP, r as LINT_RULES, t as LINT_CALLBACKS } from "./lintNames-Cfd_sm2v.js";
 import { a as surfaceModeSupports, d as executionPlatformAttributeNames, l as MODELER_NAMESPACE_URI, n as SURFACE_MODE_CHANGED } from "../bpmn/main.js";
 // ../../libs/modeler-types/src/engine/domain/executionPlatformAttributes.ts
 var ExecutionPlatformAttributes = class {
@@ -11877,6 +11877,185 @@ var index = {
 	linting: ["type", Linting],
 	lintingEditorActions: ["type", EditorActions]
 };
+// ../../packages/bpmn-modeler/src/bpmnlint/domain/lintChipTexts.ts
+var LINT_CHIP_TEXTS = {
+	switchLabel: "Lint",
+	switchTooltip: "Lint while editing",
+	off: "Lint off"
+};
+Object.values(LINT_CHIP_TEXTS);
+// ../../packages/bpmn-modeler/src/bpmnlint/adapter/in/upstreamInternals/lintingInternals.ts
+var VENDOR_METHODS = [
+	"lint",
+	"update",
+	"isActive",
+	"_formatIssues",
+	"_createElementIssues",
+	"_clearOverlays",
+	"_updateButton",
+	"_fireComplete",
+	"_setButtonState"
+];
+var VENDOR_STATE = [
+	"_issues",
+	"_overlayIds",
+	"_button"
+];
+function assertVendorLinting(linting) {
+	const candidate = linting;
+	const missingMember = [...VENDOR_METHODS.filter((name) => typeof candidate?.[name] !== "function"), ...VENDOR_STATE.filter((name) => typeof candidate?.[name] !== "object" || candidate[name] === null)];
+	if (missingMember.length > 0) throw new Error(`bpmn-js-bpmnlint linting internal shape changed: missing ${missingMember.join(", ")}. Update lintingInternals.ts and its shape test.`);
+}
+var LintingInternals = class {
+	constructor(linting) {
+		_defineProperty(this, "linting", void 0);
+		assertVendorLinting(linting);
+		this.linting = linting;
+	}
+	replaceUpdate(update) {
+		this.linting.update = update;
+	}
+	lint() {
+		return this.linting.lint();
+	}
+	isActive() {
+		return this.linting.isActive();
+	}
+	formatIssues(results) {
+		return this.linting._formatIssues(results);
+	}
+	renderedIssues() {
+		return this.linting._issues;
+	}
+	storeIssues(issues) {
+		this.linting._issues = issues;
+	}
+	overlayIdOf(overlayKey) {
+		return this.linting._overlayIds[overlayKey];
+	}
+	forgetOverlayId(overlayKey) {
+		delete this.linting._overlayIds[overlayKey];
+	}
+	createElementOverlays(elementId, elementIssues) {
+		this.linting._createElementIssues(elementId, elementIssues);
+	}
+	clearOverlays() {
+		this.linting._clearOverlays();
+	}
+	updateButton() {
+		this.linting._updateButton();
+	}
+	fireComplete(issues) {
+		this.linting._fireComplete(issues);
+	}
+	summaryButton() {
+		return this.linting._button;
+	}
+	afterButtonState(after) {
+		const vendorSetButtonState = this.linting._setButtonState.bind(this.linting);
+		this.linting._setButtonState = (counts) => {
+			vendorSetButtonState(counts);
+			after(counts);
+		};
+	}
+};
+// ../../packages/bpmn-modeler/src/bpmnlint/adapter/in/lintChip.ts
+var CORNER_ORDER = 20;
+var DomLintChip = class {
+	constructor(linting, canvas, translate, injector) {
+		_defineProperty(this, "translate", void 0);
+		_defineProperty(this, "element", document.createElement("div"));
+		_defineProperty(this, "lintSwitch", document.createElement("button"));
+		_defineProperty(this, "offNote", document.createElement("span"));
+		_defineProperty(this, "counts", void 0);
+		_defineProperty(this, "listeners", []);
+		_defineProperty(this, "lastCounts", {
+			errors: 0,
+			warnings: 0,
+			infos: 0
+		});
+		this.translate = translate;
+		const internals = new LintingInternals(linting);
+		this.counts = internals.summaryButton();
+		this.counts.removeAttribute("title");
+		this.counts.dataset.tooltip = translate("Toggle linting overlays");
+		internals.afterButtonState((counts) => this.drawCounts(counts, internals.isActive()));
+		this.buildChip();
+		this.element.addEventListener("click", (event) => {
+			if (event.detail > 0 && event.target.closest("button")) canvas.focus();
+		}, true);
+		const corner = injector.get(BOTTOM_LEFT_CORNER, false);
+		if (corner) corner.add(this.element, CORNER_ORDER);
+		else canvas.getContainer().append(this.element);
+	}
+	showOn() {
+		this.show(true);
+	}
+	showOff() {
+		this.show(false);
+	}
+	hide() {
+		this.element.hidden = true;
+	}
+	onSwitch(listener) {
+		this.listeners.push(listener);
+	}
+	show(enabled) {
+		this.element.hidden = false;
+		this.element.dataset.state = enabled ? "on" : "off";
+		this.lintSwitch.setAttribute("aria-checked", String(enabled));
+		this.counts.hidden = !enabled;
+		this.offNote.hidden = enabled;
+	}
+	buildChip() {
+		this.element.className = "modeler-island-chip lint-chip";
+		this.element.hidden = true;
+		this.lintSwitch.type = "button";
+		this.lintSwitch.className = "lint-switch";
+		this.lintSwitch.setAttribute("role", "switch");
+		this.lintSwitch.setAttribute("aria-checked", "false");
+		this.lintSwitch.dataset.tooltip = this.translate(LINT_CHIP_TEXTS.switchTooltip);
+		const track = document.createElement("span");
+		track.className = "modeler-switch";
+		track.setAttribute("aria-hidden", "true");
+		const label = document.createElement("span");
+		label.textContent = this.translate(LINT_CHIP_TEXTS.switchLabel);
+		this.lintSwitch.append(track, label);
+		this.lintSwitch.addEventListener("click", () => {
+			const enabled = this.lintSwitch.getAttribute("aria-checked") !== "true";
+			this.listeners.forEach((listener) => listener(enabled));
+		});
+		const separator = document.createElement("span");
+		separator.className = "lint-chip-separator";
+		separator.setAttribute("aria-hidden", "true");
+		this.offNote.className = "lint-chip-off";
+		this.offNote.textContent = this.translate(LINT_CHIP_TEXTS.off);
+		this.offNote.hidden = true;
+		this.element.append(this.lintSwitch, separator, this.counts, this.offNote);
+	}
+	drawCounts(counts, marksShown) {
+		if (marksShown) this.lastCounts = counts;
+		const { errors, warnings } = this.lastCounts;
+		this.counts.replaceChildren(this.count("error", CIRCLE_X, errors), this.count("warning", TRIANGLE_ALERT, warnings));
+		this.counts.setAttribute("aria-pressed", String(marksShown));
+		this.counts.setAttribute("aria-label", errors || warnings ? this.translate("{errors} Errors, {warnings} Warnings", {
+			errors: String(errors),
+			warnings: String(warnings)
+		}) : this.translate("No Issues"));
+	}
+	count(kind, icon, value) {
+		const count = document.createElement("span");
+		count.className = `lint-count lint-count-${kind}`;
+		count.append(islandIcon(icon), String(value));
+		return count;
+	}
+};
+_defineProperty(DomLintChip, "$inject", [
+	"linting",
+	"canvas",
+	"translate",
+	"injector"
+]);
 // ../../packages/bpmn-modeler/src/bpmnlint/domain/lintPopoverPlacement.ts
 function choosePopoverPlacement(anchor, popover, bounds) {
 	const roomAbove = anchor.top - bounds.top;
@@ -12054,66 +12233,6 @@ function diffElementIssues(previous, next, isRendered) {
 		freshElementIds
 	};
 }
-// ../../packages/bpmn-modeler/src/bpmnlint/adapter/in/upstreamInternals/lintingInternals.ts
-var VENDOR_METHODS = [
-	"lint",
-	"update",
-	"isActive",
-	"_formatIssues",
-	"_createElementIssues",
-	"_clearOverlays",
-	"_updateButton",
-	"_fireComplete"
-];
-var VENDOR_STATE = ["_issues", "_overlayIds"];
-function assertVendorLinting(linting) {
-	const candidate = linting;
-	const missingMember = [...VENDOR_METHODS.filter((name) => typeof candidate?.[name] !== "function"), ...VENDOR_STATE.filter((name) => typeof candidate?.[name] !== "object" || candidate[name] === null)];
-	if (missingMember.length > 0) throw new Error(`bpmn-js-bpmnlint linting internal shape changed: missing ${missingMember.join(", ")}. Update lintingInternals.ts and its shape test.`);
-}
-var LintingInternals = class {
-	constructor(linting) {
-		_defineProperty(this, "linting", void 0);
-		assertVendorLinting(linting);
-		this.linting = linting;
-	}
-	replaceUpdate(update) {
-		this.linting.update = update;
-	}
-	lint() {
-		return this.linting.lint();
-	}
-	isActive() {
-		return this.linting.isActive();
-	}
-	formatIssues(results) {
-		return this.linting._formatIssues(results);
-	}
-	renderedIssues() {
-		return this.linting._issues;
-	}
-	storeIssues(issues) {
-		this.linting._issues = issues;
-	}
-	overlayIdOf(overlayKey) {
-		return this.linting._overlayIds[overlayKey];
-	}
-	forgetOverlayId(overlayKey) {
-		delete this.linting._overlayIds[overlayKey];
-	}
-	createElementOverlays(elementId, elementIssues) {
-		this.linting._createElementIssues(elementId, elementIssues);
-	}
-	clearOverlays() {
-		this.linting._clearOverlays();
-	}
-	updateButton() {
-		this.linting._updateButton();
-	}
-	fireComplete(issues) {
-		this.linting._fireComplete(issues);
-	}
-};
 // ../../packages/bpmn-modeler/src/bpmnlint/service/lintRunScheduler.ts
 var MIN_QUIET_PERIOD_MS = 300;
 var MAX_QUIET_PERIOD_MS = 5e3;
@@ -12455,29 +12574,27 @@ _defineProperty(LintTierMachine, "ACTIVATE_IN_PAGE", { kind: "activateInPage" })
 _defineProperty(LintTierMachine, "RENDER_DISABLED", { kind: "renderDisabled" });
 // ../../packages/bpmn-modeler/src/bpmnlint/service/LintConfigService.ts
 var LINT_MODE_PRIORITY = 500;
-var LintConfigService = class LintConfigService {
-	constructor(linting, tierInit, callbacks, rules, translate, canvas, bpmnjs, eventBus, injector) {
+var LintConfigService = class {
+	constructor(linting, tierInit, callbacks, rules, chip, canvas, bpmnjs, eventBus, injector) {
 		_defineProperty(this, "linting", void 0);
 		_defineProperty(this, "callbacks", void 0);
 		_defineProperty(this, "rules", void 0);
-		_defineProperty(this, "translate", void 0);
+		_defineProperty(this, "chip", void 0);
 		_defineProperty(this, "canvas", void 0);
 		_defineProperty(this, "bpmnjs", void 0);
 		_defineProperty(this, "machine", void 0);
 		_defineProperty(this, "linter", void 0);
 		_defineProperty(this, "results", {});
-		_defineProperty(this, "toolbar", void 0);
-		_defineProperty(this, "offButton", void 0);
-		_defineProperty(this, "disabledChip", void 0);
 		this.linting = linting;
 		this.callbacks = callbacks;
 		this.rules = rules;
-		this.translate = translate;
+		this.chip = chip;
 		this.canvas = canvas;
 		this.bpmnjs = bpmnjs;
 		const start = LintTierMachine.start(tierInit, this.isDiagramLoaded(), (scope) => rules.defaultConfig(scope));
 		this.machine = start.machine;
 		this.linting.lint = () => this.runLint();
+		chip.onSwitch((enabled) => enabled ? this.handleEnableClick() : this.handleOffClick());
 		eventBus.on("import.done", () => {
 			this.dispatch({
 				type: "diagramImported",
@@ -12546,33 +12663,35 @@ var LintConfigService = class LintConfigService {
 		return this.results;
 	}
 	activateInPage() {
-		this.hideDisabledChip();
-		this.canvas.getContainer().classList.add("bpmnlint-active");
+		this.markContainer("active");
 		if (this.linting.isActive()) this.linting.update();
 		else this.linting.toggle(true);
-		this.showOffButton();
+		this.chip.showOn();
 	}
 	render(results) {
-		this.hideDisabledChip();
 		if (!results) {
 			this.results = {};
 			if (this.linting.isActive()) this.linting.toggle(false);
-			this.canvas.getContainer().classList.remove("bpmnlint-active");
-			this.hideOffButton();
+			this.markContainer("none");
+			this.chip.hide();
 			return;
 		}
 		this.results = results;
-		this.canvas.getContainer().classList.add("bpmnlint-active");
+		this.markContainer("active");
 		if (this.linting.isActive()) this.linting.update();
 		else this.linting.toggle(true);
-		this.showOffButton();
+		this.chip.showOn();
 	}
 	renderDisabled() {
 		this.results = {};
 		if (this.linting.isActive()) this.linting.toggle(false);
-		this.canvas.getContainer().classList.remove("bpmnlint-active");
-		this.hideOffButton();
-		this.showDisabledChip();
+		this.markContainer("disabled");
+		this.chip.showOff();
+	}
+	markContainer(state) {
+		const classes = this.canvas.getContainer().classList;
+		classes.toggle("bpmnlint-active", state === "active");
+		classes.toggle("bpmnlint-disabled", state === "disabled");
 	}
 	handleOffClick() {
 		this.callbacks.onLintingToggled?.(false);
@@ -12582,86 +12701,18 @@ var LintConfigService = class LintConfigService {
 		this.callbacks.onLintingToggled?.(true);
 		this.dispatch({ type: "userTurnedLintingOn" });
 	}
-	pill() {
-		return this.canvas.getContainer().querySelector(".bjsl-button");
-	}
-	ensureToolbar() {
-		const pill = this.pill();
-		if (!pill || !pill.parentElement) return null;
-		if (!this.toolbar) {
-			this.toolbar = document.createElement("div");
-			this.toolbar.className = "lint-toolbar";
-		}
-		if (pill.parentElement !== this.toolbar) {
-			pill.parentElement.appendChild(this.toolbar);
-			this.toolbar.appendChild(pill);
-		}
-		return this.toolbar;
-	}
-	showOffButton() {
-		const toolbar = this.ensureToolbar();
-		if (!toolbar) return;
-		if (!this.offButton) {
-			const button = document.createElement("button");
-			button.type = "button";
-			button.className = "lint-off-button";
-			button.innerHTML = LintConfigService.OFF_ICON;
-			const label = this.translate("Turn off linting");
-			button.title = label;
-			button.setAttribute("aria-label", label);
-			button.addEventListener("click", () => {
-				this.handleOffClick();
-			});
-			this.offButton = button;
-		}
-		if (this.offButton.parentElement !== toolbar) toolbar.appendChild(this.offButton);
-		this.offButton.hidden = false;
-	}
-	hideOffButton() {
-		if (this.offButton) this.offButton.hidden = true;
-	}
-	showDisabledChip() {
-		const pill = this.pill();
-		const container = pill?.parentElement === this.toolbar ? this.toolbar?.parentElement : pill?.parentElement;
-		if (!container) return;
-		if (!this.disabledChip) {
-			const chip = document.createElement("div");
-			chip.className = "lint-disabled-chip";
-			const text = document.createElement("span");
-			text.className = "lint-disabled-text";
-			text.textContent = this.translate("Linting off");
-			const enable = document.createElement("button");
-			enable.type = "button";
-			enable.className = "lint-enable-button";
-			enable.textContent = this.translate("Enable");
-			enable.addEventListener("click", () => {
-				this.handleEnableClick();
-			});
-			chip.appendChild(text);
-			chip.appendChild(enable);
-			this.disabledChip = chip;
-		}
-		if (this.disabledChip.parentElement !== container) container.appendChild(this.disabledChip);
-		this.disabledChip.hidden = false;
-		this.canvas.getContainer().classList.add("bpmnlint-disabled");
-	}
-	hideDisabledChip() {
-		this.canvas.getContainer().classList.remove("bpmnlint-disabled");
-		if (this.disabledChip) this.disabledChip.hidden = true;
-	}
 };
 _defineProperty(LintConfigService, "$inject", [
 	"linting",
 	LINT_TIER,
 	LINT_CALLBACKS,
 	LINT_RULES,
-	"translate",
+	LINT_CHIP,
 	"canvas",
 	"bpmnjs",
 	"eventBus",
 	"injector"
 ]);
-_defineProperty(LintConfigService, "OFF_ICON", `<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><line x1="4" y1="4" x2="12" y2="12"/></svg>`);
 // ../../packages/bpmn-modeler/src/lint.ts
 function createLintModule(tier, callbacks) {
 	return {
@@ -12674,6 +12725,7 @@ function createLintModule(tier, callbacks) {
 		lintUpdate: ["type", LintUpdateService],
 		[LINT_SERVICE]: ["type", LintConfigService],
 		lintIssuePopover: ["type", LintIssuePopover],
+		[LINT_CHIP]: ["type", DomLintChip],
 		[LINT_TIER]: ["value", tier],
 		[LINT_CALLBACKS]: ["value", callbacks],
 		[LINT_RULES]: ["value", miragonLintRules]

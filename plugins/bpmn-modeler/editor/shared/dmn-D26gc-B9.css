@@ -1,8 +1,1045 @@
-/* canvasOverlays.css shows the canvas keyboard focus as a dot on the fit button instead. */
+/* The view island shows the canvas keyboard focus as a dot on its fit button instead. */
 .djs-container svg:focus {
     outline: none;
 }
-/* Scope dark overrides so instances can use different themes on the same page. *//**
+/* Scope dark overrides so instances can use different themes on the same page. *//*
+ * The modelers' semantic roles, light, with neutral bpmn-io defaults, for the packages' sheets and the
+ * libraries' variables to read. They sit on each instance's root, so two instances on one page can
+ * differ, and a theme sets them there: any unlayered rule on the root wins over this layer. :where()
+ * keeps the light base at zero specificity, so dark wins whichever sheet loads last.
+ */
+@layer modeler-roles {
+    :where([data-bpmn-theme], [data-dmn-theme]) {
+        --modeler-canvas: hsl(0, 0%, 100%);
+        --modeler-surface: hsl(0, 0%, 100%);
+        --modeler-surface-raised: hsl(0, 0%, 100%);
+        --modeler-hover: hsl(225, 10%, 95%);
+        --modeler-plot: hsl(0, 0%, 100%);
+        --modeler-line: hsl(225, 10%, 75%);
+        --modeler-outline: hsl(225, 10%, 55%);
+        --modeler-text: hsl(225, 10%, 15%);
+        --modeler-text-subtle: hsl(225, 10%, 35%);
+        --modeler-link: hsl(205, 100%, 40%);
+        --modeler-focus: hsl(205, 100%, 40%);
+        --modeler-interaction: hsl(205, 100%, 40%);
+        --modeler-accent: hsl(205, 100%, 40%);
+        --modeler-on-accent: hsl(0, 0%, 100%);
+        --modeler-success: hsl(145, 63%, 32%);
+        --modeler-warning: hsl(36, 100%, 37%);
+        /* A warning mark (an icon, not text) that holds 3:1 on the raised surface. */
+        --modeler-warning-strong: var(--modeler-warning);
+        --modeler-danger: hsl(360, 100%, 45%);
+        --modeler-info: hsl(205, 100%, 40%);
+        --modeler-success-surface: hsl(145, 63%, 95%);
+        --modeler-warning-surface: hsl(36, 100%, 95%);
+        --modeler-danger-surface: hsl(360, 100%, 97%);
+        --modeler-info-surface: hsl(205, 100%, 95%);
+        --modeler-radius-sm: 2px;
+        --modeler-radius-md: 3px;
+        --modeler-radius-lg: 4px;
+        --modeler-shadow-1: 0 1px 2px hsla(0, 0%, 0%, 10%);
+        --modeler-shadow-2: 0 2px 6px hsla(0, 0%, 0%, 15%);
+        --modeler-shadow-3: 0 1px 4px hsla(0, 0%, 0%, 30%);
+        /* The canvas islands are opaque and unblurred; a theme may make them glass. */
+        --modeler-chrome-opacity: 100%;
+        --modeler-chrome-backdrop: none;
+    }
+
+    /* Also dark's: the roles it raises resolve to each instance's own text colour. */
+    [data-bpmn-theme][data-bpmn-contrast="high"],
+    [data-dmn-theme][data-dmn-contrast="high"] {
+        --modeler-line: var(--modeler-text);
+        --modeler-outline: var(--modeler-text);
+        --modeler-text-subtle: var(--modeler-text);
+    }
+}
+/*
+ * The libraries' font variables, read from the modelers' font roles. The roles have no neutral value:
+ * without a theme setting them, each library keeps its own default, the fallback here. Unlayered and
+ * with the library class doubled, so it wins over the library sheets whatever the load order.
+ */
+.djs-parent.djs-parent {
+    --popup-font-family: var(--modeler-font, "IBM Plex Sans", sans-serif);
+    --search-font-family: var(--modeler-font, "IBM Plex Sans", sans-serif);
+    --hover-tooltip-font-family: var(--modeler-font, "IBM Plex Sans", sans-serif);
+    --bjsl-font-family: var(--modeler-font, "Arial", sans-serif);
+}
+
+.bjs-container.bjs-container {
+    --bjs-font-family: var(--modeler-font, Arial, sans-serif);
+}
+
+.bio-properties-panel.bio-properties-panel {
+    --font-family: var(--modeler-font, sans-serif);
+    --font-family-monospace: var(--modeler-font-mono, monospace);
+}
+
+/* The FEEL popup sits outside the panel; the Miragon theme sets its font variables. */
+.bio-properties-panel-popup.bio-properties-panel-popup {
+    font-family: var(--modeler-font, "IBM Plex Sans", sans-serif);
+}
+
+.dmn-decision-table-container.dmn-decision-table-container {
+    --decision-table-font-family: var(--modeler-font, "Arial", sans-serif);
+}
+
+.dmn-literal-expression-container.dmn-literal-expression-container {
+    --literal-expression-font-family: var(--modeler-font, "Arial", sans-serif);
+    --literal-expression-font-family-monospace: var(--modeler-font-mono, monospace);
+}
+
+.dmn-drd-container.dmn-drd-container {
+    --drd-font-family-monospace: var(--modeler-font-mono, monospace);
+}
+
+/* Code the libraries set in plain monospace; CodeMirror's base theme does so on every scroller. */
+.bio-properties-panel.bio-properties-panel .cm-editor .cm-scroller,
+.bio-properties-panel-popup.bio-properties-panel-popup .cm-editor .cm-scroller,
+.bio-properties-panel-configuration-chooser-varname.bio-properties-panel-configuration-chooser-varname,
+.dmn-decision-table-container.dmn-decision-table-container .cm-scroller,
+.dmn-decision-table-container.dmn-decision-table-container .cell-editor,
+.dmn-literal-expression-container.dmn-literal-expression-container .cm-scroller,
+.djs-parent.djs-parent .djs-search-result-secondary,
+.djs-parent.djs-parent .djs-palette-tooltip-shortcut,
+.djs-parent.djs-parent .bjsl-issues .rule {
+    font-family: var(--modeler-font-mono, monospace);
+}
+/*
+ * The libraries' canvas variables, read from the modelers' roles in every mode. A variable is mapped
+ * only where the neutral light role equals bpmn-io's own value, so without a theme the light canvas
+ * stays as the libraries draw it; each fallback is the library's own declaration. Unlayered and with
+ * the library class doubled, so it wins over the library sheets whatever the load order.
+ *
+ * The --_modeler-dark-* switches are private, no roles: a package's dark sheet sets them on a dark
+ * instance root to that root's dark roles, for the variables no light role matches and for the dark
+ * paint. Every root resets them here, so a light instance inside a dark one keeps the library's look.
+ */
+:where([data-bpmn-theme], [data-dmn-theme]) {
+    --_modeler-dark-canvas: initial;
+    --_modeler-dark-drop-not-allowed: initial;
+    --_modeler-dark-hover: initial;
+    --_modeler-dark-plot: initial;
+    --_modeler-dark-selection-secondary: initial;
+    --_modeler-dark-surface-raised: initial;
+    --_modeler-dark-text: initial;
+}
+
+.djs-parent.djs-parent {
+    --canvas-fill-color: var(--modeler-canvas, var(--bio-surface));
+    --accent-color: var(--modeler-interaction, var(--bio-canvas-accent));
+    --bendpoint-fill-color: var(--modeler-interaction, var(--bio-canvas-accent));
+    --element-selected-outline-secondary-stroke-color: var(
+        --_modeler-dark-selection-secondary,
+        var(--bio-canvas-accent-subtle)
+    );
+    --lasso-fill-color: color-mix(
+        in srgb,
+        var(--modeler-interaction, var(--bio-canvas-accent)) 15%,
+        transparent
+    );
+    --resizer-fill-color: var(--modeler-interaction, var(--bio-canvas-accent));
+    --shape-connect-allowed-fill-color: var(--_modeler-dark-hover, var(--bio-surface-subtle));
+    --shape-drop-allowed-fill-color: var(--_modeler-dark-hover, var(--bio-surface-subtle));
+    --shape-drop-not-allowed-fill-color: var(
+        --_modeler-dark-drop-not-allowed,
+        var(--modeler-danger-surface, var(--bio-danger-surface-subtle))
+    );
+    --snap-line-stroke-color: color-mix(
+        in srgb,
+        var(--modeler-interaction, var(--bio-canvas-accent)) 30%,
+        transparent
+    );
+    --space-tool-crosshair-stroke-color: var(--modeler-text, var(--bio-text));
+    --tooltip-error-background-color: var(
+        --modeler-danger-surface,
+        var(--bio-danger-surface-subtle)
+    );
+    --tooltip-error-border-color: var(--modeler-danger, var(--bio-danger));
+    --tooltip-error-color: var(--modeler-danger, var(--bio-danger));
+}
+
+.bjs-container.bjs-container {
+    --accent-color: var(--modeler-interaction, var(--bio-primary));
+    --breadcrumbs-item-color: var(--modeler-link, var(--accent-color));
+    --breadcrumbs-background-color: var(--_modeler-dark-surface-raised, var(--bio-surface-subtle));
+    --breadcrumbs-border-color: var(--modeler-line, var(--bio-border));
+    --breadcrumbs-focus-outline-color: var(--modeler-focus, var(--bio-focus));
+    --drilldown-fill-color: var(--modeler-on-accent, var(--bio-text-on-primary));
+    --drilldown-background-color: var(--modeler-accent, var(--accent-color));
+    --drilldown-focus-outline-color: var(--modeler-focus, var(--bio-focus));
+}
+
+.dmn-drd-container.dmn-drd-container {
+    --drill-down-overlay-background-color: var(--modeler-accent, var(--bio-canvas-accent));
+    --drill-down-overlay-color: var(--modeler-on-accent, var(--bio-text-on-primary));
+}
+
+/* The plugin's own rule is a single class. */
+.djs-overlay .transaction-boundary {
+    --transaction-boundary-background-color: var(--modeler-interaction, var(--bio-primary));
+}
+/*
+ * The bpmn-io theme tokens (`--bio-*`), read from the modelers' roles on the roots listed below; each
+ * component's restyle adds its root here and in the theme's `miragonLibraryTheme.css`. A token reads a
+ * role where the neutral light role equals bpmn-io's value and means the same; every fallback is the
+ * library's own value, so without a theme the light look stays bpmn-io's. The other tokens keep that
+ * value in light and read a private switch: `libraryTheme.dark.css` sets the --_modeler-dark-* ones
+ * on a dark instance root, the high-contrast block here the --_modeler-contrast-* ones. Every root
+ * resets the switches, so a light instance inside a dark one keeps the library's look. Unlayered, with
+ * the library class doubled, so it wins over the library sheets whatever the load order.
+ */
+
+:where([data-bpmn-theme], [data-dmn-theme]) {
+    --_modeler-contrast-bio-border-input: initial;
+    --_modeler-contrast-bio-border-subtle: initial;
+    --_modeler-contrast-bio-text-subtlest: initial;
+    --_modeler-dark-bio-border-disabled: initial;
+    --_modeler-dark-bio-checkbox-checked: initial;
+    --_modeler-dark-bio-border-input: initial;
+    --_modeler-dark-bio-border-subtle: initial;
+    --_modeler-dark-bio-danger-hover: initial;
+    --_modeler-dark-bio-danger-text: initial;
+    --_modeler-dark-bio-danger-surface: initial;
+    --_modeler-dark-bio-focus-ring: initial;
+    --_modeler-dark-bio-focus-ring-danger: initial;
+    --_modeler-dark-bio-focus-ring-warning: initial;
+    --_modeler-dark-bio-info-on-inverted: initial;
+    --_modeler-dark-bio-primary-hover: initial;
+    --_modeler-dark-bio-primary-surface: initial;
+    --_modeler-dark-bio-primary-surface-strong: initial;
+    --_modeler-dark-bio-shadow: initial;
+    --_modeler-dark-bio-shadow-subtle: initial;
+    --_modeler-dark-bio-surface-inverted: initial;
+    --_modeler-dark-bio-surface-strong: initial;
+    --_modeler-dark-bio-surface-subtle: initial;
+    --_modeler-dark-bio-text-on-inverted: initial;
+    --_modeler-dark-bio-text-on-primary: initial;
+    --_modeler-dark-bio-text-subtlest: initial;
+    --_modeler-dark-bio-warning: initial;
+    --_modeler-dark-bio-warning-hover: initial;
+    --_modeler-dark-bio-warning-surface: initial;
+    --_modeler-dark-bio-warning-text: initial;
+}
+
+.bio-properties-panel.bio-theme-parent,
+.bio-properties-panel-popup.bio-theme-parent,
+.bio-properties-panel-tooltip.bio-theme-parent,
+.djs-minimap.bio-theme-parent,
+.dmn-decision-table-container.bio-theme-parent,
+.dmn-literal-expression-container.bio-theme-parent,
+.dmn-boxed-expression-container.bio-theme-parent {
+    --bio-surface: var(--modeler-surface-raised, hsl(0, 0%, 100%));
+    --bio-surface-overlay: var(--modeler-surface-raised, hsl(0, 0%, 100%));
+    --bio-surface-medium: var(--modeler-hover, hsl(225, 10%, 95%));
+    --bio-text: var(--modeler-text, hsl(225, 10%, 15%));
+    --bio-text-subtle: var(--modeler-text-subtle, hsl(225, 10%, 35%));
+    --bio-border: var(--modeler-line, hsl(225, 10%, 75%));
+    --bio-primary: var(--modeler-interaction, hsl(205, 100%, 40%));
+    --bio-neutral: var(--modeler-text-subtle, hsl(225, 10%, 35%));
+    --bio-danger: var(--modeler-danger, hsl(360, 100%, 45%));
+    --bio-danger-surface-subtle: var(--modeler-danger-surface, hsl(360, 100%, 97%));
+    --bio-info: var(--modeler-info, hsl(205, 100%, 40%));
+    --bio-focus: var(--modeler-focus, hsl(205, 100%, 40%));
+    --bio-radius-sm: var(--modeler-radius-sm, 2px);
+    --bio-radius-md: var(--modeler-radius-md, 3px);
+    --bio-radius-lg: var(--modeler-radius-lg, 4px);
+    --bio-surface-subtle: var(--_modeler-dark-bio-surface-subtle, hsl(225, 10%, 97%));
+    --bio-surface-strong: var(--_modeler-dark-bio-surface-strong, hsl(225, 10%, 90%));
+    --bio-surface-inverted: var(--_modeler-dark-bio-surface-inverted, hsl(0, 0%, 22%));
+    --bio-text-subtlest: var(
+        --_modeler-contrast-bio-text-subtlest,
+        var(--_modeler-dark-bio-text-subtlest, hsl(225, 10%, 55%))
+    );
+    --bio-text-on-primary: var(--_modeler-dark-bio-text-on-primary, hsl(0, 0%, 100%));
+    --bio-text-on-inverted: var(--_modeler-dark-bio-text-on-inverted, hsl(0, 0%, 100%));
+    --bio-border-subtle: var(
+        --_modeler-contrast-bio-border-subtle,
+        var(--_modeler-dark-bio-border-subtle, hsl(225, 10%, 85%))
+    );
+    --bio-border-disabled: var(--_modeler-dark-bio-border-disabled, hsl(225, 10%, 90%));
+    --bio-border-input: var(
+        --_modeler-contrast-bio-border-input,
+        var(--_modeler-dark-bio-border-input, hsl(225, 10%, 75%))
+    );
+    --bio-primary-hover: var(--_modeler-dark-bio-primary-hover, hsl(205, 100%, 35%));
+    --bio-primary-surface: var(--_modeler-dark-bio-primary-surface, hsl(205, 100%, 95%));
+    --bio-primary-surface-strong: var(
+        --_modeler-dark-bio-primary-surface-strong,
+        hsl(205, 100%, 85%)
+    );
+    --bio-danger-hover: var(--_modeler-dark-bio-danger-hover, hsl(360, 100%, 40%));
+    --bio-danger-surface: var(--_modeler-dark-bio-danger-surface, hsl(360, 100%, 92%));
+    --bio-danger-text: var(--_modeler-dark-bio-danger-text, hsl(360, 100%, 35%));
+    --bio-warning: var(--_modeler-dark-bio-warning, hsl(35, 84%, 62%));
+    --bio-warning-hover: var(--_modeler-dark-bio-warning-hover, hsl(35, 84%, 57%));
+    --bio-warning-text: var(--_modeler-dark-bio-warning-text, hsl(39, 100%, 33%));
+    --bio-warning-surface: var(--_modeler-dark-bio-warning-surface, hsl(38, 100%, 96%));
+    --bio-info-on-inverted: var(--_modeler-dark-bio-info-on-inverted, hsl(218, 100%, 74%));
+    --bio-focus-ring: var(--_modeler-dark-bio-focus-ring, hsla(205, 100%, 40%, 0.35));
+    --bio-focus-ring-danger: var(--_modeler-dark-bio-focus-ring-danger, hsla(360, 100%, 45%, 0.35));
+    --bio-focus-ring-warning: var(--_modeler-dark-bio-focus-ring-warning, hsla(35, 84%, 62%, 0.35));
+    --bio-shadow: var(--_modeler-dark-bio-shadow, hsla(0, 0%, 0%, 30%));
+    --bio-shadow-subtle: var(--_modeler-dark-bio-shadow-subtle, hsla(0, 0%, 0%, 10%));
+}
+
+/* The docked panel sits on the surface, floating chrome on the raised one; its links are links. */
+.bio-properties-panel.bio-theme-parent {
+    --bio-surface: var(--modeler-surface, hsl(0, 0%, 100%));
+    --link-color: var(--modeler-link, var(--bio-info));
+    /* The library's white tick needs a dark fill: neutral dark's interaction is a light grey. */
+    --checkbox-checked-background-color: var(
+        --_modeler-dark-bio-checkbox-checked,
+        var(--bio-primary)
+    );
+    --checkbox-checked-border-color: var(--_modeler-dark-bio-checkbox-checked, var(--bio-primary));
+}
+
+/* High contrast raises the edges and the faint text that light keeps at bpmn-io's values. */
+:is([data-bpmn-contrast="high"], [data-dmn-contrast="high"]) {
+    --_modeler-contrast-bio-border-input: var(--modeler-outline);
+    --_modeler-contrast-bio-border-subtle: var(--modeler-outline);
+    --_modeler-contrast-bio-text-subtlest: var(--modeler-text-subtle);
+}
+/*
+ * The islands: the small floating surfaces on the canvas (the BPMN and DRD palettes, and the corner
+ * islands that put `.modeler-island` on themselves, and the minimap's map), on one grid, painted with
+ * the roles. Each
+ * later island adds its selector to the lists below, so the look stays in one rule. Only inside a
+ * themed instance, so an unthemed embedder keeps diagram-js's palette. Unlayered, with the library
+ * classes in front, so it wins over the libraries' own rules whatever the load order.
+ */
+
+/* Layout constants of the canvas chrome, not roles: no theme sets them. */
+:where([data-bpmn-theme], [data-dmn-theme]) {
+    --modeler-island-inset: 12px;
+    /* 1 + 3 + 32 + 3 + 1 */
+    --modeler-island-row: 40px;
+    --modeler-island-target: 32px;
+    /* The bpmn.io watermark's size, which bpmn-js and dmn-js set inline. */
+    --modeler-watermark-width: 53px;
+    --modeler-watermark-height: 21px;
+    /* The watermark keeps the corner on the islands' row; the view island stands left of it. */
+    --modeler-watermark-bottom: calc(
+        var(--modeler-island-inset) +
+            (var(--modeler-island-row) - var(--modeler-watermark-height)) / 2
+    );
+    --modeler-view-corner-right: calc(
+        var(--modeler-island-inset) + var(--modeler-watermark-width) + 12px
+    );
+    /* Where whatever floats over a corner starts: the minimap's map, token simulation's log. */
+    --modeler-above-islands: calc(var(--modeler-island-inset) + var(--modeler-island-row) + 8px);
+}
+
+:where([data-bpmn-theme], [data-dmn-theme])
+    :is(
+        .modeler-island,
+        .bjs-container .djs-palette.djs-palette,
+        .dmn-drd-container .djs-palette.djs-palette
+    ) {
+    box-sizing: border-box;
+    padding: 3px;
+    background: color-mix(
+        in srgb,
+        var(--modeler-surface-raised) var(--modeler-chrome-opacity),
+        transparent
+    );
+    backdrop-filter: var(--modeler-chrome-backdrop);
+    border: 1px solid var(--modeler-line);
+    border-radius: var(--modeler-radius-md);
+    box-shadow: var(--modeler-shadow-1);
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) .modeler-island {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: var(--modeler-island-row);
+}
+
+:where([data-bpmn-theme], [data-dmn-theme])
+    :is(
+        .modeler-island-button,
+        .bjs-container .djs-palette.djs-palette .entry,
+        .dmn-drd-container .djs-palette.djs-palette .entry
+    ) {
+    box-sizing: border-box;
+    width: var(--modeler-island-target);
+    height: var(--modeler-island-target);
+    margin: 0;
+    border-radius: var(--modeler-radius-sm);
+    background: transparent;
+}
+
+:where([data-bpmn-theme], [data-dmn-theme])
+    :is(
+        .modeler-island-button,
+        .bjs-container .djs-palette.djs-palette .entry,
+        .dmn-drd-container .djs-palette.djs-palette .entry
+    ):hover {
+    background: var(--modeler-hover);
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) .modeler-island-button:hover {
+    color: var(--modeler-interaction);
+}
+
+/* The active tool: the hover surface and a ring, never a filled accent. */
+:where([data-bpmn-theme], [data-dmn-theme])
+    :is(
+        .modeler-island-button[aria-pressed="true"],
+        .bjs-container .djs-palette.djs-palette .highlighted-entry,
+        .dmn-drd-container .djs-palette.djs-palette .highlighted-entry
+    ) {
+    background: var(--modeler-hover);
+    box-shadow: inset 0 0 0 2px var(--modeler-interaction);
+}
+
+/* Inside a dense island the ring sits inside the target, on the active one inside its ring. */
+:where([data-bpmn-theme], [data-dmn-theme])
+    :is(
+        .modeler-island-button,
+        .bjs-container .djs-palette.djs-palette .entry,
+        .dmn-drd-container .djs-palette.djs-palette .entry
+    ):focus-visible {
+    outline: 2px solid var(--modeler-focus);
+    outline-offset: -2px;
+}
+
+:where([data-bpmn-theme], [data-dmn-theme])
+    :is(
+        .modeler-island-button[aria-pressed="true"],
+        .bjs-container .djs-palette.djs-palette .highlighted-entry,
+        .dmn-drd-container .djs-palette.djs-palette .highlighted-entry
+    ):focus-visible {
+    outline-offset: -5px;
+}
+
+:is([data-bpmn-contrast="high"], [data-dmn-contrast="high"])
+    :is(
+        .modeler-island-button,
+        .bjs-container .djs-palette.djs-palette .entry,
+        .dmn-drd-container .djs-palette.djs-palette .entry
+    ):focus-visible {
+    outline-width: 3px;
+    outline-offset: -3px;
+}
+
+:is([data-bpmn-contrast="high"], [data-dmn-contrast="high"])
+    :is(
+        .modeler-island-button[aria-pressed="true"],
+        .bjs-container .djs-palette.djs-palette .highlighted-entry,
+        .dmn-drd-container .djs-palette.djs-palette .highlighted-entry
+    ):focus-visible {
+    outline-offset: -6px;
+}
+
+/*
+ * Simulate, in BPMN and DMN: a play icon and Simulate, and Stop on the accent while it runs. After
+ * the lists above, which reach the same weight, so this file's order lets it win over them.
+ */
+:where([data-bpmn-theme], [data-dmn-theme])
+    .simulate-island
+    > .modeler-simulate.modeler-simulate.modeler-island-button {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-width: 104px;
+    height: var(--modeler-island-target);
+    padding: 0 8px;
+    border: 0;
+    border-radius: var(--modeler-radius-sm);
+    background: transparent;
+    color: var(--modeler-text);
+    font: inherit;
+    font-size: 13px;
+    line-height: 20px;
+    cursor: pointer;
+}
+
+:where([data-bpmn-theme], [data-dmn-theme])
+    .simulate-island
+    > .modeler-simulate.modeler-simulate.modeler-island-button:not([aria-pressed="true"]):hover {
+    background: var(--modeler-hover);
+    color: var(--modeler-text);
+}
+
+:where([data-bpmn-theme], [data-dmn-theme])
+    .simulate-island
+    > .modeler-simulate.modeler-simulate.modeler-island-button:not([aria-pressed="true"]):hover
+    svg {
+    color: var(--modeler-interaction);
+}
+
+:where([data-bpmn-theme], [data-dmn-theme])
+    .simulate-island
+    > .modeler-simulate.modeler-simulate.modeler-island-button[aria-pressed="true"] {
+    background: var(--modeler-accent);
+    color: var(--modeler-on-accent);
+    box-shadow: none;
+}
+
+:where([data-bpmn-theme], [data-dmn-theme])
+    .simulate-island
+    > .modeler-simulate.modeler-simulate.modeler-island-button[aria-pressed="true"]
+    svg {
+    color: var(--modeler-on-accent);
+    fill: currentColor;
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) .modeler-simulate :is(.simulate-start, .simulate-stop) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) .modeler-simulate[aria-pressed="true"] .simulate-start,
+:where([data-bpmn-theme], [data-dmn-theme]) .modeler-simulate:not([aria-pressed="true"]) .simulate-stop {
+    display: none;
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) .modeler-island[hidden] {
+    display: none;
+}
+
+/* A corner of the canvas holds islands side by side; on a narrow canvas the later ones wrap above. */
+:where([data-bpmn-theme], [data-dmn-theme]) .modeler-canvas-corner[data-corner] {
+    position: absolute;
+    bottom: var(--modeler-island-inset);
+    z-index: 20;
+    display: flex;
+    flex-wrap: wrap-reverse;
+    align-items: center;
+    gap: 8px;
+    max-width: var(--modeler-corner-max-width, calc(50% - var(--modeler-island-inset)));
+    pointer-events: none;
+    font-family: var(--modeler-font, "IBM Plex Sans", sans-serif);
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) .modeler-canvas-corner[data-corner="bottom-left"] {
+    left: var(--modeler-island-inset);
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) .modeler-canvas-corner[data-corner="bottom-right"] {
+    right: var(--modeler-view-corner-right);
+    justify-content: flex-end;
+}
+
+/* An island's buttons: the icon in the text colour, the accent on hover. */
+:where([data-bpmn-theme], [data-dmn-theme]) .modeler-island > .modeler-island-button {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    color: var(--modeler-text);
+    font: inherit;
+    cursor: pointer;
+}
+
+:where([data-bpmn-theme], [data-dmn-theme])
+    .modeler-island
+    > .modeler-island-button[aria-disabled="true"] {
+    background: transparent;
+    color: var(--modeler-text-subtle);
+    cursor: not-allowed;
+}
+
+/* A thin rule between an island's groups. */
+:where([data-bpmn-theme], [data-dmn-theme]) .modeler-island-separator {
+    flex: none;
+    align-self: center;
+    width: 1px;
+    height: 20px;
+    margin: 0 4px;
+    background: var(--modeler-line);
+}
+
+/* Gone while hidden, or while the part after it is empty. */
+:where([data-bpmn-theme], [data-dmn-theme]) .modeler-island-separator:is([hidden], :has(+ :empty)) {
+    display: none;
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) .view-island > .zoom-level {
+    width: auto;
+    min-width: 56px;
+    padding: 0 4px;
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) .view-island > .zoom-level:hover {
+    color: var(--modeler-text);
+}
+
+/* The minimap toggle, open: the active tool's look. */
+:where([data-bpmn-theme], [data-dmn-theme])
+    .view-island
+    > .modeler-island-button[aria-expanded="true"] {
+    background: var(--modeler-hover);
+    box-shadow: inset 0 0 0 2px var(--modeler-interaction);
+}
+
+/* The canvas holds the keyboard; the halo in the island's surface keeps the dot apart from its edge. */
+:where([data-bpmn-theme], [data-dmn-theme]) .view-island > .fit-viewport-button {
+    position: relative;
+}
+
+:where([data-bpmn-theme], [data-dmn-theme])
+    .view-island
+    > .fit-viewport-button[data-canvas-focused]::after {
+    content: "";
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--modeler-focus);
+    box-shadow: 0 0 0 2px var(--modeler-surface-raised);
+    pointer-events: none;
+}
+
+/*
+ * The bpmn.io watermark must stay fully visible and unobstructed (the bpmn-js licence), so it keeps
+ * the corner, centred on the islands' row, and the view island stands left of it. The libraries
+ * place it inline.
+ */
+:where([data-bpmn-theme], [data-dmn-theme])
+    :is(.bjs-container, .dmn-drd-container)
+    > .bjs-powered-by {
+    right: var(--modeler-island-inset) !important;
+    bottom: var(--modeler-watermark-bottom) !important;
+}
+
+/* The minimap's map opens right above the view island, which holds its toggle. */
+:where([data-bpmn-theme], [data-dmn-theme]) .djs-container > .djs-minimap.djs-minimap {
+    top: auto;
+    right: var(--modeler-view-corner-right);
+    bottom: var(--modeler-above-islands);
+    background: color-mix(
+        in srgb,
+        var(--modeler-surface-raised) var(--modeler-chrome-opacity),
+        transparent
+    );
+    backdrop-filter: var(--modeler-chrome-backdrop);
+    border: 1px solid var(--modeler-line);
+    border-radius: var(--modeler-radius-md);
+    box-shadow: var(--modeler-shadow-2);
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) .djs-container > .djs-minimap.djs-minimap:not(.open) {
+    display: none;
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) .djs-container > .djs-minimap.djs-minimap .map {
+    /* 240 × 150 with the frame's border */
+    width: 238px;
+    height: 148px;
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) .modeler-canvas-corner > * {
+    pointer-events: auto;
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) .modeler-canvas-corner:not(:has(> :not([hidden]))) {
+    display: none;
+}
+
+/* A chip: a pill on the island's surface, 32px in the 40px row. */
+:where([data-bpmn-theme], [data-dmn-theme]) .modeler-island-chip {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    height: 32px;
+    padding: 0 2px;
+    background: color-mix(
+        in srgb,
+        var(--modeler-surface-raised) var(--modeler-chrome-opacity),
+        transparent
+    );
+    backdrop-filter: var(--modeler-chrome-backdrop);
+    border: 1px solid var(--modeler-line);
+    border-radius: 999px;
+    box-shadow: var(--modeler-shadow-1);
+    color: var(--modeler-text);
+    font-size: 13px;
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) .modeler-island-chip[hidden] {
+    display: none;
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) .modeler-island-chip > button {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 28px;
+    padding: 0 10px;
+    margin: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) .modeler-island-chip > button:hover {
+    background: var(--modeler-hover);
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) .modeler-island-chip > button:focus-visible {
+    outline: 2px solid var(--modeler-focus);
+    outline-offset: -2px;
+}
+
+/* A switch: a track with a knob, on in the accent colour, off as an outlined track. */
+:where([data-bpmn-theme], [data-dmn-theme]) .modeler-switch {
+    position: relative;
+    box-sizing: border-box;
+    flex: none;
+    width: 26px;
+    height: 14px;
+    border-radius: 999px;
+    background: var(--modeler-surface-raised);
+    box-shadow: inset 0 0 0 1.5px var(--modeler-outline);
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) .modeler-switch::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--modeler-outline);
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) [aria-checked="true"] > .modeler-switch {
+    background: var(--modeler-accent);
+    box-shadow: none;
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) [aria-checked="true"] > .modeler-switch::after {
+    left: 14px;
+    background: var(--modeler-on-accent);
+}
+
+@media (forced-colors: active) {
+    :where([data-bpmn-theme], [data-dmn-theme])
+        :is(
+            .modeler-island,
+            .bjs-container .djs-palette.djs-palette,
+            .dmn-drd-container .djs-palette.djs-palette
+        ) {
+        border-color: CanvasText;
+        backdrop-filter: none;
+    }
+
+    :where([data-bpmn-theme], [data-dmn-theme])
+        :is(
+            .modeler-island-button[aria-pressed="true"],
+            .bjs-container .djs-palette.djs-palette .highlighted-entry,
+            .dmn-drd-container .djs-palette.djs-palette .highlighted-entry
+        ) {
+        box-shadow: inset 0 0 0 2px Highlight;
+    }
+
+    :where([data-bpmn-theme], [data-dmn-theme]) .modeler-island-chip {
+        border-color: CanvasText;
+        backdrop-filter: none;
+    }
+
+    /* Forced colours drop the track's inset ring and the knob's fill, so both take system colours. */
+    :where([data-bpmn-theme], [data-dmn-theme]) .modeler-switch {
+        forced-color-adjust: none;
+        background: Canvas;
+        box-shadow: none;
+        outline: 1px solid CanvasText;
+        outline-offset: -1px;
+    }
+
+    :where([data-bpmn-theme], [data-dmn-theme]) .modeler-switch::after {
+        background: CanvasText;
+    }
+
+    :where([data-bpmn-theme], [data-dmn-theme]) .djs-container > .djs-minimap.djs-minimap {
+        border-color: CanvasText;
+        backdrop-filter: none;
+    }
+
+    :where([data-bpmn-theme], [data-dmn-theme])
+        .view-island
+        > .modeler-island-button[aria-disabled="true"] {
+        color: GrayText;
+    }
+
+    :where([data-bpmn-theme], [data-dmn-theme])
+        .view-island
+        > .modeler-island-button[aria-expanded="true"] {
+        box-shadow: inset 0 0 0 2px Highlight;
+    }
+
+    :where([data-bpmn-theme], [data-dmn-theme])
+        .view-island
+        > .fit-viewport-button[data-canvas-focused]::after {
+        background: Highlight;
+    }
+
+    :where([data-bpmn-theme], [data-dmn-theme]) [aria-checked="true"] > .modeler-switch {
+        background: Highlight;
+        outline-color: Highlight;
+    }
+
+    :where([data-bpmn-theme], [data-dmn-theme]) [aria-checked="true"] > .modeler-switch::after {
+        background: HighlightText;
+    }
+}
+
+/*
+ * diagram-js's chrome on the canvas (palette, context pad, popup menus, search pad, hover tooltip),
+ * read from the modelers' roles. Its own variables are mapped, not the canvas's `--bio-*`: the
+ * canvas container is also token simulation's `.bts-container`, whose `--token-simulation-*` are
+ * read once at runtime and cached, and it holds bpmnlint's chrome, which reads `--bio-*` directly;
+ * both are themed later. A variable reads a role where the neutral light role equals diagram-js's
+ * own value, with that value as the fallback; the others keep it in light and read a private dark
+ * switch, which a package's dark sheet sets on a dark instance root and every root resets here.
+ * Scoped to themed BPMN and DRD canvases, so an unthemed embedder keeps diagram-js's look.
+ */
+:where([data-bpmn-theme], [data-dmn-theme]) {
+    --_modeler-dark-chrome-canvas: initial;
+    --_modeler-dark-chrome-hover: initial;
+    --_modeler-dark-chrome-line: initial;
+    --_modeler-dark-chrome-text: initial;
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) :is(.bjs-container, .dmn-drd-container) .djs-parent.djs-parent {
+    --palette-entry-color: var(--modeler-text, var(--bio-text));
+    --palette-entry-hover-color: var(--modeler-interaction, var(--bio-primary));
+    --palette-entry-selected-color: var(--modeler-interaction, var(--bio-primary));
+    --palette-separator-color: var(--modeler-line, var(--bio-border));
+    --context-pad-entry-background-color: var(--modeler-surface-raised, var(--bio-surface));
+    --context-pad-entry-hover-background-color: var(--modeler-hover, var(--bio-surface-medium));
+    --popup-background-color: var(--modeler-surface-raised, var(--bio-surface-overlay));
+    --popup-button-background-color: var(--modeler-surface-raised, var(--bio-surface-overlay));
+    --popup-button-hover-background-color: var(--modeler-hover, var(--bio-surface-medium));
+    --popup-entry-selected-background-color: var(--modeler-hover, var(--bio-selected-surface));
+    --popup-entry-selected-color: var(--modeler-text, var(--bio-selected-text));
+    --popup-tab-hover-color: var(--modeler-text, var(--bio-text));
+    --popup-tab-active-color: var(--modeler-text, var(--bio-text));
+    --popup-description-color: var(--modeler-text-subtle, var(--bio-text-subtle));
+    --popup-disabled-color: var(--modeler-text-subtle, var(--bio-text-subtle));
+    --popup-header-entry-selected-color: var(--modeler-interaction, var(--bio-primary));
+    --popup-tab-active-border-color: var(--modeler-interaction, var(--bio-primary));
+    --popup-header-group-divider-color: var(--modeler-line, var(--bio-border));
+    --popup-search-border-color: var(--modeler-line, var(--bio-border));
+    --popup-search-focus-border-color: var(--modeler-focus, var(--bio-focus));
+    --popup-tab-focus-border-color: var(--modeler-focus, var(--bio-focus));
+    --search-container-background-color: var(--modeler-surface-raised, var(--bio-surface-overlay));
+    --search-input-border-color: var(--modeler-line, var(--bio-border));
+    --search-input-focus-border-color: var(--modeler-focus, var(--bio-focus));
+    --search-result-hover-background-color: var(--modeler-hover, var(--bio-surface-medium));
+    --input-border-radius: var(--modeler-radius-sm, var(--bio-radius-sm));
+    /* bpmn-io's faintest grey misses 4.5:1 as text, so these read the subtle text in every mode. */
+    --popup-entry-title-color: var(--modeler-text-subtle, var(--bio-text-subtlest));
+    --popup-no-results-color: var(--modeler-text-subtle, var(--bio-text-subtlest));
+    --popup-tab-color: var(--modeler-text-subtle, var(--bio-text-subtlest));
+    --search-result-secondary-color: var(--modeler-text-subtle, var(--bio-text-subtlest));
+    --popup-search-focus-background-color: var(
+        --_modeler-dark-chrome-hover,
+        var(--bio-focus-surface)
+    );
+    --search-input-focus-background-color: var(
+        --_modeler-dark-chrome-hover,
+        var(--bio-primary-surface)
+    );
+    --popup-tab-strip-border-color: var(--_modeler-dark-chrome-line, var(--bio-border-disabled));
+    --hover-tooltip-background-color: var(
+        --_modeler-dark-chrome-hover,
+        var(--bio-surface-inverted)
+    );
+    --hover-tooltip-color: var(--_modeler-dark-chrome-text, var(--bio-text-on-inverted));
+    --palette-tooltip-shortcut-background-color: var(
+        --_modeler-dark-chrome-canvas,
+        var(--bio-surface-inverted-subtle)
+    );
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) :is(.bjs-container, .dmn-drd-container) .djs-palette.djs-palette {
+    top: var(--modeler-island-inset);
+    left: var(--modeler-island-inset);
+    width: auto;
+    max-height: calc(100% - var(--modeler-island-inset) - 64px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--palette-separator-color) transparent;
+}
+
+/* Closed, diagram-js would leave its toggle; the island shows no toggle, so it hides. */
+:where([data-bpmn-theme], [data-dmn-theme]) :is(.bjs-container, .dmn-drd-container) .djs-palette.djs-palette:not(.open) {
+    display: none;
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) :is(.bjs-container, .dmn-drd-container) .djs-palette.djs-palette .djs-palette-entries {
+    display: flex;
+    flex-direction: column;
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) :is(.bjs-container, .dmn-drd-container) .djs-palette.djs-palette .djs-palette-entries::after {
+    content: none;
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) :is(.bjs-container, .dmn-drd-container) .djs-palette.djs-palette .group {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--modeler-island-target);
+    gap: 2px;
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) :is(.bjs-container, .dmn-drd-container) .djs-palette.djs-palette.two-column {
+    width: auto;
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) :is(.bjs-container, .dmn-drd-container) .djs-palette.djs-palette.two-column .group {
+    grid-template-columns: var(--modeler-island-target) var(--modeler-island-target);
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) :is(.bjs-container, .dmn-drd-container) .djs-palette.djs-palette .group + .group {
+    margin-top: 9px;
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) :is(.bjs-container, .dmn-drd-container) .djs-palette.djs-palette .group + .group::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 4px;
+    right: 4px;
+    height: 1px;
+    background: var(--palette-separator-color);
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) :is(.bjs-container, .dmn-drd-container) .djs-palette.djs-palette .separator {
+    display: none;
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) :is(.bjs-container, .dmn-drd-container) .djs-palette.djs-palette .entry {
+    display: grid;
+    place-items: center;
+    float: none;
+    font-size: 22px;
+    line-height: 1;
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) :is(.bjs-container, .dmn-drd-container) .djs-palette.djs-palette .entry::before {
+    line-height: 1;
+}
+
+/* Create element draws a fixed 46px SVG, which overflowed the 32px target and the island. */
+:where([data-bpmn-theme], [data-dmn-theme]) :is(.bjs-container, .dmn-drd-container) .djs-palette.djs-palette .entry[data-action="create"] > svg {
+    width: 100%;
+    height: 100%;
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) :is(.bjs-container) .djs-palette-shown .bjs-breadcrumbs.bjs-breadcrumbs {
+    top: var(--modeler-island-inset);
+    left: calc(2 * var(--modeler-island-inset) + var(--modeler-island-row));
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) :is(.bjs-container) .djs-palette-shown.djs-palette-two-column .bjs-breadcrumbs.bjs-breadcrumbs {
+    left: calc(
+        2 * var(--modeler-island-inset) + var(--modeler-island-row) + var(--modeler-island-target) +
+            2px
+    );
+}
+
+/* The pad's icons follow the mode, not the page around the canvas. */
+:where([data-bpmn-theme], [data-dmn-theme]) :is(.bjs-container, .dmn-drd-container) .djs-context-pad.djs-context-pad {
+    color: var(--modeler-text);
+}
+
+/* Popup menus: the entries take the instance's text, not the page's; fields their own colours. */
+:where([data-bpmn-theme], [data-dmn-theme]) :is(.bjs-container, .dmn-drd-container) .djs-popup.djs-popup {
+    color: var(--modeler-text);
+    border-radius: var(--modeler-radius-md);
+    box-shadow: var(--modeler-shadow-3);
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) :is(.bjs-container, .dmn-drd-container) .djs-popup .djs-popup-title {
+    color: var(--modeler-text);
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) :is(.bjs-container, .dmn-drd-container) .djs-popup-header-group > li > button {
+    color: var(--modeler-text);
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) :is(.bjs-container, .dmn-drd-container) .djs-popup-search input {
+    color: var(--modeler-text);
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) :is(.bjs-container, .dmn-drd-container) .djs-popup-search input:not(:focus) {
+    background-color: var(--popup-background-color);
+}
+
+/* The icon's path carries a fixed dark fill attribute. */
+:where([data-bpmn-theme], [data-dmn-theme]) :is(.bjs-container, .dmn-drd-container) .djs-popup-search-icon path {
+    fill: var(--popup-description-color);
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) :is(.bjs-container, .dmn-drd-container) .djs-search-container.djs-search-container {
+    box-sizing: border-box;
+    color: var(--modeler-text);
+    border-radius: var(--modeler-radius-md);
+    box-shadow: var(--modeler-shadow-3);
+    overflow: hidden;
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) :is(.bjs-container, .dmn-drd-container) .djs-search-input input {
+    color: var(--modeler-text);
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) :is(.bjs-container, .dmn-drd-container) .djs-search-input input:not(:focus) {
+    background-color: var(--search-container-background-color);
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) :is(.bjs-container, .dmn-drd-container) .djs-search-icon path {
+    fill: var(--search-result-secondary-color);
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) :is(.bjs-container, .dmn-drd-container) .djs-hover-tooltip.djs-hover-tooltip {
+    box-sizing: border-box;
+    padding: 4px 8px;
+    border: 1px solid transparent;
+    border-radius: var(--modeler-radius-sm);
+    box-shadow: var(--modeler-shadow-2);
+    line-height: 18px;
+}
+
+/* diagram-js measures 8px from the entry; the island's padding and border add the rest. */
+:where([data-bpmn-theme], [data-dmn-theme]) :is(.bjs-container, .dmn-drd-container) .djs-hover-tooltip--right.djs-hover-tooltip--right {
+    margin-left: 4px;
+}
+
+:where([data-bpmn-theme], [data-dmn-theme]) :is(.bjs-container, .dmn-drd-container) .djs-palette-tooltip-shortcut.djs-palette-tooltip-shortcut {
+    padding: 0 6px;
+    border: 1px solid transparent;
+    border-radius: var(--modeler-radius-sm);
+    line-height: 16px;
+}
+
+/* High contrast edges the floating chrome; the neutral popup and tooltip have none of their own. */
+:is([data-bpmn-contrast="high"], [data-dmn-contrast="high"])
+    :is(.bjs-container, .dmn-drd-container)
+    :is(.djs-popup, .djs-hover-tooltip, .djs-search-container) {
+    border: 1px solid var(--modeler-line);
+}
+/**
  * Semantic tokens, copied from `@bpmn-io/theme` to style the components
  * according to this theme.
  *
@@ -4778,75 +5815,96 @@ textarea.bio-properties-panel-input.auto-resize {
 /**
  * Styles for @emaarco/dmn-js-simulation.
  *
- * Everything is namespaced under `.dmn-sim*` and driven by CSS variables, so
- * consumers can re-theme the add-on by overriding any `--dmn-sim-*` variable
- * without touching the markup. The values below are a neutral default theme;
- * override them (e.g. in `:root`) to match your host application.
+ * Everything is namespaced under `.dmn-sim*`. To re-theme, set any public
+ * `--dmn-sim-*` variable (on `:root` or any ancestor); unset ones fall back to
+ * the bpmn-io tokens dmn-js ships (`--bio-*`), so the add-on looks native and
+ * follows a host that switches `--bio-*` (e.g. for dark mode). Outside dmn-js,
+ * without `--bio-*`, the neutral values below apply.
+ *
+ * dmn-js declares `--bio-*` on `.bio-theme-parent`, not on `:root`, so the
+ * defaults are computed there (and on the add-on's own roots for hosts that
+ * place its UI elsewhere, and on the marked rows and decisions so an override
+ * set inside the dmn-js container reaches them). The rules read only the private `--_dmn-sim-*`
+ * names, which keeps a consumer's `--dmn-sim-*` override in charge.
  */
-:root {
-  /* typography */
-  --dmn-sim-font: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --dmn-sim-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+:where(
+  .bio-theme-parent,
+  .dmn-sim,
+  .dmn-sim-decision-requirements-diagram-panel,
+  .dmn-sim-badge,
+  tr.dmn-sim-match,
+  tr.dmn-sim-candidate,
+  .djs-element.dmn-sim-fired
+) {
+  /* typography: unset font inherits the host's */
+  --_dmn-sim-font: var(--dmn-sim-font);
+  --_dmn-sim-font-mono: var(--dmn-sim-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
 
   /* surfaces & text */
-  --dmn-sim-surface: #ffffff;
-  --dmn-sim-ink: #1d1d1d;
-  --dmn-sim-muted: #5b5b5b; /* labels / secondary text (AA on white) */
-  --dmn-sim-line: #e6e2e2;
+  --_dmn-sim-surface: var(--dmn-sim-surface, var(--bio-surface, #ffffff));
+  --_dmn-sim-ink: var(--dmn-sim-ink, var(--bio-text, #1d1d1d));
+  --_dmn-sim-muted: var(--dmn-sim-muted, var(--bio-text-subtle, #5b5b5b));
+  --_dmn-sim-line: var(--dmn-sim-line, var(--bio-border, #e6e2e2));
+  --_dmn-sim-disabled-ink: var(--dmn-sim-disabled-ink, var(--bio-text-subtlest, #9a9a9a));
+  --_dmn-sim-output-bg: var(--dmn-sim-output-bg, color-mix(in srgb, var(--_dmn-sim-ink) 5%, transparent));
+  --_dmn-sim-panel-bg: var(--dmn-sim-panel-bg, color-mix(in srgb, var(--_dmn-sim-surface) 92%, transparent));
 
   /* accent (primary buttons, focus) */
-  --dmn-sim-accent: #335de5;
-  --dmn-sim-accent-ink: #2b50d4; /* hover / link text (AA) */
-  --dmn-sim-accent-soft: rgba(43, 80, 212, 0.12); /* focus ring, selected row */
-  --dmn-sim-on-accent: #ffffff; /* text/fill on accent or fired backgrounds */
+  --_dmn-sim-accent: var(--dmn-sim-accent, var(--bio-primary, #335de5));
+  --_dmn-sim-accent-ink: var(--dmn-sim-accent-ink, var(--bio-primary-hover, #2b50d4));
+  --_dmn-sim-accent-soft: var(--dmn-sim-accent-soft, color-mix(in srgb, var(--_dmn-sim-accent) 12%, transparent));
+  --_dmn-sim-on-accent: var(--dmn-sim-on-accent, var(--bio-text-on-primary, #ffffff));
 
-  /* functional colours */
-  --dmn-sim-success: #0b7a55;
-  --dmn-sim-success-soft: rgba(11, 122, 85, 0.12);
-  --dmn-sim-warning: #92610a;
-  --dmn-sim-warning-soft: rgba(146, 97, 10, 0.12);
-  --dmn-sim-danger: #c92a2a;
-  --dmn-sim-danger-soft: rgba(201, 42, 42, 0.12);
+  /* functional colours: without a bio token, today's hue shifted towards the text colour, so dark text lightens it */
+  --_dmn-sim-success: var(--dmn-sim-success, color-mix(in srgb, #0b7a55 65%, var(--bio-text, #0b7a55)));
+  --_dmn-sim-success-soft: var(--dmn-sim-success-soft, color-mix(in srgb, var(--_dmn-sim-success) 12%, transparent));
+  --_dmn-sim-warning: var(--dmn-sim-warning, color-mix(in srgb, #92610a 65%, var(--bio-text, #92610a)));
+  --_dmn-sim-warning-soft: var(--dmn-sim-warning-soft, color-mix(in srgb, var(--_dmn-sim-warning) 12%, transparent));
+  --_dmn-sim-danger: var(--dmn-sim-danger, var(--bio-danger-text, #c92a2a));
+  --_dmn-sim-danger-soft: var(--dmn-sim-danger-soft, color-mix(in srgb, var(--_dmn-sim-danger) 12%, transparent));
 
   /* row highlighting */
-  --dmn-sim-match-bg: rgba(43, 80, 212, 0.12); /* reported (result) row */
-  --dmn-sim-match-accent: #335de5; /* left rail on the reported row */
-  --dmn-sim-candidate-bg: rgba(29, 29, 29, 0.05); /* matched-but-dropped row */
+  --_dmn-sim-match-bg: var(--dmn-sim-match-bg, var(--_dmn-sim-accent-soft)); /* reported (result) row */
+  --_dmn-sim-match-accent: var(--dmn-sim-match-accent, var(--_dmn-sim-accent)); /* left rail on the reported row */
+  --_dmn-sim-candidate-bg: var(
+    --dmn-sim-candidate-bg,
+    color-mix(in srgb, var(--_dmn-sim-ink) 5%, transparent)
+  ); /* matched-but-dropped row */
 
   /* DRD fired-decision indicator */
-  --dmn-sim-fired: #0b7a55;
+  --_dmn-sim-fired: var(--dmn-sim-fired, var(--_dmn-sim-success));
 
   /* spacing */
-  --dmn-sim-space-1: 4px;
-  --dmn-sim-space-2: 8px;
-  --dmn-sim-space-3: 16px;
+  --_dmn-sim-space-1: var(--dmn-sim-space-1, 4px);
+  --_dmn-sim-space-2: var(--dmn-sim-space-2, 8px);
+  --_dmn-sim-space-3: var(--dmn-sim-space-3, 16px);
 
   /* radii */
-  --dmn-sim-radius-sm: 6px;
-  --dmn-sim-radius-md: 12px;
-  --dmn-sim-radius-lg: 16px;
-  --dmn-sim-radius-pill: 999px;
+  --_dmn-sim-radius-sm: var(--dmn-sim-radius-sm, var(--bio-radius-sm, 6px));
+  --_dmn-sim-radius-md: var(--dmn-sim-radius-md, var(--bio-radius-md, 12px));
+  --_dmn-sim-radius-lg: var(--dmn-sim-radius-lg, var(--bio-radius-lg, 16px));
+  --_dmn-sim-radius-pill: var(--dmn-sim-radius-pill, 999px);
 
   /* elevation */
-  --dmn-sim-shadow-1: 0 1px 2px rgba(29, 29, 29, 0.06), 0 1px 3px rgba(29, 29, 29, 0.1);
-  --dmn-sim-shadow-2: 0 4px 12px rgba(29, 29, 29, 0.1);
-  --dmn-sim-shadow-3: 0 12px 32px rgba(29, 29, 29, 0.16);
+  --_dmn-sim-shadow-1: var(--dmn-sim-shadow-1, 0 1px 2px rgba(29, 29, 29, 0.06), 0 1px 3px rgba(29, 29, 29, 0.1));
+  --_dmn-sim-shadow-2: var(--dmn-sim-shadow-2, 0 4px 12px rgba(29, 29, 29, 0.1));
+  --_dmn-sim-shadow-3: var(--dmn-sim-shadow-3, 0 12px 32px rgba(29, 29, 29, 0.16));
 
   /* motion */
-  --dmn-sim-motion-fast: 150ms;
-  --dmn-sim-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --_dmn-sim-motion-fast: var(--dmn-sim-motion-fast, 150ms);
+  --_dmn-sim-ease: var(--dmn-sim-ease, cubic-bezier(0.4, 0, 0.2, 1));
 }
 
 /* --- toolbar above the decision table --- */
 .dmn-sim {
-  font-family: var(--dmn-sim-font);
-  color: var(--dmn-sim-ink);
+  font-family: var(--_dmn-sim-font);
+  color: var(--_dmn-sim-ink);
   display: flex;
   flex-direction: column;
-  gap: var(--dmn-sim-space-2);
+  gap: var(--_dmn-sim-space-2);
   /* No horizontal padding by default — the form aligns with the table's left
      edge; any surrounding inset is the host app's decision. */
-  padding: var(--dmn-sim-space-3) 0;
+  padding: var(--_dmn-sim-space-3) 0;
 }
 
 /* --- input form --- */
@@ -4854,20 +5912,20 @@ textarea.bio-properties-panel-input.auto-resize {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: var(--dmn-sim-space-3);
+  gap: var(--_dmn-sim-space-3);
 }
 
 .dmn-sim-field {
   display: flex;
   flex-direction: column;
-  gap: var(--dmn-sim-space-1);
+  gap: var(--_dmn-sim-space-1);
 }
 
 .dmn-sim-field-label {
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.01em;
-  color: var(--dmn-sim-muted);
+  color: var(--_dmn-sim-muted);
 }
 
 .dmn-sim-input {
@@ -4875,26 +5933,26 @@ textarea.bio-properties-panel-input.auto-resize {
   font-size: 14px;
   padding: 7px 10px;
   min-width: 140px;
-  color: var(--dmn-sim-ink);
-  background: var(--dmn-sim-surface);
-  border: 1px solid var(--dmn-sim-line);
-  border-radius: var(--dmn-sim-radius-md);
+  color: var(--_dmn-sim-ink);
+  background: var(--_dmn-sim-surface);
+  border: 1px solid var(--_dmn-sim-line);
+  border-radius: var(--_dmn-sim-radius-md);
   transition:
-    border-color var(--dmn-sim-motion-fast) var(--dmn-sim-ease),
-    box-shadow var(--dmn-sim-motion-fast) var(--dmn-sim-ease);
+    border-color var(--_dmn-sim-motion-fast) var(--_dmn-sim-ease),
+    box-shadow var(--_dmn-sim-motion-fast) var(--_dmn-sim-ease);
 }
 
 .dmn-sim-input:focus,
 .dmn-sim-input:focus-visible {
   outline: none;
-  border-color: var(--dmn-sim-accent);
-  box-shadow: 0 0 0 3px var(--dmn-sim-accent-soft);
+  border-color: var(--_dmn-sim-accent);
+  box-shadow: 0 0 0 3px var(--_dmn-sim-accent-soft);
 }
 
 /* --- duration composer (amount + unit) --- */
 .dmn-sim-duration {
   display: flex;
-  gap: var(--dmn-sim-space-1);
+  gap: var(--_dmn-sim-space-1);
 }
 
 .dmn-sim-duration-amount {
@@ -4914,52 +5972,52 @@ textarea.bio-properties-panel-input.auto-resize {
   font-size: 14px;
   font-weight: 600;
   padding: 8px 16px;
-  border-radius: var(--dmn-sim-radius-md);
+  border-radius: var(--_dmn-sim-radius-md);
   border: 1px solid transparent;
   cursor: pointer;
   transition:
-    transform var(--dmn-sim-motion-fast) var(--dmn-sim-ease),
-    background var(--dmn-sim-motion-fast) var(--dmn-sim-ease),
-    box-shadow var(--dmn-sim-motion-fast) var(--dmn-sim-ease),
-    border-color var(--dmn-sim-motion-fast) var(--dmn-sim-ease);
+    transform var(--_dmn-sim-motion-fast) var(--_dmn-sim-ease),
+    background var(--_dmn-sim-motion-fast) var(--_dmn-sim-ease),
+    box-shadow var(--_dmn-sim-motion-fast) var(--_dmn-sim-ease),
+    border-color var(--_dmn-sim-motion-fast) var(--_dmn-sim-ease);
 }
 
 .dmn-sim-run {
-  background: var(--dmn-sim-accent);
-  color: var(--dmn-sim-on-accent);
-  box-shadow: var(--dmn-sim-shadow-1);
+  background: var(--_dmn-sim-accent);
+  color: var(--_dmn-sim-on-accent);
+  box-shadow: var(--_dmn-sim-shadow-1);
 }
 
 .dmn-sim-run:hover:not(:disabled) {
-  background: var(--dmn-sim-accent-ink);
-  box-shadow: var(--dmn-sim-shadow-2);
+  background: var(--_dmn-sim-accent-ink);
+  box-shadow: var(--_dmn-sim-shadow-2);
   transform: translateY(-1px);
 }
 
 .dmn-sim-run:disabled {
-  background: var(--dmn-sim-line);
-  color: #9a9a9a;
+  background: var(--_dmn-sim-line);
+  color: var(--_dmn-sim-disabled-ink);
   box-shadow: none;
   cursor: not-allowed;
 }
 
 .dmn-sim-reset {
-  background: var(--dmn-sim-surface);
-  color: var(--dmn-sim-ink);
-  border-color: var(--dmn-sim-line);
-  box-shadow: var(--dmn-sim-shadow-1);
+  background: var(--_dmn-sim-surface);
+  color: var(--_dmn-sim-ink);
+  border-color: var(--_dmn-sim-line);
+  box-shadow: var(--_dmn-sim-shadow-1);
 }
 
 .dmn-sim-reset:hover {
-  border-color: var(--dmn-sim-accent);
-  color: var(--dmn-sim-accent-ink);
-  background: var(--dmn-sim-accent-soft);
+  border-color: var(--_dmn-sim-accent);
+  color: var(--_dmn-sim-accent-ink);
+  background: var(--_dmn-sim-accent-soft);
 }
 
 .dmn-sim-run:focus-visible,
 .dmn-sim-reset:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px var(--dmn-sim-accent-soft);
+  box-shadow: 0 0 0 3px var(--_dmn-sim-accent-soft);
 }
 
 /* --- result bar (functional colours) --- */
@@ -4967,25 +6025,25 @@ textarea.bio-properties-panel-input.auto-resize {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--dmn-sim-space-2);
+  gap: var(--_dmn-sim-space-2);
   padding: 10px 12px;
   font-size: 14px;
-  border-radius: var(--dmn-sim-radius-md);
-  border: 1px solid var(--dmn-sim-success-soft);
-  background: var(--dmn-sim-success-soft);
-  color: var(--dmn-sim-success);
+  border-radius: var(--_dmn-sim-radius-md);
+  border: 1px solid var(--_dmn-sim-success-soft);
+  background: var(--_dmn-sim-success-soft);
+  color: var(--_dmn-sim-success);
 }
 
 .dmn-sim-result--miss {
-  border-color: var(--dmn-sim-danger-soft);
-  background: var(--dmn-sim-danger-soft);
-  color: var(--dmn-sim-danger);
+  border-color: var(--_dmn-sim-danger-soft);
+  background: var(--_dmn-sim-danger-soft);
+  color: var(--_dmn-sim-danger);
 }
 
 .dmn-sim-result--warn {
-  border-color: var(--dmn-sim-warning-soft);
-  background: var(--dmn-sim-warning-soft);
-  color: var(--dmn-sim-warning);
+  border-color: var(--_dmn-sim-warning-soft);
+  background: var(--_dmn-sim-warning-soft);
+  color: var(--_dmn-sim-warning);
 }
 
 .dmn-sim-arrow {
@@ -4994,9 +6052,9 @@ textarea.bio-properties-panel-input.auto-resize {
 
 .dmn-sim-output {
   padding: 2px 8px;
-  background: rgba(29, 29, 29, 0.05);
-  border-radius: var(--dmn-sim-radius-sm);
-  font-family: var(--dmn-sim-font-mono);
+  background: var(--_dmn-sim-output-bg);
+  border-radius: var(--_dmn-sim-radius-sm);
+  font-family: var(--_dmn-sim-font-mono);
 }
 
 .dmn-sim-violation {
@@ -5015,75 +6073,159 @@ textarea.bio-properties-panel-input.auto-resize {
 /* Reported rule(s): the actual result of the hit policy. */
 .dmn-decision-table-container tbody tr.dmn-sim-match td,
 tbody tr.dmn-sim-match td {
-  background: var(--dmn-sim-match-bg) !important;
+  background: var(--_dmn-sim-match-bg) !important;
 }
 
 .dmn-decision-table-container tbody tr.dmn-sim-match td:first-child,
 tbody tr.dmn-sim-match td:first-child {
-  box-shadow: inset 3px 0 0 0 var(--dmn-sim-match-accent);
+  box-shadow: inset 3px 0 0 0 var(--_dmn-sim-match-accent);
 }
 
 /* Candidate rule(s): matched but dropped by the policy (e.g. FIRST / PRIORITY). */
 .dmn-decision-table-container tbody tr.dmn-sim-candidate td,
 tbody tr.dmn-sim-candidate td {
-  background: var(--dmn-sim-candidate-bg) !important;
+  background: var(--_dmn-sim-candidate-bg) !important;
 }
 
 /* --- DRD (diagram-js) simulation --- */
 /* Floating input panel inside the DRD canvas — translucent glass card. */
 .dmn-sim-decision-requirements-diagram-panel {
   position: absolute;
-  top: var(--dmn-sim-space-3);
-  right: var(--dmn-sim-space-3);
+  top: var(--_dmn-sim-space-3);
+  right: var(--_dmn-sim-space-3);
   z-index: 30;
   max-width: 280px;
-  padding: var(--dmn-sim-space-3);
-  font-family: var(--dmn-sim-font);
-  color: var(--dmn-sim-ink);
-  background: rgba(255, 255, 255, 0.92);
+  padding: var(--_dmn-sim-space-3);
+  font-family: var(--_dmn-sim-font);
+  color: var(--_dmn-sim-ink);
+  background: var(--_dmn-sim-panel-bg);
   backdrop-filter: blur(8px);
-  border: 1px solid var(--dmn-sim-line);
-  border-radius: var(--dmn-sim-radius-lg);
-  box-shadow: var(--dmn-sim-shadow-3);
+  border: 1px solid var(--_dmn-sim-line);
+  border-radius: var(--_dmn-sim-radius-lg);
+  box-shadow: var(--_dmn-sim-shadow-3);
 }
 
 .dmn-sim-decision-requirements-diagram-title {
   font-size: 14px;
   font-weight: 600;
-  margin-bottom: var(--dmn-sim-space-2);
+  margin-bottom: var(--_dmn-sim-space-2);
 }
 
 .dmn-sim-decision-requirements-diagram-fields {
   display: flex;
   flex-direction: column;
-  gap: var(--dmn-sim-space-2);
-  margin-bottom: var(--dmn-sim-space-2);
+  gap: var(--_dmn-sim-space-2);
+  margin-bottom: var(--_dmn-sim-space-2);
 }
 
 .dmn-sim-decision-requirements-diagram-actions {
   display: flex;
-  column-gap: var(--dmn-sim-space-2);
+  column-gap: var(--_dmn-sim-space-2);
   margin-top: 1rem;
 }
 
 /* Fired decision shape highlight (marker class is set on the djs element). */
 .djs-element.dmn-sim-fired .djs-visual > :first-child {
-  stroke: var(--dmn-sim-fired) !important;
+  stroke: var(--_dmn-sim-fired) !important;
   stroke-width: 2.5px !important;
-  fill: var(--dmn-sim-success-soft) !important;
+  fill: var(--_dmn-sim-success-soft) !important;
 }
 
 /* Result badge overlay under a decision. */
 .dmn-sim-badge {
   padding: 3px 9px;
-  background: var(--dmn-sim-fired);
-  color: var(--dmn-sim-on-accent);
-  font-family: var(--dmn-sim-font);
+  background: var(--_dmn-sim-fired);
+  color: var(--_dmn-sim-on-accent);
+  font-family: var(--_dmn-sim-font);
   font-size: 12px;
   font-weight: 600;
-  border-radius: var(--dmn-sim-radius-pill);
+  border-radius: var(--_dmn-sim-radius-pill);
   white-space: nowrap;
-  box-shadow: var(--dmn-sim-shadow-1);
+  box-shadow: var(--_dmn-sim-shadow-1);
+}
+
+/* --- in a host's container: the host owns position and chrome --- */
+.dmn-sim.dmn-sim--hosted {
+  padding: 0;
+}
+
+.dmn-sim-decision-requirements-diagram-panel.dmn-sim--hosted {
+  position: static;
+  z-index: auto;
+  max-width: none;
+  padding: 0;
+  background: none;
+  backdrop-filter: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* The live region around the result is there before the first result, so a screen reader announces it; it adds no box. */
+.dmn-sim-result-region {
+  display: contents;
+}
+
+/* --- inline: inputs, result and actions in one row that wraps --- */
+.dmn-sim--inline,
+.dmn-sim--inline .dmn-sim-inputs,
+.dmn-sim--inline .dmn-sim-decision-requirements-diagram-fields {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--_dmn-sim-space-2) var(--_dmn-sim-space-3);
+  margin: 0;
+}
+
+.dmn-sim-decision-requirements-diagram-panel.dmn-sim--inline {
+  display: flex;
+}
+
+.dmn-sim--inline .dmn-sim-field {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--_dmn-sim-space-2);
+}
+
+.dmn-sim--inline .dmn-sim-field-label {
+  white-space: nowrap;
+}
+
+.dmn-sim--inline .dmn-sim-input {
+  min-width: 0;
+  min-height: 24px;
+  width: 9em;
+  padding: 3px 8px;
+  font-size: 13px;
+}
+
+.dmn-sim--inline .dmn-sim-duration-amount {
+  min-width: 0;
+  width: 5em;
+}
+
+.dmn-sim--inline .dmn-sim-run,
+.dmn-sim--inline .dmn-sim-reset {
+  min-height: 24px;
+  padding: 4px 12px;
+  font-size: 13px;
+}
+
+.dmn-sim--inline .dmn-sim-decision-requirements-diagram-actions {
+  margin-top: 0;
+}
+
+.dmn-sim--inline .dmn-sim-result {
+  padding: 2px 8px;
+  font-size: 13px;
+}
+
+.dmn-sim--inline .dmn-sim-violation {
+  flex-basis: auto;
+}
+
+.dmn-sim--inline .dmn-sim-rule {
+  margin-left: 0;
 }
 
 /* Honour reduced-motion. */
@@ -5093,599 +6235,648 @@ tbody tr.dmn-sim-candidate td {
     transition-duration: 0.001ms !important;
   }
 }
+/*
+ * @emaarco/dmn-js-simulation on the roles. Every public `--dmn-sim-*` is set on the instance roots,
+ * not only those a role matches: the corner sits outside dmn-js's `.bio-theme-parent`, where the
+ * library would fall back to its light literals in dark.
+ */
+[data-dmn-theme] {
+    --dmn-sim-font: var(--modeler-font);
+    --dmn-sim-font-mono: var(
+        --modeler-font-mono,
+        ui-monospace,
+        SFMono-Regular,
+        Menlo,
+        Consolas,
+        monospace
+    );
+    --dmn-sim-surface: var(--modeler-surface-raised);
+    --dmn-sim-panel-bg: var(--modeler-surface-raised);
+    --dmn-sim-ink: var(--modeler-text);
+    --dmn-sim-muted: var(--modeler-text-subtle);
+    --dmn-sim-line: var(--modeler-line);
+    --dmn-sim-disabled-ink: var(--modeler-text-subtle);
+    --dmn-sim-output-bg: var(--modeler-hover);
+    --dmn-sim-accent: var(--modeler-interaction);
+    --dmn-sim-accent-ink: var(--modeler-link);
+    --dmn-sim-accent-soft: var(--modeler-hover);
+    --dmn-sim-on-accent: var(--modeler-on-accent);
+    --dmn-sim-success: var(--modeler-success);
+    --dmn-sim-success-soft: var(--modeler-success-surface);
+    --dmn-sim-warning: var(--modeler-warning);
+    --dmn-sim-warning-soft: var(--modeler-warning-surface);
+    --dmn-sim-danger: var(--modeler-danger);
+    --dmn-sim-danger-soft: var(--modeler-danger-surface);
+    --dmn-sim-match-bg: var(--modeler-hover);
+    --dmn-sim-match-accent: var(--modeler-interaction);
+    --dmn-sim-candidate-bg: color-mix(in srgb, var(--modeler-text) 6%, transparent);
+    --dmn-sim-fired: var(--modeler-success);
+    --dmn-sim-radius-sm: var(--modeler-radius-sm);
+    --dmn-sim-radius-md: var(--modeler-radius-md);
+    --dmn-sim-radius-lg: var(--modeler-radius-lg);
+    --dmn-sim-shadow-1: var(--modeler-shadow-1);
+    --dmn-sim-shadow-2: var(--modeler-shadow-2);
+    --dmn-sim-shadow-3: var(--modeler-shadow-3);
+}
+
+/* The fired decision keeps its mark over the dark sheet's repaint of dmn-js's default paint. */
+:where([data-dmn-theme]) .djs-element.dmn-sim-fired.dmn-sim-fired > .djs-visual > :first-child {
+    stroke: var(--dmn-sim-fired) !important;
+    fill: var(--dmn-sim-success-soft) !important;
+}
+
+/* The badge's text reads on the fired colour in every mode, where on-accent is made for the accent. */
+:where([data-dmn-theme]) .djs-overlay .dmn-sim-badge {
+    color: var(--modeler-canvas);
+}
+
+/*
+ * The corner spans the view up to dmn-js's bpmn.io logo at the bottom right (53px wide, 15px from
+ * the edge, and 8px apart), or to the DRD's view island, which stands left of the logo.
+ */
+:where([data-dmn-theme]) .modeler-canvas-corner[data-corner="bottom-left"][data-view] {
+    --modeler-corner-max-width: calc(100% - var(--modeler-island-inset) - 76px);
+}
+
+:where([data-dmn-theme]) .modeler-canvas-corner[data-corner="bottom-left"][data-view="drd"] {
+    --modeler-corner-max-width: calc(
+        100% - var(--modeler-island-inset) - var(--modeler-view-corner-right) -
+            var(--modeler-view-island-width, 200px) - 8px
+    );
+}
+
+/* Below the table's context menu and dropdowns, which open over the island. */
+:where([data-dmn-theme])
+    .modeler-canvas-corner[data-corner="bottom-left"][data-view="decisionTable"] {
+    z-index: 5;
+}
+
+/* The last rule scrolls clear of the island, as high as it wraps; the diff viewer has none. */
+:has(> .modeler-canvas-corner[data-view="decisionTable"])
+    .dmn-decision-table-container
+    .tjs-container {
+    padding-bottom: calc(
+        2 * var(--modeler-island-inset, 12px) +
+            var(--modeler-bottom-left-height, var(--modeler-island-row, 40px))
+    );
+}
+
+/* The simulation grows out of Simulate as one row, which wraps inside the island when narrow. */
+:where([data-dmn-theme]) .simulate-island.dmn-simulate-island {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: var(--modeler-island-row);
+    max-width: 100%;
+}
+
+:where([data-dmn-theme]) .dmn-simulation-bar {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    padding: 0 4px;
+    font-size: 13px;
+    color: var(--modeler-text);
+}
+
+:where([data-dmn-theme]) .dmn-simulation-bar:empty {
+    display: none;
+}
+
+:where([data-dmn-theme]) .dmn-simulation-bar .dmn-sim--inline {
+    gap: 4px 12px;
+    padding: 0;
+    font-size: 13px;
+}
+
+:where([data-dmn-theme])
+    .dmn-simulation-bar
+    .dmn-sim--inline
+    :is(.dmn-sim-inputs, .dmn-sim-decision-requirements-diagram-fields) {
+    gap: 4px 12px;
+}
+
+/* Reset stays at the end of the row; the fields wrap before it. */
+:where([data-dmn-theme])
+    .dmn-simulation-bar
+    .dmn-sim-decision-requirements-diagram-panel.dmn-sim--inline {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 4px 12px;
+}
+
+:where([data-dmn-theme])
+    .dmn-simulation-bar
+    .dmn-sim--inline
+    .dmn-sim-decision-requirements-diagram-fields {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+:where([data-dmn-theme]) .dmn-simulation-bar .dmn-sim--inline .dmn-sim-field {
+    gap: 6px;
+}
+
+:where([data-dmn-theme]) .dmn-simulation-bar .dmn-sim--inline .dmn-sim-field-label {
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--modeler-text-subtle);
+}
+
+:where([data-dmn-theme]) .dmn-simulation-bar .dmn-sim--inline .dmn-sim-input {
+    box-sizing: border-box;
+    width: 7em;
+    height: 28px;
+    min-height: 28px;
+    padding: 0 6px;
+    font-size: 13px;
+    color: var(--modeler-text);
+    background: var(--modeler-canvas);
+    border: 1px solid var(--modeler-outline);
+    border-radius: var(--modeler-radius-sm);
+}
+
+:where([data-dmn-theme]) .dmn-simulation-bar .dmn-sim--inline .dmn-sim-input:focus-visible {
+    outline: 2px solid var(--modeler-focus);
+    outline-offset: 1px;
+    border-color: var(--modeler-outline);
+    box-shadow: none;
+}
+
+:where([data-dmn-theme]) .dmn-simulation-bar .dmn-sim--inline .dmn-sim-result {
+    gap: 6px 12px;
+    align-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--modeler-text);
+}
+
+:where([data-dmn-theme]) .dmn-simulation-bar .dmn-sim--inline .dmn-sim-arrow {
+    color: var(--modeler-text-subtle);
+    font-weight: 400;
+}
+
+:where([data-dmn-theme]) .dmn-simulation-bar .dmn-sim--inline .dmn-sim-output {
+    padding: 0;
+    background: none;
+    font-family: var(--modeler-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+    font-weight: 600;
+}
+
+:where([data-dmn-theme]) .dmn-simulation-bar .dmn-sim--inline .dmn-sim-rule {
+    height: 22px;
+    padding: 0 8px;
+    font-size: 12px;
+    line-height: 20px;
+    opacity: 1;
+    color: var(--modeler-text-subtle);
+    border: 1px solid var(--modeler-line);
+    border-radius: 999px;
+}
+
+:where([data-dmn-theme]) .dmn-simulation-bar .dmn-sim--inline .dmn-sim-result--miss {
+    color: var(--modeler-text-subtle);
+}
+
+:where([data-dmn-theme]) .dmn-simulation-bar .dmn-sim--inline .dmn-sim-result--warn {
+    color: var(--modeler-warning-strong, var(--modeler-text));
+}
+
+/* Reset as an island button: Lucide 1.81.0 `rotate-ccw` (ISC, https://lucide.dev), its text the name. */
+:where([data-dmn-theme]) .dmn-simulation-bar .dmn-sim--inline .dmn-sim-reset {
+    position: relative;
+    box-sizing: border-box;
+    flex: none;
+    width: var(--modeler-island-target);
+    height: var(--modeler-island-target);
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+    font-size: 0;
+    color: var(--modeler-text);
+    background: transparent;
+    border: 0;
+    border-radius: var(--modeler-radius-sm);
+    box-shadow: none;
+}
+
+:where([data-dmn-theme]) .dmn-simulation-bar .dmn-sim--inline .dmn-sim-reset::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8'/%3E%3Cpath d='M3 3v5h5'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+}
+
+:where([data-dmn-theme]) .dmn-simulation-bar .dmn-sim--inline .dmn-sim-reset:hover {
+    color: var(--modeler-interaction);
+    background: var(--modeler-hover);
+}
+
+:where([data-dmn-theme]) .dmn-simulation-bar .dmn-sim--inline .dmn-sim-reset:focus-visible {
+    outline: 2px solid var(--modeler-focus);
+    outline-offset: -2px;
+    box-shadow: none;
+}
+
+@media (forced-colors: active) {
+    :where([data-dmn-theme]) .dmn-simulation-bar .dmn-sim--inline .dmn-sim-reset::before {
+        background: ButtonText;
+    }
+}
+
 /* The result bar renders a rule's outputs as adjacent spans without a separator. */
 .dmn-sim-output > span + span::before {
     content: ", ";
 }
+/* The way back to the DRD (`ViewDrdButton`): an island at the top left, beside the open view. */
+:has(> .dmn-view-drd) {
+    position: relative;
+}
+
+/* Flush with the view's left edge, where the table starts. Over the table's sticky head (4), under
+   its context menu (6). */
+.dmn-view-drd.modeler-island {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 5;
+    max-width: 100%;
+}
+
+/* As wide as its label, in the island's own type: each view container sets a different one.
+   Doubled to outrank island.css's 32px square target, whose selector list reaches (0,4,0). */
+.dmn-view-drd.modeler-island .dmn-view-drd__button.modeler-island-button.modeler-island-button {
+    width: auto;
+    max-width: 320px;
+    gap: 6px;
+    padding-inline: 8px 10px;
+    font-family: var(--modeler-font, "IBM Plex Sans", sans-serif);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--modeler-text);
+}
+
+.dmn-view-drd__button svg {
+    flex: none;
+}
+
+.dmn-view-drd__label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* The view's content starts below the island. */
+:has(> .dmn-view-drd) > .dmn-decision-table-container .tjs-container,
+:has(> .dmn-view-drd) > .dmn-literal-expression-container .viewer-container,
+:has(> .dmn-view-drd) > .dmn-boxed-expression-container .viewer-container {
+    padding-top: calc(var(--modeler-island-row, 40px) + var(--modeler-island-inset, 12px));
+}
+/*
+ * The modelers' semantic roles, dark, with neutral defaults: greys of their own, never the IDE's
+ * colours. Kept apart from the light roles because the legacy darkTheme.css strips the theme scope;
+ * the light legacy sheet must not reach these.
+ */
+@layer modeler-roles {
+    [data-bpmn-theme="dark"],
+    [data-dmn-theme="dark"] {
+        --modeler-canvas: #121212;
+        --modeler-surface: #1e1e1e;
+        --modeler-surface-raised: #282828;
+        --modeler-hover: #3f3f3f;
+        --modeler-plot: #121212;
+        --modeler-line: #3f3f3f;
+        --modeler-outline: #8f8f8f;
+        --modeler-text: #f2f2f2;
+        --modeler-text-subtle: #bdbdbd;
+        --modeler-link: hsl(205, 100%, 70%);
+        --modeler-focus: hsl(205, 100%, 65%);
+        --modeler-interaction: #bdbdbd;
+        --modeler-accent: hsl(205, 100%, 40%);
+        --modeler-on-accent: hsl(0, 0%, 100%);
+        --modeler-success: hsl(145, 50%, 60%);
+        --modeler-warning: hsl(40, 100%, 60%);
+        /* A warning mark (an icon, not text) that holds 3:1 on the raised surface. */
+        --modeler-warning-strong: var(--modeler-warning);
+        /* Light enough to stay legible in diagram-js's error tooltip, drawn at 0.75 opacity. */
+        --modeler-danger: #ff9a94;
+        --modeler-info: hsl(205, 100%, 70%);
+        --modeler-success-surface: #282828;
+        --modeler-warning-surface: #282828;
+        --modeler-danger-surface: #282828;
+        --modeler-info-surface: #282828;
+        --modeler-radius-sm: 2px;
+        --modeler-radius-md: 3px;
+        --modeler-radius-lg: 4px;
+        --modeler-shadow-1: 0 1px 2px hsla(0, 0%, 0%, 40%);
+        --modeler-shadow-2: 0 2px 6px hsla(0, 0%, 0%, 50%);
+        --modeler-shadow-3: 0 1px 4px hsla(0, 0%, 0%, 60%);
+        /* The canvas islands are opaque and unblurred; a theme may make them glass. */
+        --modeler-chrome-opacity: 100%;
+        --modeler-chrome-backdrop: none;
+    }
+}
+/*
+ * The dark values of the bpmn-io theme tokens no light role matches, as switches `libraryTheme.css`
+ * reads. On the instance roots, like the dark roles, so a nested light instance resets them.
+ */
+[data-bpmn-theme="dark"],
 [data-dmn-theme="dark"] {
+    /* Inputs, code and popup bodies sit one step above the docked surface. */
+    --_modeler-dark-bio-surface-subtle: var(--modeler-surface-raised);
+    --_modeler-dark-bio-surface-strong: var(--modeler-hover);
+    --_modeler-dark-bio-surface-inverted: var(--modeler-hover);
+    --_modeler-dark-bio-text-subtlest: var(--modeler-outline);
+    /* Text on the interaction fill, which is a light grey in the neutral dark. */
+    --_modeler-dark-bio-text-on-primary: var(--modeler-canvas);
+    --_modeler-dark-bio-text-on-inverted: var(--modeler-text);
+    --_modeler-dark-bio-border-subtle: var(--modeler-line);
+    --_modeler-dark-bio-border-disabled: var(--modeler-line);
+    --_modeler-dark-bio-border-input: var(--modeler-outline);
+    --_modeler-dark-bio-checkbox-checked: var(--modeler-accent);
+    --_modeler-dark-bio-primary-hover: color-mix(
+        in srgb,
+        var(--modeler-interaction) 85%,
+        var(--modeler-text)
+    );
+    --_modeler-dark-bio-primary-surface: var(--modeler-hover);
+    --_modeler-dark-bio-primary-surface-strong: var(--modeler-hover);
+    --_modeler-dark-bio-danger-hover: color-mix(
+        in srgb,
+        var(--modeler-danger) 85%,
+        var(--modeler-text)
+    );
+    --_modeler-dark-bio-danger-text: var(--modeler-danger);
+    --_modeler-dark-bio-danger-surface: color-mix(
+        in srgb,
+        var(--modeler-danger) 22%,
+        var(--modeler-surface)
+    );
+    --_modeler-dark-bio-warning: var(--modeler-warning);
+    --_modeler-dark-bio-warning-hover: color-mix(
+        in srgb,
+        var(--modeler-warning) 85%,
+        var(--modeler-text)
+    );
+    --_modeler-dark-bio-warning-text: var(--modeler-warning);
+    --_modeler-dark-bio-warning-surface: color-mix(
+        in srgb,
+        var(--modeler-warning) 22%,
+        var(--modeler-surface)
+    );
+    --_modeler-dark-bio-info-on-inverted: var(--modeler-info);
+    --_modeler-dark-bio-focus-ring: color-mix(in srgb, var(--modeler-focus) 35%, transparent);
+    --_modeler-dark-bio-focus-ring-danger: color-mix(
+        in srgb,
+        var(--modeler-danger) 35%,
+        transparent
+    );
+    --_modeler-dark-bio-focus-ring-warning: color-mix(
+        in srgb,
+        var(--modeler-warning) 35%,
+        transparent
+    );
+    --_modeler-dark-bio-shadow: color-mix(in srgb, black 60%, transparent);
+    --_modeler-dark-bio-shadow-subtle: color-mix(in srgb, black 30%, transparent);
+}
+[data-dmn-theme="dark"] {
+    /* Base colours */
     --dt-dark-a0: #000000;
     --dt-light-a0: #ffffff;
 
-    /* Neutral interaction colours keep host brand accents out of the diagram. */
-    --dt-primary-a0: #bdbdbd;
-    --dt-primary-a0-opacity-30: color-mix(in srgb, #bdbdbd 30%, transparent);
-    --dt-primary-a10: color-mix(in srgb, #bdbdbd 85%, white 15%);
-    --dt-primary-a20: color-mix(in srgb, #bdbdbd 70%, white 30%);
-    --dt-primary-a20-opacity-15: color-mix(in srgb, #bdbdbd 15%, transparent);
-    --dt-primary-a30: color-mix(in srgb, #bdbdbd 55%, white 45%);
-    --dt-primary-a40: color-mix(in srgb, #bdbdbd 40%, white 60%);
-    --dt-primary-a40-opacity-15: color-mix(in srgb, #bdbdbd 15%, transparent);
-    --dt-primary-a50: color-mix(in srgb, #bdbdbd 25%, white 75%);
+    /* The dark chrome's scale, derived from the roles: the IDE picks the mode, never a colour. */
+    --dt-primary-a0: var(--modeler-interaction);
+    --dt-primary-a0-opacity-30: color-mix(in srgb, var(--modeler-interaction) 30%, transparent);
+    --dt-primary-a10: color-mix(in srgb, var(--modeler-interaction) 85%, white 15%);
+    --dt-primary-a20: color-mix(in srgb, var(--modeler-interaction) 70%, white 30%);
+    --dt-primary-a20-opacity-15: color-mix(in srgb, var(--modeler-interaction) 15%, transparent);
+    --dt-primary-a30: color-mix(in srgb, var(--modeler-interaction) 55%, white 45%);
+    --dt-primary-a40: color-mix(in srgb, var(--modeler-interaction) 40%, white 60%);
+    --dt-primary-a40-opacity-15: color-mix(in srgb, var(--modeler-interaction) 15%, transparent);
+    --dt-primary-a50: color-mix(in srgb, var(--modeler-interaction) 25%, white 75%);
 
-    --dt-surface-a0: var(--vscode-editor-background, #121212);
-    --dt-surface-a10: var(--vscode-editorWidget-background, #282828);
-    --dt-surface-a20: var(--vscode-input-background, #3f3f3f);
-    --dt-surface-a30: color-mix(in srgb, var(--vscode-editor-background, #121212) 55%, var(--vscode-editor-foreground, #F2F2F2) 45%);
-    --dt-surface-a40: color-mix(in srgb, var(--vscode-editor-background, #121212) 40%, var(--vscode-editor-foreground, #F2F2F2) 60%);
-    --dt-surface-a50: var(--vscode-disabledForeground, color-mix(in srgb, var(--vscode-editor-background, #121212) 25%, var(--vscode-editor-foreground, #F2F2F2) 75%));
-    --dt-surface-a60: color-mix(in srgb, var(--vscode-editor-background, #121212) 10%, var(--vscode-editor-foreground, #F2F2F2) 90%);
-    --dt-surface-a70: var(--vscode-editor-foreground, #F2F2F2);
+    --dt-surface-a0: var(--modeler-canvas);
+    --dt-surface-a10: var(--modeler-surface-raised);
+    --dt-surface-a20: var(--modeler-hover);
+    --dt-surface-a30: color-mix(in srgb, var(--modeler-canvas) 55%, var(--modeler-text) 45%);
+    --dt-surface-a40: color-mix(in srgb, var(--modeler-canvas) 40%, var(--modeler-text) 60%);
+    --dt-surface-a50: color-mix(in srgb, var(--modeler-canvas) 25%, var(--modeler-text) 75%);
+    --dt-surface-a60: color-mix(in srgb, var(--modeler-canvas) 10%, var(--modeler-text) 90%);
+    --dt-surface-a70: var(--modeler-text);
 
-    --dt-surface-tonal-a0: color-mix(in srgb, var(--vscode-editor-background, #121212) 70%, #bdbdbd 30%);
-    --dt-surface-tonal-a10: color-mix(in srgb, var(--vscode-editor-background, #121212) 60%, #bdbdbd 40%);
-    --dt-surface-tonal-a20: color-mix(in srgb, var(--vscode-input-background, #3f3f3f) 65%, #bdbdbd 35%);
-    --dt-surface-tonal-a30: color-mix(in srgb, var(--vscode-input-background, #3f3f3f) 80%, #bdbdbd 20%);
-    --dt-surface-tonal-a40: color-mix(in srgb, var(--vscode-input-background, #3f3f3f) 90%, #bdbdbd 10%);
-    --dt-surface-tonal-a50: color-mix(in srgb, var(--vscode-input-background, #3f3f3f) 95%, #bdbdbd 5%);
+    --dt-surface-tonal-a0: color-mix(in srgb, var(--modeler-canvas) 70%, var(--modeler-interaction) 30%);
+    --dt-surface-tonal-a10: color-mix(in srgb, var(--modeler-canvas) 60%, var(--modeler-interaction) 40%);
+    --dt-surface-tonal-a20: color-mix(in srgb, var(--modeler-hover) 65%, var(--modeler-interaction) 35%);
+    --dt-surface-tonal-a30: color-mix(in srgb, var(--modeler-hover) 80%, var(--modeler-interaction) 20%);
+    --dt-surface-tonal-a40: color-mix(in srgb, var(--modeler-hover) 90%, var(--modeler-interaction) 10%);
+    --dt-surface-tonal-a50: color-mix(in srgb, var(--modeler-hover) 95%, var(--modeler-interaction) 5%);
 
-    --dt-color-red-a10: var(--vscode-errorForeground, #E65C57);
-    --dt-color-red-a10-invert-opacity-60: color-mix(in srgb, #15999e 60%, transparent);
-    /* A muted error background keeps the error text legible on dark surfaces. */
-    --dt-color-red-a20: color-mix(in srgb, var(--vscode-errorForeground, #E65C57) 22%, var(--vscode-editor-background, #121212));
+    --dt-color-red-a10: var(--modeler-danger);
+    /* A muted red surface keeps the error text legible on dark surfaces. */
+    --dt-color-red-a20: color-mix(in srgb, var(--modeler-danger) 22%, var(--modeler-canvas));
 
-    --dt-color-blue-a50: var(--vscode-textLink-foreground, hsl(205, 100%, 50%));
+    --dt-color-blue-a50: var(--modeler-link);
 }
-/* Paint layout gaps dark to prevent bright strips at fractional panel widths.
- * Page chrome needs the root theme attribute because it sits outside modeler containers. */
-:root[data-dmn-theme="dark"],
-:root[data-dmn-theme="dark"] body {
-    background-color: var(--dt-surface-a0);
-    color: var(--dt-surface-a70);
-}
-
-.properties-panel-parent[data-dmn-theme="dark"],
-:root[data-dmn-theme="dark"] .properties-panel-parent {
-    border-left-color: var(--dt-surface-a30);
-}
-
-:root[data-dmn-theme="dark"] .panel-resizer {
-    border-left-color: var(--dt-surface-a20);
-}
-
-:root[data-dmn-theme="dark"] .panel-resizer:hover {
-    background-color: var(--dt-primary-a0-opacity-30);
-    border-left-color: var(--dt-primary-a10);
+[data-dmn-theme="dark"] {
+    --_modeler-dark-canvas: var(--modeler-canvas);
+    --_modeler-dark-plot: var(--modeler-plot);
+    --_modeler-dark-text: var(--modeler-text);
+    --_modeler-dark-hover: var(--modeler-hover);
+    --_modeler-dark-surface-raised: var(--modeler-surface-raised);
+    --_modeler-dark-drop-not-allowed: color-mix(in srgb, var(--modeler-danger) 22%, var(--modeler-canvas));
+    --_modeler-dark-selection-secondary: color-mix(
+        in srgb,
+        var(--modeler-interaction) 60%,
+        var(--modeler-canvas)
+    );
+    --_modeler-dark-chrome-canvas: var(--modeler-canvas);
+    --_modeler-dark-chrome-hover: var(--modeler-hover);
+    --_modeler-dark-chrome-line: var(--modeler-line);
+    --_modeler-dark-chrome-text: var(--modeler-text);
 }
 
-/* Avoid a doubled hover halo behind the toggle button. */
-:root[data-dmn-theme="dark"] .panel-resizer:has(.panel-resizer-toggle:hover) {
-    background-color: transparent;
-    border-left-color: var(--dt-surface-a20);
-}
-
-/* Override the pseudo-element variables so stylesheet load order cannot restore the accent. */
-:root[data-dmn-theme="dark"] .panel-resizer.collapsed {
-    --panel-resizer-accent-color: var(--dt-surface-a30);
-    --panel-resizer-accent-hover-color: var(--dt-primary-a10);
-}
-
-:root[data-dmn-theme="dark"] .panel-resizer.collapsed:hover {
-    background-color: var(--dt-primary-a0-opacity-30);
-}
-
-:root[data-dmn-theme="dark"] .panel-resizer.collapsed:has(.panel-resizer-toggle:hover) {
-    background-color: transparent;
-}
-
-:root[data-dmn-theme="dark"] .panel-resizer-toggle {
-    background-color: var(--dt-surface-a10);
-    border-color: var(--dt-surface-a30);
-    color: var(--dt-surface-a70);
-}
-
-:root[data-dmn-theme="dark"] .panel-resizer-toggle:hover {
-    background-color: var(--dt-primary-a0-opacity-30);
-    border-color: var(--dt-primary-a10);
-    color: var(--dt-primary-a10);
-}
-
-:root[data-dmn-theme="dark"] .panel-resizer-toggle:focus-visible {
-    outline-color: var(--dt-primary-a10);
-}
-
-/* Base palette colours serve both backgrounds and text; remap semantic variables to preserve contrast. */
-
-[data-dmn-theme="dark"] .dmn-js-parent {
-    --separator-color: var(--dt-surface-a30);
-
-    --input-border-color: var(--dt-surface-a40);
-    --input-color: var(--dt-surface-a70);
-    --input-focus-border-color: var(--dt-color-blue-a50);
-    --input-focus-box-shadow-color: var(--dt-primary-a40);
-    --input-focus-box-shadow-inset-color: var(--dt-surface-a30);
-    --input-invalid-color: var(--dt-color-red-a10);
-    --input-invalid-border-color: var(--dt-color-red-a10);
-    --input-focus-invalid-border-color: var(--dt-color-red-a10);
-
-    --select-option-selected-color: var(--dt-color-blue-a50);
-    --select-option-hover-background-color: var(--dt-primary-a0-opacity-30);
-    --select-options-background-color: var(--dt-surface-a10);
-    --select-options-border-color: var(--dt-surface-a30);
-    --select-options-box-shadow-color: var(--dt-surface-a0);
-    --select-options-color: var(--dt-surface-a70);
-
-    --hint-color: var(--dt-surface-a70);
-    --hint-button-color: var(--dt-color-blue-a50);
-    --hint-invalid-color: var(--dt-color-red-a10);
-}
-
-[data-dmn-theme="dark"] .djs-parent {
-    --canvas-fill-color: var(--dt-surface-a10);
-
-    --bpmn-shape-fill-color: var(--dt-surface-a10);
-    --bpmn-shape-stroke-color: var(--dt-surface-a60);
-    --bpmn-label-color: var(--dt-surface-a70);
-
-    --bendpoint-fill-color: var(--dt-primary-a30);
-    --bendpoint-stroke-color: var(--canvas-fill-color);
-
-    --context-pad-entry-background-color: var(--dt-surface-a0);
-    --context-pad-entry-hover-background-color: var(--dt-surface-a30);
-
-    --element-dragger-color: var(--dt-primary-a0);
-    --element-hover-outline-fill-color: var(--dt-primary-a20);
-    --element-selected-outline-stroke-color: var(--dt-primary-a0);
-    --element-selected-outline-secondary-stroke-color: var(--dt-primary-a20);
-
-    --lasso-fill-color: var(--dt-primary-a0-opacity-30);
-    --lasso-stroke-color: var(--element-selected-outline-stroke-color);
-
-    --palette-entry-color: var(--dt-primary-a40);
-    --palette-entry-hover-color: var(--dt-primary-a50);
-    --palette-entry-selected-color: var(--dt-primary-a0);
-    --palette-separator-color: var(--dt-surface-a30);
-    --palette-toggle-hover-background-color: var(--dt-surface-a60);
-    --palette-background-color: var(--dt-surface-a10);
-    --palette-border-color: var(--dt-surface-tonal-a40);
-
-    --popup-header-entry-selected-color: var(--dt-primary-a40);
-    --popup-header-group-divider-color: var(--dt-surface-tonal-a20);
-    --popup-background-color: var(--dt-surface-a0);
-    --popup-border-color: transparent;
-    --popup-shadow-color: var(--dt-surface-a30);
-    --popup-description-color: var(--dt-surface-a60);
-    --popup-no-results-color: var(--dt-surface-a70);
-    --popup-entry-title-color: var(--dt-surface-a70);
-    --popup-entry-hover-color: var(--dt-surface-a20);
-    --popup-search-border-color: var(--dt-surface-a60);
-    --popup-search-focus-border-color: var(--dt-primary-a20);
-    --popup-search-focus-background-color: var(--dt-primary-a40);
-
-    --resizer-fill-color: var(--dt-primary-a50);
-    --resizer-stroke-color: var(--canvas-fill-color);
-
-    --search-container-background-color: var(--dt-surface-a0);
-    --search-shadow-color: var(--dt-surface-a20);
-    --search-input-border-color: var(--dt-surface-a20);
-    --search-input-focus-border-color: var(--dt-primary-a20);
-    --search-input-focus-background-color: var(--dt-primary-a40);
-    --search-result-hover-background-color: var(--dt-surface-a10);
-    --search-result-secondary-color: var(--dt-surface-a60);
-    --search-preselected-background-color: var(--dt-primary-a0-opacity-30);
-
-    --shape-attach-allowed-stroke-color: var(--dt-primary-a40);
-    --shape-connect-allowed-fill-color: var(--dt-surface-a10);
-    --shape-drop-allowed-fill-color: var(--dt-surface-a10);
-    --shape-drop-not-allowed-fill-color: var(--dt-color-red-a10-invert-opacity-60);
-    --shape-resize-preview-stroke-color: var(--dt-primary-a30);
-
-    --snap-line-stroke-color: var(--dt-primary-a40-opacity-15);
-
-    --space-tool-crosshair-stroke-color: var(--dt-light-a0);
-
-    --tooltip-error-background-color: var(--dt-color-red-a10);
-    --tooltip-error-border-color: var(--dt-color-red-a20);
-    --tooltip-error-color: var(--dt-color-red-a20);
-}
-
+/* A light instance inside a dark one keeps its canvas transparent: its root resets the switch. */
 [data-dmn-theme="dark"] .djs-container {
-    background-color: var(--canvas-fill-color) !important;
+    background-color: var(--_modeler-dark-canvas, transparent) !important;
 }
 
-/* Target only default paint values to preserve custom colours and transparent shapes. */
+/**
+ * Recolour ONLY dmn-js's default paint (`fill: white`, `stroke: rgb(34, 36, 42)`), scoped
+ * to the known value, so a user's colour and an unfilled shape stay as drawn. Each value
+ * reads a dark switch with the matched value as its fallback, so a light instance inside
+ * a dark one keeps the paint as drawn.
+ *
+ * diagram-js marks connect and drop targets by the fill of their first child and an
+ * attach target or a frame by its stroke; those keep diagram-js's paint, which these
+ * later rules would otherwise hide. `:where()` keeps the exclusions from adding
+ * specificity, so the diff and merge markers still win.
+ */
 
-[data-dmn-theme="dark"] .djs-shape > .djs-visual > [style*="fill: white"] {
-    fill: var(--bpmn-shape-fill-color) !important;
+/* defaultFillColor (white) → plot */
+[data-dmn-theme="dark"] .djs-shape > .djs-visual > [style*="fill: white"]:where(:not(:nth-child(1))),
+[data-dmn-theme="dark"] .djs-shape:not(:where(.connect-ok, .connect-not-ok, .drop-not-ok, .new-parent)) > .djs-visual > [style*="fill: white"] {
+    fill: var(--_modeler-dark-plot, white) !important;
 }
 
-[data-dmn-theme="dark"] .djs-shape > .djs-visual > [style*="fill: rgb(34, 36, 42)"],
+/* defaultStrokeColor used as a fill (filled throw markers, arrowheads) → text */
+[data-dmn-theme="dark"] .djs-shape > .djs-visual > [style*="fill: rgb(34, 36, 42)"]:where(:not(:nth-child(1))),
+[data-dmn-theme="dark"] .djs-shape:not(:where(.connect-ok, .connect-not-ok, .drop-not-ok, .new-parent)) > .djs-visual > [style*="fill: rgb(34, 36, 42)"],
 [data-dmn-theme="dark"] defs marker > [style*="fill: rgb(34, 36, 42)"] {
-    fill: var(--bpmn-shape-stroke-color) !important;
+    fill: var(--_modeler-dark-text, rgb(34, 36, 42)) !important;
 }
 
-[data-dmn-theme="dark"] .djs-shape > .djs-visual > [style*="stroke: rgb(34, 36, 42)"],
+/* defaultStrokeColor (rgb(34, 36, 42)) → text */
+[data-dmn-theme="dark"] .djs-shape > .djs-visual > [style*="stroke: rgb(34, 36, 42)"]:where(:not(:nth-child(1))),
+[data-dmn-theme="dark"] .djs-shape:not(:where(.attach-ok, .djs-frame.connect-not-ok, .djs-frame.drop-not-ok)) > .djs-visual > [style*="stroke: rgb(34, 36, 42)"],
 [data-dmn-theme="dark"] .djs-connection > .djs-visual > [style*="stroke: rgb(34, 36, 42)"],
 [data-dmn-theme="dark"] defs marker > [style*="stroke: rgb(34, 36, 42)"] {
-    stroke: var(--bpmn-shape-stroke-color) !important;
+    stroke: var(--_modeler-dark-text, rgb(34, 36, 42)) !important;
 }
 
 [data-dmn-theme="dark"] .djs-shape > .djs-visual > text[style*="fill: rgb(34, 36, 42)"] {
-    fill: var(--bpmn-label-color) !important;
+    fill: var(--_modeler-dark-text, rgb(34, 36, 42)) !important;
 }
 
 /* External labels always sit on the dark canvas. */
 [data-dmn-theme="dark"] .djs-label .djs-visual text {
-    fill: var(--bpmn-label-color) !important;
+    fill: var(--_modeler-dark-text, rgb(34, 36, 42)) !important;
 }
 
 [data-dmn-theme="dark"] .djs-direct-editing-parent {
-    color: var(--dt-primary-a20) !important;
+    color: var(--modeler-text) !important;
 }
 
 [data-dmn-theme="dark"] .djs-direct-editing-content {
-    background-color: var(--dt-surface-a10) !important;
-}
-
-[data-dmn-theme="dark"] .djs-context-pad {
-    color: var(--dt-primary-a50) !important;
-}
-
-[data-dmn-theme="dark"] .djs-search-container .djs-search-result {
-    color: var(--dt-surface-a40) !important;
-    background-color: var(--dt-surface-a10) !important;
-}
-
-[data-dmn-theme="dark"] .djs-search-icon {
-    filter: invert(0.7);
-}
-
-[data-dmn-theme="dark"] .djs-popup-title {
-    color: var(--dt-surface-a70) !important;
-}
-
-/* Entry names inherit the page colour, which stays dark when only this instance is themed. */
-[data-dmn-theme="dark"] .djs-popup .entry {
-    color: var(--popup-entry-title-color);
-}
-
-[data-dmn-theme="dark"] .djs-popup-header-group > li > button {
-    color: var(--dt-primary-a50) !important;
+    background-color: var(--modeler-surface-raised) !important;
 }
 
 /* The logo hardcodes path fills, so color has no effect. Preserve its licensed markup. */
 [data-dmn-theme="dark"] .bjs-powered-by svg path {
-    fill: var(--dt-surface-a60) !important;
+    fill: var(--modeler-text-subtle) !important;
+}
+/*
+ * The dark properties panel, for both modelers. The panel's colours come from the `--bio-*` tokens
+ * (`libraryTheme.css` and its dark switches); these rules cover what the tokens do not reach: native
+ * controls, which follow the colour scheme, and the FEEL editor, whose light syntax theme stays on
+ * because the panel never enables CodeMirror's dark mode.
+ */
+:is([data-bpmn-theme="dark"], [data-dmn-theme="dark"])
+    :is(.bio-properties-panel, .bio-properties-panel-popup) {
+    color-scheme: dark;
 }
 
-[data-dmn-theme="dark"] .dmn-drd-container {
-    --dmn-definitions-background-color: var(--dt-surface-a10);
-    --dmn-definitions-border-color: var(--dt-surface-a30);
-    --dmn-definitions-focus-border-color: var(--dt-primary-a10);
-    --dmn-definitions-error-color: var(--dt-color-red-a10);
-    --dmn-definitions-error-border-color: var(--dt-color-red-a10);
-    --dmn-definitions-error-background-color: var(--dt-color-red-a20);
+/* The panels' own wrapper, so the area under the last group is not the page's. */
+:is([data-bpmn-theme="dark"], [data-dmn-theme="dark"]) .bio-properties-panel-container {
+    background-color: var(--modeler-surface);
 }
 
-/* The definitions box uses --color-white for the focused/hover edit field. */
-[data-dmn-theme="dark"] .dmn-drd-container .dmn-definitions > [contenteditable]:hover,
-[data-dmn-theme="dark"] .dmn-drd-container .dmn-definitions > [contenteditable]:focus {
-    background-color: var(--dt-surface-a20);
-    color: var(--dt-surface-a70);
-}
-[data-dmn-theme="dark"] .bio-properties-panel {
-    --text-base-color: var(--dt-surface-a70);
-    --text-error-color: var(--dt-color-red-a10);
-    --link-color: var(--dt-color-blue-a50);
-
-    --description-color: var(--dt-surface-a60);
-    --description-code-background-color: var(--dt-surface-a10);
-    --description-code-border-color: var(--dt-surface-a20);
-    --description-list-item-color: var(--dt-surface-a40);
-
-    --placeholder-color: var(--dt-surface-a50);
-    --placeholder-background-color: var(--dt-surface-a10);
-
-    --header-background-color: var(--dt-surface-a10);
-    --header-icon-fill-color: var(--dt-surface-a60);
-    --header-bottom-border-color: var(--dt-surface-a30);
-
-    --group-background-color: var(--dt-surface-a10);
-    --group-bottom-border-color: var(--dt-surface-a30);
-
-    --sticky-group-background-color: var(--dt-surface-a20);
-    --sticky-group-bottom-border-color: var(--dt-surface-a30);
-
-    --add-entry-fill-color: var(--dt-surface-a60);
-    --add-entry-hover-fill-color: var(--dt-surface-a20);
-    --add-entry-hover-background-color: var(--dt-primary-a30);
-    --add-entry-label-color: var(--dt-surface-a20);
-
-    --remove-entry-fill-color: var(--dt-color-red-a10);
-    --remove-entry-hover-background-color: var(--dt-color-red-a20);
-
-    --arrow-fill-color: var(--dt-surface-a60);
-    --arrow-hover-background-color: var(--dt-surface-a20);
-
-    --dot-color: var(--dt-surface-a60);
-    --dot-color-error: var(--dt-color-red-a10);
-
-    --list-badge-color: var(--dt-surface-a60);
-    --list-badge-background-color: var(--dt-surface-a0);
-
-    --input-background-color: var(--dt-surface-a20);
-    --input-border-color: var(--dt-surface-a10);
-
-    --input-focus-background-color: var(--dt-surface-a20);
-    --input-focus-border-color: var(--dt-primary-a10);
-    --focus-outline-color: var(--dt-primary-a0);
-
-    --input-error-background-color: var(--dt-color-red-a20);
-    --input-error-border-color: var(--dt-color-red-a10);
-    --input-error-focus-border-color: var(--dt-color-red-a10);
-
-    --input-disabled-color: var(--dt-surface-tonal-a40);
-    --input-disabled-background-color: var(--dt-surface-tonal-a10);
-    --input-disabled-border-color: var(--dt-surface-tonal-a40);
-
-    --toggle-switch-on-background-color: var(--dt-primary-a10);
-    --toggle-switch-off-background-color: var(--dt-primary-a40);
-    --toggle-switch-switcher-background-color: var(--dt-primary-a50);
-
-    --side-line-background-color: var(--dt-surface-a30);
-    --side-line-extension-background-color: var(--dt-surface-a30);
-
-    --list-entry-dot-background-color: var(--dt-surface-a30);
-    --list-entry-header-button-fill-color: var(--dt-surface-a30);
-    --list-entry-add-entry-empty-background-color: var(--dt-primary-a0);
-    --list-entry-add-entry-empty-hover-background-color: var(--dt-primary-a0);
-    --list-entry-add-entry-label-color: var(--dt-surface-a70);
-    --list-entry-add-entry-background-color: var(--dt-primary-a10);
-    --list-entry-add-entry-fill-color: var(--dt-surface-a70);
-
-    --dropdown-item-background-color: var(--dt-surface-a10);
-    --dropdown-item-hover-background-color: var(--dt-surface-a20);
-    --dropdown-separator-background-color: var(--dt-surface-a20);
-
-    --feel-background-color: transparent;
-    --feel-active-color: var(--dt-primary-a10);
-    --feel-inactive-color: var(--dt-surface-a30);
-    --feel-hover-color: var(--dt-surface-a70);
-    --feel-hover-background-color: var(--dt-surface-a20);
-    --feel-active-background-color: transparent;
-    --feel-required-color: var(--dt-surface-a60);
-    --feel-open-popup-color: var(--dt-surface-a70);
-    --feel-open-popup-background-color: var(--dt-surface-a20);
-    --feel-open-popup-hover-color: var(--dt-primary-a10);
-
-    --feel-indicator-background-color: var(--dt-surface-a20);
-
-    --feelers-select-color: var(--dt-primary-a40);
+:is([data-bpmn-theme="dark"], [data-dmn-theme="dark"])
+    :is(.bio-properties-panel-feel-editor-container, .bio-properties-panel-feelers-editor-container)
+    .cm-editor {
+    color: var(--modeler-text);
 }
 
-[data-dmn-theme="dark"] .bio-properties-panel-popup {
-    --popup-background-color: var(--dt-surface-a20);
-    --popup-header-background-color: var(--dt-surface-a10);
-    --popup-font-color: var(--dt-surface-a70);
-    --popup-title-color: var(--dt-surface-a70);
-
-    --feel-popup-close-background-color: var(--dt-primary-a10);
-    --feel-popup-gutters-background-color: var(--dt-surface-a20);
+/* CodeMirror's light theme sets the cursor and the syntax colours inline-scoped, hence !important. */
+:is([data-bpmn-theme="dark"], [data-dmn-theme="dark"])
+    :is(.bio-properties-panel-feel-editor-container, .bio-properties-panel-feelers-editor-container)
+    .cm-editor
+    :is(.cm-cursor, .cm-dropCursor) {
+    border-left-color: var(--modeler-text) !important;
 }
 
-/* The popup mounts outside .bio-properties-panel, so the panel-scoped input colours do not reach it. */
-[data-dmn-theme="dark"] .bio-properties-panel-popup .bio-properties-panel-input {
-    color: var(--dt-surface-a70) !important;
-    caret-color: var(--dt-surface-a70) !important;
-}
-
-[data-dmn-theme="dark"] .bio-properties-panel-popup__close {
-    color: var(--dt-surface-a70) !important;
-    fill: var(--dt-surface-a70) !important;
-}
-
-[data-dmn-theme="dark"] .bio-properties-panel-popup__drag-handle svg path:last-child {
-    fill: var(--dt-surface-a60) !important;
-}
-
-[data-dmn-theme="dark"] .bio-properties-panel-feel-popup__title-link {
-    color: var(--dt-color-blue-a50) !important;
-    fill: currentColor;
-}
-
-[data-dmn-theme="dark"] .bio-properties-panel-popup .cm-gutters {
-    color: var(--dt-surface-a50) !important;
-}
-
-[data-dmn-theme="dark"] .bio-properties-panel-container {
-    background-color: var(--dt-surface-a10) !important;
-}
-
-[data-dmn-theme="dark"] .bio-properties-panel-textarea textarea,
-[data-dmn-theme="dark"] .bio-properties-panel-textfield input,
-[data-dmn-theme="dark"] .bio-properties-panel-numberfield input,
-[data-dmn-theme="dark"] .bio-properties-panel-feel-entry input,
-[data-dmn-theme="dark"] .bio-properties-panel-feel-entry textarea {
-    color: var(--dt-surface-a60) !important;
-}
-
-[data-dmn-theme="dark"] .bio-properties-panel-textarea > textarea:focus,
-[data-dmn-theme="dark"] .bio-properties-panel-textfield > input:focus,
-[data-dmn-theme="dark"] .bio-properties-panel-numberfield > input:focus,
-[data-dmn-theme="dark"] .bio-properties-panel-feel-entry input:focus,
-[data-dmn-theme="dark"] .bio-properties-panel-feel-entry textarea:focus {
-    color: var(--dt-surface-a70) !important;
-}
-
-[data-dmn-theme="dark"] .bio-properties-panel-checkbox > input[type="checkbox"] {
-    accent-color: var(--dt-primary-a10) !important;
-}
-
-[data-dmn-theme="dark"] .bio-properties-panel-select-template-button,
-[data-dmn-theme="dark"] .bio-properties-panel-applied-template-button > button {
-    background-color: var(--dt-primary-a20) !important;
-    color: var(--dt-surface-a20) !important;
-    cursor: pointer;
-
-    svg {
-        fill: var(--dt-surface-a20) !important;
-    }
-}
-
-[data-dmn-theme="dark"] .bio-properties-panel-select-template-button:hover,
-[data-dmn-theme="dark"] .bio-properties-panel-applied-template-button > button:hover {
-    background-color: var(--dt-primary-a40) !important;
-}
-
-[data-dmn-theme="dark"] .bio-properties-panel-select > select {
-    color: var(--dt-surface-a60) !important;
-}
-
-[data-dmn-theme="dark"] .bio-properties-panel-select > select:focus {
-    color: var(--dt-surface-a70) !important;
-}
-
-/* The properties panel never enables the FEEL editor’s darkMode, leaving light syntax colours. */
-[data-dmn-theme="dark"] .bio-properties-panel-feel-editor-container .cm-editor,
-[data-dmn-theme="dark"] .bio-properties-panel-feelers-editor-container .cm-editor {
-    color: var(--dt-surface-a70) !important;
-    caret-color: var(--dt-surface-a70) !important;
-}
-
-[data-dmn-theme="dark"] .bio-properties-panel-feel-editor-container .cm-editor .cm-cursor,
-[data-dmn-theme="dark"] .bio-properties-panel-feelers-editor-container .cm-editor .cm-cursor,
-[data-dmn-theme="dark"] .bio-properties-panel-feel-editor-container .cm-editor .cm-dropCursor,
-[data-dmn-theme="dark"] .bio-properties-panel-feelers-editor-container .cm-editor .cm-dropCursor,
-[data-dmn-theme="dark"] .bio-properties-panel-feel-editor-container .cm-editor .cm-content,
-[data-dmn-theme="dark"] .bio-properties-panel-feelers-editor-container .cm-editor .cm-content {
-    border-left-color: var(--dt-surface-a70) !important;
-    caret-color: var(--dt-surface-a70) !important;
-}
-
-/* Open-popup icon — SVG path has no fill attribute, defaults to black */
-[data-dmn-theme="dark"] .bio-properties-panel-open-feel-popup svg {
-    fill: var(--dt-surface-a70) !important;
-}
-
-[data-dmn-theme="dark"] .bio-properties-panel-feel-editor-container .cm-editor .cm-line,
-[data-dmn-theme="dark"] .bio-properties-panel-feelers-editor-container .cm-editor .cm-line,
-[data-dmn-theme="dark"] .bio-properties-panel-feel-editor-container .cm-editor .cm-line span,
-[data-dmn-theme="dark"] .bio-properties-panel-feelers-editor-container .cm-editor .cm-line span {
+:is([data-bpmn-theme="dark"], [data-dmn-theme="dark"])
+    :is(.bio-properties-panel-feel-editor-container, .bio-properties-panel-feelers-editor-container)
+    .cm-editor
+    :is(.cm-content, .cm-line, .cm-line span) {
     color: inherit !important;
+    caret-color: var(--modeler-text);
 }
 
-[data-dmn-theme="dark"] .cm-tooltip {
-    background-color: var(--dt-surface-a0) !important;
-    border: 1px solid var(--dt-surface-a30) !important;
-    color: var(--dt-surface-a70) !important;
+:is([data-bpmn-theme="dark"], [data-dmn-theme="dark"]) .bio-properties-panel-popup .cm-gutters {
+    color: var(--modeler-text-subtle) !important;
 }
 
-[data-dmn-theme="dark"] .cm-tooltip-autocomplete > ul > li {
-    color: var(--dt-surface-a60) !important;
+/* The open-popup icon's path has no fill and would draw black. */
+:is([data-bpmn-theme="dark"], [data-dmn-theme="dark"]) .bio-properties-panel-open-feel-popup svg {
+    fill: var(--modeler-text);
 }
 
-[data-dmn-theme="dark"] .cm-tooltip-autocomplete > ul > li[aria-selected] {
-    background-color: var(--dt-primary-a0) !important;
-    color: var(--dt-surface-a70) !important;
+:is([data-bpmn-theme="dark"], [data-dmn-theme="dark"]) .bio-properties-panel-popup__close {
+    color: var(--modeler-text);
+    fill: var(--modeler-text);
 }
 
-[data-dmn-theme="dark"] .cm-completionInfo {
-    background-color: var(--dt-surface-a0) !important;
-    border: 1px solid var(--dt-surface-a30) !important;
-    color: var(--dt-surface-a70) !important;
+:is([data-bpmn-theme="dark"], [data-dmn-theme="dark"])
+    .bio-properties-panel-popup__drag-handle
+    svg
+    path:last-child {
+    fill: var(--modeler-text-subtle);
 }
 
-[data-dmn-theme="dark"] .cm-diagnostic {
-    background-color: var(--dt-surface-a0) !important;
-    color: var(--dt-surface-a70) !important;
+:is([data-bpmn-theme="dark"], [data-dmn-theme="dark"])
+    .bio-properties-panel-feel-popup__title-link {
+    color: var(--modeler-link);
 }
 
-[data-dmn-theme="dark"] .bio-properties-panel-dropdown-button__menu {
-    box-shadow: 0 1px 4px 0 var(--dt-surface-a40), 0 2px 16px 0 var(--dt-surface-a30) !important;
+/* Autocomplete, completion info and diagnostics; the decision table's FEEL editor uses them too. */
+:is([data-bpmn-theme="dark"], [data-dmn-theme="dark"])
+    :is(.cm-tooltip, .cm-completionInfo, .cm-diagnostic) {
+    background-color: var(--modeler-surface-raised) !important;
+    border: 1px solid var(--modeler-line) !important;
+    color: var(--modeler-text) !important;
+}
 
-    button {
-        color: var(--dt-surface-a70) !important;
-    }
+:is([data-bpmn-theme="dark"], [data-dmn-theme="dark"]) .cm-tooltip-autocomplete > ul > li {
+    color: var(--modeler-text-subtle) !important;
+}
+
+:is([data-bpmn-theme="dark"], [data-dmn-theme="dark"])
+    .cm-tooltip-autocomplete
+    > ul
+    > li[aria-selected] {
+    background-color: var(--modeler-hover) !important;
+    color: var(--modeler-text) !important;
+}
+
+/* dmn-js reads --table-color but never declares it; the badge and the add-column icon put text on
+   fills that are light greys in the neutral dark. A nested light table resets the switches. */
+:where([data-dmn-theme]) {
+    --_modeler-dark-table-add-column-icon: initial;
+    --_modeler-dark-table-expression-language: initial;
+    --_modeler-dark-table-expression-language-hover: initial;
+    --_modeler-dark-table-text: initial;
+}
+
+[data-dmn-theme="dark"] {
+    --_modeler-dark-table-add-column-icon: var(--modeler-plot);
+    --_modeler-dark-table-expression-language: var(--modeler-text);
+    --_modeler-dark-table-expression-language-hover: var(--modeler-hover);
+    --_modeler-dark-table-text: var(--modeler-text);
 }
 
 [data-dmn-theme="dark"] .dmn-decision-table-container {
-    --action-icon-color: var(--dt-color-blue-a50);
-    --action-icon-background-color: transparent;
-    --action-icon-hover-background-color: var(--dt-color-blue-a50);
-    --action-icon-hover-color: var(--dt-surface-a70);
-    --add-column-icon-color: var(--dt-surface-a70);
-    --add-column-icon-background-color: var(--dt-surface-a40);
-    --decision-table-color: var(--dt-surface-a70);
-    --decision-table-background-color: var(--dt-surface-a10);
-    --decision-table-properties-color: var(--dt-surface-a70);
-    --dmn-expression-language-background-color: var(--dt-primary-a0-opacity-30);
-    --dmn-expression-language-color: var(--dt-surface-a70);
-    --dmn-expression-language-hover-background-color: var(--dt-color-blue-a50);
-    --drag-and-drop-drag-color: var(--dt-surface-a50);
-    --drag-and-drop-drop-marker-color: var(--dt-primary-a20);
-    --hit-policy-explanation-color: var(--dt-surface-a60);
-    --powered-by-overlay-background-color: var(--dt-surface-a0);
-    --powered-by-overlay-content-background-color: var(--dt-surface-a10);
-    --powered-by-overlay-content-color: var(--dt-surface-a70);
-    --powered-by-overlay-content-border-color: var(--dt-surface-a30);
-    --simple-mode-button-color: var(--dt-surface-a70);
-    --simple-mode-button-background-color: var(--dt-surface-a20);
-    --simple-mode-button-border-color: var(--dt-surface-a30);
-    --simple-mode-button-box-shadow-color: var(--dt-surface-a0);
-    --simple-mode-button-disabled-color: var(--dt-surface-a40);
-    --table-cell-color: var(--dt-surface-a70);
-    --table-cell-border-color: var(--dt-surface-a30);
-    --table-cell-selected-outline-color: var(--dt-color-blue-a50);
-    --table-foot-add-rule-border-color: var(--dt-surface-a30);
-    --table-foot-add-rule-color: var(--dt-surface-a50);
-    --table-foot-add-rule-hover-border-color: var(--dt-surface-a60);
-    --table-foot-add-rule-hover-color: var(--dt-surface-a70);
-    --table-head-border-color: var(--dt-surface-a40);
-    --table-head-clause-color: var(--dt-surface-a60);
-    --table-head-separator-color: var(--dt-surface-a30);
-    --table-head-variable-color: var(--dt-surface-a60);
-    --table-row-alternative-background-color: var(--dt-surface-tonal-a10);
-    --view-drd-button-background-color: var(--dt-surface-a20);
-    --view-drd-button-border-color: var(--dt-surface-a30);
-    --view-drd-button-color: var(--dt-surface-a70);
-    --view-drd-button-hover-background-color: var(--dt-surface-a30);
-
-    --allowed-values-placeholder-color: var(--dt-surface-a60);
-    --cell-description-editor-border-color: var(--dt-primary-a20);
-    --create-inputs-border-color: var(--dt-surface-a30);
-    --create-inputs-color: var(--dt-surface-a60);
-    --create-inputs-hover-color: var(--dt-surface-a70);
-    --context-menu-background-color: var(--dt-surface-a10);
-    --context-menu-border-color: var(--dt-surface-a30);
-    --context-menu-color: var(--dt-surface-a70);
-    --context-menu-box-shadow-color: var(--dt-surface-a0);
-    --context-menu-group-entry-border-color: var(--dt-surface-a30);
-    --context-menu-group-entry-disabled-color: var(--dt-surface-a50);
-    --context-menu-group-entry-hover-background-color: var(--dt-surface-a20);
-    --drag-and-drop-handle-color: var(--dt-surface-a50);
-    --drag-and-drop-handle-hover-color: var(--dt-surface-a70);
-    --form-control-label-color: var(--dt-surface-a70);
-    --hint-color: var(--dt-surface-a70);
-    --edit-button-color: var(--dt-surface-a70);
-    --edit-button-background-color: var(--dt-surface-a20);
-    --edit-button-border-color: var(--dt-surface-a30);
-    --edit-button-box-shadow-color: var(--dt-surface-a0);
-    --edit-button-disabled-color: var(--dt-surface-a40);
+    --table-color: var(--_modeler-dark-table-text);
+    --add-column-icon-color: var(
+        --_modeler-dark-table-add-column-icon,
+        var(--bio-text-on-inverted)
+    );
+    --dmn-expression-language-color: var(
+        --_modeler-dark-table-expression-language,
+        var(--bio-text-on-primary)
+    );
+    --dmn-expression-language-hover-background-color: var(
+        --_modeler-dark-table-expression-language-hover,
+        var(--bio-primary)
+    );
 }
 
-/* The focused context-menu entry hardcodes `--color-grey-225-10-95`. */
-[data-dmn-theme="dark"] .dmn-decision-table-container .context-menu-group-entry.focused {
-    background-color: var(--dt-surface-a20);
-}
-
-/* The cell-description corner triangle hardcodes `--color-black`. */
-[data-dmn-theme="dark"] .dmn-decision-table-container .description-indicator {
-    border-bottom-color: var(--dt-surface-a60);
-}
-
-/* dmn-js mounts the light FEEL editor theme in table cells and the column editor. */
+/* dmn-js mounts the light FEEL theme; its syntax colours give way under any dark ancestor. */
 [data-dmn-theme="dark"] .dmn-decision-table-container .cm-editor {
-    color: var(--dt-surface-a70);
-    caret-color: var(--dt-surface-a70);
+    color: var(--_modeler-dark-text, inherit);
+    caret-color: var(--_modeler-dark-text, auto);
 }
 
 [data-dmn-theme="dark"] .dmn-decision-table-container .cm-editor .cm-line,
@@ -5693,115 +6884,53 @@ tbody tr.dmn-sim-candidate td {
     color: inherit !important;
 }
 
-[data-dmn-theme="dark"] .dmn-literal-expression-container {
-    --decision-properties-background-color: var(--dt-surface-a10);
-    --decision-properties-border-color: var(--dt-surface-a30);
-    --decision-properties-color: var(--dt-surface-a70);
-    --literal-expression-color: var(--dt-surface-a70);
-    --literal-expression-properties-border-color: var(--dt-surface-a30);
-    --literal-expression-properties-color: var(--dt-surface-a70);
-    --powered-by-overlay-background-color: var(--dt-surface-a0);
-    --powered-by-overlay-content-background-color: var(--dt-surface-a10);
-    --powered-by-overlay-content-border-color: var(--dt-surface-a30);
-    --powered-by-overlay-content-color: var(--dt-surface-a70);
-    --textarea-border-color: var(--dt-surface-a30);
-    --textarea-color: var(--dt-surface-a70);
-    --view-drd-button-background-color: var(--dt-surface-a20);
-    --view-drd-button-border-color: var(--dt-surface-a30);
-    --view-drd-button-color: var(--dt-surface-a70);
-    --view-drd-button-hover-background-color: var(--dt-surface-a30);
-}
-
-/* dmn-js mounts the light FEEL editor theme for the expression text. */
+/* dmn-js mounts the light FEEL theme; its syntax colours give way under any dark ancestor. */
 [data-dmn-theme="dark"] .dmn-literal-expression-container .cm-editor {
-    color: var(--dt-surface-a70);
-    caret-color: var(--dt-surface-a70);
+    color: var(--_modeler-dark-text, inherit);
+    caret-color: var(--_modeler-dark-text, auto);
 }
 
 [data-dmn-theme="dark"] .dmn-literal-expression-container .cm-editor .cm-line,
 [data-dmn-theme="dark"] .dmn-literal-expression-container .cm-editor .cm-line span {
     color: inherit !important;
 }
-
-[data-dmn-theme="dark"] {
-    --dmn-sim-surface: var(--dt-surface-a20);
-    --dmn-sim-ink: var(--dt-surface-a70);
-    --dmn-sim-muted: var(--dt-surface-a60);
-    --dmn-sim-line: var(--dt-surface-a30);
-
-    --dmn-sim-accent: var(--dt-color-blue-a50);
-    --dmn-sim-accent-ink: color-mix(in srgb, var(--dt-color-blue-a50) 80%, white 20%);
-    --dmn-sim-accent-soft: color-mix(in srgb, var(--dt-color-blue-a50) 20%, transparent);
-    --dmn-sim-on-accent: var(--dt-light-a0);
-
-    /* The theme palette has no green or yellow, so use chart colours with dark-safe fallbacks. */
-    --dmn-sim-success: var(--vscode-charts-green, #89d185);
-    --dmn-sim-success-soft: color-mix(in srgb, var(--vscode-charts-green, #89d185) 22%, var(--vscode-editor-background, #121212));
-    --dmn-sim-warning: var(--vscode-charts-yellow, #cca700);
-    --dmn-sim-warning-soft: color-mix(in srgb, var(--vscode-charts-yellow, #cca700) 22%, var(--vscode-editor-background, #121212));
-    --dmn-sim-danger: var(--dt-color-red-a10);
-    --dmn-sim-danger-soft: var(--dt-color-red-a20);
-
-    --dmn-sim-match-bg: color-mix(in srgb, var(--dt-color-blue-a50) 18%, transparent);
-    --dmn-sim-match-accent: var(--dt-color-blue-a50);
-    --dmn-sim-candidate-bg: color-mix(in srgb, var(--dt-surface-a70) 8%, transparent);
-
-    --dmn-sim-fired: var(--dmn-sim-success);
-
-    --dmn-sim-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.4);
-    --dmn-sim-shadow-2: 0 4px 12px rgba(0, 0, 0, 0.4);
-    --dmn-sim-shadow-3: 0 12px 32px rgba(0, 0, 0, 0.5);
-}
-
-/* The floating DRD input panel hardcodes an opaque-ish white glass background. */
-[data-dmn-theme="dark"] .dmn-sim-decision-requirements-diagram-panel {
-    background: color-mix(in srgb, var(--dt-surface-a10) 92%, transparent);
-}
-
-/* The output chip hardcodes a dark tint that disappears on the dark result bar. */
-[data-dmn-theme="dark"] .dmn-sim-output {
-    background: color-mix(in srgb, var(--dt-surface-a70) 8%, transparent);
-}
-
-/* The default disabled label and background converge to similar greys in dark mode. */
-[data-dmn-theme="dark"] .dmn-sim-run:disabled {
-    background: var(--dt-surface-a20);
-    color: var(--dt-surface-a40);
-}
 /*
  * A read-only DMN diff pane (`createDiffViewer`). The DRD markers are the BPMN
- * diff's (packages/bpmn-modeler/src/styles/diffView.css) and the status colours
+ * diff's (packages/bpmn-modeler/src/styles/diffView.css) and the status roles
  * the legend's, so both diffs read the same; `diffPalette.spec.ts` keeps them equal.
+ * Each role falls back to its neutral light value, as in the BPMN diff.
  */
 .dmn-diff {
-    --dmn-diff-added: #00e676;
-    --dmn-diff-removed: #cd1839;
-    --dmn-diff-changed: #335de5;
-    --dmn-diff-moved: #ffb000;
-    --dmn-diff-current: #335de5;
+    --dmn-diff-added: var(--modeler-success, hsl(145, 63%, 32%));
+    --dmn-diff-removed: var(--modeler-danger, hsl(360, 100%, 45%));
+    --dmn-diff-changed: var(--modeler-info, hsl(205, 100%, 40%));
+    --dmn-diff-moved: var(--modeler-warning, hsl(36, 100%, 37%));
+    --dmn-diff-current: var(--modeler-interaction, hsl(205, 100%, 40%));
 }
 
 /* ─── DRD markers ─────────────────────────────────────────────────────── */
 
 /* The BPMN diff's markers. The theme attribute sits on the pane itself or
-   above it. Moved comes first: an element that also changed shows the change. */
+   above it. Moved comes first: an element that also changed shows the change.
+   The dark rules stay even where they read the light rule's role: only they
+   outrank the dark default paint. */
 .dmn-diff .djs-shape.diff-layout-changed .djs-visual > :nth-child(1) {
-    stroke: #1d1d1d !important;
+    stroke: var(--modeler-text, hsl(225, 10%, 15%)) !important;
     stroke-width: 2px !important;
 }
 
 .dmn-diff .djs-shape.diff-added .djs-visual > :nth-child(1) {
-    stroke: #1d1d1d !important;
+    stroke: var(--modeler-text, hsl(225, 10%, 15%)) !important;
     stroke-width: 2px !important;
 }
 
 .dmn-diff .djs-shape.diff-removed .djs-visual > :nth-child(1) {
-    stroke: #cd1839 !important;
+    stroke: var(--modeler-danger, hsl(360, 100%, 45%)) !important;
     stroke-width: 2px !important;
 }
 
 .dmn-diff .djs-shape.diff-changed .djs-visual > :nth-child(1) {
-    stroke: #335de5 !important;
+    stroke: var(--modeler-info, hsl(205, 100%, 40%)) !important;
     stroke-width: 2px !important;
 }
 
@@ -5809,35 +6938,35 @@ tbody tr.dmn-sim-candidate td {
     .djs-shape.diff-layout-changed
     .djs-visual
     > :nth-child(1) {
-    fill: #fff1d2 !important;
+    fill: var(--modeler-warning-surface, hsl(36, 100%, 95%)) !important;
 }
 
 .dmn-diff:not([data-dmn-theme="dark"], [data-dmn-theme="dark"] *)
     .djs-shape.diff-added
     .djs-visual
     > :nth-child(1) {
-    fill: #dafbeb !important;
+    fill: var(--modeler-success-surface, hsl(145, 63%, 95%)) !important;
 }
 
 .dmn-diff:not([data-dmn-theme="dark"], [data-dmn-theme="dark"] *)
     .djs-shape.diff-removed
     .djs-visual
     > :nth-child(1) {
-    fill: #fbeef0 !important;
+    fill: var(--modeler-danger-surface, hsl(360, 100%, 97%)) !important;
 }
 
 .dmn-diff:not([data-dmn-theme="dark"], [data-dmn-theme="dark"] *)
     .djs-shape.diff-changed
     .djs-visual
     > :nth-child(1) {
-    fill: #eef1fd !important;
+    fill: var(--modeler-info-surface, hsl(205, 100%, 95%)) !important;
 }
 
 .dmn-diff:is([data-dmn-theme="dark"], [data-dmn-theme="dark"] *)
     .djs-shape.diff-layout-changed
     .djs-visual
     > :nth-child(1) {
-    stroke: #ffb000 !important;
+    stroke: var(--modeler-warning, hsl(36, 100%, 37%)) !important;
     stroke-width: 3px !important;
 }
 
@@ -5845,7 +6974,7 @@ tbody tr.dmn-sim-candidate td {
     .djs-shape.diff-added
     .djs-visual
     > :nth-child(1) {
-    stroke: #00e676 !important;
+    stroke: var(--modeler-success, hsl(145, 63%, 32%)) !important;
     stroke-width: 3px !important;
 }
 
@@ -5853,7 +6982,7 @@ tbody tr.dmn-sim-candidate td {
     .djs-shape.diff-removed
     .djs-visual
     > :nth-child(1) {
-    stroke: #fb6d73 !important;
+    stroke: var(--modeler-danger, hsl(360, 100%, 45%)) !important;
     stroke-width: 3px !important;
 }
 
@@ -5861,7 +6990,7 @@ tbody tr.dmn-sim-candidate td {
     .djs-shape.diff-changed
     .djs-visual
     > :nth-child(1) {
-    stroke: #6b8aff !important;
+    stroke: var(--modeler-info, hsl(205, 100%, 40%)) !important;
     stroke-width: 3px !important;
 }
 
@@ -5869,36 +6998,36 @@ tbody tr.dmn-sim-candidate td {
    its edge: a tight shadow in the edge's colour draws them as heavy as a BPMN
    connection. As in Diagit, an added one is dark in light mode, without a glow. */
 .dmn-diff .djs-connection.diff-layout-changed {
-    --dmn-diff-edge: #1d1d1d;
+    --dmn-diff-edge: var(--modeler-text, hsl(225, 10%, 15%));
 }
 
 .dmn-diff .djs-connection.diff-added {
-    --dmn-diff-edge: #1d1d1d;
+    --dmn-diff-edge: var(--modeler-text, hsl(225, 10%, 15%));
 }
 
 .dmn-diff .djs-connection.diff-removed {
-    --dmn-diff-edge: #cd1839;
+    --dmn-diff-edge: var(--modeler-danger, hsl(360, 100%, 45%));
 }
 
 .dmn-diff .djs-connection.diff-changed {
-    --dmn-diff-edge: #335de5;
+    --dmn-diff-edge: var(--modeler-info, hsl(205, 100%, 40%));
 }
 
 .dmn-diff:is([data-dmn-theme="dark"], [data-dmn-theme="dark"] *)
     .djs-connection.diff-layout-changed {
-    --dmn-diff-edge: #ffb000;
+    --dmn-diff-edge: var(--modeler-warning, hsl(36, 100%, 37%));
 }
 
 .dmn-diff:is([data-dmn-theme="dark"], [data-dmn-theme="dark"] *) .djs-connection.diff-added {
-    --dmn-diff-edge: #00e676;
+    --dmn-diff-edge: var(--modeler-success, hsl(145, 63%, 32%));
 }
 
 .dmn-diff:is([data-dmn-theme="dark"], [data-dmn-theme="dark"] *) .djs-connection.diff-removed {
-    --dmn-diff-edge: #fb6d73;
+    --dmn-diff-edge: var(--modeler-danger, hsl(360, 100%, 45%));
 }
 
 .dmn-diff:is([data-dmn-theme="dark"], [data-dmn-theme="dark"] *) .djs-connection.diff-changed {
-    --dmn-diff-edge: #6b8aff;
+    --dmn-diff-edge: var(--modeler-info, hsl(205, 100%, 40%));
 }
 
 .dmn-diff
@@ -5918,14 +7047,11 @@ tbody tr.dmn-sim-candidate td {
         drop-shadow(0 0 3px var(--dmn-diff-current));
 }
 
-/* A decision's drill-down as a dark outline icon, not dmn-js's accent square. */
-.dmn-diff .dmn-drd-container {
+/* A decision's drill-down as an outline icon in the text colour, not dmn-js's accent square. The
+   doubled class wins over the shared canvas mapping, whatever the load order. */
+.dmn-diff .dmn-drd-container.dmn-drd-container {
     --drill-down-overlay-background-color: transparent;
-    --drill-down-overlay-color: #1d1d1d;
-}
-
-.dmn-diff:is([data-dmn-theme="dark"], [data-dmn-theme="dark"] *) .dmn-drd-container {
-    --drill-down-overlay-color: var(--dt-surface-a70);
+    --drill-down-overlay-color: var(--modeler-text, hsl(225, 10%, 15%));
 }
 
 /* ─── Decision tables ─────────────────────────────────────────────────── */
