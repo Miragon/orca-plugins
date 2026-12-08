@@ -41617,7 +41617,7 @@ function renderLegend(body) {
   };
 }
 
-// ../../../../packages/shell/dist/chunk-OJ7T5HEP.js
+// ../../../../packages/shell/dist/chunk-WUHDKQHB.js
 var SHELL = {
   edge: 12,
   gap: 8,
@@ -42278,8 +42278,9 @@ function documentMode(choice, themes, colors) {
 function fixedMode(theme, color) {
   return { theme, colorScheme: theme, themeColor: { light: color, dark: color } };
 }
+var PRERENDERED_ATTRIBUTE = "data-cd-shell-prerendered";
 
-// ../../../../packages/shell/dist/chunk-7GKXJQWI.js
+// ../../../../packages/shell/dist/chunk-V4KFLYXR.js
 var TOOLS_GROUP2 = "tools";
 var READ_ONLY_ACTIONS2 = /* @__PURE__ */ new Set(["lasso-tool", "hand-tool"]);
 var TOOL_ACTION_SUFFIX2 = "-tool";
@@ -43278,7 +43279,7 @@ function connectDiagramJs(shell, diagram, options) {
   return { viewport, destroy };
 }
 
-// ../../../../packages/shell/dist/chunk-RZZ7MILX.js
+// ../../../../packages/shell/dist/chunk-EHLQIWAL.js
 function withBeforeDestroy(shell, beforeDestroy) {
   return {
     get root() {
@@ -43486,7 +43487,7 @@ function mountIdeEditor(host, definition, root = document.getElementById("app"))
   return { shell, modeler, connection, ready, document: documentReady };
 }
 
-// ../../../../packages/shell/dist/chunk-YLRABADC.js
+// ../../../../packages/shell/dist/chunk-GGKCSVV4.js
 var ICONS = {
   menu: [
     ["path", { d: "M4 5h16" }],
@@ -45752,6 +45753,12 @@ function createDropZone(context) {
   };
 }
 var KOMET_SIZE = "64";
+var CONTINUES_PRERENDERED_ATTRIBUTE = "data-continues-prerendered";
+function removePrerenderedStart(ownerDocument) {
+  const prerendered = [...ownerDocument.querySelectorAll(`[${PRERENDERED_ATTRIBUTE}]`)];
+  for (const element of prerendered) element.remove();
+  return prerendered.length > 0;
+}
 function createEmptyState(context) {
   const { ownerDocument, messages, options, dropHint, open: open2, titleId, onLeave } = context;
   const button = (variant, label, run) => {
@@ -45845,11 +45852,15 @@ function createEmptyState(context) {
     return paragraph;
   }
   element.hidden = true;
+  if (removePrerenderedStart(ownerDocument)) {
+    element.setAttribute(CONTINUES_PRERENDERED_ATTRIBUTE, "");
+  }
   return {
     element,
     isShown: () => !element.hidden,
     setShown(shown) {
       element.hidden = !shown;
+      if (!shown) element.removeAttribute(CONTINUES_PRERENDERED_ATTRIBUTE);
     },
     focus() {
       newDiagram.focus({ preventScroll: true });
@@ -46779,7 +46790,7 @@ function carryOwnMode(root, theme, ledger) {
   ledger.defer(() => observer.disconnect());
 }
 
-// ../../../../packages/shell/dist/chunk-4LSZLK2T.js
+// ../../../../packages/shell/dist/chunk-HKLWDSCN.js
 var NO_TRANSITION_CLASS2 = "cd-shell-no-transition";
 var latestSwitch = /* @__PURE__ */ new WeakMap();
 function applyAppearance(appearance, element) {
