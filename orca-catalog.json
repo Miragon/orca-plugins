@@ -3771,6 +3771,102 @@
       ],
       "releases": [
         {
+          "version": "0.9.0",
+          "commit": "5e99f55b736ac877d0dc26ffe5f0018e4d96f9ee",
+          "contentHash": "7d3e117a9a9f7eba4fd7dba81f99da11c8b94047c3ff0526ae80ddaa203dedaa",
+          "execution": "sandboxed-ui",
+          "minimumOrca": "1.4.248",
+          "name": "BPMN & DMN Modeler (Experimental)",
+          "contributes": [
+            {
+              "kind": "customEditors",
+              "name": "BPMN Modeler",
+              "detail": ".bpmn"
+            },
+            {
+              "kind": "customEditors",
+              "name": "DMN Modeler",
+              "detail": ".dmn"
+            },
+            {
+              "kind": "newFiles",
+              "name": "New BPMN process from example",
+              "detail": ".bpmn"
+            },
+            {
+              "kind": "newFiles",
+              "name": "New DMN decision from example",
+              "detail": ".dmn"
+            }
+          ],
+          "fileTypes": [
+            "bpmn",
+            "dmn"
+          ],
+          "editorFileTypes": [
+            "bpmn",
+            "dmn"
+          ],
+          "images": {
+            "icon": {
+              "path": "assets/miragon.bpmn-modeler/c0730da4918a86a7.png",
+              "alt": "BPMN & DMN Modeler (Experimental)",
+              "sha256": "c0730da4918a86a7354f01668bc0cf4d98086c86abd027f618490000f760cbf4",
+              "width": 256,
+              "height": 256
+            },
+            "cover": {
+              "path": "assets/miragon.bpmn-modeler/43563261315f85de.webp",
+              "alt": "Miragon Modeler for BPMN, experimental: processes and decisions from plain .bpmn and .dmn files, edited by you and your agents.",
+              "sha256": "43563261315f85de1e99cfb1cb5dde556ef5172935cc7039c6066b586d2d315d",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/miragon.bpmn-modeler/43563261315f85de.webp",
+                "alt": "Miragon Modeler for BPMN, experimental: processes and decisions from plain .bpmn and .dmn files, edited by you and your agents.",
+                "sha256": "43563261315f85de1e99cfb1cb5dde556ef5172935cc7039c6066b586d2d315d",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/miragon.bpmn-modeler/37512b721ca76d49.webp",
+                "alt": "Orca with order-fulfilment.bpmn open, the user task Pack order selected and its implementation, assignment and form groups in the properties panel",
+                "sha256": "37512b721ca76d490ff79367ad42bbad043f6d46d991622f46cec42b8225ae32",
+                "width": 1919,
+                "height": 1199
+              },
+              {
+                "path": "assets/miragon.bpmn-modeler/75b13300bbd956c9.webp",
+                "alt": "Token simulation of the order fulfilment process: a token leaving Pack order, the simulation toolbar beside Stop, and the log listing the first four steps",
+                "sha256": "75b13300bbd956c9fcddaf8a15ce92a5b86a41e1b4dcf086f0afd9de35c5ea2b",
+                "width": 1919,
+                "height": 1199
+              },
+              {
+                "path": "assets/miragon.bpmn-modeler/bc7a5fb7e9ba1c77.webp",
+                "alt": "return-handling.bpmn with red error markers on a service task without a job type and on two flows without a condition, and 3 errors in the lint chip",
+                "sha256": "bc7a5fb7e9ba1c772746dbaacb3a7c90d5765bacbb7f3f30b0842cd3ebe84e05",
+                "width": 1919,
+                "height": 1199
+              },
+              {
+                "path": "assets/miragon.bpmn-modeler/569c5ccf3d14de5d.webp",
+                "alt": "The Choose carrier decision table from shipping.dmn, simulated for a 3 kg express parcel without a country: rule 8 matches, UPS Express for 39",
+                "sha256": "569c5ccf3d14de5df80d694aba0d9e23758967fde255a614e4a2cd70a1762d0b",
+                "width": 1919,
+                "height": 1199
+              }
+            ]
+          },
+          "license": "Apache-2.0",
+          "repository": "https://github.com/Miragon/bpmn-modeler",
+          "homepage": "https://miragon.github.io/bpmn-modeler/",
+          "updatedAt": "2026-12-08",
+          "changelog": "\n\n### 🎉 New Features\n\n* **bpmn-modeler:** add the bottom-left island with Simulate and the lint chip ([#2970](https://github.com/Miragon/bpmn-modeler/issues/2970)) [sync cddb4f5] ([cfa2ff7](https://github.com/Miragon/bpmn-modeler/commit/cfa2ff72048a6400342149231bc8f168d0277002))\n* **bpmn-modeler:** restyle the palette, context pad and popup menus ([#2968](https://github.com/Miragon/bpmn-modeler/issues/2968)) [sync 6a18190] ([2ca4e38](https://github.com/Miragon/bpmn-modeler/commit/2ca4e38e6f3a3e8008954da3e37ad2026c49f791))\n* **dmn-modeler:** lead back to the DRD with a named View DRD button ([#2972](https://github.com/Miragon/bpmn-modeler/issues/2972)) [sync c5354f6] ([cc3268f](https://github.com/Miragon/bpmn-modeler/commit/cc3268fecc49a4bb9b9a7357da0fc0c70ac8d258))\n* **dmn-modeler:** restyle the decision table ([#2971](https://github.com/Miragon/bpmn-modeler/issues/2971)) [sync 728b3d2] ([44bf9bb](https://github.com/Miragon/bpmn-modeler/commit/44bf9bbcc3f9c0ab23f40d4007fe580e78d25c44))\n* **dmn-modeler:** restyle the DRD palette and context pad ([#2969](https://github.com/Miragon/bpmn-modeler/issues/2969)) [sync 30f6051] ([60b2995](https://github.com/Miragon/bpmn-modeler/commit/60b29950100523ef78590904f6e76a06418daf76))\n* **dmn-modeler:** simulate decisions from the bottom-left island ([#2974](https://github.com/Miragon/bpmn-modeler/issues/2974)) [sync d0e474d] ([5be10f3](https://github.com/Miragon/bpmn-modeler/commit/5be10f3a8f9a6738bf88372d244583c39fc274e5))\n* draw the BPMN and DRD canvas with the brand roles ([#2964](https://github.com/Miragon/bpmn-modeler/issues/2964)) [sync b15e79d] ([6179723](https://github.com/Miragon/bpmn-modeler/commit/6179723636d76f5fcbf3891e6249006ad2c70bbf))\n* **modeler-browser:** add the bottom-right view island with zoom controls ([#2973](https://github.com/Miragon/bpmn-modeler/issues/2973)) [sync b577b86] ([e6319cb](https://github.com"
+        },
+        {
           "version": "0.8.1",
           "commit": "f5c95e76718ef2bfb9b929310c6571c267d5f681",
           "contentHash": "a6cc58a9eeda61523d11ffc33a6e25a295abe4679af72c10070111b7b33fcf99",
