@@ -4,11 +4,6 @@
 [![Validate](https://github.com/Miragon/orca-plugins/actions/workflows/validate.yml/badge.svg)](https://github.com/Miragon/orca-plugins/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/github/license/Miragon/orca-plugins)](LICENSE)
 
-> [!NOTE]
-> This repository will be renamed to `Miragon/orca-plugins` once Orca's plugin directory confirms
-> the move ([stablyai/orca-community-plugins#7](https://github.com/stablyai/orca-community-plugins/issues/7)).
-> Until then it keeps its old name, so new releases keep reaching the directory.
-
 ![The modelers in Orca, one after another: a BPMN process with its properties panel, a DMN decision table with a simulation, an Event Storming board, a Wardley map, a team topology, a context map and a value chain](docs/assets/modelers.gif)
 
 **See the diagrams your agent writes, and edit them right next to it.**
@@ -45,7 +40,7 @@ under **Plugins**.
 - **Orca's plugin directory:** click **Open in Orca** in the table above, or search for **Miragon**
   in the plugin settings.
 - **This catalog**, for every release before the directory lists it: add
-  `https://github.com/miragon/orca-modelers.git` with ref `main` as a catalog source, through the
+  `https://github.com/miragon/orca-plugins.git` with ref `main` as a catalog source, through the
   **⋯** menu of the plugin settings.
 
 ## Get started
