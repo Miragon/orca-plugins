@@ -38,7 +38,7 @@ The action and `validate` check with the Orca release pinned in [`.orca-version`
 and refuse a plugin whose `engines.orca` asks for a newer one: Orca's rules for that version would
 go unchecked. Raise the pin first.
 
-They also refuse what [Orca's community directory](https://onorca.dev/plugins/add/) rejects and
+They also refuse what [Orca's community directory](https://orca.dev/plugins/add/) rejects and
 `orca plugin validate` lets through: an id starting with `orca-`, no `license` in
 `orca-plugin.json`, a `publisher` other than `miragon`, a symlink, and a binary file other than an
 image or a WOFF font (a TTF or OTF font, an executable, a native module, an archive, a video).
