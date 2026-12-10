@@ -79,8 +79,7 @@ Changes to a modeler go to its source repository; how releases reach this catalo
 
 ## Credits
 
-Built and maintained by [Miragon](https://miragon.io/), a consultancy for process automation and
-software architecture.
+Built and maintained by [Miragon](https://miragon.io/), a consultancy for process automation and software architecture.
 
 Looking for more? See [our other tools](https://miragon.io/tools/).
 
