@@ -3,11 +3,11 @@
   "manifestVersion": 2,
   "id": "team-topologies-modeler",
   "name": "Team Topologies Modeler",
-  "version": "0.24.0",
+  "version": "0.24.1",
   "description": "Open .tt and .ttm.json files as Team Topologies diagrams: model teams, their interactions and the flow of change, and keep an agent's changes to the file merged with yours.",
   "author": {
     "name": "Miragon GmbH",
-    "url": "https://www.miragon.io"
+    "url": "https://miragon.io/"
   },
   "repository": "https://github.com/Miragon/modeler-suite",
   "homepage": "https://miragon.github.io/modeler-suite/",

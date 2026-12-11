@@ -12288,7 +12288,7 @@ function date4(params) {
 // ../ide-editor/src/zod-jitless.ts
 config({ jitless: true });
 
-// ../../../../node_modules/diagram-js/node_modules/didi/dist/index.js
+// ../../../../node_modules/didi/dist/index.js
 var CLASS_PATTERN = /^class[ {]/;
 function isClass(fn) {
   return CLASS_PATTERN.test(fn.toString());
@@ -12322,7 +12322,9 @@ function parseAnnotations(fn) {
   const args = match[1] || match[2];
   return args && args.split(",").map((arg) => {
     const argMatch = arg.match(FN_ARG);
-    return (argMatch && argMatch[1] || arg).trim();
+    const [argName, defaultValue] = arg.replace(FN_ARG, "").split("=");
+    const name = (argMatch && argMatch[1] || argName).trim();
+    return defaultValue !== void 0 && !name.endsWith("?") ? name + "?" : name;
   }) || [];
 }
 function Injector(modules, _parent) {
@@ -12330,7 +12332,7 @@ function Injector(modules, _parent) {
   {
     get: function(name, strict) {
       if (strict === false) {
-        return null;
+        return void 0;
       }
       currentlyResolving.push(name);
       throw error2(`No provider for "${name}"!`);
@@ -12346,17 +12348,28 @@ function Injector(modules, _parent) {
     return new Error(stack ? `${msg} (Resolving: ${stack})` : msg);
   };
   function get(name, strict) {
+    const optionalIdx = name.lastIndexOf("?");
+    if (optionalIdx !== -1) {
+      const pivot = get(name.slice(0, optionalIdx), false);
+      const path = name.slice(optionalIdx + 2);
+      if (path && pivot == null) {
+        return void 0;
+      }
+      return path ? path.split(".").reduce((pivot2, key) => pivot2[key], pivot) : pivot;
+    }
     if (!providers[name] && name.includes(".")) {
       const parts = name.split(".");
       let pivot = get(
         /** @type { string } */
-        parts.shift()
+        parts.shift(),
+        strict
       );
       while (parts.length) {
-        pivot = pivot[
+        const key = (
           /** @type { string } */
           parts.shift()
-        ];
+        );
+        pivot = strict === false ? pivot?.[key] : pivot[key];
       }
       return pivot;
     }
@@ -12388,11 +12401,8 @@ function Injector(modules, _parent) {
     }
     const inject = fn.$inject || parseAnnotations(fn);
     const dependencies = inject.map((dep) => {
-      if (hasOwnProp(locals, dep)) {
-        return locals[dep];
-      } else {
-        return get(dep);
-      }
+      const local = dep.replace(/\?$/, "");
+      return hasOwnProp(locals, local) ? locals[local] : get(dep);
     });
     return {
       fn,
@@ -13274,11 +13284,10 @@ function getClosure(elements, isTopLevel, closure) {
     allConnections[c3.id] = c3;
   }
   function handleElement(element2) {
-    enclosedElements[element2.id] = element2;
     if (element2.waypoints) {
-      enclosedConnections[element2.id] = allConnections[element2.id] = element2;
+      allConnections[element2.id] = element2;
     } else {
-      allShapes[element2.id] = element2;
+      enclosedElements[element2.id] = allShapes[element2.id] = element2;
       forEach(element2.incoming, handleConnection);
       forEach(element2.outgoing, handleConnection);
       return element2.children;
@@ -16799,7 +16808,7 @@ var CmBaseViewer = class {
   }
   /** A service only some of the viewers have (the Modeler's editing services), else null. */
   _optional(name) {
-    return this._ensureDiagram().get(name, false);
+    return this._ensureDiagram().get(name, false) ?? null;
   }
   on(event2, callback, priority = 1e3) {
     this.get("eventBus").on(event2, priority, callback);
@@ -18278,13 +18287,7 @@ function ZoomScroll(config2, eventBus, canvas) {
   this._handleWheel = bind(this._handleWheel, this);
   this._totalDelta = 0;
   this._scale = config2.scale || DEFAULT_SCALE;
-  var self2 = this;
-  eventBus.on("canvas.mouseover", function() {
-    self2._init(config2.enabled !== false);
-  });
-  eventBus.on("canvas.mouseout", function() {
-    self2._init(false);
-  });
+  this.toggle(config2.enabled !== false);
 }
 ZoomScroll.$inject = [
   "config.zoomScroll",
@@ -18306,7 +18309,7 @@ ZoomScroll.prototype.zoom = function zoom(delta2, position) {
   }
 };
 ZoomScroll.prototype._handleWheel = function handleWheel(event2) {
-  if (!this._enabled) {
+  if (!this._enabled || closest(event2.target, ".djs-scrollable", true)) {
     return;
   }
   var element2 = this._container;
@@ -18370,9 +18373,6 @@ ZoomScroll.prototype.toggle = function toggle(newEnabled) {
   this._enabled = newEnabled;
   return newEnabled;
 };
-ZoomScroll.prototype._init = function(newEnabled) {
-  this.toggle(newEnabled);
-};
 
 // ../../../../node_modules/diagram-js/lib/navigation/zoomscroll/index.js
 var zoomscroll_default = {
@@ -18408,8 +18408,10 @@ function install(eventBus, eventName) {
 
 // ../../../../node_modules/diagram-js/lib/navigation/movecanvas/MoveCanvas.js
 var THRESHOLD = 15;
-function MoveCanvas(eventBus, canvas) {
+function MoveCanvas(config2, eventBus, canvas) {
+  config2 = config2 || {};
   var context;
+  var enabled = config2.enabled !== false;
   function handleMousedown(event2) {
     return handleStart(event2.originalEvent);
   }
@@ -18430,28 +18432,34 @@ function MoveCanvas(eventBus, canvas) {
     if (!context.dragging && length(delta2) > THRESHOLD) {
       context.dragging = true;
       if (button2 === 0) {
-        install(eventBus);
+        context.untrap = install(eventBus);
       }
       set2("grab");
     }
     if (context.dragging) {
       var lastPosition = context.last || context.start;
       delta2 = delta(position, lastPosition);
+      context.last = position;
       canvas.scroll({
         dx: delta2.x,
         dy: delta2.y
       });
-      context.last = position;
     }
     event2.preventDefault();
   }
   function handleEnd(event2) {
     event.unbind(document, "mousemove", handleMove);
     event.unbind(document, "mouseup", handleEnd);
+    if (!event2 && context.untrap) {
+      context.untrap();
+    }
     context = null;
     unset();
   }
   function handleStart(event2) {
+    if (!enabled) {
+      return;
+    }
     if (closest(event2.target, ".djs-draggable")) {
       return;
     }
@@ -18470,8 +18478,19 @@ function MoveCanvas(eventBus, canvas) {
   this.isActive = function() {
     return !!context;
   };
+  this.toggle = function(newEnabled) {
+    if (typeof newEnabled === "undefined") {
+      newEnabled = !enabled;
+    }
+    enabled = newEnabled;
+    if (!enabled && context) {
+      handleEnd();
+    }
+    return enabled;
+  };
 }
 MoveCanvas.$inject = [
+  "config.moveCanvas",
   "eventBus",
   "canvas"
 ];
@@ -29141,7 +29160,7 @@ function createTitleDialog(chrome, mapTitle) {
   });
 }
 
-// ../../../../packages/shell/dist/chunk-WUHDKQHB.js
+// ../../../../packages/shell/dist/chunk-QDNVHKQY.js
 var SHELL = {
   edge: 12,
   gap: 8,
@@ -29587,6 +29606,8 @@ var defaultMessages = {
   zoomToActual: (percent) => `Zoom to ${percent}`,
   zoomToActualNow: (percent, now) => `Zoom to ${percent} (now ${now})`,
   fit: "Fit to view",
+  enterFullScreen: "Full screen",
+  exitFullScreen: "Exit full screen",
   legend: "Legend",
   closeLegend: "Close legend",
   problems: (count, formattedCount) => `${formattedCount} ${count === 1 ? "problem" : "problems"}`,
@@ -29804,7 +29825,7 @@ function fixedMode(theme, color) {
 }
 var PRERENDERED_ATTRIBUTE = "data-cd-shell-prerendered";
 
-// ../../../../packages/shell/dist/chunk-V4KFLYXR.js
+// ../../../../packages/shell/dist/chunk-AKONY5H7.js
 var TOOLS_GROUP2 = "tools";
 var READ_ONLY_ACTIONS2 = /* @__PURE__ */ new Set(["lasso-tool", "hand-tool"]);
 var TOOL_ACTION_SUFFIX2 = "-tool";
@@ -30803,7 +30824,7 @@ function connectDiagramJs(shell, diagram, options) {
   return { viewport, destroy };
 }
 
-// ../../../../packages/shell/dist/chunk-EHLQIWAL.js
+// ../../../../packages/shell/dist/chunk-IS3MD2HI.js
 function withBeforeDestroy(shell, beforeDestroy) {
   return {
     get root() {
@@ -30870,6 +30891,17 @@ function optionalService(diagram, name) {
 function commandName(format) {
   return `export${format.split("-").map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join("")}`;
 }
+function editorCommands(host, exportFormats, viewport, runExport) {
+  const commands = { fitView: () => viewport.fit() };
+  if (host.savesFiles === false) return commands;
+  for (const format of exportFormats) {
+    commands[commandName(format)] = () => runExport(format);
+  }
+  return commands;
+}
+function menuForHost(host, groups) {
+  return host.savesFiles === false ? { ...groups, export: void 0 } : groups;
+}
 function mountIdeEditor(host, definition, root = document.getElementById("app")) {
   if (!root) throw new Error("@miragon/modeler-shell: the editor HTML has no #app root");
   const modeler = definition.createModeler({
@@ -30926,7 +30958,7 @@ function mountIdeEditor(host, definition, root = document.getElementById("app"))
       return connection;
     },
     exportAction: (format) => ({ onSelect: () => void runExport(format) }),
-    refreshMenu: () => shell.menu.setGroups(definition.menu(context))
+    refreshMenu: () => shell.menu.setGroups(menuForHost(host, definition.menu(context)))
   };
   const shell = host.mountShell(root, {
     themes: definition.themes,
@@ -30934,7 +30966,7 @@ function mountIdeEditor(host, definition, root = document.getElementById("app"))
     messages: { canvas: definition.name },
     emptyHint: { onInsertExample: () => documentConnection?.insertExample() },
     ...definition.shellOptions?.(modeler, host),
-    menu: definition.menu(context)
+    menu: menuForHost(host, definition.menu(context))
   });
   connection = connectDiagramJs(shell, diagram, {
     modeler,
@@ -30947,15 +30979,16 @@ function mountIdeEditor(host, definition, root = document.getElementById("app"))
     const options = delayMs === void 0 ? void 0 : { delayMs };
     definition.setCanvasReadOnly(modeler, readOnly, options);
     shell.setReadOnly(readOnly, options);
+    if (readOnly) shell.setEmptyHint(false);
   }
   function showValid() {
-    lock(documentConnection?.readOnly === true);
+    const readOnly = documentConnection?.readOnly === true;
+    lock(readOnly);
     shell.setStatus(null);
-    shell.setEmptyHint(definition.isEmpty(modeler));
+    shell.setEmptyHint(!readOnly && definition.isEmpty(modeler));
   }
   function showInvalid() {
     lock(true, INVALID_STATUS_DELAY_MS);
-    shell.setEmptyHint(false);
     shell.setStatus(
       { severity: "danger", text: shell.messages.invalidFile(definition.name) },
       { delayMs: INVALID_STATUS_DELAY_MS }
@@ -30991,10 +31024,7 @@ function mountIdeEditor(host, definition, root = document.getElementById("app"))
     stopPersistingView();
     documentConnection?.disconnect();
   });
-  const commands = { fitView: () => viewport.fit() };
-  for (const format of Object.keys(definition.exports)) {
-    commands[commandName(format)] = () => runExport(format);
-  }
+  const commands = editorCommands(host, Object.keys(definition.exports), viewport, runExport);
   const documentReady = host.connectDocument(shell, {
     importText,
     exportText: (reconciledText) => definition.exportText ? definition.exportText(modeler, reconciledText) : modeler.exportText(),
@@ -31011,7 +31041,7 @@ function mountIdeEditor(host, definition, root = document.getElementById("app"))
   return { shell, modeler, connection, ready, document: documentReady };
 }
 
-// ../../../../packages/shell/dist/chunk-GGKCSVV4.js
+// ../../../../packages/shell/dist/chunk-ZCDA4MZK.js
 var ICONS = {
   menu: [
     ["path", { d: "M4 5h16" }],
@@ -31028,6 +31058,22 @@ var ICONS = {
     ["path", { d: "M21 8V5a2 2 0 0 0-2-2h-3" }],
     ["path", { d: "M3 16v3a2 2 0 0 0 2 2h3" }],
     ["path", { d: "M16 21h3a2 2 0 0 0 2-2v-3" }]
+  ],
+  expand: [
+    ["path", { d: "m15 15 6 6" }],
+    ["path", { d: "m15 9 6-6" }],
+    ["path", { d: "M21 16v5h-5" }],
+    ["path", { d: "M21 8V3h-5" }],
+    ["path", { d: "M3 16v5h5" }],
+    ["path", { d: "m3 21 6-6" }],
+    ["path", { d: "M3 8V3h5" }],
+    ["path", { d: "M9 9 3 3" }]
+  ],
+  shrink: [
+    ["path", { d: "m15 15 6 6m-6-6v4.8m0-4.8h4.8" }],
+    ["path", { d: "M9 19.8V15m0 0H4.2M9 15l-6 6" }],
+    ["path", { d: "M15 4.2V9m0 0h4.8M15 9l6-6" }],
+    ["path", { d: "M9 4.2V9m0 0H4.2M9 9 3 3" }]
   ],
   check: [["path", { d: "M20 6 9 17l-5-5" }]],
   x: [
@@ -33613,6 +33659,20 @@ function createZoomPanel(context) {
     separator,
     fit
   );
+  if (context.fullScreen) element2.append(fullScreenButton(context.fullScreen));
+  function fullScreenButton(fullScreen) {
+    const label = fullScreen.active ? messages.exitFullScreen : messages.enterFullScreen;
+    const fullScreenElement = createElement(ownerDocument, "button", {
+      type: "button",
+      class: "cd-shell-target",
+      "data-full-screen": fullScreen.active ? "exit" : "enter",
+      "aria-label": label
+    });
+    fullScreenElement.append(iconElement(fullScreen.active ? "shrink" : "expand"));
+    fullScreenElement.addEventListener("click", () => fullScreen.toggle());
+    detachers.push(tooltip.attach(fullScreenElement, { label }));
+    return fullScreenElement;
+  }
   function render() {
     frame = void 0;
     const zoom2 = target?.zoom() ?? 1;
@@ -33678,6 +33738,7 @@ function nextMountIndex() {
   return index2;
 }
 var DEFAULT_THEMES = ["light"];
+var defined = (element2) => element2 !== void 0;
 var LEGAL_HEIGHT_PROPERTY = "--modeler-shell-legal-height";
 var INERT_TOAST = Object.freeze({ dismiss() {
 } });
@@ -33904,7 +33965,8 @@ function renderShell(root, options, themes, ledger) {
     lang,
     platform,
     tooltip,
-    focusCanvas
+    focusCanvas,
+    fullScreen: options.fullScreen
   });
   ledger.defer(() => zoomPanel.destroy());
   const toaster = web ? createToaster({
@@ -33915,7 +33977,6 @@ function renderShell(root, options, themes, ledger) {
     onChange: () => updateBottomRow()
   }) : void 0;
   if (toaster) ledger.defer(() => toaster.destroy());
-  const defined = (element2) => element2 !== void 0;
   root.prepend(...[menu.trigger, primary?.element, canvas].filter(defined));
   root.append(
     ...[
@@ -34314,7 +34375,7 @@ function carryOwnMode(root, theme, ledger) {
   ledger.defer(() => observer.disconnect());
 }
 
-// ../../../../packages/shell/dist/chunk-HKLWDSCN.js
+// ../../../../packages/shell/dist/chunk-FCFOOWYF.js
 var NO_TRANSITION_CLASS2 = "cd-shell-no-transition";
 var latestSwitch = /* @__PURE__ */ new WeakMap();
 function applyAppearance(appearance, element2) {
@@ -34613,6 +34674,9 @@ function parseSvg(svg2) {
   }
   return parsed;
 }
+function withoutLoneSurrogates(svg2) {
+  return svg2.replace(/\p{Surrogate}/gu, "\uFFFD");
+}
 function createSvgElement(owner, name) {
   return owner.createElementNS(SVG_NAMESPACE2, name);
 }
@@ -34835,8 +34899,9 @@ async function svgToPng(svg2, options) {
       `@miragon/modeler-shell: svgToPng got "${background}", no colour a canvas fills; pass a value of the tokens' hell.`
     );
   }
-  const size3 = svgSize(parseSvg(svg2).documentElement);
-  const image = await loadImage(await inGeist(svg2, options));
+  const wellFormedSvg = withoutLoneSurrogates(svg2);
+  const size3 = svgSize(parseSvg(wellFormedSvg).documentElement);
+  const image = await loadImage(await inGeist(wellFormedSvg, options));
   for (const pixels of attemptSizes(size3, scale)) {
     const png = await drawPng(image, pixels, background);
     if (png) return png;
