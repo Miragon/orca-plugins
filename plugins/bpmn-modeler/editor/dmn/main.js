@@ -1,9 +1,9 @@
 import { a as __toESM, t as __commonJSMin } from "../shared/rolldown-runtime-IU03mCrw.js";
-import { $ as i18n, C as cancelPendingTooltip, N as EMPTY_DMN_DIAGRAM, P as isBlankDocument, Q as TranslateModule, S as islandIcon, Y as createFlushableDebounceInput, Z as extras, a as openOrcaSession, c as installZoomKeyGuard, d as ViewCorner, et as _defineProperty$3, f as ARROW_LEFT, g as PLAY, i as followOrcaTheme, j as CanvasCorner, n as syncDocument, o as orcaLanguage, r as currentOrcaTheme, s as applyPageThemeScope, t as mountEditorLayout, w as registerCornerTooltips, y as SQUARE } from "../shared/editorLayout-Dvq7WrJB.js";
-import { A as pick, C as isObject$1, D as map, E as keys, F as sortBy, I as throttle, P as some, S as isNumber$4, _ as init_dist, b as isFunction$2, c as every, d as findIndex, g as has$1, h as groupBy, i as assign, j as reduce, l as filter$1, o as debounce, p as forEach, r as domify, u as find, v as isArray$3, w as isString$3, x as isNil$1, y as isDefined } from "../shared/EscapeUtil-CIBlLsG4.js";
-import { $ as getMid, $t as DisposableStore, At as create$1, B as Text, Bt as classes, E as zoomscroll_default, Et as attr, F as isPrimaryButton, Ft as e, Gt as matches$1, Ht as closest, It as Ids, J as Refs, Jt as Reader, K as ElementFactory$3, Kt as query, Lt as all, N as hasPrimaryModifier, Nt as BaseRenderer, Ot as clear, Pt as Injector$1, Qt as ThemeController, S as movecanvas_default, St as createLine, Ut as delegate, V as Diagram, W as translate, Wt as event, X as asTRBL, Xt as Moddle, Yt as Writer, Zt as EventBus, _ as CommandInterceptor, b as isRedo, c as X, dt as add$1, en as MutableDisposable, et as getOrientation, f as outline_default$1, g as KeyboardBindings$1, h as keyboard_default$4, i as R, in as observeCanvasSize, j as selection_default$1, jt as innerSVG, k as overlays_default, kt as clone, l as k, m as keyboard_move_default, nn as NoModelerError, p as change_support_default, pt as remove$2, qt as remove$1, v as isCmd$5, wt as append, x as isUndo, z as translate_default, zt as attr$1 } from "../shared/preact.module-8nywC9IW.js";
-import { $ as AutoResizeProvider, A as editor_actions_default$5, B as context_pad_default$1, D as keyboard_move_selection_default, E as CommandStack, F as popup_menu_default$1, L as create_default, M as distribute_elements_default$1, N as connection_preview_default, O as grid_snapping_default, P as replace_default$1, Q as dragging_default, T as command_default, V as bendpoints_default, Z as auto_scroll_default, _ as Modeling$5, at as generateGetNextPosition, c as hand_tool_default, ct as search_pad_default, et as RuleProvider, f as palette_default$1, g as BaseLayouter, h as CroppingConnectionDocking, i as resize_default, it as findFreePosition, j as EditorActions$3, l as lasso_tool_default, m as move_default, n as snapping_default$1, nt as AutoResize, ot as getConnectedDistance, p as OrderingProvider, rt as auto_place_default$1, st as align_elements_default, t as clipboard_default, tt as rules_default$3, w as lib_default$1, z as connect_default } from "../shared/clipboard-DEBWed2N.js";
-import { A as u, F as x, I as FeelEditor$3, M as d, N as h, P as q, U as EditorView, b as isEdited, f as PropertiesPanel, g as TextfieldEntry, h as TextAreaEntry, j as T, p as SelectEntry, s as Group, v as index, x as isEdited$1, y as index$1$1 } from "../shared/index.esm-LmnJE0ul.js";
+import { A as init_dist, B as map, C as find, Ct as EMPTY_DMN_DIAGRAM, E as forEach, F as isNumber$4, Gt as extras, I as isObject$1, J as sortBy, Jt as _defineProperty$3, Kt as TranslateModule, L as isString$3, M as isDefined, N as isFunction$2, O as groupBy, P as isNil$1, S as filter$1, U as pick, Ut as createFlushableDebounceInput, W as reduce, Y as throttle, _ as assign, a as openOrcaSession, ft as islandIcon, h as installZoomKeyGuard, i as followOrcaTheme, j as isArray$3, k as has$1, lt as SQUARE, mt as registerCornerTooltips, n as syncDocument, nt as ARROW_LEFT, o as orcaLanguage, ot as PLAY, pt as cancelPendingTooltip, q as some, qt as i18n, r as currentOrcaTheme, t as mountEditorLayout, tt as ViewCorner, u as applyPageThemeScope, w as findIndex, wt as isBlankDocument, x as every, xt as CanvasCorner, y as debounce, z as keys } from "../shared/editorLayout-DUcla3zo.js";
+import { $t as isCmd$5, At as create$1, Bt as classes, C as CommandInterceptor, Et as attr, F as hasPrimaryModifier, Ft as e, Gt as matches$1, H as Text, Ht as closest, It as Ids, J as ElementFactory$3, Jt as Reader, K as translate, Kt as query, L as isPrimaryButton, Lt as all, N as selection_default$1, Nt as BaseRenderer, O as zoomscroll_default, Ot as clear, Pt as Injector$1, Q as asTRBL, Qt as ThemeController, S as KeyboardBindings$1, St as createLine, U as Diagram, Ut as delegate, V as translate_default, Wt as event, X as Refs, Xt as Moddle, Yt as Writer, Zt as EventBus, b as keyboard_move_default, c as X, dt as add$1, i as R, in as MutableDisposable, j as overlays_default, jt as innerSVG, kt as clone, l as k, ln as observeCanvasSize, nn as isUndo, nt as getOrientation, on as NoModelerError, pt as remove$2, qt as remove$1, rn as DisposableStore, t as C, tn as isRedo, tt as getMid, v as outline_default$1, w as movecanvas_default, wt as append, x as keyboard_default$4, y as change_support_default, zt as attr$1 } from "../shared/preact.module-Cw6lILTA.js";
+import { $ as AutoResize, A as connection_preview_default, C as CommandStack, D as editor_actions_default$5, I as connect_default, J as auto_scroll_default, L as context_pad_default$1, M as popup_menu_default$1, O as EditorActions$3, P as create_default, Q as rules_default$3, R as bendpoints_default, S as command_default, T as grid_snapping_default, X as AutoResizeProvider, Y as dragging_default, Z as RuleProvider, a as hand_tool_default, at as search_pad_default, d as move_default, et as auto_place_default$1, f as CroppingConnectionDocking, i as resize_default, it as align_elements_default, j as replace_default$1, k as distribute_elements_default$1, l as palette_default$1, m as Modeling$5, n as snapping_default$1, nt as generateGetNextPosition, o as lasso_tool_default, p as BaseLayouter, rt as getConnectedDistance, t as clipboard_default, tt as findFreePosition, u as OrderingProvider, w as keyboard_move_selection_default, x as lib_default$1 } from "../shared/clipboard-DPmgIsL8.js";
+import { r as domify } from "../shared/EscapeUtil-nv3XXMsT.js";
+import { A as u, F as x, I as FeelEditor$3, P as q, U as EditorView, b as isEdited, f as PropertiesPanel, g as TextfieldEntry, h as TextAreaEntry, j as T, p as SelectEntry, s as Group, v as index, x as isEdited$1, y as index$1$1 } from "../shared/index.esm-nEKdEODl.js";
 // ../../libs/modeler-browser/src/dom/adapter/in/dom.ts
 function createElement$2(tag, className, text) {
 	const node = document.createElement(tag);
@@ -39,7 +39,11 @@ DmnModdle.prototype.toXML = function(element, options) {
 	var writer = new Writer(options);
 	return new Promise(function(resolve, reject) {
 		try {
-			return resolve({ xml: writer.toXML(element) });
+			var result = writer.toXML(element);
+			return resolve({
+				xml: result.xml,
+				warnings: result.warnings
+			});
 		} catch (err) {
 			return reject(err);
 		}
@@ -19752,65 +19756,8 @@ var PanelPlaceholderProvider = {
 	}
 };
 function DmnPropertiesPanel(props) {
-	const { element, injector, getProviders, layoutConfig, descriptionConfig, tooltipConfig } = props;
-	const canvas = injector.get("canvas");
-	const elementRegistry = injector.get("elementRegistry");
+	const { element: selectedElement, injector, getProviders, layoutConfig, descriptionConfig, tooltipConfig } = props;
 	const eventBus = injector.get("eventBus");
-	const [state, setState] = d({ selectedElement: element });
-	const selectedElement = state.selectedElement;
-	const _update = (element) => {
-		if (!element) return;
-		let newSelectedElement = element;
-		if (newSelectedElement && newSelectedElement.type === "label") newSelectedElement = newSelectedElement.labelTarget;
-		setState({
-			...state,
-			selectedElement: newSelectedElement
-		});
-		eventBus.fire("propertiesPanel.updated", { element: newSelectedElement });
-	};
-	h(() => {
-		const onSelectionChanged = (e) => {
-			const { newSelection = [] } = e;
-			if (newSelection.length > 1) return _update(newSelection);
-			const newElement = newSelection[0];
-			const rootElement = canvas.getRootElement();
-			if (isImplicitRoot$1(rootElement)) return;
-			_update(newElement || rootElement);
-		};
-		eventBus.on("selection.changed", onSelectionChanged);
-		return () => {
-			eventBus.off("selection.changed", onSelectionChanged);
-		};
-	}, []);
-	h(() => {
-		const onElementsChanged = (e) => {
-			const updatedElement = findElement(e.elements, selectedElement);
-			if (updatedElement && elementExists(updatedElement, elementRegistry)) _update(updatedElement);
-		};
-		eventBus.on("elements.changed", onElementsChanged);
-		return () => {
-			eventBus.off("elements.changed", onElementsChanged);
-		};
-	}, [selectedElement]);
-	h(() => {
-		const onImportDone = () => {
-			const rootElement = canvas.getRootElement();
-			_update(rootElement);
-		};
-		eventBus.on("import.done", onImportDone);
-		return () => {
-			eventBus.off("import.done", onImportDone);
-		};
-	}, []);
-	h(() => {
-		const onProvidersChanged = () => {
-			_update(selectedElement);
-		};
-		eventBus.on("propertiesPanel.providersChanged", onProvidersChanged);
-		return () => {
-			eventBus.off("propertiesPanel.providersChanged", onProvidersChanged);
-		};
-	}, [selectedElement]);
 	const dmnPropertiesPanelContext = {
 		selectedElement,
 		injector,
@@ -19851,15 +19798,6 @@ function DmnPropertiesPanel(props) {
 		})
 	});
 }
-function isImplicitRoot$1(element) {
-	return element && element.isImplicit;
-}
-function findElement(elements, element) {
-	return find(elements, (e) => e === element);
-}
-function elementExists(element, elementRegistry) {
-	return element && elementRegistry.get(element.id);
-}
 var DEFAULT_PRIORITY = 1e3;
 var DmnPropertiesPanelRenderer = class {
 	constructor(config, injector, eventBus, dmnjs) {
@@ -19870,15 +19808,41 @@ var DmnPropertiesPanelRenderer = class {
 		this._descriptionConfig = descriptionConfig;
 		this._tooltipConfig = tooltipConfig;
 		this._container = domify("<div style=\"height: 100%\" tabindex=\"-1\" class=\"bio-properties-panel-container\"></div>");
+		this._element = null;
+		this._listeners = [];
+		this._root = null;
+		this._setRoot = (root) => {
+			this._root = root;
+		};
+		this._getPanelProps = this._getPanelProps.bind(this);
 		var commandStack = injector.get("commandStack", false);
 		commandStack && setupKeyboard(this._container, eventBus, commandStack);
 		eventBus.on("diagram.destroy", () => {
 			this.detach();
 		});
-		eventBus.on("import.done", (event) => {
-			const { element } = event;
+		this._on("import.done", () => {
 			if (parent) this.attachTo(parent);
-			this._render(element);
+			const rootElement = this._injector.get("canvas").getRootElement();
+			if (isImplicitRoot(rootElement)) return;
+			this._render(rootElement);
+			this._eventBus.fire("propertiesPanel.updated", { element: rootElement });
+		});
+		this._on("selection.changed", (event) => {
+			const { newSelection = [] } = event;
+			if (newSelection.length > 1) return this._update(newSelection);
+			const newElement = newSelection[0];
+			const rootElement = this._injector.get("canvas").getRootElement();
+			if (isImplicitRoot(rootElement)) return;
+			this._update(newElement || rootElement);
+		});
+		this._on("elements.changed", (event) => {
+			const { elements } = event;
+			const elementRegistry = this._injector.get("elementRegistry");
+			const updatedElement = find(elements, (element) => element === this._element);
+			if (updatedElement && elementRegistry.get(updatedElement.id)) this._update(updatedElement);
+		});
+		this._on("propertiesPanel.providersChanged", () => {
+			this._update(this._element);
 		});
 		eventBus.on("detach", (event) => {
 			this.detach();
@@ -19924,21 +19888,50 @@ var DmnPropertiesPanelRenderer = class {
 		this._eventBus.fire(event);
 		return event.providers;
 	}
-	_render(element) {
+	_render(element = this._element) {
 		const canvas = this._injector.get("canvas");
 		if (!element) element = canvas.getRootElement();
 		if (isImplicitRoot(element)) return;
-		R(u(DmnPropertiesPanel, {
-			element,
+		this._element = element;
+		R(u(DmnPropertiesPanelRoot, {
+			ref: this._setRoot,
+			getProps: this._getPanelProps
+		}), this._container);
+		this._eventBus.fire("propertiesPanel.rendered");
+	}
+	_update(element) {
+		if (!element) return;
+		if (element.type === "label") element = element.labelTarget;
+		this._element = element;
+		this._scheduleRender();
+		this._eventBus.fire("propertiesPanel.updated", { element });
+	}
+	_scheduleRender() {
+		if (this._root) this._root.forceUpdate();
+	}
+	_getPanelProps() {
+		return {
+			element: this._element,
 			injector: this._injector,
 			getProviders: this._getProviders.bind(this),
 			layoutConfig: this._layoutConfig,
 			descriptionConfig: this._descriptionConfig,
 			tooltipConfig: this._tooltipConfig
-		}), this._container);
-		this._eventBus.fire("propertiesPanel.rendered");
+		};
+	}
+	_on(events, callback) {
+		this._eventBus.on(events, callback);
+		this._listeners.push({
+			events,
+			callback
+		});
 	}
 	_destroy() {
+		this._listeners.forEach(({ events, callback }) => {
+			this._eventBus.off(events, callback);
+		});
+		this._listeners = [];
+		this._element = null;
 		if (this._container) {
 			R(null, this._container);
 			this._eventBus.fire("propertiesPanel.destroyed");
@@ -19951,6 +19944,12 @@ DmnPropertiesPanelRenderer.$inject = [
 	"eventBus",
 	"_parent"
 ];
+var DmnPropertiesPanelRoot = class extends C {
+	render() {
+		const { getProps } = this.props;
+		return u(DmnPropertiesPanel, { ...getProps() });
+	}
+};
 function isImplicitRoot(element) {
 	return element && element.isImplicit;
 }
@@ -32124,10 +32123,10 @@ async function createDmnCanvas(options) {
 		async importText(text) {
 			try {
 				await modeler.loadDiagram(isBlankDocument(text) ? EMPTY_DMN_DIAGRAM : text);
-				return true;
+				return { kind: "imported" };
 			} catch (error) {
 				console.warn("Unable to open the DMN diagram", error);
-				return false;
+				return { kind: "failed" };
 			}
 		},
 		exportText: () => modeler.exportDiagram(),

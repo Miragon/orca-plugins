@@ -1,9 +1,8 @@
-import { c as getBusinessObject, d as isAny, u as is } from "./kernelNames-C1VLIu7P.js";
-import { It as Ids, _ as CommandInterceptor } from "./preact.module-8nywC9IW.js";
-import { B as without, C as isObject, P as some, T as isUndefined, _ as init_dist, g as has, u as find, y as isDefined } from "./EscapeUtil-CIBlLsG4.js";
-import { a as VariableProvider, d as useService, f as DeleteParticipantBehaviour, i as ZeebeVariableResolverModule, l as index$1, m as removeExtensionElements, n as colors_default, p as getExtensionElementsList, s as TooltipProvider$1, t as UpstreamPropertiesPanelModule, u as index$2 } from "./upstreamPanel-Dfr-74B6.js";
-import { E as m } from "./editorLayout-Dvq7WrJB.js";
-import { T as isEdited$8, l as JsonEditorEntry, s as Group } from "./index.esm-LmnJE0ul.js";
+import { N as is, P as isAny, j as getBusinessObject } from "../bpmn/main.js";
+import { C as CommandInterceptor, It as Ids } from "./preact.module-Cw6lILTA.js";
+import { $ as without, A as init_dist, C as find, I as isObject, M as isDefined, R as isUndefined, gt as m, k as has, q as some } from "./editorLayout-DUcla3zo.js";
+import { a as VariableProvider, d as useService, f as DeleteParticipantBehaviour, i as ZeebeVariableResolverModule, l as index$1, m as removeExtensionElements, n as colors_default, p as getExtensionElementsList, s as TooltipProvider$1, t as UpstreamPropertiesPanelModule, u as index$2 } from "./upstreamPanel-F3HE5PuM.js";
+import { T as isEdited$8, l as JsonEditorEntry, s as Group } from "./index.esm-nEKdEODl.js";
 var zeebe_default = {
 	name: "zeebe",
 	prefix: "zeebe",
@@ -575,10 +574,6 @@ var zeebe_default = {
 			"superClass": ["Element"],
 			"meta": { "allowedIn": ["bpmn:ConditionalEventDefinition"] },
 			"properties": [{
-				"name": "variableNames",
-				"isAttr": true,
-				"type": "String"
-			}, {
 				"name": "variableEvents",
 				"isAttr": true,
 				"type": "String"

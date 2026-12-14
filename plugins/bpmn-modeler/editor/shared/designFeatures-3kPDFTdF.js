@@ -1,8 +1,8 @@
-import { _ as elementIdsOf, a as layout, b as formatWithoutLayout, c as elementIds, d as createAppendAnything, f as appendMenu, g as wireContentSaved, h as layoutOf, l as nativeCopyPaste, m as lintElementIdConvention, n as tokenSimulation, o as i18n, p as lintHandleOf, r as popupMenuAnnotations, s as flowNavigation, t as lint, u as clipboard, v as appendMenuOf, x as Modeler, y as cleanupWithoutLayout } from "./lintFeature-DAr8wBQC.js";
-import { $t as DisposableStore } from "./preact.module-8nywC9IW.js";
-import { $ as i18n$1, et as _defineProperty } from "./editorLayout-Dvq7WrJB.js";
-import { d as minimap, f as requireOneKeyPerModdlePrefix, g as initOrTeardown, h as createReporter, p as createSurface, t as callerFeature, u as propertiesPanel } from "./callerFeature-CXBWMiHb.js";
-import { t as neutralPanel } from "./neutralPanelFeature-DUuUrIC2.js";
+import { _ as elementIdsOf, a as layout, b as formatWithoutLayout, c as elementIds, d as createAppendAnything, f as appendMenu, g as wireContentSaved, h as layoutOf, l as nativeCopyPaste, m as lintElementIdConvention, n as tokenSimulation, o as i18n, p as lintHandleOf, r as popupMenuAnnotations, s as flowNavigation, t as lint, u as clipboard, v as appendMenuOf, x as Modeler, y as cleanupWithoutLayout } from "./lintFeature-C-Fs0IuF.js";
+import { rn as DisposableStore } from "./preact.module-Cw6lILTA.js";
+import { Jt as _defineProperty, qt as i18n$1 } from "./editorLayout-DUcla3zo.js";
+import { S as initOrTeardown, _ as requireOneKeyPerModdlePrefix, b as createReporter, g as minimap, t as callerFeature, u as propertiesPanel, v as buildSurface } from "./callerFeature-DNBjvNzS.js";
+import { t as neutralPanel } from "./neutralPanelFeature-zvYkV0m8.js";
 // ../../packages/bpmn-modeler/src/composition/presets/bpmnDesigner.ts
 var _BpmnDesigner;
 var NO_SUBSCRIPTION = () => void 0;
@@ -129,7 +129,7 @@ designerOver = (surface, options) => initOrTeardown(() => new _BpmnDesigner(surf
 // ../../packages/bpmn-modeler/src/composition/presets/createDesignerFrom.ts
 async function createDesignerFrom(container, options, features) {
 	requireOneKeyPerModdlePrefix(features);
-	const designer = await bpmnDesignerOver(await createSurface(container, {
+	const designer = await bpmnDesignerOver(await buildSurface(container, {
 		base: Modeler,
 		features,
 		plugins: options.plugins,
@@ -138,6 +138,7 @@ async function createDesignerFrom(container, options, features) {
 		contrast: options.contrast,
 		reportMissingEngineModdle: false,
 		onWarning: options.onWarning,
+		onEditLost: options.onEditLost,
 		onError: options.onError
 	}), options);
 	return initOrTeardown(() => designer, () => {
