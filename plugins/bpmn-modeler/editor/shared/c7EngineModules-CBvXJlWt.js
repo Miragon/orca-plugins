@@ -1,7 +1,7 @@
-import { c as getBusinessObject, d as isAny, u as is } from "./kernelNames-C1VLIu7P.js";
-import { C as isObject, O as matchPattern, P as some, T as isUndefined, _ as init_dist, g as has, u as find, y as isDefined } from "./EscapeUtil-CIBlLsG4.js";
-import { _ as CommandInterceptor, dt as add, pt as remove } from "./preact.module-8nywC9IW.js";
-import { c as index, f as DeleteParticipantBehaviour, m as removeExtensionElements, n as colors_default, o as TooltipProvider, p as getExtensionElementsList, r as CamundaVariableResolverModule, t as UpstreamPropertiesPanelModule, u as index$2 } from "./upstreamPanel-Dfr-74B6.js";
+import { N as is, P as isAny, j as getBusinessObject } from "../bpmn/main.js";
+import { A as init_dist, C as find, I as isObject, M as isDefined, R as isUndefined, V as matchPattern, k as has, q as some } from "./editorLayout-DUcla3zo.js";
+import { C as CommandInterceptor, dt as add, pt as remove } from "./preact.module-Cw6lILTA.js";
+import { c as index, f as DeleteParticipantBehaviour, m as removeExtensionElements, n as colors_default, o as TooltipProvider, p as getExtensionElementsList, r as CamundaVariableResolverModule, t as UpstreamPropertiesPanelModule, u as index$2 } from "./upstreamPanel-F3HE5PuM.js";
 var camunda_default = {
 	name: "Camunda",
 	uri: "http://camunda.org/schema/1.0/bpmn",

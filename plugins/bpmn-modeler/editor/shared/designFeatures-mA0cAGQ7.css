@@ -1905,3 +1905,9 @@ textarea.bio-properties-panel-input.auto-resize {
   margin: 0;
   padding: 0;
 }
+/* The editing lock makes upstream entries inert, as their fields ignore `disabled`; they take its look here. */
+.bio-properties-panel-container [inert] .bio-properties-panel-input {
+    border-color: var(--input-disabled-border-color);
+    background-color: var(--input-disabled-background-color);
+    color: var(--input-disabled-color);
+}

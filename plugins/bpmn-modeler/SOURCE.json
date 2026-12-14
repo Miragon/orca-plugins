@@ -1,6 +1,6 @@
 {
   "repository": "Miragon/bpmn-modeler",
-  "commit": "70032980a006caf2e06280d9c71bcf7fe03236c5",
-  "tag": "orca-v0.9.0",
-  "workflowRun": "https://github.com/Miragon/bpmn-modeler/actions/runs/48059501729"
+  "commit": "b89919a8f717518a94578636bc731aa3a111c55c",
+  "tag": "orca-v0.10.0",
+  "workflowRun": "https://github.com/Miragon/bpmn-modeler/actions/runs/49356688117"
 }

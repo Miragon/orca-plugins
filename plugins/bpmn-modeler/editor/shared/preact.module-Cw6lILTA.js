@@ -1,5 +1,5 @@
-import { D as R$1, E as m$1 } from "./editorLayout-Dvq7WrJB.js";
-import { A as pick, C as isObject, F as sortBy, M as set$2, O as matchPattern, S as isNumber, T as isUndefined$1, _ as init_dist, a as bind$1, b as isFunction, c as every, d as findIndex, g as has, h as groupBy, i as assign$1, j as reduce, l as filter, o as debounce, p as forEach, r as domify, u as find, v as isArray$2, w as isString, x as isNil, y as isDefined } from "./EscapeUtil-CIBlLsG4.js";
+import { A as init_dist, C as find, E as forEach, F as isNumber, G as set$2, I as isObject, J as sortBy, L as isString, M as isDefined, N as isFunction, O as groupBy, R as isUndefined$1, S as filter, U as pick, V as matchPattern, W as reduce, _ as assign$1, _t as R$1, gt as m$1, j as isArray$2, k as has, l as isRoot, s as isConnection, v as bind$1, w as findIndex, x as every, y as debounce } from "./editorLayout-DUcla3zo.js";
+import { r as domify } from "./EscapeUtil-nv3XXMsT.js";
 // ../../libs/modeler-browser/src/canvas/service/canvasResize.ts
 function observeCanvasSize(canvas, container, options = {}) {
 	const createObserver = options.createObserver ?? defaultObserverFactory();
@@ -27,6 +27,17 @@ var UnsupportedEngineError = class extends Error {
 		super(`Unsupported engine: ${engine}`);
 	}
 };
+var SHOWN_ENTRIES = 10;
+function formatErrors(errors) {
+	if (!errors) return "";
+	const shown = errors.slice(0, SHOWN_ENTRIES).map((entry) => `\n- ${describeEntry(entry)}`).join("");
+	const more = errors.length - SHOWN_ENTRIES;
+	return more > 0 ? `${shown}\n- and ${more} more` : shown;
+}
+function describeEntry(entry) {
+	if (typeof entry === "object" && entry !== null && "message" in entry) return String(entry.message);
+	return String(entry);
+}
 // ../../libs/modeler-types/src/lifecycle/service/disposableStore.ts
 var DisposableStore = class {
 	constructor() {
@@ -85,6 +96,56 @@ var MutableDisposable = class {
 function subscribe(bus, event, handler) {
 	bus.on(event, handler);
 	return () => bus.off(event, handler);
+}
+// ../../node_modules/diagram-js/lib/features/keyboard/KeyboardUtil.js
+init_dist();
+var KEYS_COPY = ["c", "C"];
+var KEYS_PASTE = ["v", "V"];
+var KEYS_DUPLICATE = ["d", "D"];
+var KEYS_CUT = ["x", "X"];
+var KEYS_REDO = ["y", "Y"];
+var KEYS_UNDO = ["z", "Z"];
+function hasModifier(event) {
+	return event.ctrlKey || event.metaKey || event.shiftKey || event.altKey;
+}
+function isCmd(event) {
+	if (event.altKey) return false;
+	return event.ctrlKey || event.metaKey;
+}
+function isKey(keys, event) {
+	keys = isArray$2(keys) ? keys : [keys];
+	return keys.indexOf(event.key) !== -1 || keys.indexOf(event.code) !== -1 || keys.indexOf(getPhysicalLetter(event)) !== -1;
+}
+var NON_LATIN_LETTER = /^(?!\p{Script_Extensions=Latin}|\p{Script=Common})\p{Letter}$/u;
+var NON_LETTER = /^\P{Letter}$/u;
+function getPhysicalLetter(event) {
+	var key = event.key, match = /^Key([A-Z])$/.exec(event.code || "");
+	if (!match || typeof key !== "string") return null;
+	var letter = match[1];
+	if (NON_LATIN_LETTER.test(key)) return event.shiftKey ? letter : letter.toLowerCase();
+	if (event.shiftKey && NON_LETTER.test(key) && event.keyCode === letter.charCodeAt(0)) return letter;
+	return null;
+}
+function isShift(event) {
+	return event.shiftKey;
+}
+function isCopy(event) {
+	return isCmd(event) && isKey(KEYS_COPY, event);
+}
+function isPaste(event) {
+	return isCmd(event) && isKey(KEYS_PASTE, event);
+}
+function isDuplicate(event) {
+	return isCmd(event) && isKey(KEYS_DUPLICATE, event);
+}
+function isCut(event) {
+	return isCmd(event) && isKey(KEYS_CUT, event);
+}
+function isUndo(event) {
+	return isCmd(event) && !isShift(event) && isKey(KEYS_UNDO, event);
+}
+function isRedo(event) {
+	return isCmd(event) && (isKey(KEYS_REDO, event) || isKey(KEYS_UNDO, event) && isShift(event));
 }
 // ../../libs/modeler-browser/src/theme/adapter/in/surfaceTheme.ts
 var ThemeController = class {
@@ -1348,7 +1409,7 @@ function getModdleDescriptor(element) {
 }
 function Context(options) {
 	assign$1(this, options);
-	this.elementsById = {};
+	this.elementsById = Object.create(null);
 	this.references = [];
 	this.warnings = [];
 	this.addReference = function(reference) {
@@ -1814,7 +1875,7 @@ function getNsAttrs(namespaces) {
 	}).map(function(ns) {
 		return {
 			name: "xmlns" + (ns.prefix ? ":" + ns.prefix : ""),
-			value: ns.uri
+			value: escapeAttr(ns.uri)
 		};
 	});
 }
@@ -1881,7 +1942,7 @@ ReferenceSerializer.prototype.build = function(element) {
 	return this;
 };
 ReferenceSerializer.prototype.serializeTo = function(writer) {
-	writer.appendIndent().append("<" + this.tagName + ">" + this.element.id + "</" + this.tagName + ">").appendNewLine();
+	writer.appendIndent().append("<" + this.tagName + ">" + escapeBody(this.element.id) + "</" + this.tagName + ">").appendNewLine();
 };
 function BodySerializer() {}
 BodySerializer.prototype.serializeValue = BodySerializer.prototype.serializeTo = function(writer) {
@@ -1906,6 +1967,7 @@ function ElementSerializer(parent, propertyDescriptor) {
 	this.attrs = [];
 	this.parent = parent;
 	this.propertyDescriptor = propertyDescriptor;
+	this.context = parent && parent.context;
 }
 ElementSerializer.prototype.build = function(element) {
 	buildTree(this, element);
@@ -2004,8 +2066,14 @@ ElementSerializer.prototype.parseGenericAttributes = function(element, attribute
 	forEach(attributes, function(attr) {
 		try {
 			self.addAttribute(self.nsAttributeName(attr.name), attr.value);
-		} catch (e) {
-			typeof console !== "undefined" && console.warn(`missing namespace information for <${attr.name}=${attr.value}> on`, element, e);
+		} catch (error) {
+			self.context.addWarning({
+				message: "missing namespace information for <" + attr.name + "=" + attr.value + ">",
+				element,
+				property: attr.name,
+				value: attr.value,
+				error
+			});
 		}
 	});
 };
@@ -2229,6 +2297,12 @@ function FormatingWriter(out, format) {
 		return this;
 	};
 }
+function SerializationContext() {
+	this.warnings = [];
+	this.addWarning = function(warning) {
+		this.warnings.push(warning);
+	};
+}
 function Writer(options) {
 	options = assign$1({
 		format: false,
@@ -2237,12 +2311,23 @@ function Writer(options) {
 	function toXML(tree, writer) {
 		var internalWriter = writer || new SavingWriter();
 		var formatingWriter = new FormatingWriter(internalWriter, options.format);
-		if (options.preamble) formatingWriter.append(XML_PREAMBLE);
+		var context = new SerializationContext();
 		var serializer = new ElementSerializer();
-		var model = tree.$model;
-		serializer.getNamespaces().mapDefaultPrefixes(getDefaultPrefixMappings(model));
-		serializer.build(tree).serializeTo(formatingWriter);
-		if (!writer) return internalWriter.value;
+		serializer.context = context;
+		try {
+			if (options.preamble) formatingWriter.append(XML_PREAMBLE);
+			var model = tree.$model;
+			serializer.getNamespaces().mapDefaultPrefixes(getDefaultPrefixMappings(model));
+			serializer.build(tree).serializeTo(formatingWriter);
+		} catch (error) {
+			if (error instanceof Error) error.warnings = context.warnings;
+			throw error;
+		}
+		if (writer) return { warnings: context.warnings };
+		return {
+			xml: internalWriter.value,
+			warnings: context.warnings
+		};
 	}
 	return { toXML };
 }
@@ -4042,17 +4127,6 @@ function pathToCurve(path) {
 		attrs.by = toFloat(seg[seglen - 3]) || attrs.y;
 	}
 	return curvedPath;
-}
-// ../../node_modules/diagram-js/lib/util/ModelUtil.js
-init_dist();
-function isConnection(value) {
-	return isObject(value) && has(value, "waypoints");
-}
-function isLabel(value) {
-	return isObject(value) && has(value, "labelTarget");
-}
-function isRoot(value) {
-	return isObject(value) && isNil(value.parent);
 }
 // ../../node_modules/diagram-js/lib/layout/LayoutUtil.js
 init_dist();
@@ -6271,56 +6345,6 @@ var movecanvas_default = {
 	__init__: ["moveCanvas"],
 	moveCanvas: ["type", MoveCanvas]
 };
-// ../../node_modules/diagram-js/lib/features/keyboard/KeyboardUtil.js
-init_dist();
-var KEYS_COPY = ["c", "C"];
-var KEYS_PASTE = ["v", "V"];
-var KEYS_DUPLICATE = ["d", "D"];
-var KEYS_CUT = ["x", "X"];
-var KEYS_REDO = ["y", "Y"];
-var KEYS_UNDO = ["z", "Z"];
-function hasModifier(event) {
-	return event.ctrlKey || event.metaKey || event.shiftKey || event.altKey;
-}
-function isCmd(event) {
-	if (event.altKey) return false;
-	return event.ctrlKey || event.metaKey;
-}
-function isKey(keys, event) {
-	keys = isArray$2(keys) ? keys : [keys];
-	return keys.indexOf(event.key) !== -1 || keys.indexOf(event.code) !== -1 || keys.indexOf(getPhysicalLetter(event)) !== -1;
-}
-var NON_LATIN_LETTER = /^(?!\p{Script_Extensions=Latin}|\p{Script=Common})\p{Letter}$/u;
-var NON_LETTER = /^\P{Letter}$/u;
-function getPhysicalLetter(event) {
-	var key = event.key, match = /^Key([A-Z])$/.exec(event.code || "");
-	if (!match || typeof key !== "string") return null;
-	var letter = match[1];
-	if (NON_LATIN_LETTER.test(key)) return event.shiftKey ? letter : letter.toLowerCase();
-	if (event.shiftKey && NON_LETTER.test(key) && event.keyCode === letter.charCodeAt(0)) return letter;
-	return null;
-}
-function isShift(event) {
-	return event.shiftKey;
-}
-function isCopy(event) {
-	return isCmd(event) && isKey(KEYS_COPY, event);
-}
-function isPaste(event) {
-	return isCmd(event) && isKey(KEYS_PASTE, event);
-}
-function isDuplicate(event) {
-	return isCmd(event) && isKey(KEYS_DUPLICATE, event);
-}
-function isCut(event) {
-	return isCmd(event) && isKey(KEYS_CUT, event);
-}
-function isUndo(event) {
-	return isCmd(event) && !isShift(event) && isKey(KEYS_UNDO, event);
-}
-function isRedo(event) {
-	return isCmd(event) && (isKey(KEYS_REDO, event) || isKey(KEYS_UNDO, event) && isShift(event));
-}
 // ../../node_modules/diagram-js/lib/command/CommandInterceptor.js
 init_dist();
 var DEFAULT_PRIORITY$2 = 1e3;
@@ -6869,6 +6893,108 @@ var hover_tooltip_default = {
 	__init__: ["hoverTooltip"],
 	hoverTooltip: ["type", HoverTooltip]
 };
+// ../../node_modules/diagram-js/lib/features/resize/ResizeUtil.js
+init_dist();
+var max = Math.max;
+var min = Math.min;
+var DEFAULT_CHILD_BOX_PADDING = 20;
+function substractTRBL(trblA, trblB) {
+	return {
+		top: trblA.top - trblB.top,
+		right: trblA.right - trblB.right,
+		bottom: trblA.bottom - trblB.bottom,
+		left: trblA.left - trblB.left
+	};
+}
+function resizeBounds(bounds, direction, delta) {
+	var dx = delta.x, dy = delta.y;
+	var newBounds = {
+		x: bounds.x,
+		y: bounds.y,
+		width: bounds.width,
+		height: bounds.height
+	};
+	if (direction.indexOf("n") !== -1) {
+		newBounds.y = bounds.y + dy;
+		newBounds.height = bounds.height - dy;
+	} else if (direction.indexOf("s") !== -1) newBounds.height = bounds.height + dy;
+	if (direction.indexOf("e") !== -1) newBounds.width = bounds.width + dx;
+	else if (direction.indexOf("w") !== -1) {
+		newBounds.x = bounds.x + dx;
+		newBounds.width = bounds.width - dx;
+	}
+	return newBounds;
+}
+function resizeTRBL(bounds, resize) {
+	return {
+		x: bounds.x + (resize.left || 0),
+		y: bounds.y + (resize.top || 0),
+		width: bounds.width - (resize.left || 0) + (resize.right || 0),
+		height: bounds.height - (resize.top || 0) + (resize.bottom || 0)
+	};
+}
+function applyConstraints(attr, trbl, resizeConstraints) {
+	var value = trbl[attr], minValue = resizeConstraints.min && resizeConstraints.min[attr], maxValue = resizeConstraints.max && resizeConstraints.max[attr];
+	if (isNumber(minValue)) value = (/top|left/.test(attr) ? min : max)(value, minValue);
+	if (isNumber(maxValue)) value = (/top|left/.test(attr) ? max : min)(value, maxValue);
+	return value;
+}
+function ensureConstraints(currentBounds, resizeConstraints) {
+	if (!resizeConstraints) return currentBounds;
+	var currentTrbl = asTRBL(currentBounds);
+	return asBounds({
+		top: applyConstraints("top", currentTrbl, resizeConstraints),
+		right: applyConstraints("right", currentTrbl, resizeConstraints),
+		bottom: applyConstraints("bottom", currentTrbl, resizeConstraints),
+		left: applyConstraints("left", currentTrbl, resizeConstraints)
+	});
+}
+function getMinResizeBounds(direction, currentBounds, minDimensions, childrenBounds) {
+	var currentBox = asTRBL(currentBounds);
+	var minBox = {
+		top: /n/.test(direction) ? currentBox.bottom - minDimensions.height : currentBox.top,
+		left: /w/.test(direction) ? currentBox.right - minDimensions.width : currentBox.left,
+		bottom: /s/.test(direction) ? currentBox.top + minDimensions.height : currentBox.bottom,
+		right: /e/.test(direction) ? currentBox.left + minDimensions.width : currentBox.right
+	};
+	var childrenBox = childrenBounds ? asTRBL(childrenBounds) : minBox;
+	return asBounds({
+		top: min(minBox.top, childrenBox.top),
+		left: min(minBox.left, childrenBox.left),
+		bottom: max(minBox.bottom, childrenBox.bottom),
+		right: max(minBox.right, childrenBox.right)
+	});
+}
+function asPadding(mayBePadding, defaultValue) {
+	if (typeof mayBePadding !== "undefined") return mayBePadding;
+	else return DEFAULT_CHILD_BOX_PADDING;
+}
+function addPadding(bbox, padding) {
+	var left, right, top, bottom;
+	if (typeof padding === "object") {
+		left = asPadding(padding.left);
+		right = asPadding(padding.right);
+		top = asPadding(padding.top);
+		bottom = asPadding(padding.bottom);
+	} else left = right = top = bottom = asPadding(padding);
+	return {
+		x: bbox.x - left,
+		y: bbox.y - top,
+		width: bbox.width + left + right,
+		height: bbox.height + top + bottom
+	};
+}
+function isBBoxChild(element) {
+	if (element.waypoints) return false;
+	if (element.type === "label") return false;
+	return true;
+}
+function computeChildrenBBox(shapeOrChildren, padding) {
+	var elements;
+	if (shapeOrChildren.length === void 0) elements = filter(shapeOrChildren.children, isBBoxChild);
+	else elements = shapeOrChildren;
+	if (elements.length) return addPadding(getBBox(elements), padding);
+}
 // ../../node_modules/@bpmn-io/properties-panel/preact/dist/preact.module.js
 var n;
 var l;
@@ -7174,4 +7300,4 @@ n = w.slice, l = { __e: function(n, l, u, t) {
 }, C.prototype.render = S, i = [], o = "function" == typeof Promise ? Promise.prototype.then.bind(Promise.resolve()) : setTimeout, e = function(n, l) {
 	return n.__v.__b - l.__v.__b;
 }, H.__r = 0, f = Math.random().toString(8), c = "__d" + f, a = "__a" + f, s = /(PointerCapture)$|Capture$/i, h = 0, p = V(!1), v = V(!0), y = 0;
-export { getMid as $, DisposableStore as $t, IdGenerator as A, create$1 as At, Text as B, classes$1 as Bt, install as C, updateLine as Ct, center as D, classes as Dt, zoomscroll_default as E, attr as Et, isPrimaryButton as F, e$1 as Ft, getVisual as G, matches as Gt, rotate as H, closest as Ht, getOriginal as I, Ids as It, Refs as J, Reader as Jt, ElementFactory as K, query as Kt, stopPropagation as L, all as Lt, interaction_events_default as M, remove$1 as Mt, hasPrimaryModifier as N, BaseRenderer as Nt, delta as O, clear as Ot, hasSecondaryModifier as P, Injector as Pt, getElementLineIntersection as Q, ThemeController as Qt, toPoint as R, assign as Rt, movecanvas_default as S, createLine as St, unset as T, appendTo as Tt, transform as U, delegate as Ut, Diagram as V, clear$1 as Vt, translate$1 as W, event as Wt, asTRBL as X, Moddle as Xt, asBounds as Y, Writer as Yt, filterRedundantWaypoints as Z, EventBus as Zt, CommandInterceptor as _, getEnclosedElements as _t, S as a, findPathIntersections as at, isRedo as b, selfAndChildren as bt, X as c, pointInRect as ct, hover_tooltip_default as d, add as dt, MutableDisposable as en, getOrientation as et, outline_default as f, indexOf as ft, KeyboardBindings as g, getClosure as gt, keyboard_default as h, getBBox as ht, R as i, observeCanvasSize as in, isLabel as it, selection_default as j, innerSVG as jt, overlays_default as k, clone as kt, k as l, pointsAligned as lt, keyboard_move_default as m, eachElement as mt, F as n, NoModelerError as nn, roundPoint as nt, U as o, getMidPoint as ot, change_support_default as p, remove as pt, isModelElement as q, remove$2 as qt, M as r, UnsupportedEngineError as rn, isConnection as rt, W as s, pointDistance as st, C as t, subscribe as tn, roundBounds as tt, l as u, pointsOnLine as ut, isCmd as v, getParents as vt, set as w, append as wt, isUndo as x, componentsToPath as xt, isKey as y, selfAndAllChildren as yt, translate_default as z, attr$1 as zt };
+export { filterRedundantWaypoints as $, isCmd as $t, delta as A, create$1 as At, toPoint as B, classes$1 as Bt, CommandInterceptor as C, updateLine as Ct, unset as D, classes as Dt, set as E, attr as Et, hasPrimaryModifier as F, e$1 as Ft, transform as G, matches as Gt, Text as H, closest as Ht, hasSecondaryModifier as I, Ids as It, ElementFactory as J, Reader as Jt, translate$1 as K, query as Kt, isPrimaryButton as L, all as Lt, IdGenerator as M, remove$1 as Mt, selection_default as N, BaseRenderer as Nt, zoomscroll_default as O, clear as Ot, interaction_events_default as P, Injector as Pt, asTRBL as Q, ThemeController as Qt, getOriginal as R, assign as Rt, KeyboardBindings as S, createLine as St, install as T, appendTo as Tt, Diagram as U, delegate as Ut, translate_default as V, clear$1 as Vt, rotate as W, event as Wt, Refs as X, Moddle as Xt, isModelElement as Y, Writer as Yt, asBounds as Z, EventBus as Zt, hover_tooltip_default as _, getEnclosedElements as _t, S as a, subscribe as an, findPathIntersections as at, keyboard_move_default as b, selfAndChildren as bt, X as c, formatErrors as cn, pointInRect as ct, computeChildrenBBox as d, add as dt, isKey as en, getElementLineIntersection as et, ensureConstraints as f, indexOf as ft, substractTRBL as g, getClosure as gt, resizeTRBL as h, getBBox as ht, R as i, MutableDisposable as in, roundPoint as it, overlays_default as j, innerSVG as jt, center as k, clone as kt, k as l, observeCanvasSize as ln, pointsAligned as lt, resizeBounds as m, eachElement as mt, F as n, isUndo as nn, getOrientation as nt, U as o, NoModelerError as on, getMidPoint as ot, getMinResizeBounds as p, remove as pt, getVisual as q, remove$2 as qt, M as r, DisposableStore as rn, roundBounds as rt, W as s, UnsupportedEngineError as sn, pointDistance as st, C as t, isRedo as tn, getMid as tt, l as u, pointsOnLine as ut, outline_default as v, getParents as vt, movecanvas_default as w, append as wt, keyboard_default as x, componentsToPath as xt, change_support_default as y, selfAndAllChildren as yt, stopPropagation as z, attr$1 as zt };

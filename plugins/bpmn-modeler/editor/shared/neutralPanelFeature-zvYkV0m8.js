@@ -1,9 +1,10 @@
-import { A as u, D as usePrevious, E as isEdited$9, F as x, M as d, N as h, O as $, P as q, S as isEdited$3, a as FeelLanguageContext, b as isEdited, c as Header, f as PropertiesPanel, g as TextfieldEntry, h as TextAreaEntry, j as T, p as SelectEntry, s as Group, t as CheckboxEntry, v as index, x as isEdited$1 } from "./index.esm-LmnJE0ul.js";
-import { B as without, F as sortBy, _ as init_dist, j as reduce, p as forEach, r as domify, u as find, v as isArray } from "./EscapeUtil-CIBlLsG4.js";
-import { c as getBusinessObject, d as isAny, u as is } from "./kernelNames-C1VLIu7P.js";
-import { It as Ids, Kt as query, Wt as event, b as isRedo, c as X, dt as add, i as R, x as isUndo } from "./preact.module-8nywC9IW.js";
-import { B as isExpanded, H as isInterrupting, j as getLabel, z as isEventSubProcess } from "./callerFeature-CXBWMiHb.js";
-import { t as FlushableDebounceInputModule } from "./flushableDebounceInput-DI9SPGg5.js";
+import { A as u, D as usePrevious, E as isEdited$9, F as x, M as d, N as h, O as $, P as q, S as isEdited$3, a as FeelLanguageContext, b as isEdited, c as Header, f as PropertiesPanel, g as TextfieldEntry, h as TextAreaEntry, j as T, p as SelectEntry, s as Group, t as CheckboxEntry, v as index, x as isEdited$1 } from "./index.esm-nEKdEODl.js";
+import { $ as without, A as init_dist, C as find, E as forEach, J as sortBy, W as reduce, j as isArray } from "./editorLayout-DUcla3zo.js";
+import { E as getLabel, N as is, P as isAny, j as getBusinessObject } from "../bpmn/main.js";
+import { It as Ids, Kt as query, Wt as event, c as X, dt as add, i as R, nn as isUndo, tn as isRedo } from "./preact.module-Cw6lILTA.js";
+import { r as domify } from "./EscapeUtil-nv3XXMsT.js";
+import { J as isExpanded, X as isInterrupting, h as applyReadonly, q as isEventSubProcess } from "./callerFeature-DNBjvNzS.js";
+import { t as FlushableDebounceInputModule } from "./flushableDebounceInput-CWDGKTfp.js";
 // ../../libs/properties-panel/src/provider/utils/EntryIdUtil.ts
 init_dist();
 function getBpmnEntryId(element, path) {
@@ -2545,24 +2546,6 @@ var PanelPlaceholderProvider = (translate) => {
 		}
 	};
 };
-// ../../libs/properties-panel/src/render/applyReadonly.ts
-function disableEntries(entries) {
-	if (!Array.isArray(entries)) return;
-	for (const entry of entries) if (entry) entry.disabled = true;
-}
-function applyReadonly(groups) {
-	for (const group of groups) {
-		if (!group) continue;
-		delete group.add;
-		disableEntries(group.entries);
-		if (Array.isArray(group.items)) for (const item of group.items) {
-			if (!item) continue;
-			delete item.remove;
-			disableEntries(item.entries);
-		}
-	}
-	return groups;
-}
 // ../../libs/properties-panel/src/render/PropertiesPanel.tsx
 init_dist();
 var DEFAULT_FEEL_LANGUAGE_CONTEXT = { parserDialect: "camunda" };

@@ -1,4 +1,4 @@
-import { a as __toESM, t as __commonJSMin } from "./rolldown-runtime-IU03mCrw.js";
+import { a as __toESM, n as __esmMin, r as __exportAll, t as __commonJSMin } from "./rolldown-runtime-IU03mCrw.js";
 // \0vite/modulepreload-polyfill.js
 (function polyfill() {
 	const relList = document.createElement("link").relList;
@@ -13695,7 +13695,12 @@ var extras = {
 		"{value}%": "{value}\xA0%",
 		"Fit to view": "Ins Fenster einpassen",
 		"View DRD: {name}": "DRD anzeigen: {name}",
-		"Simulate the decisions": "Entscheidungen simulieren"
+		"Simulate the decisions": "Entscheidungen simulieren",
+		"This file isn't a valid BPMN diagram right now. The diagram is read-only until the text is valid again.": "Die Datei ist gerade kein gültiges BPMN-Diagramm. Das Diagramm bleibt schreibgeschützt, bis der Text wieder gültig ist.",
+		"This file is empty right now. The diagram is read-only until the file has a diagram again.": "Die Datei ist gerade leer. Das Diagramm bleibt schreibgeschützt, bis die Datei wieder ein Diagramm enthält.",
+		"The diagram can be edited again.": "Das Diagramm kann wieder bearbeitet werden.",
+		"Undo history was reset by a change made outside this editor.": "Der Rückgängig-Verlauf wurde durch eine Änderung außerhalb dieses Editors zurückgesetzt.",
+		"Undo history was reset when this editor was closed or reloaded.": "Der Rückgängig-Verlauf wurde zurückgesetzt, als dieser Editor geschlossen oder neu geladen wurde."
 	},
 	"en": {
 		"The linked form is missing or invalid. Check the form reference.": "The linked form is missing or invalid. Check the form reference.",
@@ -14205,7 +14210,12 @@ var extras = {
 		"{value}%": "{value}%",
 		"Fit to view": "Fit to view",
 		"View DRD: {name}": "View DRD: {name}",
-		"Simulate the decisions": "Simulate the decisions"
+		"Simulate the decisions": "Simulate the decisions",
+		"This file isn't a valid BPMN diagram right now. The diagram is read-only until the text is valid again.": "This file isn't a valid BPMN diagram right now. The diagram is read-only until the text is valid again.",
+		"This file is empty right now. The diagram is read-only until the file has a diagram again.": "This file is empty right now. The diagram is read-only until the file has a diagram again.",
+		"The diagram can be edited again.": "The diagram can be edited again.",
+		"Undo history was reset by a change made outside this editor.": "Undo history was reset by a change made outside this editor.",
+		"Undo history was reset when this editor was closed or reloaded.": "Undo history was reset when this editor was closed or reloaded."
 	},
 	"es": {
 		"The linked form is missing or invalid. Check the form reference.": "El formulario vinculado no existe o no es válido. Compruebe la referencia al formulario.",
@@ -14715,7 +14725,12 @@ var extras = {
 		"{value}%": "{value}\xA0%",
 		"Fit to view": "Ajustar a la vista",
 		"View DRD: {name}": "Ver DRD: {name}",
-		"Simulate the decisions": "Simular las decisiones"
+		"Simulate the decisions": "Simular las decisiones",
+		"This file isn't a valid BPMN diagram right now. The diagram is read-only until the text is valid again.": "Este archivo no es un diagrama BPMN válido en este momento. El diagrama es de solo lectura hasta que el texto vuelva a ser válido.",
+		"This file is empty right now. The diagram is read-only until the file has a diagram again.": "Este archivo está vacío ahora mismo. El diagrama es de solo lectura hasta que el archivo vuelva a contener un diagrama.",
+		"The diagram can be edited again.": "El diagrama se puede volver a editar.",
+		"Undo history was reset by a change made outside this editor.": "El historial de deshacer se restableció por un cambio hecho fuera de este editor.",
+		"Undo history was reset when this editor was closed or reloaded.": "El historial de deshacer se restableció al cerrar o recargar este editor."
 	},
 	"fr": {
 		"The linked form is missing or invalid. Check the form reference.": "Le formulaire lié est introuvable ou invalide. Vérifiez la référence au formulaire.",
@@ -15225,7 +15240,12 @@ var extras = {
 		"{value}%": "{value} %",
 		"Fit to view": "Ajuster à la vue",
 		"View DRD: {name}": "Afficher le DRD : {name}",
-		"Simulate the decisions": "Simuler les décisions"
+		"Simulate the decisions": "Simuler les décisions",
+		"This file isn't a valid BPMN diagram right now. The diagram is read-only until the text is valid again.": "Ce fichier n'est pas un diagramme BPMN valide pour le moment. Le diagramme est en lecture seule jusqu'à ce que le texte soit à nouveau valide.",
+		"This file is empty right now. The diagram is read-only until the file has a diagram again.": "Ce fichier est vide pour le moment. Le diagramme reste en lecture seule jusqu'à ce que le fichier contienne de nouveau un diagramme.",
+		"The diagram can be edited again.": "Le diagramme peut de nouveau être modifié.",
+		"Undo history was reset by a change made outside this editor.": "L’historique d’annulation a été réinitialisé par une modification faite en dehors de cet éditeur.",
+		"Undo history was reset when this editor was closed or reloaded.": "L’historique d’annulation a été réinitialisé lorsque cet éditeur a été fermé ou rechargé."
 	},
 	"it": {
 		"The linked form is missing or invalid. Check the form reference.": "Il modulo collegato è mancante o non valido. Controllare il riferimento al modulo.",
@@ -15735,7 +15755,12 @@ var extras = {
 		"{value}%": "{value}%",
 		"Fit to view": "Adatta alla vista",
 		"View DRD: {name}": "Visualizza DRD: {name}",
-		"Simulate the decisions": "Simula le decisioni"
+		"Simulate the decisions": "Simula le decisioni",
+		"This file isn't a valid BPMN diagram right now. The diagram is read-only until the text is valid again.": "Questo file non è al momento un diagramma BPMN valido. Il diagramma è di sola lettura finché il testo non torna valido.",
+		"This file is empty right now. The diagram is read-only until the file has a diagram again.": "Questo file è vuoto al momento. Il diagramma è di sola lettura finché il file non contiene di nuovo un diagramma.",
+		"The diagram can be edited again.": "Il diagramma può essere di nuovo modificato.",
+		"Undo history was reset by a change made outside this editor.": "La cronologia di annullamento è stata reimpostata da una modifica fatta al di fuori di questo editor.",
+		"Undo history was reset when this editor was closed or reloaded.": "La cronologia di annullamento è stata reimpostata quando questo editor è stato chiuso o ricaricato."
 	},
 	"ja": {
 		"The linked form is missing or invalid. Check the form reference.": "リンクされたフォームが見つからないか無効です。フォームの参照を確認してください。",
@@ -16245,7 +16270,12 @@ var extras = {
 		"{value}%": "{value}%",
 		"Fit to view": "画面に合わせる",
 		"View DRD: {name}": "DRD を表示: {name}",
-		"Simulate the decisions": "決定をシミュレート"
+		"Simulate the decisions": "決定をシミュレート",
+		"This file isn't a valid BPMN diagram right now. The diagram is read-only until the text is valid again.": "このファイルは現在、有効な BPMN ダイアグラムではありません。テキストが再び有効になるまで、ダイアグラムは読み取り専用です。",
+		"This file is empty right now. The diagram is read-only until the file has a diagram again.": "このファイルは現在空です。ファイルに再びダイアグラムが含まれるまで、ダイアグラムは読み取り専用です。",
+		"The diagram can be edited again.": "ダイアグラムを再び編集できます。",
+		"Undo history was reset by a change made outside this editor.": "このエディターの外部で行われた変更により、元に戻す履歴がリセットされました。",
+		"Undo history was reset when this editor was closed or reloaded.": "このエディターが閉じられたか再読み込みされたため、元に戻す履歴がリセットされました。"
 	},
 	"ko": {
 		"The linked form is missing or invalid. Check the form reference.": "연결된 양식이 없거나 유효하지 않습니다. 양식 참조를 확인하세요.",
@@ -16755,7 +16785,12 @@ var extras = {
 		"{value}%": "{value}%",
 		"Fit to view": "화면에 맞추기",
 		"View DRD: {name}": "DRD 보기: {name}",
-		"Simulate the decisions": "결정 시뮬레이션"
+		"Simulate the decisions": "결정 시뮬레이션",
+		"This file isn't a valid BPMN diagram right now. The diagram is read-only until the text is valid again.": "이 파일은 현재 유효한 BPMN 다이어그램이 아닙니다. 텍스트가 다시 유효해질 때까지 다이어그램은 읽기 전용입니다.",
+		"This file is empty right now. The diagram is read-only until the file has a diagram again.": "이 파일은 현재 비어 있습니다. 파일에 다시 다이어그램이 포함될 때까지 다이어그램은 읽기 전용입니다.",
+		"The diagram can be edited again.": "다이어그램을 다시 편집할 수 있습니다.",
+		"Undo history was reset by a change made outside this editor.": "이 편집기 외부에서 변경되어 실행 취소 기록이 초기화되었습니다.",
+		"Undo history was reset when this editor was closed or reloaded.": "이 편집기가 닫히거나 다시 로드되어 실행 취소 기록이 초기화되었습니다."
 	},
 	"nl-nl": {
 		"The linked form is missing or invalid. Check the form reference.": "Het gekoppelde formulier ontbreekt of is ongeldig. Controleer de formulierverwijzing.",
@@ -17265,7 +17300,12 @@ var extras = {
 		"{value}%": "{value}%",
 		"Fit to view": "Passend maken",
 		"View DRD: {name}": "DRD bekijken: {name}",
-		"Simulate the decisions": "De beslissingen simuleren"
+		"Simulate the decisions": "De beslissingen simuleren",
+		"This file isn't a valid BPMN diagram right now. The diagram is read-only until the text is valid again.": "Dit bestand is momenteel geen geldig BPMN-diagram. Het diagram is alleen-lezen totdat de tekst weer geldig is.",
+		"This file is empty right now. The diagram is read-only until the file has a diagram again.": "Dit bestand is op dit moment leeg. Het diagram is alleen-lezen totdat het bestand weer een diagram bevat.",
+		"The diagram can be edited again.": "Het diagram kan weer worden bewerkt.",
+		"Undo history was reset by a change made outside this editor.": "De geschiedenis voor ongedaan maken is gewist door een wijziging buiten deze editor.",
+		"Undo history was reset when this editor was closed or reloaded.": "De geschiedenis voor ongedaan maken is gewist toen deze editor werd gesloten of opnieuw werd geladen."
 	},
 	"pt-br": {
 		"The linked form is missing or invalid. Check the form reference.": "O formulário vinculado está ausente ou é inválido. Verifique a referência ao formulário.",
@@ -17775,7 +17815,12 @@ var extras = {
 		"{value}%": "{value}%",
 		"Fit to view": "Ajustar à tela",
 		"View DRD: {name}": "Ver DRD: {name}",
-		"Simulate the decisions": "Simular as decisões"
+		"Simulate the decisions": "Simular as decisões",
+		"This file isn't a valid BPMN diagram right now. The diagram is read-only until the text is valid again.": "Este arquivo não é um diagrama BPMN válido no momento. O diagrama fica somente leitura até que o texto volte a ser válido.",
+		"This file is empty right now. The diagram is read-only until the file has a diagram again.": "Este arquivo está vazio no momento. O diagrama fica somente leitura até que o arquivo tenha um diagrama novamente.",
+		"The diagram can be edited again.": "O diagrama pode ser editado novamente.",
+		"Undo history was reset by a change made outside this editor.": "O histórico de desfazer foi redefinido por uma alteração feita fora deste editor.",
+		"Undo history was reset when this editor was closed or reloaded.": "O histórico de desfazer foi redefinido quando este editor foi fechado ou recarregado."
 	},
 	"ru": {
 		"The linked form is missing or invalid. Check the form reference.": "Связанная форма отсутствует или недействительна. Проверьте ссылку на форму.",
@@ -18285,7 +18330,12 @@ var extras = {
 		"{value}%": "{value}\xA0%",
 		"Fit to view": "Вписать в окно",
 		"View DRD: {name}": "Показать DRD: {name}",
-		"Simulate the decisions": "Смоделировать решения"
+		"Simulate the decisions": "Смоделировать решения",
+		"This file isn't a valid BPMN diagram right now. The diagram is read-only until the text is valid again.": "Сейчас этот файл не является допустимой диаграммой BPMN. Диаграмма доступна только для чтения, пока текст снова не станет допустимым.",
+		"This file is empty right now. The diagram is read-only until the file has a diagram again.": "Этот файл сейчас пуст. Диаграмма доступна только для чтения, пока в файле снова не появится диаграмма.",
+		"The diagram can be edited again.": "Диаграмму снова можно редактировать.",
+		"Undo history was reset by a change made outside this editor.": "История отмены сброшена изменением, сделанным вне этого редактора.",
+		"Undo history was reset when this editor was closed or reloaded.": "История отмены сброшена, когда этот редактор был закрыт или перезагружен."
 	},
 	"zh-Hans": {
 		"The linked form is missing or invalid. Check the form reference.": "关联的表单不存在或无效。请检查表单引用。",
@@ -18795,7 +18845,12 @@ var extras = {
 		"{value}%": "{value}%",
 		"Fit to view": "适应视图",
 		"View DRD: {name}": "查看 DRD：{name}",
-		"Simulate the decisions": "模拟决策"
+		"Simulate the decisions": "模拟决策",
+		"This file isn't a valid BPMN diagram right now. The diagram is read-only until the text is valid again.": "此文件当前不是有效的 BPMN 图。在文本重新有效之前，该图为只读。",
+		"This file is empty right now. The diagram is read-only until the file has a diagram again.": "此文件当前为空。在文件重新包含图之前，该图为只读。",
+		"The diagram can be edited again.": "该图可以再次编辑。",
+		"Undo history was reset by a change made outside this editor.": "撤消历史记录已被此编辑器之外的更改重置。",
+		"Undo history was reset when this editor was closed or reloaded.": "此编辑器关闭或重新加载时，撤消历史记录已重置。"
 	},
 	"zh-Hant": {
 		"The linked form is missing or invalid. Check the form reference.": "連結的表單不存在或無效。請檢查表單參照。",
@@ -19305,7 +19360,12 @@ var extras = {
 		"{value}%": "{value}%",
 		"Fit to view": "符合檢視",
 		"View DRD: {name}": "檢視 DRD：{name}",
-		"Simulate the decisions": "模擬決策"
+		"Simulate the decisions": "模擬決策",
+		"This file isn't a valid BPMN diagram right now. The diagram is read-only until the text is valid again.": "此檔案目前不是有效的 BPMN 圖。在文字重新有效之前，該圖為唯讀。",
+		"This file is empty right now. The diagram is read-only until the file has a diagram again.": "此檔案目前為空。在檔案重新包含圖之前，該圖為唯讀。",
+		"The diagram can be edited again.": "該圖可以再次編輯。",
+		"Undo history was reset by a change made outside this editor.": "復原歷程記錄已被此編輯器以外的變更重設。",
+		"Undo history was reset when this editor was closed or reloaded.": "此編輯器關閉或重新載入時，復原歷程記錄已重設。"
 	}
 };
 // ../../node_modules/lodash/isObject.js
@@ -19563,37 +19623,46 @@ function asyncDebounce(func, wait, options) {
 }
 // ../../libs/modeler-types/src/lifecycle/service/flushableDebounceInput.ts
 var MAX_FLUSH_PASSES = 10;
-function createFlushableDebounceInput(delayMs) {
-	const waiting = new Set();
+function createFlushableDebounceInput(delayMs, options = {}) {
+	const waiting = new Map();
 	function debounceInput(apply) {
 		const scheduled = (0, import_debounce.default)((...args) => {
-			waiting.delete(input);
+			waiting.delete(entry);
 			apply(...args);
 		}, delayMs);
-		const input = Object.assign((...args) => {
-			waiting.add(input);
-			scheduled(...args);
-		}, {
+		const entry = {
 			flush: () => {
 				scheduled.flush();
 			},
 			cancel: () => {
-				waiting.delete(input);
+				waiting.delete(entry);
 				scheduled.cancel();
 			}
-		});
-		return input;
+		};
+		return Object.assign((...args) => {
+			waiting.set(entry, {
+				args,
+				origin: options.describeCall?.(waiting.get(entry)?.origin),
+				text: options.describeValue?.(args)
+			});
+			scheduled(...args);
+		}, entry);
 	}
 	return Object.assign(debounceInput, {
 		hasPending: () => waiting.size > 0,
 		flush: () => {
 			const failures = [];
-			for (let pass = 0; pass < MAX_FLUSH_PASSES && waiting.size > 0; pass++) for (const input of [...waiting]) try {
-				input.flush();
+			for (let pass = 0; pass < MAX_FLUSH_PASSES && waiting.size > 0; pass++) for (const entry of [...waiting.keys()]) try {
+				entry.flush();
 			} catch (failure) {
 				failures.push(failure);
 			}
 			if (failures.length > 0) throw failures[0];
+		},
+		cancel: () => {
+			const dropped = [...waiting.values()];
+			for (const entry of [...waiting.keys()]) entry.cancel();
+			return dropped;
 		}
 	});
 }
@@ -19745,6 +19814,28 @@ var TEMPLATE_KEYS = [
 	...Object.values(TEMPLATE_DETAIL_TEXTS),
 	...IMPLEMENTATION_LABELS
 ];
+// ../../libs/modeler-types/src/surface/domain/pageEditLoss.ts
+var FIXED_LOSS_REASONS = {
+	command: "commandFailed",
+	refusedEdit: "documentUnreadable"
+};
+// ../../libs/modeler-types/src/surface/domain/editingLock.ts
+var EDITING_LOCK_SERVICE = "editingLock";
+var EDITING_LOCK_CHANGED = "surface.editingLock.changed";
+var EDITING_LOCK_REFUSED = "surface.editingLock.refused";
+var UNREADABLE_TEXT = "unreadableText";
+function unreadableText(message, cause) {
+	return Object.assign(new Error(message), {
+		code: UNREADABLE_TEXT,
+		cause
+	});
+}
+function isUnreadableText(error) {
+	return hasRejectionCode(error, UNREADABLE_TEXT);
+}
+function hasRejectionCode(error, code) {
+	return typeof error === "object" && error !== null && error.code === code;
+}
 // ../../libs/modeler-types/src/diff/domain/diffVocabulary.ts
 var DIFF_CATEGORIES = [
 	"added",
@@ -20600,7 +20691,335 @@ function focusCanvasFromKeystroke(focusCanvas) {
 		if (document.activeElement === null || document.activeElement === document.body) focusCanvas();
 	});
 }
+// ../../node_modules/min-dash/dist/index.js
+var dist_exports = __exportAll({
+	assign: () => assign,
+	bind: () => bind,
+	debounce: () => debounce,
+	ensureArray: () => ensureArray,
+	every: () => every,
+	filter: () => filter,
+	find: () => find,
+	findIndex: () => findIndex,
+	flatten: () => flatten,
+	forEach: () => forEach,
+	get: () => get,
+	groupBy: () => groupBy,
+	has: () => has,
+	isArray: () => isArray,
+	isDefined: () => isDefined,
+	isFunction: () => isFunction,
+	isNil: () => isNil,
+	isNumber: () => isNumber,
+	isObject: () => isObject,
+	isString: () => isString,
+	isUndefined: () => isUndefined,
+	keys: () => keys,
+	map: () => map,
+	matchPattern: () => matchPattern,
+	merge: () => merge,
+	omit: () => omit,
+	pick: () => pick,
+	reduce: () => reduce,
+	set: () => set,
+	size: () => size,
+	some: () => some,
+	sortBy: () => sortBy,
+	throttle: () => throttle,
+	unionBy: () => unionBy,
+	uniqueBy: () => uniqueBy,
+	values: () => values,
+	without: () => without
+});
+function flatten(arr) {
+	return Array.prototype.concat.apply([], arr);
+}
+function isUndefined(obj) {
+	return obj === void 0;
+}
+function isDefined(obj) {
+	return obj !== void 0;
+}
+function isNil(obj) {
+	return obj == null;
+}
+function isArray(obj) {
+	return nativeToString.call(obj) === "[object Array]";
+}
+function isObject(obj) {
+	return nativeToString.call(obj) === "[object Object]";
+}
+function isNumber(obj) {
+	return nativeToString.call(obj) === "[object Number]";
+}
+function isFunction(obj) {
+	const tag = nativeToString.call(obj);
+	return tag === "[object Function]" || tag === "[object AsyncFunction]" || tag === "[object GeneratorFunction]" || tag === "[object AsyncGeneratorFunction]" || tag === "[object Proxy]";
+}
+function isString(obj) {
+	return nativeToString.call(obj) === "[object String]";
+}
+function ensureArray(obj) {
+	if (isArray(obj)) return;
+	throw new Error("must supply array");
+}
+function has(target, key) {
+	return !isNil(target) && nativeHasOwnProperty.call(target, key);
+}
+function find(collection, matcher) {
+	const matchFn = toMatcher(matcher);
+	let match;
+	forEach(collection, function(val, key) {
+		if (matchFn(val, key)) {
+			match = val;
+			return false;
+		}
+	});
+	return match;
+}
+function findIndex(collection, matcher) {
+	const matchFn = toMatcher(matcher);
+	let idx = isArray(collection) ? -1 : void 0;
+	forEach(collection, function(val, key) {
+		if (matchFn(val, key)) {
+			idx = key;
+			return false;
+		}
+	});
+	return idx;
+}
+function filter(collection, matcher) {
+	const matchFn = toMatcher(matcher);
+	let result = [];
+	forEach(collection, function(val, key) {
+		if (matchFn(val, key)) result.push(val);
+	});
+	return result;
+}
+function forEach(collection, iterator) {
+	let val, result;
+	if (isUndefined(collection)) return;
+	const convertKey = isArray(collection) ? toNum : identity;
+	for (let key in collection) if (has(collection, key)) {
+		val = collection[key];
+		result = iterator(val, convertKey(key));
+		if (result === false) return val;
+	}
+}
+function without(arr, matcher) {
+	if (isUndefined(arr)) return [];
+	ensureArray(arr);
+	const matchFn = toMatcher(matcher);
+	return arr.filter(function(el, idx) {
+		return !matchFn(el, idx);
+	});
+}
+function reduce(collection, iterator, result) {
+	forEach(collection, function(value, idx) {
+		result = iterator(result, value, idx);
+	});
+	return result;
+}
+function every(collection, matcher) {
+	return !!reduce(collection, function(matches, val, key) {
+		return matches && matcher(val, key);
+	}, true);
+}
+function some(collection, matcher) {
+	return !!find(collection, matcher);
+}
+function map(collection, fn) {
+	let result = [];
+	forEach(collection, function(val, key) {
+		result.push(fn(val, key));
+	});
+	return result;
+}
+function keys(collection) {
+	return collection && Object.keys(collection) || [];
+}
+function size(collection) {
+	return keys(collection).length;
+}
+function values(collection) {
+	return map(collection, (val) => val);
+}
+function groupBy(collection, extractor, grouped = {}) {
+	extractor = toExtractor(extractor);
+	forEach(collection, function(val) {
+		let discriminator = extractor(val) || "_";
+		let group = grouped[discriminator];
+		if (!group) group = grouped[discriminator] = [];
+		group.push(val);
+	});
+	return grouped;
+}
+function uniqueBy(extractor, ...collections) {
+	extractor = toExtractor(extractor);
+	let grouped = {};
+	forEach(collections, (c) => groupBy(c, extractor, grouped));
+	return map(grouped, function(val, key) {
+		return val[0];
+	});
+}
+function sortBy(collection, extractor) {
+	extractor = toExtractor(extractor);
+	let sorted = [];
+	forEach(collection, function(value, key) {
+		let disc = extractor(value, key);
+		let entry = {
+			d: disc,
+			v: value
+		};
+		for (var idx = 0; idx < sorted.length; idx++) {
+			let { d } = sorted[idx];
+			if (disc < d) {
+				sorted.splice(idx, 0, entry);
+				return;
+			}
+		}
+		sorted.push(entry);
+	});
+	return map(sorted, (e) => e.v);
+}
+function matchPattern(pattern) {
+	return function(el) {
+		return every(pattern, function(val, key) {
+			return el[key] === val;
+		});
+	};
+}
+function toExtractor(extractor) {
+	return isFunction(extractor) ? extractor : (e) => {
+		return e[extractor];
+	};
+}
+function toMatcher(matcher) {
+	return isFunction(matcher) ? matcher : (e) => {
+		return e === matcher;
+	};
+}
+function identity(arg) {
+	return arg;
+}
+function toNum(arg) {
+	return Number(arg);
+}
+function debounce(fn, timeout) {
+	let timer;
+	let lastArgs;
+	let lastThis;
+	let lastNow;
+	function fire(force) {
+		let now = Date.now();
+		let scheduledDiff = force ? 0 : lastNow + timeout - now;
+		if (scheduledDiff > 0) return schedule(scheduledDiff);
+		fn.apply(lastThis, lastArgs);
+		clear();
+	}
+	function schedule(timeout) {
+		timer = setTimeout(fire, timeout);
+	}
+	function clear() {
+		if (timer) clearTimeout(timer);
+		timer = lastNow = lastArgs = lastThis = void 0;
+	}
+	function flush() {
+		if (timer) fire(true);
+		clear();
+	}
+	function callback(...args) {
+		lastNow = Date.now();
+		lastArgs = args;
+		lastThis = this;
+		if (!timer) schedule(timeout);
+	}
+	callback.flush = flush;
+	callback.cancel = clear;
+	return callback;
+}
+function throttle(fn, interval) {
+	let throttling = false;
+	return function(...args) {
+		if (throttling) return;
+		fn(...args);
+		throttling = true;
+		setTimeout(() => {
+			throttling = false;
+		}, interval);
+	};
+}
+function bind(fn, target) {
+	return fn.bind(target);
+}
+function assign(target, ...others) {
+	return Object.assign(target, ...others);
+}
+function set(target, path, value) {
+	let currentTarget = target;
+	forEach(path, function(key, idx) {
+		if (typeof key !== "number" && typeof key !== "string") throw new Error("illegal key type: " + typeof key + ". Key should be of type number or string.");
+		if (key === "constructor") throw new Error("illegal key: constructor");
+		if (key === "__proto__") throw new Error("illegal key: __proto__");
+		let nextKey = path[idx + 1];
+		let nextTarget = currentTarget[key];
+		if (isDefined(nextKey) && isNil(nextTarget)) nextTarget = currentTarget[key] = isNaN(+nextKey) ? {} : [];
+		if (isUndefined(nextKey)) {
+			if (isUndefined(value)) delete currentTarget[key];
+			else currentTarget[key] = value;
+		} else currentTarget = nextTarget;
+	});
+	return target;
+}
+function get(target, path, defaultValue) {
+	let currentTarget = target;
+	forEach(path, function(key) {
+		if (isNil(currentTarget)) {
+			currentTarget = void 0;
+			return false;
+		}
+		currentTarget = currentTarget[key];
+	});
+	return isUndefined(currentTarget) ? defaultValue : currentTarget;
+}
+function pick(target, properties) {
+	let result = {};
+	let obj = Object(target);
+	forEach(properties, function(prop) {
+		if (prop in obj) result[prop] = target[prop];
+	});
+	return result;
+}
+function omit(target, properties) {
+	let result = {};
+	forEach(Object(target), function(prop, key) {
+		if (properties.indexOf(key) === -1) result[key] = prop;
+	});
+	return result;
+}
+function merge(target, ...sources) {
+	if (!sources.length) return target;
+	forEach(sources, function(source) {
+		if (!source || !isObject(source)) return;
+		forEach(source, function(sourceVal, key) {
+			if (key === "__proto__") return;
+			let targetVal = target[key];
+			if (isObject(sourceVal)) {
+				if (!isObject(targetVal)) targetVal = {};
+				target[key] = merge(targetVal, sourceVal);
+			} else target[key] = sourceVal;
+		});
+	});
+	return target;
+}
+var nativeToString, nativeHasOwnProperty, unionBy;
+var init_dist = __esmMin((() => {
+	nativeToString = Object.prototype.toString;
+	nativeHasOwnProperty = Object.prototype.hasOwnProperty;
+	unionBy = uniqueBy;
+}));
 // ../../libs/modeler-browser/src/keyboard/adapter/in/textEditingSurface.ts
+init_dist();
 function isTextEditingSurface(el) {
 	if (el instanceof HTMLInputElement) return true;
 	if (el instanceof HTMLTextAreaElement) return true;
@@ -20620,6 +21039,175 @@ function installZoomKeyGuard({ resetEverywhere = false, platform } = {}) {
 	document.addEventListener("keydown", swallow);
 	return () => document.removeEventListener("keydown", swallow);
 }
+// ../../libs/editor-chrome/src/document/domain/documentReadability.ts
+var HostDocumentReadability = class {
+	get isUnreadable() {
+		return this.unreadable !== void 0;
+	}
+	textRejected(cause) {
+		const before = this.unreadable;
+		if (before === cause) return;
+		this.unreadable = cause;
+		return before === void 0 ? {
+			kind: "becameUnreadable",
+			cause
+		} : {
+			kind: "causeChanged",
+			cause
+		};
+	}
+	textImported() {
+		if (this.unreadable === void 0) return;
+		this.unreadable = void 0;
+		return { kind: "becameReadable" };
+	}
+};
+var EMPTY_DOCUMENT = "emptyDocument";
+function emptyDocument() {
+	return Object.assign(new Error("The document is empty."), { code: EMPTY_DOCUMENT });
+}
+function unreadableCauseOf(error) {
+	if (hasRejectionCode(error, EMPTY_DOCUMENT)) return "emptyDocument";
+	return isUnreadableText(error) ? "unreadableText" : void 0;
+}
+var LOCK_REASON = {
+	unreadableText: "documentUnreadable",
+	emptyDocument: "documentUnreadable"
+};
+function lockReasonOf(cause) {
+	return LOCK_REASON[cause];
+}
+function readOnlyBannerDueAt(enteredAt, refusedAt) {
+	const due = enteredAt + 800;
+	return refusedAt === void 0 ? due : Math.min(due, refusedAt);
+}
+var BANNER_TEXTS = {
+	unreadableText: {
+		message: "This file isn't a valid BPMN diagram right now. The diagram is read-only until the text is valid again.",
+		returned: "The diagram can be edited again."
+	},
+	emptyDocument: {
+		message: "This file is empty right now. The diagram is read-only until the file has a diagram again.",
+		returned: "The diagram can be edited again."
+	}
+};
+[...new Set(Object.values(BANNER_TEXTS).flatMap((texts) => [texts.message, texts.returned]))];
+function readOnlyBannerTexts(cause) {
+	return BANNER_TEXTS[cause];
+}
+// ../../libs/editor-chrome/src/document/domain/undoHistoryReset.ts
+var _UndoHistoryReset = class UndoHistoryReset {
+	constructor(owed) {
+		this.owed = owed;
+	}
+	static afterPageReload(pageBeforeHadHistory) {
+		return pageBeforeHadHistory ? new UndoHistoryReset("pageRebuilt") : UndoHistoryReset.nothingToTell;
+	}
+	afterEditorOpened(reopenedWithoutHistory) {
+		return reopenedWithoutHistory ? new UndoHistoryReset("pageRebuilt") : this;
+	}
+	afterHostImport({ hadHistoryBefore, importCompleted, hasHistoryAfter }) {
+		return hadHistoryBefore && (importCompleted || !hasHistoryAfter) ? new UndoHistoryReset("outsideChange") : this;
+	}
+	stepRequested(canTakeStep) {
+		if (canTakeStep || this.owed === void 0) return {
+			tells: void 0,
+			next: this
+		};
+		return {
+			tells: this.owed,
+			next: UndoHistoryReset.nothingToTell
+		};
+	}
+};
+_UndoHistoryReset.nothingToTell = new _UndoHistoryReset(void 0);
+Object.values({
+	outsideChange: "Undo history was reset by a change made outside this editor.",
+	pageRebuilt: "Undo history was reset when this editor was closed or reloaded."
+});
+// ../../node_modules/lucide/dist/esm/defaultAttributes.mjs
+/**
+* @license lucide v1.87.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var defaultAttributes = {
+	xmlns: "http://www.w3.org/2000/svg",
+	width: 24,
+	height: 24,
+	viewBox: "0 0 24 24",
+	fill: "none",
+	stroke: "currentColor",
+	"stroke-width": 2,
+	"stroke-linecap": "round",
+	"stroke-linejoin": "round"
+};
+// ../../node_modules/lucide/dist/esm/createElement.mjs
+/**
+* @license lucide v1.87.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var createSVGElement = ([tag, attrs, children]) => {
+	const element = document.createElementNS("http://www.w3.org/2000/svg", tag);
+	Object.keys(attrs).forEach((name) => {
+		element.setAttribute(name, String(attrs[name]));
+	});
+	if (children?.length) children.forEach((child) => {
+		const childElement = createSVGElement(child);
+		element.appendChild(childElement);
+	});
+	return element;
+};
+var createElement = (iconNode, customAttrs = {}) => {
+	return createSVGElement([
+		"svg",
+		{
+			...defaultAttributes,
+			...customAttrs
+		},
+		iconNode
+	]);
+};
+// ../../node_modules/lucide/dist/esm/icons/panel-right-close.mjs
+/**
+* @license lucide v1.87.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var PanelRightClose = [
+	["rect", {
+		width: "18",
+		height: "18",
+		x: "3",
+		y: "3",
+		rx: "2"
+	}],
+	["path", { d: "M15 3v18" }],
+	["path", { d: "m8 9 3 3-3 3" }]
+];
+// ../../node_modules/lucide/dist/esm/icons/panel-right-open.mjs
+/**
+* @license lucide v1.87.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var PanelRightOpen = [
+	["rect", {
+		width: "18",
+		height: "18",
+		x: "3",
+		y: "3",
+		rx: "2"
+	}],
+	["path", { d: "M15 3v18" }],
+	["path", { d: "m10 15-3-3 3-3" }]
+];
+Object.keys(FIXED_LOSS_REASONS);
 // ../../libs/shared/src/surfaces/domain/diffPaneCommands.ts
 var DIFF_PANE_COMMAND_TYPES = [
 	"DiffReadyCommand",
@@ -20649,6 +21237,79 @@ var DIFF_PANE_HANDSHAKE_COMMAND_TYPES = [
 ];
 [...DIFF_PANE_COMMAND_TYPES];
 [...DIFF_PANE_HANDSHAKE_COMMAND_TYPES, ...BPMN_DIFF_PANE_COMMAND_TYPES];
+// ../../libs/editor-chrome/src/document/service/readOnlyCanvas.ts
+var ReadOnlyCanvas = class {
+	constructor(banner) {
+		this.banner = banner;
+		this.enteredAt = 0;
+		this.shown = false;
+	}
+	get isReadOnly() {
+		return this.cause !== void 0;
+	}
+	attachBanner(banner) {
+		this.banner = banner;
+		if (this.shown) {
+			this.shown = false;
+			this.showBanner();
+		}
+	}
+	applyTo(target) {
+		this.stopListening?.();
+		this.stopListening = void 0;
+		this.target = target;
+		if (!target) return;
+		this.stopListening = target.onRefused(() => this.editRefused());
+		if (this.cause) target.lock(lockReasonOf(this.cause));
+	}
+	follow(change) {
+		if (change.kind === "becameUnreadable") {
+			this.cause = change.cause;
+			this.enteredAt = Date.now();
+			this.target?.lock(lockReasonOf(change.cause));
+			this.scheduleBanner(readOnlyBannerDueAt(this.enteredAt));
+		} else if (change.kind === "causeChanged") {
+			this.cause = change.cause;
+			if (this.shown) this.banner?.show(readOnlyBannerTexts(change.cause));
+		} else if (change.kind === "becameReadable") {
+			this.cause = void 0;
+			this.clearTimer();
+			this.target?.unlock();
+			const wasShown = this.shown;
+			this.shown = false;
+			this.banner?.hide(wasShown);
+		}
+	}
+	dispose() {
+		this.clearTimer();
+		this.stopListening?.();
+		this.stopListening = void 0;
+	}
+	editRefused() {
+		if (this.cause && !this.shown) this.scheduleBanner(readOnlyBannerDueAt(this.enteredAt, Date.now()));
+	}
+	scheduleBanner(at) {
+		this.clearTimer();
+		const wait = at - Date.now();
+		if (wait <= 0) {
+			this.showBanner();
+			return;
+		}
+		this.timer = setTimeout(() => {
+			this.timer = void 0;
+			this.showBanner();
+		}, wait);
+	}
+	showBanner() {
+		if (!this.cause || this.shown) return;
+		this.shown = true;
+		this.banner?.show(readOnlyBannerTexts(this.cause));
+	}
+	clearTimer() {
+		clearTimeout(this.timer);
+		this.timer = void 0;
+	}
+};
 // ../../libs/editor-chrome/src/panel/domain/panelVisibility.ts
 var UNDECIDED = { decided: false };
 function shown(visible) {
@@ -20738,88 +21399,6 @@ function bindPanelWidth(handle, store) {
 	if (savedWidth !== void 0) handle.setOpenWidth(savedWidth);
 	handle.onOpenWidthChanged((panelWidth) => store.merge({ panelWidth }));
 }
-// ../../node_modules/lucide/dist/esm/defaultAttributes.mjs
-/**
-* @license lucide v1.81.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var defaultAttributes = {
-	xmlns: "http://www.w3.org/2000/svg",
-	width: 24,
-	height: 24,
-	viewBox: "0 0 24 24",
-	fill: "none",
-	stroke: "currentColor",
-	"stroke-width": 2,
-	"stroke-linecap": "round",
-	"stroke-linejoin": "round"
-};
-// ../../node_modules/lucide/dist/esm/createElement.mjs
-/**
-* @license lucide v1.81.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var createSVGElement = ([tag, attrs, children]) => {
-	const element = document.createElementNS("http://www.w3.org/2000/svg", tag);
-	Object.keys(attrs).forEach((name) => {
-		element.setAttribute(name, String(attrs[name]));
-	});
-	if (children?.length) children.forEach((child) => {
-		const childElement = createSVGElement(child);
-		element.appendChild(childElement);
-	});
-	return element;
-};
-var createElement = (iconNode, customAttrs = {}) => {
-	return createSVGElement([
-		"svg",
-		{
-			...defaultAttributes,
-			...customAttrs
-		},
-		iconNode
-	]);
-};
-// ../../node_modules/lucide/dist/esm/icons/panel-right-close.mjs
-/**
-* @license lucide v1.81.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var PanelRightClose = [
-	["rect", {
-		width: "18",
-		height: "18",
-		x: "3",
-		y: "3",
-		rx: "2"
-	}],
-	["path", { d: "M15 3v18" }],
-	["path", { d: "m8 9 3 3-3 3" }]
-];
-// ../../node_modules/lucide/dist/esm/icons/panel-right-open.mjs
-/**
-* @license lucide v1.81.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var PanelRightOpen = [
-	["rect", {
-		width: "18",
-		height: "18",
-		x: "3",
-		y: "3",
-		rx: "2"
-	}],
-	["path", { d: "M15 3v18" }],
-	["path", { d: "m10 15-3-3 3-3" }]
-];
 // ../../libs/editor-chrome/src/panel/adapter/in/panelHeader.ts
 var SHORTCUT = "Shift+P";
 var PanelHeader = class PanelHeader {
@@ -21178,6 +21757,16 @@ function mountPanelChrome(root, options) {
 function applyPageThemeScope(attribute, kind) {
 	document.documentElement.setAttribute(attribute, kind);
 }
+// ../../node_modules/diagram-js/lib/util/ModelUtil.js
+function isConnection(value) {
+	return isObject(value) && has(value, "waypoints");
+}
+function isLabel(value) {
+	return isObject(value) && has(value, "labelTarget");
+}
+function isRoot(value) {
+	return isObject(value) && isNil(value.parent);
+}
 // src/adapter/out/orcaFrame.ts
 function orcaFrame() {
 	const { orca } = window;
@@ -21224,7 +21813,8 @@ function followOrcaTheme(apply) {
 	return () => subscription.dispose();
 }
 // src/service/documentSync.ts
-function syncDocument(session, canvas) {
+function syncDocument(session, canvas, { onReadabilityChanged } = {}) {
+	const readability = new HostDocumentReadability();
 	let importCount = 0;
 	let canWrite = false;
 	let imports = Promise.resolve();
@@ -21233,9 +21823,15 @@ function syncDocument(session, canvas) {
 	function show(text) {
 		imports = imports.then(async () => {
 			importCount += 1;
-			canWrite = await canvas.importText(text) && !session.readOnly;
+			const outcome = await canvas.importText(text);
+			canWrite = outcome.kind === "imported" && !session.readOnly;
+			followReadability(outcome);
 		});
 		return imports;
+	}
+	function followReadability(outcome) {
+		const change = outcome.kind === "imported" ? readability.textImported() : outcome.kind === "unreadable" ? readability.textRejected(outcome.cause) : void 0;
+		if (change) onReadabilityChanged?.(change);
 	}
 	async function push() {
 		if (!canWrite) return;
@@ -21302,4 +21898,4 @@ function mountEditorLayout(root, editorKind, focus) {
 	chrome.visibility.hostDefaultSettled(void 0);
 	return chrome;
 }
-export { i18n as $, l as A, TEMPLATE_KEYS as B, cancelPendingTooltip as C, R as D, m as E, DEFAULT_CONTRAST as F, propertyDisplayLabel as G, applyTemplatePreset as H, DEFAULT_THEME_MODE as I, getLatestVersion as J, templatePropertyBadges as K, isCanvasSized as L, fitCanvasToContent as M, EMPTY_DMN_DIAGRAM as N, S as O, isBlankDocument as P, TranslateModule as Q, isUsableViewbox as R, islandIcon as S, PaletteTooltipComponent as T, extractImplementationDetail as U, TEMPLATE_LIST_TEXTS as V, partitionVisibleProperties as W, asyncDebounce as X, createFlushableDebounceInput as Y, extras as Z, ROTATE_CCW as _, openOrcaSession as a, TRIANGLE_ALERT as b, installZoomKeyGuard as c, ViewCorner as d, _defineProperty as et, ARROW_LEFT as f, PLAY as g, PAUSE as h, followOrcaTheme as i, CanvasCorner as j, k, isTextEditingSurface as l, MAP as m, syncDocument as n, orcaLanguage as o, CIRCLE_X as p, templatePropertyDisplayText as q, currentOrcaTheme as r, applyPageThemeScope as s, mountEditorLayout as t, focusCanvasFromKeystroke as u, SCROLL_TEXT as v, registerCornerTooltips as w, X as x, SQUARE as y, TEMPLATE_DETAIL_TEXTS as z };
+export { without as $, init_dist as A, EDITING_LOCK_REFUSED as At, map as B, templatePropertyBadges as Bt, find as C, EMPTY_DMN_DIAGRAM as Ct, get as D, isCanvasSized as Dt, forEach as E, DEFAULT_THEME_MODE as Et, isNumber as F, TEMPLATE_LIST_TEXTS as Ft, set as G, extras as Gt, omit as H, getLatestVersion as Ht, isObject as I, applyTemplatePreset as It, sortBy as J, _defineProperty as Jt, size as K, TranslateModule as Kt, isString as L, extractImplementationDetail as Lt, isDefined as M, unreadableText as Mt, isFunction as N, TEMPLATE_DETAIL_TEXTS as Nt, groupBy as O, isUsableViewbox as Ot, isNil as P, TEMPLATE_KEYS as Pt, values as Q, isUndefined as R, partitionVisibleProperties as Rt, filter as S, fitCanvasToContent as St, flatten as T, DEFAULT_CONTRAST as Tt, pick as U, createFlushableDebounceInput as Ut, matchPattern as V, templatePropertyDisplayText as Vt, reduce as W, asyncDebounce as Wt, unionBy as X, throttle as Y, uniqueBy as Z, assign as _, R as _t, openOrcaSession as a, PAUSE as at, dist_exports as b, l as bt, isLabel as c, SCROLL_TEXT as ct, ReadOnlyCanvas as d, X as dt, focusCanvasFromKeystroke as et, createElement as f, islandIcon as ft, isTextEditingSurface as g, m as gt, installZoomKeyGuard as h, PaletteTooltipComponent as ht, followOrcaTheme as i, MAP as it, isArray as j, EDITING_LOCK_SERVICE as jt, has as k, EDITING_LOCK_CHANGED as kt, isRoot as l, SQUARE as lt, unreadableCauseOf as m, registerCornerTooltips as mt, syncDocument as n, ARROW_LEFT as nt, orcaLanguage as o, PLAY as ot, emptyDocument as p, cancelPendingTooltip as pt, some as q, i18n as qt, currentOrcaTheme as r, CIRCLE_X as rt, isConnection as s, ROTATE_CCW as st, mountEditorLayout as t, ViewCorner as tt, applyPageThemeScope as u, TRIANGLE_ALERT as ut, bind as v, S as vt, findIndex as w, isBlankDocument as wt, every as x, CanvasCorner as xt, debounce as y, k as yt, keys as z, propertyDisplayLabel as zt };

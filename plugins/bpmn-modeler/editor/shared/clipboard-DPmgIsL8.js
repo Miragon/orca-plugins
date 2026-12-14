@@ -1,6 +1,6 @@
-import { A as l$1, D as R, E as m$1, T as PaletteTooltipComponent } from "./editorLayout-Dvq7WrJB.js";
-import { $ as getMid, A as IdGenerator, At as create, Bt as classes, C as install, D as center, Dt as classes$1, Et as attr$1, F as isPrimaryButton, Ft as e$1, G as getVisual, Gt as matches, H as rotate, Ht as closest, I as getOriginal$1, Kt as query, L as stopPropagation$1, Lt as all, M as interaction_events_default, Mt as remove, N as hasPrimaryModifier, O as delta, Ot as clear$1, P as hasSecondaryModifier, Q as getElementLineIntersection, R as toPoint, St as createLine, T as unset, U as transform, Ut as delegate, Vt as clear, W as translate, Wt as event, X as asTRBL, Y as asBounds, Z as filterRedundantWaypoints, _ as CommandInterceptor, _t as getEnclosedElements, at as findPathIntersections, d as hover_tooltip_default, dt as add, et as getOrientation, f as outline_default, ft as indexOf, gt as getClosure, h as keyboard_default, ht as getBBox, it as isLabel, j as selection_default, k as overlays_default, kt as clone, lt as pointsAligned, nt as roundPoint, ot as getMidPoint, pt as remove$2, q as isModelElement, qt as remove$1, rt as isConnection, st as pointDistance, tt as roundBounds, ut as pointsOnLine, v as isCmd, vt as getParents, w as set, wt as append, y as isKey, yt as selfAndAllChildren, z as translate_default, zt as attr } from "./preact.module-8nywC9IW.js";
-import { A as pick, C as isObject, D as map, F as sortBy, N as size, O as matchPattern, P as some, R as uniqueBy, S as isNumber, _ as init_dist, a as bind, b as isFunction, c as every, f as flatten, h as groupBy, i as assign, j as reduce, k as omit, l as filter, n as escapeHTML, o as debounce, p as forEach, r as domify, t as escapeCSS, u as find, v as isArray, w as isString, x as isNil, y as isDefined, z as values } from "./EscapeUtil-CIBlLsG4.js";
+import { A as init_dist, B as map, C as find, E as forEach, F as isNumber, H as omit, I as isObject, J as sortBy, K as size, L as isString, M as isDefined, N as isFunction, O as groupBy, P as isNil, Q as values, S as filter, T as flatten, U as pick, V as matchPattern, W as reduce, Z as uniqueBy, _ as assign, _t as R, bt as l$1, c as isLabel, gt as m$1, ht as PaletteTooltipComponent, j as isArray, q as some, s as isConnection, v as bind, x as every, y as debounce } from "./editorLayout-DUcla3zo.js";
+import { $ as filterRedundantWaypoints, $t as isCmd, A as delta, At as create, B as toPoint, Bt as classes, C as CommandInterceptor, D as unset, Dt as classes$1, E as set, Et as attr$1, F as hasPrimaryModifier, Ft as e$1, G as transform, Gt as matches, Ht as closest, I as hasSecondaryModifier, K as translate, Kt as query, L as isPrimaryButton, Lt as all, M as IdGenerator, Mt as remove, N as selection_default, Ot as clear$1, P as interaction_events_default, Q as asTRBL, R as getOriginal$1, St as createLine, T as install, Ut as delegate, V as translate_default, Vt as clear, W as rotate, Wt as event, Y as isModelElement, Z as asBounds, _ as hover_tooltip_default, _t as getEnclosedElements, at as findPathIntersections, d as computeChildrenBBox, dt as add, en as isKey, et as getElementLineIntersection, f as ensureConstraints$1, ft as indexOf, gt as getClosure, ht as getBBox, it as roundPoint, j as overlays_default, k as center, kt as clone, lt as pointsAligned, m as resizeBounds$1, nt as getOrientation, ot as getMidPoint, p as getMinResizeBounds, pt as remove$2, q as getVisual, qt as remove$1, rt as roundBounds, st as pointDistance, tt as getMid, ut as pointsOnLine, v as outline_default, vt as getParents, wt as append, x as keyboard_default, yt as selfAndAllChildren, z as stopPropagation$1, zt as attr } from "./preact.module-Cw6lILTA.js";
+import { n as escapeHTML, r as domify, t as escapeCSS } from "./EscapeUtil-nv3XXMsT.js";
 // ../../node_modules/preact/hooks/dist/hooks.module.js
 var t;
 var r$1;
@@ -1223,7 +1223,7 @@ var auto_scroll_default = {
 };
 // ../../node_modules/diagram-js/lib/util/LineIntersection.js
 var round$7 = Math.round;
-var max$2 = Math.max;
+var max$1 = Math.max;
 function circlePath(center, r) {
 	return [
 		[
@@ -1286,7 +1286,7 @@ function getPathIntersection(waypoints, reference) {
 	if (!a) return null;
 	if (a !== b) {
 		if (a.segment2 !== b.segment2) {
-			idx = max$2(a.segment2, b.segment2) - 1;
+			idx = max$1(a.segment2, b.segment2) - 1;
 			return {
 				point: waypoints[idx],
 				bendpoint: true,
@@ -2928,7 +2928,7 @@ function Create(canvas, dragging, eventBus, modeling, rules) {
 			context.target = null;
 			return;
 		}
-		ensureConstraints$1(event);
+		ensureConstraints(event);
 		var position = {
 			x: event.x,
 			y: event.y
@@ -2951,7 +2951,7 @@ function Create(canvas, dragging, eventBus, modeling, rules) {
 	eventBus.on("create.end", function(event) {
 		var context = event.context, source = context.source, shape = context.shape, elements = context.elements, target = context.target, canExecute = context.canExecute, attach = canExecute && canExecute.attach, connect = canExecute && canExecute.connect, hints = context.hints || {};
 		if (canExecute === false || !target) return false;
-		ensureConstraints$1(event);
+		ensureConstraints(event);
 		var position = {
 			x: event.x,
 			y: event.y
@@ -3035,7 +3035,7 @@ Create.$inject = [
 	"modeling",
 	"rules"
 ];
-function ensureConstraints$1(event) {
+function ensureConstraints(event) {
 	var createConstraints = event.context.createConstraints;
 	if (!createConstraints) return;
 	if (createConstraints.left) event.x = Math.max(event.x, createConstraints.left);
@@ -5161,8 +5161,8 @@ CommandStack.prototype._setHandler = function(command, handler) {
 var command_default = { commandStack: ["type", CommandStack] };
 // ../../node_modules/diagram-js-direct-editing/lib/TextBox.js
 init_dist();
-var min$1 = Math.min;
-var max$1 = Math.max;
+var min = Math.min;
+var max = Math.max;
 function preventDefault(e) {
 	e.preventDefault();
 }
@@ -5339,8 +5339,8 @@ TextBox.prototype.resizable = function() {
 		var onMouseMove = function(e) {
 			preventDefault(e);
 			stopPropagation(e);
-			var newWidth = min$1(max$1(startWidth + e.clientX - startX, minWidth), maxWidth);
-			var newHeight = min$1(max$1(startHeight + e.clientY - startY, minHeight), maxHeight);
+			var newWidth = min(max(startWidth + e.clientX - startX, minWidth), maxWidth);
+			var newHeight = min(max(startHeight + e.clientY - startY, minHeight), maxHeight);
 			parent.style.width = newWidth + "px";
 			parent.style.height = newHeight + "px";
 			self.resizeHandler({
@@ -6329,7 +6329,7 @@ function getWaypointsUpdatingConnections(movingShapes, resizingShapes) {
 	});
 	return waypointsUpdatingConnections;
 }
-function resizeBounds$1(bounds, direction, delta) {
+function resizeBounds(bounds, direction, delta) {
 	var x = bounds.x, y = bounds.y, width = bounds.width, height = bounds.height, dx = delta.x, dy = delta.y;
 	switch (direction) {
 		case "n": return {
@@ -6389,7 +6389,7 @@ SpaceToolHandler.prototype.moveShapes = function(shapes, delta) {
 SpaceToolHandler.prototype.resizeShapes = function(shapes, delta, direction) {
 	var self = this;
 	forEach(shapes, function(shape) {
-		var newBounds = resizeBounds$1(shape, direction, delta);
+		var newBounds = resizeBounds(shape, direction, delta);
 		self._modeling.resizeShape(shape, newBounds, null, {
 			attachSupport: false,
 			autoResize: false,
@@ -7732,109 +7732,6 @@ var hand_tool_default = {
 	__init__: ["handTool"],
 	handTool: ["type", HandTool]
 };
-// ../../node_modules/diagram-js/lib/features/resize/ResizeUtil.js
-init_dist();
-var max = Math.max;
-var min = Math.min;
-var DEFAULT_CHILD_BOX_PADDING = 20;
-function substractTRBL(trblA, trblB) {
-	return {
-		top: trblA.top - trblB.top,
-		right: trblA.right - trblB.right,
-		bottom: trblA.bottom - trblB.bottom,
-		left: trblA.left - trblB.left
-	};
-}
-function resizeBounds(bounds, direction, delta) {
-	var dx = delta.x, dy = delta.y;
-	var newBounds = {
-		x: bounds.x,
-		y: bounds.y,
-		width: bounds.width,
-		height: bounds.height
-	};
-	if (direction.indexOf("n") !== -1) {
-		newBounds.y = bounds.y + dy;
-		newBounds.height = bounds.height - dy;
-	} else if (direction.indexOf("s") !== -1) newBounds.height = bounds.height + dy;
-	if (direction.indexOf("e") !== -1) newBounds.width = bounds.width + dx;
-	else if (direction.indexOf("w") !== -1) {
-		newBounds.x = bounds.x + dx;
-		newBounds.width = bounds.width - dx;
-	}
-	return newBounds;
-}
-function resizeTRBL(bounds, resize) {
-	return {
-		x: bounds.x + (resize.left || 0),
-		y: bounds.y + (resize.top || 0),
-		width: bounds.width - (resize.left || 0) + (resize.right || 0),
-		height: bounds.height - (resize.top || 0) + (resize.bottom || 0)
-	};
-}
-function applyConstraints(attr, trbl, resizeConstraints) {
-	var value = trbl[attr], minValue = resizeConstraints.min && resizeConstraints.min[attr], maxValue = resizeConstraints.max && resizeConstraints.max[attr];
-	if (isNumber(minValue)) value = (/top|left/.test(attr) ? min : max)(value, minValue);
-	if (isNumber(maxValue)) value = (/top|left/.test(attr) ? max : min)(value, maxValue);
-	return value;
-}
-function ensureConstraints(currentBounds, resizeConstraints) {
-	if (!resizeConstraints) return currentBounds;
-	var currentTrbl = asTRBL(currentBounds);
-	return asBounds({
-		top: applyConstraints("top", currentTrbl, resizeConstraints),
-		right: applyConstraints("right", currentTrbl, resizeConstraints),
-		bottom: applyConstraints("bottom", currentTrbl, resizeConstraints),
-		left: applyConstraints("left", currentTrbl, resizeConstraints)
-	});
-}
-function getMinResizeBounds(direction, currentBounds, minDimensions, childrenBounds) {
-	var currentBox = asTRBL(currentBounds);
-	var minBox = {
-		top: /n/.test(direction) ? currentBox.bottom - minDimensions.height : currentBox.top,
-		left: /w/.test(direction) ? currentBox.right - minDimensions.width : currentBox.left,
-		bottom: /s/.test(direction) ? currentBox.top + minDimensions.height : currentBox.bottom,
-		right: /e/.test(direction) ? currentBox.left + minDimensions.width : currentBox.right
-	};
-	var childrenBox = childrenBounds ? asTRBL(childrenBounds) : minBox;
-	var combinedBox = {
-		top: min(minBox.top, childrenBox.top),
-		left: min(minBox.left, childrenBox.left),
-		bottom: max(minBox.bottom, childrenBox.bottom),
-		right: max(minBox.right, childrenBox.right)
-	};
-	return asBounds(combinedBox);
-}
-function asPadding(mayBePadding, defaultValue) {
-	if (typeof mayBePadding !== "undefined") return mayBePadding;
-	else return DEFAULT_CHILD_BOX_PADDING;
-}
-function addPadding(bbox, padding) {
-	var left, right, top, bottom;
-	if (typeof padding === "object") {
-		left = asPadding(padding.left);
-		right = asPadding(padding.right);
-		top = asPadding(padding.top);
-		bottom = asPadding(padding.bottom);
-	} else left = right = top = bottom = asPadding(padding);
-	return {
-		x: bbox.x - left,
-		y: bbox.y - top,
-		width: bbox.width + left + right,
-		height: bbox.height + top + bottom
-	};
-}
-function isBBoxChild(element) {
-	if (element.waypoints) return false;
-	if (element.type === "label") return false;
-	return true;
-}
-function computeChildrenBBox(shapeOrChildren, padding) {
-	var elements;
-	if (shapeOrChildren.length === void 0) elements = filter(shapeOrChildren.children, isBBoxChild);
-	else elements = shapeOrChildren;
-	if (elements.length) return addPadding(getBBox(elements), padding);
-}
 // ../../node_modules/diagram-js/lib/features/resize/Resize.js
 init_dist();
 var DEFAULT_MIN_WIDTH = 10;
@@ -7845,8 +7742,8 @@ function Resize(eventBus, rules, modeling, dragging) {
 	function handleMove(context, delta) {
 		var shape = context.shape, direction = context.direction, resizeConstraints = context.resizeConstraints, newBounds;
 		context.delta = delta;
-		newBounds = resizeBounds(shape, direction, delta);
-		context.newBounds = ensureConstraints(newBounds, resizeConstraints);
+		newBounds = resizeBounds$1(shape, direction, delta);
+		context.newBounds = ensureConstraints$1(newBounds, resizeConstraints);
 		context.canExecute = self.canResize(context);
 	}
 	function handleStart(context) {
@@ -7903,11 +7800,11 @@ Resize.prototype.activate = function(event, shape, contextOrDirection) {
 	});
 };
 Resize.prototype.computeMinResizeBox = function(context) {
-	var shape = context.shape;
-	return getMinResizeBounds(context.direction, shape, context.minDimensions || {
+	var shape = context.shape, direction = context.direction, minDimensions = context.minDimensions || {
 		width: DEFAULT_MIN_WIDTH,
 		height: DEFAULT_MIN_WIDTH
-	}, computeChildrenBBox(shape, context.childrenBoxPadding));
+	}, childrenBounds = computeChildrenBBox(shape, context.childrenBoxPadding);
+	return getMinResizeBounds(direction, shape, minDimensions, childrenBounds);
 };
 Resize.$inject = [
 	"eventBus",
@@ -8437,4 +8334,4 @@ Clipboard.prototype.isEmpty = function() {
 };
 // ../../node_modules/diagram-js/lib/features/clipboard/index.js
 var clipboard_default = { clipboard: ["type", Clipboard] };
-export { AutoResizeProvider as $, editor_actions_default as A, context_pad_default as B, saveClear as C, keyboard_move_selection_default as D, CommandStack as E, popup_menu_default as F, setSnapped as G, bottomRight as H, search_default as I, getDistancePointPoint as J, topLeft as K, create_default as L, distribute_elements_default as M, connection_preview_default as N, grid_snapping_default as O, replace_default as P, dragging_default as Q, preview_support_default as R, getNewAttachShapeDelta as S, command_default as T, isSnapped as U, bendpoints_default as V, mid$1 as W, getApproxIntersection as X, rotateVector as Y, auto_scroll_default as Z, Modeling as _, computeChildrenBBox as a, generateGetNextPosition as at, getResizedTargetAnchor as b, hand_tool_default as c, search_pad_default as ct, tool_manager_default as d, _ as dt, RuleProvider as et, palette_default as f, d as ft, BaseLayouter as g, CroppingConnectionDocking as h, resize_default as i, findFreePosition as it, EditorActions as j, quantize as k, lasso_tool_default as l, A as lt, move_default as m, q as mt, snapping_default as n, AutoResize as nt, resizeTRBL as o, getConnectedDistance as ot, OrderingProvider as p, h as pt, getAngle as q, CreateMoveSnapping as r, auto_place_default as rt, substractTRBL as s, align_elements_default as st, clipboard_default as t, rules_default as tt, mouse_default as u, T as ut, getDirection as v, lib_default as w, getNewAttachPoint as x, getResizedSourceAnchor as y, connect_default as z };
+export { AutoResize as $, connection_preview_default as A, isSnapped as B, CommandStack as C, editor_actions_default as D, quantize as E, preview_support_default as F, getDistancePointPoint as G, setSnapped as H, connect_default as I, auto_scroll_default as J, rotateVector as K, context_pad_default as L, popup_menu_default as M, search_default as N, EditorActions as O, create_default as P, rules_default as Q, bendpoints_default as R, command_default as S, grid_snapping_default as T, topLeft as U, mid$1 as V, getAngle as W, AutoResizeProvider as X, dragging_default as Y, RuleProvider as Z, getResizedTargetAnchor as _, hand_tool_default as a, search_pad_default as at, saveClear as b, tool_manager_default as c, _ as ct, move_default as d, q as dt, auto_place_default as et, CroppingConnectionDocking as f, getResizedSourceAnchor as g, getDirection as h, resize_default as i, align_elements_default as it, replace_default as j, distribute_elements_default as k, palette_default as l, d as lt, Modeling as m, snapping_default as n, generateGetNextPosition as nt, lasso_tool_default as o, A as ot, BaseLayouter as p, getApproxIntersection as q, CreateMoveSnapping as r, getConnectedDistance as rt, mouse_default as s, T as st, clipboard_default as t, findFreePosition as tt, OrderingProvider as u, h as ut, getNewAttachPoint as v, keyboard_move_selection_default as w, lib_default as x, getNewAttachShapeDelta as y, bottomRight as z };

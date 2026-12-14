@@ -1,10 +1,11 @@
-import { It as Ids, Kt as query, Wt as event, _ as CommandInterceptor, b as isRedo, c as X, dt as add$2, i as R, x as isUndo } from "./preact.module-8nywC9IW.js";
-import { B as isExpanded, H as isInterrupting$1, j as getLabel, z as isEventSubProcess } from "./callerFeature-CXBWMiHb.js";
-import { B as without, D as map, E as keys, F as sortBy, T as isUndefined, _ as init_dist, d as findIndex, f as flatten, g as has, h as groupBy, j as reduce, l as filter, p as forEach, r as domify, u as find, v as isArray, x as isNil, y as isDefined } from "./EscapeUtil-CIBlLsG4.js";
-import { A as u, B as VariableContext, C as isEdited$5, D as usePrevious, E as isEdited$9, F as x, H as trackVariables, L as camundaBuiltins, M as d, N as h, O as $, P as q, R as camundaReservedNameBuiltins, S as isEdited$3, V as parser, _ as ToggleSwitchEntry, a as FeelLanguageContext, b as isEdited, c as Header$1, d as ListGroup, f as PropertiesPanel, g as TextfieldEntry, h as TextAreaEntry, i as FeelEntry, j as T, k as gn, m as Simple, n as CheckboxGroup, o as FeelNumberEntry, p as SelectEntry, r as CollapsibleEntry, s as Group, t as CheckboxEntry, u as List, v as index$4, w as isEdited$7, x as isEdited$1, y as index$1$1, z as FeelAnalyzer } from "./index.esm-LmnJE0ul.js";
+import { $ as without, A as init_dist, B as map, C as find, E as forEach, J as sortBy, M as isDefined, O as groupBy, P as isNil, R as isUndefined, S as filter, T as flatten, W as reduce, j as isArray, k as has, w as findIndex, z as keys } from "./editorLayout-DUcla3zo.js";
+import { E as getLabel, N as is$3, P as isAny, j as getBusinessObject$1 } from "../bpmn/main.js";
+import { C as CommandInterceptor, It as Ids, Kt as query, Wt as event, c as X, dt as add$2, i as R, nn as isUndo, t as C, tn as isRedo } from "./preact.module-Cw6lILTA.js";
+import { J as isExpanded, X as isInterrupting$1, d as PANEL_ENTRIES_IGNORE_DISABLED, q as isEventSubProcess } from "./callerFeature-DNBjvNzS.js";
+import { r as domify } from "./EscapeUtil-nv3XXMsT.js";
+import { A as u, B as VariableContext, C as isEdited$5, D as usePrevious, E as isEdited$9, F as x, H as trackVariables, L as camundaBuiltins, M as d, N as h, O as $, P as q, R as camundaReservedNameBuiltins, S as isEdited$3, V as parser, _ as ToggleSwitchEntry, a as FeelLanguageContext, b as isEdited, c as Header$1, d as ListGroup, f as PropertiesPanel, g as TextfieldEntry, h as TextAreaEntry, i as FeelEntry, j as T, k as gn, m as Simple, n as CheckboxGroup, o as FeelNumberEntry, p as SelectEntry, r as CollapsibleEntry, s as Group, t as CheckboxEntry, u as List, v as index$4, w as isEdited$7, x as isEdited$1, y as index$1$1, z as FeelAnalyzer } from "./index.esm-nEKdEODl.js";
 import { i as init_dist$1, t as ContextTracker } from "./dist-BNGNf8ae.js";
-import { c as getBusinessObject$1, d as isAny, u as is$3 } from "./kernelNames-C1VLIu7P.js";
-import { t as FlushableDebounceInputModule } from "./flushableDebounceInput-DI9SPGg5.js";
+import { t as FlushableDebounceInputModule } from "./flushableDebounceInput-CWDGKTfp.js";
 // ../../node_modules/camunda-bpmn-js-behaviors/lib/util/ExtensionElementsUtil.js
 init_dist();
 function getExtensionElementsList$2(element, type = void 0) {
@@ -2124,79 +2125,9 @@ var PanelPlaceholderProvider = (translate) => {
 };
 var DEFAULT_FEEL_LANGUAGE_CONTEXT = { parserDialect: "camunda" };
 function BpmnPropertiesPanel(props) {
-	const { element, injector, getProviders, layoutConfig: initialLayoutConfig, descriptionConfig, tooltipConfig, feelPopupContainer, getFeelPopupLinks, feelLanguageContext, headerParent } = props;
-	const canvas = injector.get("canvas");
-	const elementRegistry = injector.get("elementRegistry");
+	const { element: selectedElement, injector, getProviders, layoutConfig, descriptionConfig, tooltipConfig, feelPopupContainer, getFeelPopupLinks, feelLanguageContext, headerParent } = props;
 	const eventBus = injector.get("eventBus");
 	const translate = injector.get("translate");
-	const [state, setState] = d({ selectedElement: element });
-	const selectedElement = state.selectedElement;
-	const _update = (element) => {
-		if (!element) return;
-		let newSelectedElement = element;
-		if (newSelectedElement && newSelectedElement.type === "label") newSelectedElement = newSelectedElement.labelTarget;
-		setState({
-			...state,
-			selectedElement: newSelectedElement
-		});
-		eventBus.fire("propertiesPanel.updated", { element: newSelectedElement });
-	};
-	h(() => {
-		const onSelectionChanged = (e) => {
-			const { newSelection = [] } = e;
-			if (newSelection.length > 1) return _update(newSelection);
-			const newElement = newSelection[0];
-			const rootElement = canvas.getRootElement();
-			if (isImplicitRoot$1(rootElement)) return;
-			_update(newElement || rootElement);
-		};
-		eventBus.on("selection.changed", onSelectionChanged);
-		const selection = injector.get("selection", false);
-		const currentSelection = selection && selection.get();
-		if (currentSelection && currentSelection.length) onSelectionChanged({ newSelection: currentSelection });
-		return () => {
-			eventBus.off("selection.changed", onSelectionChanged);
-		};
-	}, []);
-	h(() => {
-		const onElementsChanged = (e) => {
-			const updatedElement = findElement(e.elements, selectedElement);
-			if (updatedElement && elementExists(updatedElement, elementRegistry)) _update(updatedElement);
-		};
-		eventBus.on("elements.changed", onElementsChanged);
-		return () => {
-			eventBus.off("elements.changed", onElementsChanged);
-		};
-	}, [selectedElement]);
-	h(() => {
-		const onImportDone = () => {
-			const rootElement = canvas.getRootElement();
-			if (isImplicitRoot$1(rootElement)) return;
-			_update(rootElement);
-		};
-		eventBus.on("import.done", onImportDone);
-		return () => {
-			eventBus.off("import.done", onImportDone);
-		};
-	}, []);
-	h(() => {
-		const onProvidersChanged = () => {
-			_update(selectedElement);
-		};
-		eventBus.on("propertiesPanel.providersChanged", onProvidersChanged);
-		return () => {
-			eventBus.off("propertiesPanel.providersChanged", onProvidersChanged);
-		};
-	}, [selectedElement]);
-	h(() => {
-		const onTemplatesChanged = () => {
-			_update(selectedElement);
-		};
-		eventBus.on("elementTemplates.changed", onTemplatesChanged);
-		return () => {
-			eventBus.off("elementTemplates.changed", onTemplatesChanged);
-		};
-	}, [selectedElement]);
 	const bpmnPropertiesPanelContext = {
 		selectedElement,
 		injector,
@@ -2211,18 +2142,9 @@ function BpmnPropertiesPanel(props) {
 			return provider.getGroups(selectedElement)(groups);
 		}, []);
 	}, [providers, selectedElement]);
-	const [layoutConfig, setLayoutConfig] = d(initialLayoutConfig || {});
 	const onLayoutChanged = q((newLayout) => {
 		eventBus.fire("propertiesPanel.layoutChanged", { layout: newLayout });
 	}, [eventBus]);
-	h(() => {
-		const cb = (e) => {
-			const { layout } = e;
-			setLayoutConfig(layout);
-		};
-		eventBus.on("propertiesPanel.setLayout", cb);
-		return () => eventBus.off("propertiesPanel.setLayout", cb);
-	}, [eventBus, setLayoutConfig]);
 	const onDescriptionLoaded = (description) => {
 		eventBus.fire("propertiesPanel.descriptionLoaded", { description });
 	};
@@ -2261,15 +2183,6 @@ function BpmnPropertiesPanel(props) {
 		})
 	});
 }
-function isImplicitRoot$1(element) {
-	return element && element.isImplicit;
-}
-function findElement(elements, element) {
-	return find(elements, (e) => e === element);
-}
-function elementExists(element, elementRegistry) {
-	return element && elementRegistry.get(element.id);
-}
 var DEFAULT_PRIORITY = 1e3;
 var BpmnPropertiesPanelRenderer = class {
 	constructor(config, injector, eventBus) {
@@ -2285,6 +2198,13 @@ var BpmnPropertiesPanelRenderer = class {
 		this._container = domify("<div style=\"height: 100%\" tabindex=\"-1\" class=\"bio-properties-panel-container\"></div>");
 		this._headerContainer = domify("<div style=\"flex: none; height: auto\" class=\"bio-properties-panel bio-theme-parent bio-properties-panel-header-container\"></div>");
 		this._separateHeader = false;
+		this._element = null;
+		this._listeners = [];
+		this._root = null;
+		this._setRoot = (root) => {
+			this._root = root;
+		};
+		this._getPanelProps = this._getPanelProps.bind(this);
 		var commandStack = injector.get("commandStack", false);
 		commandStack && setupKeyboard(this._container, eventBus, commandStack);
 		eventBus.on("diagram.init", () => {
@@ -2293,9 +2213,36 @@ var BpmnPropertiesPanelRenderer = class {
 		eventBus.on("diagram.destroy", () => {
 			this.detach();
 		});
-		eventBus.on("root.added", (event) => {
+		this._on("root.added", (event) => {
 			const { element } = event;
-			this._render(element);
+			this._render(this._element || element);
+		});
+		this._on("selection.changed", (event) => {
+			const { newSelection = [] } = event;
+			if (newSelection.length > 1) return this._update(newSelection);
+			const newElement = newSelection[0];
+			const rootElement = this._injector.get("canvas").getRootElement();
+			if (isImplicitRoot(rootElement)) return;
+			this._update(newElement || rootElement);
+		});
+		this._on("elements.changed", (event) => {
+			const { elements } = event;
+			const elementRegistry = this._injector.get("elementRegistry");
+			const updatedElement = find(elements, (element) => element === this._element);
+			if (updatedElement && elementRegistry.get(updatedElement.id)) this._update(updatedElement);
+		});
+		this._on("import.done", () => {
+			const rootElement = this._injector.get("canvas").getRootElement();
+			if (isImplicitRoot(rootElement)) return;
+			this._update(rootElement);
+		});
+		this._on(["propertiesPanel.providersChanged", "elementTemplates.changed"], () => {
+			this._update(this._element);
+		});
+		this._on("propertiesPanel.setLayout", (event) => {
+			const { layout } = event;
+			this._layoutConfig = layout;
+			this._scheduleRender();
 		});
 	}
 	attachTo(container, headerContainer) {
@@ -2361,12 +2308,34 @@ var BpmnPropertiesPanelRenderer = class {
 		this._eventBus.fire(event);
 		return event.providers;
 	}
-	_render(element) {
+	_render(element = this._element) {
 		const canvas = this._injector.get("canvas");
 		if (!element) element = canvas.getRootElement();
 		if (isImplicitRoot(element)) return;
-		R(u(BpmnPropertiesPanel, {
-			element,
+		this._element = element;
+		R(u(BpmnPropertiesPanelRoot, {
+			ref: this._setRoot,
+			getProps: this._getPanelProps
+		}), this._container);
+		this._eventBus.fire("propertiesPanel.rendered");
+	}
+	_rerender() {
+		const rootElement = this._injector.get("canvas").getRootElement();
+		if (rootElement && !isImplicitRoot(rootElement)) this._render();
+	}
+	_update(element) {
+		if (!element) return;
+		if (element.type === "label") element = element.labelTarget;
+		this._element = element;
+		this._scheduleRender();
+		this._eventBus.fire("propertiesPanel.updated", { element });
+	}
+	_scheduleRender() {
+		if (this._root) this._root.forceUpdate();
+	}
+	_getPanelProps() {
+		return {
+			element: this._element,
 			injector: this._injector,
 			getProviders: this._getProviders.bind(this),
 			layoutConfig: this._layoutConfig,
@@ -2376,14 +2345,21 @@ var BpmnPropertiesPanelRenderer = class {
 			getFeelPopupLinks: this._getFeelPopupLinks,
 			feelLanguageContext: this._feelLanguageContext,
 			headerParent: this._separateHeader ? this._headerContainer : null
-		}), this._container);
-		this._eventBus.fire("propertiesPanel.rendered");
+		};
 	}
-	_rerender() {
-		const rootElement = this._injector.get("canvas").getRootElement();
-		if (rootElement && !isImplicitRoot(rootElement)) this._render(rootElement);
+	_on(events, callback) {
+		this._eventBus.on(events, callback);
+		this._listeners.push({
+			events,
+			callback
+		});
 	}
 	_destroy() {
+		this._listeners.forEach(({ events, callback }) => {
+			this._eventBus.off(events, callback);
+		});
+		this._listeners = [];
+		this._element = null;
 		if (this._container) {
 			R(null, this._container);
 			this._eventBus.fire("propertiesPanel.destroyed");
@@ -2395,6 +2371,12 @@ BpmnPropertiesPanelRenderer.$inject = [
 	"injector",
 	"eventBus"
 ];
+var BpmnPropertiesPanelRoot = class extends C {
+	render() {
+		const { getProps } = this.props;
+		return u(BpmnPropertiesPanel, { ...getProps() });
+	}
+};
 function isImplicitRoot(element) {
 	return element && element.isImplicit;
 }
@@ -17036,64 +17018,39 @@ function collectEventDefinitionExpressions(element, expressions) {
 		expression: signalEventDef.signalRef.name
 	});
 }
+var EXTENSION_EXPRESSION_PROPERTIES = {
+	"zeebe:AdHoc": ["activeElementsCollection", "outputElement"],
+	"zeebe:AssignmentDefinition": [
+		"assignee",
+		"candidateGroups",
+		"candidateUsers"
+	],
+	"zeebe:CalledDecision": ["decisionId", "versionTag"],
+	"zeebe:CalledElement": ["processId", "businessId"],
+	"zeebe:FormDefinition": ["formId", "externalReference"],
+	"zeebe:JobPriorityDefinition": ["priority"],
+	"zeebe:PriorityDefinition": ["priority"],
+	"zeebe:TaskDefinition": ["type", "retries"],
+	"zeebe:TaskSchedule": ["dueDate", "followUpDate"]
+};
+var LISTENER_CONTAINER_TYPES = ["zeebe:ExecutionListeners", "zeebe:TaskListeners"];
+var LISTENER_EXPRESSION_PROPERTIES = ["type", "retries"];
 function collectZeebeExtensionExpressions(element, expressions) {
-	const assignmentDef = getExtensionElementsList(element, "zeebe:AssignmentDefinition")[0];
-	if (assignmentDef) {
-		for (const prop of [
-			"assignee",
-			"candidateGroups",
-			"candidateUsers"
-		]) if (assignmentDef[prop]) expressions.push({
-			element,
-			expression: assignmentDef[prop]
-		});
+	for (const [type, properties] of Object.entries(EXTENSION_EXPRESSION_PROPERTIES)) {
+		const extensionElement = getExtensionElementsList(element, type)[0];
+		if (extensionElement) collectProperties(element, extensionElement, properties, expressions);
 	}
-	const taskDef = getExtensionElementsList(element, "zeebe:TaskDefinition")[0];
-	if (taskDef) {
-		if (taskDef.type) expressions.push({
-			element,
-			expression: taskDef.type
-		});
-		if (taskDef.retries) expressions.push({
-			element,
-			expression: taskDef.retries
-		});
+	for (const type of LISTENER_CONTAINER_TYPES) {
+		const container = getExtensionElementsList(element, type)[0];
+		for (const listener of container?.get("listeners") || []) collectProperties(element, listener, LISTENER_EXPRESSION_PROPERTIES, expressions);
 	}
-	const taskSchedule = getExtensionElementsList(element, "zeebe:TaskSchedule")[0];
-	if (taskSchedule) {
-		if (taskSchedule.dueDate) expressions.push({
+}
+function collectProperties(element, moddleElement, properties, expressions) {
+	for (const property of properties) {
+		const expression = moddleElement.get(property);
+		if (expression) expressions.push({
 			element,
-			expression: taskSchedule.dueDate
-		});
-		if (taskSchedule.followUpDate) expressions.push({
-			element,
-			expression: taskSchedule.followUpDate
-		});
-	}
-	const priorityDef = getExtensionElementsList(element, "zeebe:PriorityDefinition")[0];
-	if (priorityDef?.priority) expressions.push({
-		element,
-		expression: priorityDef.priority
-	});
-	const calledElement = getExtensionElementsList(element, "zeebe:CalledElement")[0];
-	if (calledElement?.processId) expressions.push({
-		element,
-		expression: calledElement.processId
-	});
-	const calledDecision = getExtensionElementsList(element, "zeebe:CalledDecision")[0];
-	if (calledDecision?.decisionId) expressions.push({
-		element,
-		expression: calledDecision.decisionId
-	});
-	const adHoc = getExtensionElementsList(element, "zeebe:AdHoc")[0];
-	if (adHoc) {
-		if (adHoc.activeElementsCollection) expressions.push({
-			element,
-			expression: adHoc.activeElementsCollection
-		});
-		if (adHoc.outputElement) expressions.push({
-			element,
-			expression: adHoc.outputElement
+			expression
 		});
 	}
 }
@@ -17204,7 +17161,7 @@ var ZeebeVariableResolver = class extends BaseVariableResolver {
 			const variables = rawVariables[key];
 			const { resolvedVariables, consumedVariables } = parseVariables(variables);
 			const rootElement = getRootElementById(definitions, key);
-			const elementConsumedVariables = rootElement ? extractConsumedVariablesFromElements(getFlowElements(rootElement)) : [];
+			const elementConsumedVariables = rootElement ? extractConsumedVariablesFromElements([rootElement, ...getFlowElements(rootElement)]) : [];
 			mappedVariables[key] = [
 				...variables,
 				...resolvedVariables,
@@ -17450,5 +17407,8 @@ var colors_default = {
 	colorPopupProvider: ["type", ColorPopupProvider]
 };
 // ../../packages/bpmn-modeler/src/engines/adapter/in/upstreamPanel.ts
-var UpstreamPropertiesPanelModule = { __depends__: [index$3, FlushableDebounceInputModule] };
+var UpstreamPropertiesPanelModule = {
+	__depends__: [index$3, FlushableDebounceInputModule],
+	[PANEL_ENTRIES_IGNORE_DISABLED]: ["value", true]
+};
 export { VariableProvider as a, index as c, useService as d, DeleteParticipantBehaviour as f, ZeebeVariableResolverModule as i, index$1 as l, removeExtensionElements$1 as m, colors_default as n, TooltipProvider as o, getExtensionElementsList$2 as p, CamundaVariableResolverModule as r, TooltipProvider$1 as s, UpstreamPropertiesPanelModule as t, index$2 as u };

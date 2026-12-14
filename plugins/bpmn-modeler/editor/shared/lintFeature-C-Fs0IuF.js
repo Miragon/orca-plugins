@@ -1,12 +1,12 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./callerFeature-CXBWMiHb.js","./rolldown-runtime-IU03mCrw.js","./editorLayout-Dvq7WrJB.js","./editorLayout-CAHHCM__.css","../bpmn/main.js","./bpmn-BnJ17iCK.css","./preact.module-8nywC9IW.js","./EscapeUtil-CIBlLsG4.js","./kernelNames-C1VLIu7P.js","./dist-DqnoZOi0.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./callerFeature-DNBjvNzS.js","./rolldown-runtime-IU03mCrw.js","./editorLayout-DUcla3zo.js","./editorLayout-CdjGRMqP.css","../bpmn/main.js","./bpmn-D3iqmgzm.css","./preact.module-Cw6lILTA.js","./EscapeUtil-nv3XXMsT.js","./kernelNames-MLinqm3T.js","./dist-BUaypXLT.js"])))=>i.map(i=>d[i]);
 import { r as __exportAll } from "./rolldown-runtime-IU03mCrw.js";
-import { $ as i18n$1, A as l, B as TEMPLATE_KEYS, D as R, G as propertyDisplayLabel, H as applyTemplatePreset, K as templatePropertyBadges, O as S, Q as TranslateModule, U as extractImplementationDetail, V as TEMPLATE_LIST_TEXTS, W as partitionVisibleProperties, X as asyncDebounce, Z as extras, et as _defineProperty, k, l as isTextEditingSurface, q as templatePropertyDisplayText, z as TEMPLATE_DETAIL_TEXTS } from "./editorLayout-Dvq7WrJB.js";
-import { t as __vitePreload } from "../bpmn/main.js";
-import { $ as getMid, $t as DisposableStore, A as IdGenerator, At as create, Bt as classes$1, Ct as updateLine, Dt as classes, E as zoomscroll_default, Et as attr, Ft as e$1, G as getVisual, It as Ids, K as ElementFactory$1, Kt as query$1, Lt as all, Mt as remove$1, N as hasPrimaryModifier, O as delta, Ot as clear, P as hasSecondaryModifier, Q as getElementLineIntersection, Rt as assign$1, S as movecanvas_default, St as createLine, Ut as delegate, W as translate, Wt as event, X as asTRBL, _ as CommandInterceptor$1, _t as getEnclosedElements, bt as selfAndChildren, ct as pointInRect, dt as add, et as getOrientation, f as outline_default, ft as indexOf, g as KeyboardBindings$2, gt as getClosure, h as keyboard_default$1, ht as getBBox, it as isLabel$1, j as selection_default, l as k$1, lt as pointsAligned, m as keyboard_move_default, mt as eachElement, nt as roundPoint, p as change_support_default, pt as remove, qt as remove$2, rt as isConnection$1, st as pointDistance, tn as subscribe, tt as roundBounds, ut as pointsOnLine, v as isCmd$1, vt as getParents$1, w as set, wt as append, yt as selfAndAllChildren, z as translate_default, zt as attr$1 } from "./preact.module-8nywC9IW.js";
-import { A as getExternalLabelMid, B as isExpanded$1, C as isPlane, D as collectElementsAnnotations, E as getRoundRectPath, F as hasCompensateEventDefinition, H as isInterrupting, I as hasErrorEventDefinition, K as installForDiagramLifetime, L as hasEscalationEventDefinition, M as hasExternalLabel, N as isLabelExternal, O as getElementAnnotations, P as setLabel, R as hasEventDefinition$3, S as getShapeIdFromPlane, T as getCirclePath, U as BaseViewer, V as isHorizontal$1, _ as outline_default$1, a as TOGGLE_MODE_EVENT, b as Viewer, c as SimulationControlsModule, i as ToggleOnIcon, j as getLabel, k as DEFAULT_LABEL_SIZE, l as SimulateIslandModule, n as base_default, o as behaviors_default$1, r as ToggleOffIcon, s as behaviors_default, v as NavigatedViewer, w as toPlaneId, x as getPlaneIdFromShape, y as keep_selection_visible_default, z as isEventSubProcess } from "./callerFeature-CXBWMiHb.js";
-import { $ as AutoResizeProvider, A as editor_actions_default$2, B as context_pad_default$1, C as saveClear, D as keyboard_move_selection_default, F as popup_menu_default$1, G as setSnapped, H as bottomRight, I as search_default$1, J as getDistancePointPoint, K as topLeft, L as create_default, M as distribute_elements_default$1, N as connection_preview_default, O as grid_snapping_default$1, P as replace_default$1, Q as dragging_default, R as preview_support_default, S as getNewAttachShapeDelta, T as command_default, U as isSnapped, V as bendpoints_default, W as mid$1, X as getApproxIntersection, Y as rotateVector, Z as auto_scroll_default, _ as Modeling$1, a as computeChildrenBBox, at as generateGetNextPosition, b as getResizedTargetAnchor, c as hand_tool_default, ct as search_pad_default, d as tool_manager_default, dt as _, et as RuleProvider$1, f as palette_default$1, ft as d, g as BaseLayouter, h as CroppingConnectionDocking, i as resize_default, it as findFreePosition, j as EditorActions$1, l as lasso_tool_default, lt as A, m as move_default, mt as q, n as snapping_default$1, nt as AutoResize, o as resizeTRBL, ot as getConnectedDistance, p as OrderingProvider, pt as h, q as getAngle, r as CreateMoveSnapping, rt as auto_place_default$1, s as substractTRBL, st as align_elements_default$1, t as clipboard_default, tt as rules_default$1, u as mouse_default, ut as T, v as getDirection, w as lib_default$2, x as getNewAttachPoint, y as getResizedSourceAnchor, z as connect_default } from "./clipboard-DEBWed2N.js";
-import { A as pick, B as without, C as isObject$1, D as map, E as keys, F as sortBy, L as unionBy, O as matchPattern, P as some$1, S as isNumber$1, T as isUndefined$3, _ as init_dist, c as every, d as findIndex, f as flatten, g as has$3, h as groupBy, i as assign$2, j as reduce, k as omit, l as filter, p as forEach$3, r as domify, t as escapeCSS, u as find$2, v as isArray$3, w as isString, x as isNil$3, y as isDefined, z as values } from "./EscapeUtil-CIBlLsG4.js";
-import { c as getBusinessObject$1, d as isAny$1, l as getDi$1, s as SURFACE_ROOTS, u as is$1 } from "./kernelNames-C1VLIu7P.js";
+import { $ as without, A as init_dist, B as map, Bt as templatePropertyBadges, C as find$2, E as forEach$3, F as isNumber$1, Ft as TEMPLATE_LIST_TEXTS, Gt as extras, H as omit, I as isObject$1, It as applyTemplatePreset, J as sortBy, Jt as _defineProperty, Kt as TranslateModule, L as isString, Lt as extractImplementationDetail, M as isDefined, Nt as TEMPLATE_DETAIL_TEXTS, O as groupBy, P as isNil$3, Pt as TEMPLATE_KEYS, Q as values, R as isUndefined$3, Rt as partitionVisibleProperties, S as filter, T as flatten, U as pick, V as matchPattern, Vt as templatePropertyDisplayText, W as reduce, Wt as asyncDebounce, X as unionBy, _ as assign$1, _t as R, bt as l, c as isLabel$1, g as isTextEditingSurface, j as isArray$3, jt as EDITING_LOCK_SERVICE, k as has$3, q as some$1, qt as i18n$1, s as isConnection$1, vt as S, w as findIndex, x as every, yt as k, z as keys, zt as propertyDisplayLabel } from "./editorLayout-DUcla3zo.js";
+import { A as setLabel, C as DEFAULT_LABEL_SIZE, D as hasExternalLabel, E as getLabel, M as getDi$1, N as is$1, P as isAny$1, T as getExternalLabelMid, j as getBusinessObject$1, k as isLabelExternal, t as __vitePreload } from "../bpmn/main.js";
+import { $t as isCmd$1, A as delta, At as create, Bt as classes$1, C as CommandInterceptor$1, Ct as updateLine, Dt as classes, E as set, Et as attr, F as hasPrimaryModifier, Ft as e$1, I as hasSecondaryModifier, It as Ids, J as ElementFactory$1, K as translate, Kt as query$1, Lt as all, M as IdGenerator, Mt as remove$1, N as selection_default, O as zoomscroll_default, Ot as clear, Q as asTRBL, Rt as assign$2, S as KeyboardBindings$2, St as createLine, Ut as delegate, V as translate_default, Wt as event, _t as getEnclosedElements, an as subscribe, b as keyboard_move_default, bt as selfAndChildren, ct as pointInRect, d as computeChildrenBBox, dt as add, et as getElementLineIntersection, ft as indexOf, g as substractTRBL, gt as getClosure, ht as getBBox, it as roundPoint, l as k$1, lt as pointsAligned, mt as eachElement, nt as getOrientation, pt as remove, q as getVisual, qt as remove$2, rn as DisposableStore, rt as roundBounds, st as pointDistance, tt as getMid, ut as pointsOnLine, v as outline_default, vt as getParents$1, w as movecanvas_default, wt as append, x as keyboard_default$1, y as change_support_default, yt as selfAndAllChildren, zt as attr$1 } from "./preact.module-Cw6lILTA.js";
+import { A as getParent, B as getRoundRectPath, C as outline_default$1, D as computeLanesResize, E as collectLanes, F as getPlaneIdFromShape, G as hasEscalationEventDefinition, H as getElementAnnotations, I as getShapeIdFromPlane, J as isExpanded$1, K as hasEventDefinition$3, L as isPlane, M as NavigatedViewer, N as keep_selection_visible_default, O as getChildLanes, P as Viewer, R as toPlaneId, T as BpmnUpdater, U as hasCompensateEventDefinition, V as collectElementsAnnotations, W as hasErrorEventDefinition, X as isInterrupting, Y as isHorizontal$1, Z as BaseViewer, a as TOGGLE_MODE_EVENT, c as SimulationControlsModule, et as installForDiagramLifetime, i as ToggleOnIcon, j as isDirectionHorizontal, k as getLanesRoot, l as SimulateIslandModule, n as base_default, o as behaviors_default$1, q as isEventSubProcess, r as ToggleOffIcon, s as behaviors_default, w as UpdateFlowNodeRefsHandler, z as getCirclePath } from "./callerFeature-DNBjvNzS.js";
+import { $ as AutoResize, A as connection_preview_default, B as isSnapped, D as editor_actions_default$2, F as preview_support_default, G as getDistancePointPoint, H as setSnapped, I as connect_default, J as auto_scroll_default, K as rotateVector, L as context_pad_default$1, M as popup_menu_default$1, N as search_default$1, O as EditorActions$1, P as create_default, Q as rules_default$1, R as bendpoints_default, S as command_default, T as grid_snapping_default$1, U as topLeft, V as mid$1, W as getAngle, X as AutoResizeProvider, Y as dragging_default, Z as RuleProvider$1, _ as getResizedTargetAnchor, a as hand_tool_default, at as search_pad_default, b as saveClear, c as tool_manager_default, ct as _, d as move_default, dt as q, et as auto_place_default$1, f as CroppingConnectionDocking, g as getResizedSourceAnchor, h as getDirection, i as resize_default, it as align_elements_default$1, j as replace_default$1, k as distribute_elements_default$1, l as palette_default$1, lt as d, m as Modeling$1, n as snapping_default$1, nt as generateGetNextPosition, o as lasso_tool_default, ot as A, p as BaseLayouter, q as getApproxIntersection, r as CreateMoveSnapping, rt as getConnectedDistance, s as mouse_default, st as T, t as clipboard_default, tt as findFreePosition, u as OrderingProvider, ut as h, v as getNewAttachPoint, w as keyboard_move_selection_default, x as lib_default$2, y as getNewAttachShapeDelta, z as bottomRight } from "./clipboard-DPmgIsL8.js";
+import { r as domify, t as escapeCSS } from "./EscapeUtil-nv3XXMsT.js";
+import { o as SURFACE_ROOTS } from "./kernelNames-MLinqm3T.js";
 import { i as LINT_SERVICE } from "./lintNames-Cfd_sm2v.js";
 // ../../libs/modeler-types/src/elements/domain/elementIds.ts
 function elementIdSettingsOf(settings) {
@@ -148,7 +148,7 @@ AlignElementsContextPadProvider.$inject = [
 ];
 AlignElementsContextPadProvider.prototype.getMultiElementContextPadEntries = function(elements) {
 	var actions = {};
-	if (this._isAllowed(elements)) assign$2(actions, this._getEntries(elements));
+	if (this._isAllowed(elements)) assign$1(actions, this._getEntries(elements));
 	return actions;
 };
 AlignElementsContextPadProvider.prototype._isAllowed = function(elements) {
@@ -162,7 +162,7 @@ AlignElementsContextPadProvider.prototype._getEntries = function() {
 		html: `<div class="entry">${icons$1["align"]}</div>`,
 		action: { click: function(event, target) {
 			var position = self._getMenuPosition(target);
-			assign$2(position, { cursor: {
+			assign$1(position, { cursor: {
 				x: event.x,
 				y: event.y
 			} });
@@ -203,7 +203,7 @@ AlignElementsMenuProvider.$inject = [
 ];
 AlignElementsMenuProvider.prototype.getPopupMenuEntries = function(target) {
 	var entries = {};
-	if (this._isAllowed(target)) assign$2(entries, this._getEntries(target));
+	if (this._isAllowed(target)) assign$1(entries, this._getEntries(target));
 	return entries;
 };
 AlignElementsMenuProvider.prototype._isAllowed = function(target) {
@@ -260,30 +260,6 @@ var align_elements_default = {
 	alignElementsMenuProvider: ["type", AlignElementsMenuProvider],
 	bpmnAlignElements: ["type", BpmnAlignElements]
 };
-// ../../node_modules/bpmn-js/lib/features/modeling/util/ModelingUtil.js
-init_dist();
-function getParent(element, anyType) {
-	if (isString(anyType)) anyType = [anyType];
-	while (element = element.parent) if (isAny$1(element, anyType)) return element;
-	return null;
-}
-function isDirectionHorizontal(element, elementRegistry) {
-	var parent = getParent(element, "bpmn:Process");
-	if (parent) return true;
-	var types = ["bpmn:Participant", "bpmn:Lane"];
-	parent = getParent(element, types);
-	if (parent) return isHorizontal$1(parent);
-	else if (isAny$1(element, types)) return isHorizontal$1(element);
-	var process = getBusinessObject$1(element);
-	for (; process; process = process.$parent) if (is$1(process, "bpmn:Process")) break;
-	if (!elementRegistry) return true;
-	var pool = elementRegistry.find(function(shape) {
-		var businessObject = getBusinessObject$1(shape);
-		return businessObject && businessObject.get("processRef") === process;
-	});
-	if (!pool) return true;
-	return isHorizontal$1(pool);
-}
 // ../../node_modules/bpmn-js/lib/features/auto-place/BpmnAutoPlaceUtil.js
 function getNewShapePosition(source, element, elementRegistry) {
 	var placeHorizontally = isDirectionHorizontal(source, elementRegistry);
@@ -1009,7 +985,7 @@ function CreateParticipantBehavior(canvas, eventBus, modeling) {
 		if (!children.length) return;
 		var childrenBBox = getBBox(children);
 		var participantBounds = getParticipantBounds(shape, childrenBBox);
-		assign$2(shape, participantBounds);
+		assign$1(shape, participantBounds);
 		context.createConstraints = getParticipantCreateConstraints(shape, childrenBBox);
 	});
 	eventBus.on("create.start", HIGH_PRIORITY$15, function(event) {
@@ -1271,70 +1247,6 @@ function getAncestor(element, type) {
 		element = element.parent;
 	}
 }
-// ../../node_modules/bpmn-js/lib/features/modeling/util/LaneUtil.js
-var abs$4 = Math.abs;
-function getTRBLResize(oldBounds, newBounds) {
-	return substractTRBL(asTRBL(newBounds), asTRBL(oldBounds));
-}
-var LANE_PARENTS = [
-	"bpmn:Participant",
-	"bpmn:Process",
-	"bpmn:SubProcess"
-];
-function collectLanes(shape, collectedShapes) {
-	collectedShapes = collectedShapes || [];
-	shape.children.filter(function(s) {
-		if (is$1(s, "bpmn:Lane")) {
-			collectLanes(s, collectedShapes);
-			collectedShapes.push(s);
-		}
-	});
-	return collectedShapes;
-}
-function getChildLanes(shape) {
-	return shape.children.filter(function(c) {
-		return is$1(c, "bpmn:Lane");
-	});
-}
-function getLanesRoot(shape) {
-	return getParent(shape, LANE_PARENTS) || shape;
-}
-function computeLanesResize(shape, newBounds) {
-	var rootElement = getLanesRoot(shape);
-	var allLanes = collectLanes(rootElement, is$1(rootElement, "bpmn:Process") ? [] : [rootElement]), shapeTrbl = asTRBL(shape), shapeNewTrbl = asTRBL(newBounds), trblResize = getTRBLResize(shape, newBounds), resizeNeeded = [];
-	var isHorizontalLane = isHorizontal$1(shape);
-	allLanes.forEach(function(other) {
-		if (other === shape) return;
-		var topResize = isHorizontalLane ? 0 : trblResize.top, rightResize = isHorizontalLane ? trblResize.right : 0, bottomResize = isHorizontalLane ? 0 : trblResize.bottom, leftResize = isHorizontalLane ? trblResize.left : 0;
-		var otherTrbl = asTRBL(other);
-		if (trblResize.top) {
-			if (abs$4(otherTrbl.bottom - shapeTrbl.top) < 10) bottomResize = shapeNewTrbl.top - otherTrbl.bottom;
-			if (abs$4(otherTrbl.top - shapeTrbl.top) < 5) topResize = shapeNewTrbl.top - otherTrbl.top;
-		}
-		if (trblResize.left) {
-			if (abs$4(otherTrbl.right - shapeTrbl.left) < 10) rightResize = shapeNewTrbl.left - otherTrbl.right;
-			if (abs$4(otherTrbl.left - shapeTrbl.left) < 5) leftResize = shapeNewTrbl.left - otherTrbl.left;
-		}
-		if (trblResize.bottom) {
-			if (abs$4(otherTrbl.top - shapeTrbl.bottom) < 10) topResize = shapeNewTrbl.bottom - otherTrbl.top;
-			if (abs$4(otherTrbl.bottom - shapeTrbl.bottom) < 5) bottomResize = shapeNewTrbl.bottom - otherTrbl.bottom;
-		}
-		if (trblResize.right) {
-			if (abs$4(otherTrbl.left - shapeTrbl.right) < 10) leftResize = shapeNewTrbl.right - otherTrbl.left;
-			if (abs$4(otherTrbl.right - shapeTrbl.right) < 5) rightResize = shapeNewTrbl.right - otherTrbl.right;
-		}
-		if (topResize || rightResize || bottomResize || leftResize) resizeNeeded.push({
-			shape: other,
-			newBounds: resizeTRBL(other, {
-				top: topResize,
-				right: rightResize,
-				bottom: bottomResize,
-				left: leftResize
-			})
-		});
-	});
-	return resizeNeeded;
-}
 // ../../node_modules/bpmn-js/lib/features/modeling/behavior/DeleteLaneBehavior.js
 var LOW_PRIORITY$13 = 500;
 function DeleteLaneBehavior(eventBus, spaceTool) {
@@ -1533,7 +1445,7 @@ function isPointInsideBBox(bbox, point) {
 	return x >= bbox.x && x <= bbox.x + bbox.width && y >= bbox.y && y <= bbox.y + bbox.height;
 }
 function copy(obj) {
-	return assign$2({}, obj);
+	return assign$1({}, obj);
 }
 // ../../node_modules/bpmn-js/lib/features/modeling/behavior/EventBasedGatewayBehavior.js
 function EventBasedGatewayBehavior(eventBus, modeling) {
@@ -2091,7 +2003,7 @@ function LabelBehavior(eventBus, modeling, bpmnFactory, textRenderer) {
 		if (labelTarget && hints.unsetLabel !== false) modeling.updateLabel(labelTarget, null, null, { removeShape: false });
 	});
 	function getVisibleLabelAdjustment(event) {
-		var context = event.context, connection = context.connection, label = connection.label, hints = assign$2({}, context.hints), newWaypoints = context.newWaypoints || connection.waypoints, oldWaypoints = context.oldWaypoints;
+		var context = event.context, connection = context.connection, label = connection.label, hints = assign$1({}, context.hints), newWaypoints = context.newWaypoints || connection.waypoints, oldWaypoints = context.oldWaypoints;
 		if (typeof hints.startChanged === "undefined") hints.startChanged = !!hints.connectionStart;
 		if (typeof hints.endChanged === "undefined") hints.endChanged = !!hints.connectionEnd;
 		return getLabelAdjustment(label, newWaypoints, oldWaypoints, hints);
@@ -2168,7 +2080,7 @@ init_dist();
 function LayoutConnectionBehavior(eventBus, modeling) {
 	CommandInterceptor$1.call(this, eventBus);
 	function getnewAnchorPoint(event, point) {
-		var context = event.context, connection = context.connection, hints = assign$2({}, context.hints), newWaypoints = context.newWaypoints || connection.waypoints, oldWaypoints = context.oldWaypoints;
+		var context = event.context, connection = context.connection, hints = assign$1({}, context.hints), newWaypoints = context.newWaypoints || connection.waypoints, oldWaypoints = context.oldWaypoints;
 		if (typeof hints.startChanged === "undefined") hints.startChanged = !!hints.connectionStart;
 		if (typeof hints.endChanged === "undefined") hints.endChanged = !!hints.connectionEnd;
 		return getConnectionAdjustment(point, newWaypoints, oldWaypoints, hints);
@@ -4084,7 +3996,7 @@ function CopyPaste(canvas, create, clipboard, elementFactory, eventBus, modeling
 	});
 	eventBus.on("copyPaste.pasteElements", function(context) {
 		var hints = context.hints;
-		assign$2(hints, { createElementsBehavior: false });
+		assign$1(hints, { createElementsBehavior: false });
 	});
 }
 CopyPaste.$inject = [
@@ -4162,12 +4074,12 @@ CopyPaste.prototype._paste = function(elements, target, position, hints) {
 				y: waypoint.y - bbox.y - bbox.height / 2
 			};
 		});
-		assign$2(element, {
+		assign$1(element, {
 			x: element.x - bbox.x - bbox.width / 2,
 			y: element.y - bbox.y - bbox.height / 2
 		});
 	});
-	return this._modeling.createElements(elements, position, target, assign$2({}, hints));
+	return this._modeling.createElements(elements, position, target, assign$1({}, hints));
 };
 CopyPaste.prototype._createElements = function(tree) {
 	var self = this;
@@ -4178,7 +4090,7 @@ CopyPaste.prototype._createElements = function(tree) {
 		depth = parseInt(depth, 10);
 		branch = sortBy(branch, "priority");
 		forEach$3(branch, function(descriptor) {
-			var attrs = assign$2({}, omit(descriptor, ["priority"]));
+			var attrs = assign$1({}, omit(descriptor, ["priority"]));
 			if (cache[descriptor.parent]) attrs.parent = cache[descriptor.parent];
 			else delete attrs.parent;
 			eventBus.fire("copyPaste.pasteElement", {
@@ -4337,7 +4249,7 @@ function copyWaypoints(element) {
 	});
 }
 function copyWaypoint(waypoint) {
-	return assign$2({}, waypoint);
+	return assign$1({}, waypoint);
 }
 function removeElement(element, elements) {
 	var index = elements.indexOf(element);
@@ -4613,7 +4525,7 @@ function BpmnReplace(bpmnFactory, elementFactory, moddleCopy, modeling, replace,
 			"color"
 		]);
 		var copyProps = intersection(getPropertyNames(oldBusinessObject.$descriptor), getPropertyNames(newBusinessObject.$descriptor, true));
-		assign$2(newBusinessObject, pick(targetElement, CUSTOM_PROPERTIES));
+		assign$1(newBusinessObject, pick(targetElement, CUSTOM_PROPERTIES));
 		var properties = filter(copyProps, function(propertyName) {
 			if (propertyName === "eventDefinitions") return hasEventDefinition$1(element, targetElement.eventDefinitionType);
 			if (propertyName === "loopCharacteristics") return !isEventSubProcess(newBusinessObject);
@@ -4812,7 +4724,7 @@ SpaceTool.prototype.init = function(event, context) {
 		shapes: elements.resizingShapes,
 		start
 	}));
-	assign$2(context, elements, {
+	assign$1(context, elements, {
 		axis,
 		direction,
 		spaceToolConstraints,
@@ -5461,7 +5373,7 @@ BpmnFactory.prototype.createDiLabel = function() {
 	return this.create("bpmndi:BPMNLabel", { bounds: this.createDiBounds() });
 };
 BpmnFactory.prototype.createDiShape = function(semantic, attrs) {
-	return this.create("bpmndi:BPMNShape", assign$2({
+	return this.create("bpmndi:BPMNShape", assign$1({
 		bpmnElement: semantic,
 		bounds: this.createDiBounds()
 	}, attrs));
@@ -5479,385 +5391,14 @@ BpmnFactory.prototype.createDiWaypoint = function(point) {
 	return this.create("dc:Point", pick(point, ["x", "y"]));
 };
 BpmnFactory.prototype.createDiEdge = function(semantic, attrs) {
-	return this.create("bpmndi:BPMNEdge", assign$2({
+	return this.create("bpmndi:BPMNEdge", assign$1({
 		bpmnElement: semantic,
 		waypoint: this.createDiWaypoints([])
 	}, attrs));
 };
 BpmnFactory.prototype.createDiPlane = function(semantic, attrs) {
-	return this.create("bpmndi:BPMNPlane", assign$2({ bpmnElement: semantic }, attrs));
+	return this.create("bpmndi:BPMNPlane", assign$1({ bpmnElement: semantic }, attrs));
 };
-// ../../node_modules/bpmn-js/lib/features/modeling/BpmnUpdater.js
-init_dist();
-function BpmnUpdater(eventBus, bpmnFactory, connectionDocking) {
-	CommandInterceptor$1.call(this, eventBus);
-	this._bpmnFactory = bpmnFactory;
-	var self = this;
-	function cropConnection(e) {
-		var context = e.context, hints = context.hints || {}, connection;
-		if (!context.cropped && hints.createElementsBehavior !== false) {
-			connection = context.connection;
-			connection.waypoints = connectionDocking.getCroppedWaypoints(connection);
-			context.cropped = true;
-		}
-	}
-	this.executed(["connection.layout", "connection.create"], cropConnection);
-	this.reverted(["connection.layout"], function(e) {
-		delete e.context.cropped;
-	});
-	function updateParent(e) {
-		var context = e.context;
-		self.updateParent(context.shape || context.connection, context.oldParent);
-	}
-	function reverseUpdateParent(e) {
-		var context = e.context;
-		var element = context.shape || context.connection, oldParent = context.parent || context.newParent;
-		self.updateParent(element, oldParent);
-	}
-	this.executed([
-		"shape.move",
-		"shape.create",
-		"shape.delete",
-		"connection.create",
-		"connection.move",
-		"connection.delete"
-	], ifBpmn(updateParent));
-	this.reverted([
-		"shape.move",
-		"shape.create",
-		"shape.delete",
-		"connection.create",
-		"connection.move",
-		"connection.delete"
-	], ifBpmn(reverseUpdateParent));
-	function updateRoot(event) {
-		var children = event.context.oldRoot.children;
-		forEach$3(children, function(child) {
-			if (is$1(child, "bpmn:BaseElement")) self.updateParent(child);
-		});
-	}
-	this.executed(["canvas.updateRoot"], updateRoot);
-	this.reverted(["canvas.updateRoot"], updateRoot);
-	function updateBounds(e) {
-		var shape = e.context.shape;
-		if (!is$1(shape, "bpmn:BaseElement")) return;
-		self.updateBounds(shape);
-	}
-	this.executed([
-		"shape.move",
-		"shape.create",
-		"shape.resize"
-	], ifBpmn(function(event) {
-		if (event.context.shape.type === "label") return;
-		updateBounds(event);
-	}));
-	this.reverted([
-		"shape.move",
-		"shape.create",
-		"shape.resize"
-	], ifBpmn(function(event) {
-		if (event.context.shape.type === "label") return;
-		updateBounds(event);
-	}));
-	eventBus.on("shape.changed", function(event) {
-		if (event.element.type === "label") updateBounds({ context: { shape: event.element } });
-	});
-	function updateConnection(e) {
-		self.updateConnection(e.context);
-	}
-	this.executed([
-		"connection.create",
-		"connection.move",
-		"connection.delete",
-		"connection.reconnect"
-	], ifBpmn(updateConnection));
-	this.reverted([
-		"connection.create",
-		"connection.move",
-		"connection.delete",
-		"connection.reconnect"
-	], ifBpmn(updateConnection));
-	function updateConnectionWaypoints(e) {
-		self.updateConnectionWaypoints(e.context.connection);
-	}
-	this.executed([
-		"connection.layout",
-		"connection.move",
-		"connection.updateWaypoints"
-	], ifBpmn(updateConnectionWaypoints));
-	this.reverted([
-		"connection.layout",
-		"connection.move",
-		"connection.updateWaypoints"
-	], ifBpmn(updateConnectionWaypoints));
-	this.executed("connection.reconnect", ifBpmn(function(event) {
-		var context = event.context, connection = context.connection, oldSource = context.oldSource, newSource = context.newSource, connectionBo = getBusinessObject$1(connection), oldSourceBo = getBusinessObject$1(oldSource), newSourceBo = getBusinessObject$1(newSource);
-		if (connectionBo.conditionExpression && !isAny$1(newSourceBo, [
-			"bpmn:Activity",
-			"bpmn:ExclusiveGateway",
-			"bpmn:InclusiveGateway"
-		])) {
-			context.oldConditionExpression = connectionBo.conditionExpression;
-			delete connectionBo.conditionExpression;
-		}
-		if (oldSource !== newSource && oldSourceBo.default === connectionBo) {
-			context.oldDefault = oldSourceBo.default;
-			delete oldSourceBo.default;
-		}
-	}));
-	this.reverted("connection.reconnect", ifBpmn(function(event) {
-		var context = event.context, connection = context.connection, oldSource = context.oldSource, newSource = context.newSource, connectionBo = getBusinessObject$1(connection), oldSourceBo = getBusinessObject$1(oldSource), newSourceBo = getBusinessObject$1(newSource);
-		if (context.oldConditionExpression) connectionBo.conditionExpression = context.oldConditionExpression;
-		if (context.oldDefault) {
-			oldSourceBo.default = context.oldDefault;
-			delete newSourceBo.default;
-		}
-	}));
-	function updateAttachment(e) {
-		self.updateAttachment(e.context);
-	}
-	this.executed(["element.updateAttachment"], ifBpmn(updateAttachment));
-	this.reverted(["element.updateAttachment"], ifBpmn(updateAttachment));
-	this.executed("element.updateLabel", ifBpmn(updateBPMNLabel));
-	this.reverted("element.updateLabel", ifBpmn(updateBPMNLabel));
-	function updateBPMNLabel(event) {
-		const { element } = event.context, label = getLabel(element);
-		const di = getDi$1(element), diLabel = di && di.get("label");
-		if (isLabelExternal(element) || isPlane(element)) return;
-		if (label && !diLabel) di.set("label", bpmnFactory.create("bpmndi:BPMNLabel"));
-		else if (!label && diLabel) di.set("label", void 0);
-	}
-	this.executed("shape.delete", ifBpmn(function(event) {
-		const context = event.context, labelTarget = context.labelTarget, di = labelTarget && getDi$1(labelTarget), diLabel = di && di.get("label");
-		if (!diLabel) return;
-		context.oldDiLabel = diLabel;
-		di.set("label", void 0);
-	}));
-	this.reverted("shape.delete", ifBpmn(function(event) {
-		const { labelTarget, oldDiLabel } = event.context;
-		if (oldDiLabel) getDi$1(labelTarget).set("label", oldDiLabel);
-	}));
-}
-e$1(BpmnUpdater, CommandInterceptor$1);
-BpmnUpdater.$inject = [
-	"eventBus",
-	"bpmnFactory",
-	"connectionDocking"
-];
-BpmnUpdater.prototype.updateAttachment = function(context) {
-	var shape = context.shape, businessObject = shape.businessObject, host = shape.host;
-	businessObject.attachedToRef = host && host.businessObject;
-};
-BpmnUpdater.prototype.updateParent = function(element, oldParent) {
-	if (isLabel$1(element)) return;
-	if (is$1(element, "bpmn:DataStoreReference") && element.parent && is$1(element.parent, "bpmn:Collaboration")) return;
-	var parentShape = element.parent;
-	var businessObject = element.businessObject, di = getDi$1(element), parentBusinessObject = parentShape && parentShape.businessObject, parentDi = getDi$1(parentShape);
-	if (is$1(element, "bpmn:FlowNode")) this.updateFlowNodeRefs(businessObject, parentBusinessObject, oldParent && oldParent.businessObject);
-	if (is$1(element, "bpmn:DataOutputAssociation")) {
-		if (element.source) parentBusinessObject = element.source.businessObject;
-		else parentBusinessObject = null;
-	}
-	if (is$1(element, "bpmn:DataInputAssociation")) {
-		if (element.target) parentBusinessObject = element.target.businessObject;
-		else parentBusinessObject = null;
-	}
-	this.updateSemanticParent(businessObject, parentBusinessObject);
-	if (is$1(element, "bpmn:DataObjectReference") && businessObject.dataObjectRef) this.updateSemanticParent(businessObject.dataObjectRef, parentBusinessObject);
-	this.updateDiParent(di, parentDi);
-};
-BpmnUpdater.prototype.updateBounds = function(shape) {
-	var di = getDi$1(shape), embeddedLabelBounds = getEmbeddedLabelBounds(shape);
-	if (embeddedLabelBounds) {
-		var embeddedLabelBoundsDelta = delta(embeddedLabelBounds, di.get("bounds"));
-		assign$2(embeddedLabelBounds, {
-			x: shape.x + embeddedLabelBoundsDelta.x,
-			y: shape.y + embeddedLabelBoundsDelta.y
-		});
-	}
-	var target = isLabel$1(shape) ? this._getLabel(di) : di;
-	var bounds = target.bounds;
-	if (!bounds) {
-		bounds = this._bpmnFactory.createDiBounds();
-		target.set("bounds", bounds);
-	}
-	assign$2(bounds, {
-		x: shape.x,
-		y: shape.y,
-		width: shape.width,
-		height: shape.height
-	});
-};
-BpmnUpdater.prototype.updateFlowNodeRefs = function(businessObject, newContainment, oldContainment) {
-	if (oldContainment === newContainment) return;
-	var oldRefs, newRefs;
-	if (is$1(oldContainment, "bpmn:Lane")) {
-		oldRefs = oldContainment.get("flowNodeRef");
-		remove(oldRefs, businessObject);
-	}
-	if (is$1(newContainment, "bpmn:Lane")) {
-		newRefs = newContainment.get("flowNodeRef");
-		add(newRefs, businessObject);
-	}
-};
-BpmnUpdater.prototype.updateDiConnection = function(connection, newSource, newTarget) {
-	var connectionDi = getDi$1(connection), newSourceDi = getDi$1(newSource), newTargetDi = getDi$1(newTarget);
-	if (connectionDi.sourceElement && connectionDi.sourceElement.bpmnElement !== getBusinessObject$1(newSource)) connectionDi.sourceElement = newSource && newSourceDi;
-	if (connectionDi.targetElement && connectionDi.targetElement.bpmnElement !== getBusinessObject$1(newTarget)) connectionDi.targetElement = newTarget && newTargetDi;
-};
-BpmnUpdater.prototype.updateDiParent = function(di, parentDi) {
-	if (parentDi && !is$1(parentDi, "bpmndi:BPMNPlane")) parentDi = parentDi.$parent;
-	if (di.$parent === parentDi) return;
-	var planeElements = (parentDi || di.$parent).get("planeElement");
-	if (parentDi) {
-		planeElements.push(di);
-		di.$parent = parentDi;
-	} else {
-		remove(planeElements, di);
-		di.$parent = null;
-	}
-};
-function getDefinitions(element) {
-	while (element && !is$1(element, "bpmn:Definitions")) element = element.$parent;
-	return element;
-}
-BpmnUpdater.prototype.getLaneSet = function(container) {
-	var laneSet, laneSets;
-	if (is$1(container, "bpmn:Lane")) {
-		laneSet = container.childLaneSet;
-		if (!laneSet) {
-			laneSet = this._bpmnFactory.create("bpmn:LaneSet");
-			container.childLaneSet = laneSet;
-			laneSet.$parent = container;
-		}
-		return laneSet;
-	}
-	if (is$1(container, "bpmn:Participant")) container = container.processRef;
-	laneSets = container.get("laneSets");
-	laneSet = laneSets[0];
-	if (!laneSet) {
-		laneSet = this._bpmnFactory.create("bpmn:LaneSet");
-		laneSet.$parent = container;
-		laneSets.push(laneSet);
-	}
-	return laneSet;
-};
-BpmnUpdater.prototype.updateSemanticParent = function(businessObject, newParent, visualParent) {
-	var containment;
-	if (businessObject.$parent === newParent) return;
-	if (is$1(businessObject, "bpmn:DataInput") || is$1(businessObject, "bpmn:DataOutput")) {
-		if (is$1(newParent, "bpmn:Participant") && "processRef" in newParent) newParent = newParent.processRef;
-		if ("ioSpecification" in newParent && newParent.ioSpecification === businessObject.$parent) return;
-	}
-	if (is$1(businessObject, "bpmn:Lane")) {
-		if (newParent) newParent = this.getLaneSet(newParent);
-		containment = "lanes";
-	} else if (is$1(businessObject, "bpmn:FlowElement")) {
-		if (newParent) {
-			if (is$1(newParent, "bpmn:Participant")) newParent = newParent.processRef;
-			else if (is$1(newParent, "bpmn:Lane")) do
-				newParent = newParent.$parent.$parent;
-			while (is$1(newParent, "bpmn:Lane"));
-		}
-		containment = "flowElements";
-	} else if (is$1(businessObject, "bpmn:Artifact")) {
-		while (newParent && !is$1(newParent, "bpmn:Process") && !is$1(newParent, "bpmn:SubProcess") && !is$1(newParent, "bpmn:Collaboration")) if (is$1(newParent, "bpmn:Participant")) {
-			newParent = newParent.processRef;
-			break;
-		} else newParent = newParent.$parent;
-		containment = "artifacts";
-	} else if (is$1(businessObject, "bpmn:MessageFlow")) containment = "messageFlows";
-	else if (is$1(businessObject, "bpmn:Participant")) {
-		containment = "participants";
-		var process = businessObject.processRef, definitions;
-		if (process) {
-			definitions = getDefinitions(businessObject.$parent || newParent);
-			if (businessObject.$parent) {
-				remove(definitions.get("rootElements"), process);
-				process.$parent = null;
-			}
-			if (newParent) {
-				add(definitions.get("rootElements"), process);
-				process.$parent = definitions;
-			}
-		}
-	} else if (is$1(businessObject, "bpmn:DataOutputAssociation")) containment = "dataOutputAssociations";
-	else if (is$1(businessObject, "bpmn:DataInputAssociation")) containment = "dataInputAssociations";
-	if (!containment) throw new Error(`no parent for <${businessObject.id}> in <${newParent.id}>`);
-	var children;
-	if (businessObject.$parent) {
-		children = businessObject.$parent.get(containment);
-		remove(children, businessObject);
-	}
-	if (!newParent) businessObject.$parent = null;
-	else {
-		children = newParent.get(containment);
-		children.push(businessObject);
-		businessObject.$parent = newParent;
-	}
-	if (visualParent) {
-		var diChildren = visualParent.get(containment);
-		remove(children, businessObject);
-		if (newParent) {
-			if (!diChildren) {
-				diChildren = [];
-				newParent.set(containment, diChildren);
-			}
-			diChildren.push(businessObject);
-		}
-	}
-};
-BpmnUpdater.prototype.updateConnectionWaypoints = function(connection) {
-	getDi$1(connection).set("waypoint", this._bpmnFactory.createDiWaypoints(connection.waypoints));
-};
-BpmnUpdater.prototype.updateConnection = function(context) {
-	var connection = context.connection, businessObject = getBusinessObject$1(connection), newSource = connection.source, newSourceBo = getBusinessObject$1(newSource), newTarget = connection.target, newTargetBo = getBusinessObject$1(connection.target), visualParent;
-	if (!is$1(businessObject, "bpmn:DataAssociation")) {
-		var inverseSet = is$1(businessObject, "bpmn:SequenceFlow");
-		if (businessObject.sourceRef !== newSourceBo) {
-			if (inverseSet) {
-				remove(businessObject.sourceRef && businessObject.sourceRef.get("outgoing"), businessObject);
-				if (newSourceBo && newSourceBo.get("outgoing")) newSourceBo.get("outgoing").push(businessObject);
-			}
-			businessObject.sourceRef = newSourceBo;
-		}
-		if (businessObject.targetRef !== newTargetBo) {
-			if (inverseSet) {
-				remove(businessObject.targetRef && businessObject.targetRef.get("incoming"), businessObject);
-				if (newTargetBo && newTargetBo.get("incoming")) newTargetBo.get("incoming").push(businessObject);
-			}
-			businessObject.targetRef = newTargetBo;
-		}
-	} else if (is$1(businessObject, "bpmn:DataInputAssociation")) {
-		businessObject.get("sourceRef")[0] = newSourceBo;
-		visualParent = context.parent || context.newParent || newTargetBo;
-		this.updateSemanticParent(businessObject, newTargetBo, visualParent);
-	} else if (is$1(businessObject, "bpmn:DataOutputAssociation")) {
-		visualParent = context.parent || context.newParent || newSourceBo;
-		this.updateSemanticParent(businessObject, newSourceBo, visualParent);
-		businessObject.targetRef = newTargetBo;
-	}
-	this.updateConnectionWaypoints(connection);
-	this.updateDiConnection(connection, newSource, newTarget);
-};
-BpmnUpdater.prototype._getLabel = function(di) {
-	if (!di.label) di.label = this._bpmnFactory.createDiLabel();
-	return di.label;
-};
-function ifBpmn(fn) {
-	return function(event) {
-		var context = event.context, element = context.shape || context.connection || context.element;
-		if (is$1(element, "bpmn:BaseElement")) fn(event);
-	};
-}
-function getEmbeddedLabelBounds(shape) {
-	if (!is$1(shape, "bpmn:Activity")) return;
-	var di = getDi$1(shape);
-	if (!di) return;
-	var label = di.get("label");
-	if (!label) return;
-	return label.get("bounds");
-}
 // ../../node_modules/bpmn-js/lib/util/ElementSizeUtil.js
 var DEFAULT_SIZE = {
 	width: 100,
@@ -5959,7 +5500,7 @@ ElementFactory.prototype._baseCreate = ElementFactory$1.prototype.create;
 ElementFactory.prototype.create = function(elementType, attrs) {
 	if (elementType === "label") {
 		var di = attrs.di || this._bpmnFactory.createDiLabel();
-		return this._baseCreate(elementType, assign$2({
+		return this._baseCreate(elementType, assign$1({
 			type: "label",
 			di
 		}, DEFAULT_LABEL_SIZE, attrs));
@@ -5967,7 +5508,7 @@ ElementFactory.prototype.create = function(elementType, attrs) {
 	return this.createElement(elementType, attrs);
 };
 ElementFactory.prototype.createElement = function(elementType, attrs) {
-	attrs = assign$2({}, attrs || {});
+	attrs = assign$1({}, attrs || {});
 	var size;
 	var businessObject = attrs.businessObject, di = attrs.di;
 	if (!businessObject) {
@@ -5975,12 +5516,12 @@ ElementFactory.prototype.createElement = function(elementType, attrs) {
 		businessObject = this._bpmnFactory.create(attrs.type);
 	}
 	if (!isModdleDi(di)) {
-		var diAttrs = assign$2({}, di || {}, { id: businessObject.id + "_di" });
+		var diAttrs = assign$1({}, di || {}, { id: businessObject.id + "_di" });
 		if (elementType === "root") di = this._bpmnFactory.createDiPlane(businessObject, diAttrs);
 		else if (elementType === "connection") di = this._bpmnFactory.createDiEdge(businessObject, diAttrs);
 		else di = this._bpmnFactory.createDiShape(businessObject, diAttrs);
 	}
-	if (is$1(businessObject, "bpmn:Group")) attrs = assign$2({ isFrame: true }, attrs);
+	if (is$1(businessObject, "bpmn:Group")) attrs = assign$1({ isFrame: true }, attrs);
 	attrs = applyAttributes(businessObject, attrs, [
 		"processRef",
 		"isInterrupting",
@@ -6014,7 +5555,7 @@ ElementFactory.prototype.createElement = function(elementType, attrs) {
 		delete attrs.eventDefinitionType;
 	}
 	size = this.getDefaultSize(businessObject, di);
-	attrs = assign$2({ id: businessObject.id }, size, attrs, {
+	attrs = assign$1({ id: businessObject.id }, size, attrs, {
 		businessObject,
 		di
 	});
@@ -6025,7 +5566,7 @@ ElementFactory.prototype.getDefaultSize = function(element, di) {
 };
 ElementFactory.prototype.createParticipantShape = function(attrs) {
 	if (!isObject$1(attrs)) attrs = { isExpanded: attrs };
-	attrs = assign$2({ type: "bpmn:Participant" }, attrs || {});
+	attrs = assign$1({ type: "bpmn:Participant" }, attrs || {});
 	if (attrs.isExpanded !== false) attrs.processRef = this._bpmnFactory.create("bpmn:Process");
 	return this.createShape(attrs);
 };
@@ -6178,7 +5719,7 @@ function setDiProperties(di, properties) {
 }
 var referencePropertyNames = ["default"];
 function unwrapBusinessObjects(properties) {
-	var unwrappedProps = assign$2({}, properties);
+	var unwrappedProps = assign$1({}, properties);
 	referencePropertyNames.forEach(function(name) {
 		if (name in properties) unwrappedProps[name] = getBusinessObject$1(unwrappedProps[name]);
 	});
@@ -6407,102 +5948,6 @@ ResizeLaneHandler.prototype.resizeSpace = function(shape, newBounds) {
 		}, direction);
 	}
 };
-// ../../node_modules/bpmn-js/lib/features/modeling/cmd/UpdateFlowNodeRefsHandler.js
-var FLOW_NODE_REFS_ATTR = "flowNodeRef";
-var LANES_ATTR = "lanes";
-function UpdateFlowNodeRefsHandler() {}
-UpdateFlowNodeRefsHandler.prototype._computeUpdates = function(flowNodeShapes, laneShapes) {
-	var handledNodes = [];
-	var updates = [];
-	var participantCache = {};
-	var allFlowNodeShapes = [];
-	function isInLaneShape(element, laneShape) {
-		var laneTrbl = asTRBL(laneShape);
-		var elementMid = {
-			x: element.x + element.width / 2,
-			y: element.y + element.height / 2
-		};
-		return elementMid.x > laneTrbl.left && elementMid.x < laneTrbl.right && elementMid.y > laneTrbl.top && elementMid.y < laneTrbl.bottom;
-	}
-	function addFlowNodeShape(flowNodeShape) {
-		if (handledNodes.indexOf(flowNodeShape) === -1) {
-			allFlowNodeShapes.push(flowNodeShape);
-			handledNodes.push(flowNodeShape);
-		}
-	}
-	function getAllLaneShapes(flowNodeShape) {
-		var root = getLanesRoot(flowNodeShape);
-		if (!participantCache[root.id]) participantCache[root.id] = collectLanes(root);
-		return participantCache[root.id];
-	}
-	function getNewLanes(flowNodeShape) {
-		if (!flowNodeShape.parent) return [];
-		return getAllLaneShapes(flowNodeShape).filter(function(l) {
-			return isInLaneShape(flowNodeShape, l);
-		}).map(function(shape) {
-			return shape.businessObject;
-		});
-	}
-	laneShapes.forEach(function(laneShape) {
-		var root = getLanesRoot(laneShape);
-		if (!root || handledNodes.indexOf(root) !== -1) return;
-		root.children.filter(function(c) {
-			return is$1(c, "bpmn:FlowNode");
-		}).forEach(addFlowNodeShape);
-		handledNodes.push(root);
-	});
-	flowNodeShapes.forEach(addFlowNodeShape);
-	allFlowNodeShapes.forEach(function(flowNodeShape) {
-		var flowNode = flowNodeShape.businessObject;
-		var remove = flowNode.get(LANES_ATTR).slice(), add = getNewLanes(flowNodeShape);
-		updates.push({
-			flowNode,
-			remove,
-			add
-		});
-	});
-	laneShapes.forEach(function(laneShape) {
-		var lane = laneShape.businessObject;
-		if (!laneShape.parent) lane.get(FLOW_NODE_REFS_ATTR).forEach(function(flowNode) {
-			updates.push({
-				flowNode,
-				remove: [lane],
-				add: []
-			});
-		});
-	});
-	return updates;
-};
-UpdateFlowNodeRefsHandler.prototype.execute = function(context) {
-	var updates = context.updates;
-	if (!updates) updates = context.updates = this._computeUpdates(context.flowNodeShapes, context.laneShapes);
-	updates.forEach(function(update) {
-		var flowNode = update.flowNode, lanes = flowNode.get(LANES_ATTR);
-		update.remove.forEach(function(oldLane) {
-			remove(lanes, oldLane);
-			remove(oldLane.get(FLOW_NODE_REFS_ATTR), flowNode);
-		});
-		update.add.forEach(function(newLane) {
-			add(lanes, newLane);
-			add(newLane.get(FLOW_NODE_REFS_ATTR), flowNode);
-		});
-	});
-	return [];
-};
-UpdateFlowNodeRefsHandler.prototype.revert = function(context) {
-	context.updates.forEach(function(update) {
-		var flowNode = update.flowNode, lanes = flowNode.get(LANES_ATTR);
-		update.add.forEach(function(newLane) {
-			remove(lanes, newLane);
-			remove(newLane.get(FLOW_NODE_REFS_ATTR), flowNode);
-		});
-		update.remove.forEach(function(oldLane) {
-			add(lanes, oldLane);
-			add(oldLane.get(FLOW_NODE_REFS_ATTR), flowNode);
-		});
-	});
-	return [];
-};
 // ../../node_modules/bpmn-js/lib/features/modeling/cmd/UpdateCategoryValueRefsHandler.js
 var CATEGORY_VALUE_REFS_ATTR = "categoryValueRef";
 function UpdateCategoryValueRefsHandler(bpmnFactory, elementRegistry) {
@@ -6709,8 +6154,8 @@ SetColorHandler.prototype.postExecute = function(context) {
 	var elements = context.elements, colors = context.colors || DEFAULT_COLORS;
 	var self = this;
 	var di = {};
-	if ("fill" in colors) assign$2(di, { "background-color": this._normalizeColor(colors.fill) });
-	if ("stroke" in colors) assign$2(di, { "border-color": this._normalizeColor(colors.stroke) });
+	if ("fill" in colors) assign$1(di, { "background-color": this._normalizeColor(colors.fill) });
+	if ("stroke" in colors) assign$1(di, { "border-color": this._normalizeColor(colors.stroke) });
 	forEach$3(elements, function(element) {
 		var assignedDi = isConnection$1(element) ? pick(di, ["border-color"]) : di, elementDi = getDi$1(element);
 		ensureLegacySupport(assignedDi);
@@ -7077,7 +6522,7 @@ function repairConnection(source, target, start, end, waypoints, hints) {
 		start = getMid(source);
 		end = getMid(target);
 	}
-	hints = assign$2({ preferredLayouts: [] }, hints);
+	hints = assign$1({ preferredLayouts: [] }, hints);
 	waypoints = waypoints || [];
 	var repairedWaypoints = hints.preferredLayouts.indexOf("straight") !== -1 && tryLayoutStraight(source, target, start, end, hints);
 	if (repairedWaypoints) return repairedWaypoints;
@@ -7325,7 +6770,7 @@ BpmnLayouter.prototype.layoutConnection = function(connection, hints) {
 		else manhattanOptions = { preferredLayouts: layout.default };
 	}
 	if (manhattanOptions) {
-		manhattanOptions = assign$2(manhattanOptions, hints);
+		manhattanOptions = assign$1(manhattanOptions, hints);
 		updatedWaypoints = withoutRedundantPoints(repairConnection(source, target, connectionStart, connectionEnd, waypoints, manhattanOptions));
 	}
 	return updatedWaypoints || [connectionStart, connectionEnd];
@@ -7497,13 +6942,13 @@ function AppendPreview(complexPreview, connectionDocking, elementFactory, eventB
 }
 AppendPreview.prototype.create = function(source, type, options) {
 	const complexPreview = this._complexPreview, connectionDocking = this._connectionDocking, elementFactory = this._elementFactory, eventBus = this._eventBus, layouter = this._layouter, rules = this._rules;
-	const shape = elementFactory.createShape(assign$2({ type }, options));
+	const shape = elementFactory.createShape(assign$1({ type }, options));
 	const position = eventBus.fire("autoPlace", {
 		source,
 		shape
 	});
 	if (!position) return;
-	assign$2(shape, {
+	assign$1(shape, {
 		x: position.x - round(shape.width / 2),
 		y: position.y - round(shape.height / 2)
 	});
@@ -8669,7 +8114,7 @@ ContextPadProvider.$inject = [
 ContextPadProvider.prototype.getMultiElementContextPadEntries = function(elements) {
 	var modeling = this._modeling;
 	var actions = {};
-	if (this._isDeleteAllowed(elements)) assign$2(actions, { "delete": {
+	if (this._isDeleteAllowed(elements)) assign$1(actions, { "delete": {
 		group: "edit",
 		className: "bpmn-icon-trash",
 		title: this._translate("Delete"),
@@ -8688,7 +8133,7 @@ ContextPadProvider.prototype.getContextPadEntries = function(element) {
 	var contextPad = this._contextPad, modeling = this._modeling, elementFactory = this._elementFactory, connect = this._connect, create = this._create, popupMenu = this._popupMenu, autoPlace = this._autoPlace, translate = this._translate, appendPreview = this._appendPreview;
 	var actions = {};
 	if (element.type === "label") {
-		if (this._isDeleteAllowed([element])) assign$2(actions, deleteAction());
+		if (this._isDeleteAllowed([element])) assign$1(actions, deleteAction());
 		return actions;
 	}
 	var businessObject = element.businessObject;
@@ -8716,7 +8161,7 @@ ContextPadProvider.prototype.getContextPadEntries = function(element) {
 	}
 	function appendAction(type, className, title, options) {
 		function appendStart(event, element) {
-			var shape = elementFactory.createShape(assign$2({ type }, options));
+			var shape = elementFactory.createShape(assign$1({ type }, options));
 			create.start(event, shape, { source: element });
 		}
 		return {
@@ -8726,7 +8171,7 @@ ContextPadProvider.prototype.getContextPadEntries = function(element) {
 			action: {
 				dragstart: appendStart,
 				click: autoPlace ? function(_, element) {
-					var shape = elementFactory.createShape(assign$2({ type }, options));
+					var shape = elementFactory.createShape(assign$1({ type }, options));
 					autoPlace.append(element, shape);
 				} : appendStart,
 				hover: autoPlace ? function(_, element) {
@@ -8746,7 +8191,7 @@ ContextPadProvider.prototype.getContextPadEntries = function(element) {
 	}
 	if (isAny$1(businessObject, ["bpmn:Lane", "bpmn:Participant"]) && isExpanded$1(element)) {
 		var childLanes = getChildLanes(element);
-		assign$2(actions, { "lane-insert-above": {
+		assign$1(actions, { "lane-insert-above": {
 			group: "lane-insert-above",
 			className: "bpmn-icon-lane-insert-above",
 			title: translate("Add lane above"),
@@ -8755,20 +8200,20 @@ ContextPadProvider.prototype.getContextPadEntries = function(element) {
 			} }
 		} });
 		if (childLanes.length < 2) {
-			if (isHorizontal$1(element) ? element.height >= 120 : element.width >= 120) assign$2(actions, { "lane-divide-two": {
+			if (isHorizontal$1(element) ? element.height >= 120 : element.width >= 120) assign$1(actions, { "lane-divide-two": {
 				group: "lane-divide",
 				className: "bpmn-icon-lane-divide-two",
 				title: translate("Divide into two lanes"),
 				action: { click: splitLaneHandler(2) }
 			} });
-			if (isHorizontal$1(element) ? element.height >= 180 : element.width >= 180) assign$2(actions, { "lane-divide-three": {
+			if (isHorizontal$1(element) ? element.height >= 180 : element.width >= 180) assign$1(actions, { "lane-divide-three": {
 				group: "lane-divide",
 				className: "bpmn-icon-lane-divide-three",
 				title: translate("Divide into three lanes"),
 				action: { click: splitLaneHandler(3) }
 			} });
 		}
-		assign$2(actions, { "lane-insert-below": {
+		assign$1(actions, { "lane-insert-below": {
 			group: "lane-insert-below",
 			className: "bpmn-icon-lane-insert-below",
 			title: translate("Add lane below"),
@@ -8778,27 +8223,27 @@ ContextPadProvider.prototype.getContextPadEntries = function(element) {
 		} });
 	}
 	if (is$1(businessObject, "bpmn:FlowNode")) {
-		if (is$1(businessObject, "bpmn:EventBasedGateway")) assign$2(actions, {
+		if (is$1(businessObject, "bpmn:EventBasedGateway")) assign$1(actions, {
 			"append.receive-task": appendAction("bpmn:ReceiveTask", "bpmn-icon-receive-task", translate("Append receive task")),
 			"append.message-intermediate-event": appendAction("bpmn:IntermediateCatchEvent", "bpmn-icon-intermediate-event-catch-message", translate("Append message intermediate catch event"), { eventDefinitionType: "bpmn:MessageEventDefinition" }),
 			"append.timer-intermediate-event": appendAction("bpmn:IntermediateCatchEvent", "bpmn-icon-intermediate-event-catch-timer", translate("Append timer intermediate catch event"), { eventDefinitionType: "bpmn:TimerEventDefinition" }),
 			"append.condition-intermediate-event": appendAction("bpmn:IntermediateCatchEvent", "bpmn-icon-intermediate-event-catch-condition", translate("Append conditional intermediate catch event"), { eventDefinitionType: "bpmn:ConditionalEventDefinition" }),
 			"append.signal-intermediate-event": appendAction("bpmn:IntermediateCatchEvent", "bpmn-icon-intermediate-event-catch-signal", translate("Append signal intermediate catch event"), { eventDefinitionType: "bpmn:SignalEventDefinition" })
 		});
-		else if (isEventType(businessObject, "bpmn:BoundaryEvent", "bpmn:CompensateEventDefinition")) assign$2(actions, { "append.compensation-activity": appendAction("bpmn:Task", "bpmn-icon-task", translate("Append compensation activity"), { isForCompensation: true }) });
-		else if (!is$1(businessObject, "bpmn:EndEvent") && !businessObject.isForCompensation && !isEventType(businessObject, "bpmn:IntermediateThrowEvent", "bpmn:LinkEventDefinition") && !isEventSubProcess(businessObject)) assign$2(actions, {
+		else if (isEventType(businessObject, "bpmn:BoundaryEvent", "bpmn:CompensateEventDefinition")) assign$1(actions, { "append.compensation-activity": appendAction("bpmn:Task", "bpmn-icon-task", translate("Append compensation activity"), { isForCompensation: true }) });
+		else if (!is$1(businessObject, "bpmn:EndEvent") && !businessObject.isForCompensation && !isEventType(businessObject, "bpmn:IntermediateThrowEvent", "bpmn:LinkEventDefinition") && !isEventSubProcess(businessObject)) assign$1(actions, {
 			"append.end-event": appendAction("bpmn:EndEvent", "bpmn-icon-end-event-none", translate("Append end event")),
 			"append.gateway": appendAction("bpmn:ExclusiveGateway", "bpmn-icon-gateway-none", translate("Append gateway")),
 			"append.append-task": appendAction("bpmn:Task", "bpmn-icon-task", translate("Append task")),
 			"append.intermediate-event": appendAction("bpmn:IntermediateThrowEvent", "bpmn-icon-intermediate-event-none", translate("Append intermediate/boundary event"))
 		});
 	}
-	if (!popupMenu.isEmpty(element, "bpmn-replace")) assign$2(actions, { "replace": {
+	if (!popupMenu.isEmpty(element, "bpmn-replace")) assign$1(actions, { "replace": {
 		group: "edit",
 		className: "bpmn-icon-screw-wrench",
 		title: translate("Change element"),
 		action: { click: function(event, element) {
-			var position = assign$2(getReplaceMenuPosition(element), { cursor: {
+			var position = assign$1(getReplaceMenuPosition(element), { cursor: {
 				x: event.x,
 				y: event.y
 			} });
@@ -8809,14 +8254,14 @@ ContextPadProvider.prototype.getContextPadEntries = function(element) {
 			});
 		} }
 	} });
-	if (is$1(businessObject, "bpmn:SequenceFlow")) assign$2(actions, { "append.text-annotation": appendAction("bpmn:TextAnnotation", "bpmn-icon-text-annotation", translate("Add text annotation")) });
-	if (is$1(businessObject, "bpmn:MessageFlow")) assign$2(actions, { "append.text-annotation": appendAction("bpmn:TextAnnotation", "bpmn-icon-text-annotation", translate("Add text annotation")) });
+	if (is$1(businessObject, "bpmn:SequenceFlow")) assign$1(actions, { "append.text-annotation": appendAction("bpmn:TextAnnotation", "bpmn-icon-text-annotation", translate("Add text annotation")) });
+	if (is$1(businessObject, "bpmn:MessageFlow")) assign$1(actions, { "append.text-annotation": appendAction("bpmn:TextAnnotation", "bpmn-icon-text-annotation", translate("Add text annotation")) });
 	if (isAny$1(businessObject, [
 		"bpmn:FlowNode",
 		"bpmn:InteractionNode",
 		"bpmn:DataObjectReference",
 		"bpmn:DataStoreReference"
-	])) assign$2(actions, {
+	])) assign$1(actions, {
 		"append.text-annotation": appendAction("bpmn:TextAnnotation", "bpmn-icon-text-annotation", translate("Add text annotation")),
 		"connect": {
 			group: "connect",
@@ -8828,7 +8273,7 @@ ContextPadProvider.prototype.getContextPadEntries = function(element) {
 			}
 		}
 	});
-	if (is$1(businessObject, "bpmn:TextAnnotation")) assign$2(actions, { "connect": {
+	if (is$1(businessObject, "bpmn:TextAnnotation")) assign$1(actions, { "connect": {
 		group: "connect",
 		className: "bpmn-icon-connection-multi",
 		title: translate("Connect using association"),
@@ -8837,7 +8282,7 @@ ContextPadProvider.prototype.getContextPadEntries = function(element) {
 			dragstart: startConnect
 		}
 	} });
-	if (isAny$1(businessObject, ["bpmn:DataObjectReference", "bpmn:DataStoreReference"])) assign$2(actions, { "connect": {
+	if (isAny$1(businessObject, ["bpmn:DataObjectReference", "bpmn:DataStoreReference"])) assign$1(actions, { "connect": {
 		group: "connect",
 		className: "bpmn-icon-connection-multi",
 		title: translate("Connect using data input association"),
@@ -8846,8 +8291,8 @@ ContextPadProvider.prototype.getContextPadEntries = function(element) {
 			dragstart: startConnect
 		}
 	} });
-	if (is$1(businessObject, "bpmn:Group")) assign$2(actions, { "append.text-annotation": appendAction("bpmn:TextAnnotation", "bpmn-icon-text-annotation", translate("Add text annotation")) });
-	if (this._isDeleteAllowed([element])) assign$2(actions, deleteAction());
+	if (is$1(businessObject, "bpmn:Group")) assign$1(actions, { "append.text-annotation": appendAction("bpmn:TextAnnotation", "bpmn-icon-text-annotation", translate("Add text annotation")) });
+	if (this._isDeleteAllowed([element])) assign$1(actions, deleteAction());
 	return actions;
 };
 function isEventType(businessObject, type, eventDefinitionType) {
@@ -8932,7 +8377,7 @@ DistributeElementsMenuProvider.$inject = [
 ];
 DistributeElementsMenuProvider.prototype.getPopupMenuEntries = function(target) {
 	var entries = {};
-	if (this._isAllowed(target)) assign$2(entries, this._getEntries(target));
+	if (this._isAllowed(target)) assign$1(entries, this._getEntries(target));
 	return entries;
 };
 DistributeElementsMenuProvider.prototype._isAllowed = function(elements) {
@@ -9162,8 +8607,8 @@ function snapSegment(gridSnapping, segmentStart, segmentEnd) {
 	if (horizontallyAligned(aligned)) snapped.y = gridSnapping.snapValue(segmentStart.y);
 	if (verticallyAligned(aligned)) snapped.x = gridSnapping.snapValue(segmentStart.x);
 	if ("x" in snapped || "y" in snapped) {
-		segmentStart = assign$2({}, segmentStart, snapped);
-		segmentEnd = assign$2({}, segmentEnd, snapped);
+		segmentStart = assign$1({}, segmentStart, snapped);
+		segmentEnd = assign$1({}, segmentEnd, snapped);
 	}
 	return [segmentStart, segmentEnd];
 }
@@ -9357,10 +8802,10 @@ LabelEditingProvider.prototype.activate = function(element) {
 	if (text === void 0) return;
 	var context = { text };
 	var bounds = this.getEditingBBox(element);
-	assign$2(context, bounds);
+	assign$1(context, bounds);
 	var options = {};
 	var style = context.style || {};
-	assign$2(style, {
+	assign$1(style, {
 		backgroundColor: null,
 		border: null
 	});
@@ -9369,28 +8814,28 @@ LabelEditingProvider.prototype.activate = function(element) {
 		"bpmn:Participant",
 		"bpmn:Lane",
 		"bpmn:CallActivity"
-	]) || isCollapsedSubProcess(element)) assign$2(options, { centerVertically: true });
+	]) || isCollapsedSubProcess(element)) assign$1(options, { centerVertically: true });
 	if (isLabelExternal(element)) {
-		assign$2(options, {
+		assign$1(options, {
 			resizable: true,
 			autoResize: true
 		});
-		assign$2(style, {
+		assign$1(style, {
 			backgroundColor: "#ffffff",
 			border: "1px solid #ccc"
 		});
 	}
 	if (is$1(element, "bpmn:TextAnnotation")) {
-		assign$2(options, {
+		assign$1(options, {
 			resizable: true,
 			autoResize: true
 		});
-		assign$2(style, {
+		assign$1(style, {
 			backgroundColor: "#ffffff",
 			border: "1px solid #ccc"
 		});
 	}
-	assign$2(context, {
+	assign$1(context, {
 		options,
 		style
 	});
@@ -9426,8 +8871,8 @@ LabelEditingProvider.prototype.getEditingBBox = function(element) {
 			width: bbox.width,
 			height: 30 * zoom
 		};
-		assign$2(bounds, laneBounds);
-		assign$2(style, {
+		assign$1(bounds, laneBounds);
+		assign$1(style, {
 			fontSize: defaultFontSize + "px",
 			lineHeight: defaultLineHeight,
 			paddingTop: 7 * zoom + "px",
@@ -9448,8 +8893,8 @@ LabelEditingProvider.prototype.getEditingBBox = function(element) {
 			x: mid.x - bbox.height / 2,
 			y: mid.y - bbox.width / 2
 		};
-		assign$2(bounds, poolBounds);
-		assign$2(style, {
+		assign$1(bounds, poolBounds);
+		assign$1(style, {
 			fontSize: defaultFontSize + "px",
 			lineHeight: defaultLineHeight,
 			paddingTop: 7 * zoom + "px",
@@ -9460,11 +8905,11 @@ LabelEditingProvider.prototype.getEditingBBox = function(element) {
 		});
 	}
 	if (isAny$1(element, ["bpmn:Task", "bpmn:CallActivity"]) || isCollapsedSubProcess(element)) {
-		assign$2(bounds, {
+		assign$1(bounds, {
 			width: bbox.width,
 			height: bbox.height
 		});
-		assign$2(style, {
+		assign$1(style, {
 			fontSize: defaultFontSize + "px",
 			lineHeight: defaultLineHeight,
 			paddingTop: 7 * zoom + "px",
@@ -9474,11 +8919,11 @@ LabelEditingProvider.prototype.getEditingBBox = function(element) {
 		});
 	}
 	if (isExpandedSubProcess(element)) {
-		assign$2(bounds, {
+		assign$1(bounds, {
 			width: bbox.width,
 			x: bbox.x
 		});
-		assign$2(style, {
+		assign$1(style, {
 			fontSize: defaultFontSize + "px",
 			lineHeight: defaultLineHeight,
 			paddingTop: 7 * zoom + "px",
@@ -9490,13 +8935,13 @@ LabelEditingProvider.prototype.getEditingBBox = function(element) {
 	var BORDER_WIDTH = 1;
 	var width = bbox.width + 2 * BORDER_WIDTH;
 	if (target.labelTarget) {
-		assign$2(bounds, {
+		assign$1(bounds, {
 			width,
 			height: bbox.height + 2 * BORDER_WIDTH,
 			x: bbox.x - BORDER_WIDTH,
 			y: bbox.y - BORDER_WIDTH
 		});
-		assign$2(style, {
+		assign$1(style, {
 			fontSize: externalFontSize + "px",
 			lineHeight: externalLineHeight
 		});
@@ -9511,19 +8956,19 @@ LabelEditingProvider.prototype.getEditingBBox = function(element) {
 		});
 		var height = externalFontSize;
 		var newLabelWidth = DEFAULT_LABEL_SIZE.width * zoom + 2 * BORDER_WIDTH;
-		assign$2(bounds, {
+		assign$1(bounds, {
 			width: newLabelWidth,
 			height: height + 2 * BORDER_WIDTH,
 			x: absoluteBBox.x - newLabelWidth / 2,
 			y: absoluteBBox.y - height / 2 - BORDER_WIDTH
 		});
-		assign$2(style, {
+		assign$1(style, {
 			fontSize: externalFontSize + "px",
 			lineHeight: externalLineHeight
 		});
 	}
 	if (is$1(element, "bpmn:TextAnnotation")) {
-		assign$2(bounds, {
+		assign$1(bounds, {
 			width: bbox.width + 2 * BORDER_WIDTH,
 			height: bbox.height + 2 * BORDER_WIDTH,
 			x: bbox.x - BORDER_WIDTH,
@@ -9531,7 +8976,7 @@ LabelEditingProvider.prototype.getEditingBBox = function(element) {
 			minWidth: 30 * zoom,
 			minHeight: 10 * zoom
 		});
-		assign$2(style, {
+		assign$1(style, {
 			textAlign: "left",
 			paddingTop: 7 * zoom + "px",
 			paddingBottom: 7 * zoom + "px",
@@ -9769,7 +9214,7 @@ init_dist();
 var ids = new IdGenerator("tt");
 function createRoot(parentNode) {
 	var root = domify("<div class=\"djs-tooltip-container\" />");
-	assign$1(root, {
+	assign$2(root, {
 		position: "absolute",
 		width: "0",
 		height: "0"
@@ -9778,7 +9223,7 @@ function createRoot(parentNode) {
 	return root;
 }
 function setPosition(el, x, y) {
-	assign$1(el, {
+	assign$2(el, {
 		left: x + "px",
 		top: y + "px"
 	});
@@ -9815,7 +9260,7 @@ Tooltips.prototype.add = function(tooltip) {
 	if (!tooltip.position) throw new Error("must specifiy tooltip position");
 	if (!tooltip.html) throw new Error("must specifiy tooltip html");
 	var id = this._ids.next();
-	tooltip = assign$2({}, this._tooltipDefaults, tooltip, { id });
+	tooltip = assign$1({}, this._tooltipDefaults, tooltip, { id });
 	this._addTooltip(tooltip);
 	if (tooltip.timeout) this.setTimeout(tooltip);
 	return id;
@@ -9879,7 +9324,7 @@ Tooltips.prototype._addTooltip = function(tooltip) {
 	if (html.get && html.constructor.prototype.jquery) html = html.get(0);
 	if (isString(html)) html = domify(html);
 	htmlContainer = domify("<div data-tooltip-id=\"" + id + "\" class=\"" + tooltipClass + "\">");
-	assign$1(htmlContainer, { position: "absolute" });
+	assign$2(htmlContainer, { position: "absolute" });
 	htmlContainer.appendChild(html);
 	if (tooltip.type) classes$1(htmlContainer).add("djs-tooltip-" + tooltip.type);
 	if (tooltip.className) classes$1(htmlContainer).add(tooltip.className);
@@ -10058,7 +9503,7 @@ PaletteProvider.prototype.getPaletteEntries = function() {
 	var actions = {}, create = this._create, elementFactory = this._elementFactory, spaceTool = this._spaceTool, lassoTool = this._lassoTool, handTool = this._handTool, globalConnect = this._globalConnect, translate = this._translate;
 	function createAction(type, group, className, title, options) {
 		function createListener(event) {
-			var shape = elementFactory.createShape(assign$2({ type }, options));
+			var shape = elementFactory.createShape(assign$1({ type }, options));
 			create.start(event, shape);
 		}
 		return {
@@ -10089,7 +9534,7 @@ PaletteProvider.prototype.getPaletteEntries = function() {
 	function createParticipant(event) {
 		create.start(event, elementFactory.createParticipantShape());
 	}
-	assign$2(actions, {
+	assign$1(actions, {
 		"hand-tool": {
 			group: "tools",
 			className: "bpmn-icon-hand-tool",
@@ -10185,7 +9630,7 @@ function BpmnReplacePreview(eventBus, elementRegistry, elementFactory, canvas, p
 			var newElement = { type: replacement.newElementType };
 			if (context.visualReplacements[id]) return;
 			var element = elementRegistry.get(id);
-			assign$2(newElement, {
+			assign$1(newElement, {
 				x: element.x,
 				y: element.y
 			});
@@ -10717,7 +10162,7 @@ function resolveBpmnModdleFactory(module) {
 }
 // ../../libs/bpmn-diff/src/moddle/service/loadBpmnModdle.ts
 async function loadBpmnModdle() {
-	return resolveBpmnModdleFactory(await __vitePreload(() => import("./callerFeature-CXBWMiHb.js").then((n) => n.G), __vite__mapDeps([0,1,2,3,4,5,6,7,8]), import.meta.url));
+	return resolveBpmnModdleFactory(await __vitePreload(() => import("./callerFeature-DNBjvNzS.js").then((n) => n.$), __vite__mapDeps([0,1,2,3,4,5,6,7,8]), import.meta.url));
 }
 // ../../libs/bpmn-layout/src/domain/layoutEngineError.ts
 var LayoutEngineError = class extends Error {
@@ -10797,7 +10242,7 @@ var BpmnAutoLayoutEngine = class {
 	async computeLayout(xml) {
 		let laidOutXml;
 		let diagnostics;
-		const autoLayout = await __vitePreload(() => import("./dist-DqnoZOi0.js"), __vite__mapDeps([9,0,1,2,3,4,5,6,7,8]), import.meta.url).catch((error) => {
+		const autoLayout = await __vitePreload(() => import("./dist-BUaypXLT.js"), __vite__mapDeps([9,0,1,2,3,4,5,6,7,8]), import.meta.url).catch((error) => {
 			throw new LayoutEngineError(`Could not load the layout engine: ${messageOf$1(error)}`, error);
 		});
 		try {
@@ -10828,6 +10273,15 @@ function describeFailure(error, layoutErrorClass) {
 }
 function messageOf$1(error) {
 	return error instanceof Error ? error.message : String(error);
+}
+// ../../libs/bpmn-layout/src/domain/preflight.ts
+function analyzeLayoutability(model) {
+	if (!model.editable) return "UNSUPPORTED_SURFACE";
+	if (model.editingLocked) return "DOCUMENT_UNREADABLE";
+	if (model.elementCount === 0) return "EMPTY_DIAGRAM";
+}
+function analyzeCleanability(model) {
+	return model.editingLocked ? "DOCUMENT_UNREADABLE" : void 0;
 }
 // ../../libs/bpmn-layout/src/domain/cleanupRules.ts
 var CLEANUP_BEND_TOLERANCE = {
@@ -11167,24 +10621,33 @@ function planCleanupActions(definitions) {
 // ../../libs/bpmn-layout/src/service/CleanupService.ts
 var _CleanupService;
 var CleanupService = class {
-	constructor(elementRegistry, commandStack, bpmnjs) {
+	constructor(elementRegistry, commandStack, bpmnjs, injector) {
 		this.elementRegistry = elementRegistry;
 		this.commandStack = commandStack;
 		this.bpmnjs = bpmnjs;
+		this.injector = injector;
 	}
 	inspect() {
-		return this.guard("reported", () => findCleanupCandidates(this.definitions()));
+		return this.refusal() ?? this.guard("reported", () => findCleanupCandidates(this.definitions()));
 	}
 	apply() {
-		return this.guard("applied", () => {
+		return this.refusal() ?? this.guard("applied", () => {
 			const definitions = this.definitions();
 			const items = findCleanupCandidates(definitions);
 			if (items.length === 0) return [];
 			const actions = this.resolve(definitions, planCleanupActions(definitions));
 			if (actions.length === 0) return [];
-			this.commandStack.execute(CLEANUP_COMMAND, { actions });
+			this.commandStack.execute("layout.cleanup", { actions });
 			return items;
 		});
+	}
+	refusal() {
+		const code = analyzeCleanability({ editingLocked: Boolean(this.injector?.get(EDITING_LOCK_SERVICE, false)?.isLocked()) });
+		return code ? {
+			status: "failed",
+			items: [],
+			code
+		} : void 0;
 	}
 	guard(status, run) {
 		try {
@@ -11230,7 +10693,8 @@ _CleanupService = CleanupService;
 _CleanupService.$inject = [
 	"elementRegistry",
 	"commandStack",
-	"bpmnjs"
+	"bpmnjs",
+	"injector"
 ];
 // ../../libs/bpmn-layout/src/domain/plan.ts
 var EPSILON = .5;
@@ -11341,11 +10805,6 @@ function clampSize(bounds) {
 		height: Math.max(10, bounds.height)
 	};
 }
-// ../../libs/bpmn-layout/src/domain/preflight.ts
-function analyzeLayoutability(model) {
-	if (!model.editable) return "UNSUPPORTED_SURFACE";
-	if (model.elementCount === 0) return "EMPTY_DIAGRAM";
-}
 // ../../libs/bpmn-layout/src/service/Layouter.ts
 var _Layouter;
 var INVALIDATING_EVENTS = [
@@ -11449,6 +10908,7 @@ var Layouter = class {
 	describeSurface() {
 		return {
 			editable: Boolean(this.injector.get("modeling", false) && this.injector.get("commandStack", false)),
+			editingLocked: Boolean(this.injector.get(EDITING_LOCK_SERVICE, false)?.isLocked()),
 			elementCount: this.elementRegistry.getAll().filter((element) => element.type !== "label" && element.parent).length
 		};
 	}

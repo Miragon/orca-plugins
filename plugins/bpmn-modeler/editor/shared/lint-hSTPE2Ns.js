@@ -1,10 +1,10 @@
 import { a as __toESM, i as __toCommonJS, n as __esmMin, r as __exportAll, t as __commonJSMin } from "./rolldown-runtime-IU03mCrw.js";
-import { S as islandIcon, b as TRIANGLE_ALERT, et as _defineProperty, p as CIRCLE_X } from "./editorLayout-Dvq7WrJB.js";
-import { D as map, T as isUndefined, _ as init_dist$2, g as has, h as groupBy, i as assign, j as reduce, n as escapeHTML, r as domify, s as dist_exports$2, w as isString, x as isNil } from "./EscapeUtil-CIBlLsG4.js";
-import { t as BOTTOM_LEFT_CORNER, u as is$1 } from "./kernelNames-C1VLIu7P.js";
+import { A as init_dist$2, B as map, Jt as _defineProperty, L as isString, O as groupBy, P as isNil, R as isUndefined, W as reduce, _ as assign, b as dist_exports$2, ft as islandIcon, k as has, rt as CIRCLE_X, ut as TRIANGLE_ALERT } from "./editorLayout-DUcla3zo.js";
+import { n as escapeHTML, r as domify } from "./EscapeUtil-nv3XXMsT.js";
+import { F as SURFACE_MODE_CHANGED, H as MODELER_NAMESPACE_URI, N as is$1, R as surfaceModeSupports, W as executionPlatformAttributeNames } from "../bpmn/main.js";
+import { t as BOTTOM_LEFT_CORNER } from "./kernelNames-MLinqm3T.js";
 import { a as dist_exports$3, d as styleTags, i as init_dist$3, n as ExternalTokenizer, o as init_dist$5, p as tags, r as LRParser, t as ContextTracker, u as init_dist$4 } from "./dist-BNGNf8ae.js";
 import { a as LINT_TIER, i as LINT_SERVICE, n as LINT_CHIP, r as LINT_RULES, t as LINT_CALLBACKS } from "./lintNames-Cfd_sm2v.js";
-import { a as surfaceModeSupports, d as executionPlatformAttributeNames, l as MODELER_NAMESPACE_URI, n as SURFACE_MODE_CHANGED } from "../bpmn/main.js";
 // ../../libs/modeler-types/src/engine/domain/executionPlatformAttributes.ts
 var ExecutionPlatformAttributes = class {
 	constructor(definitions) {
@@ -1398,7 +1398,7 @@ var message_name_naming_default = defineRule({
 	ruleName: "message-name-naming",
 	kind: "scheme"
 }, MessageNameNaming);
-// ../../node_modules/@miragon/bpmnlint-plugin-rules/dist/chunk-25KE2RHD.js
+// ../../node_modules/@miragon/bpmnlint-plugin-rules/dist/chunk-6PNIA5BC.js
 var UNITS_PER_EM = 2048;
 var BASIC_LATIN_ADVANCES = [
 	569,
@@ -1722,10 +1722,28 @@ var ArialFont = class {
 	width(text) {
 		let units = 0;
 		for (let index = 0; index < text.length; index++) {
-			const charUnits = this.advanceUnits(text[index]);
+			const charUnits = this.charUnits(text, index);
 			if (charUnits === void 0) return;
-			units += charUnits + (KERNING[text.slice(index, index + 2)] ?? 0);
+			units += charUnits;
 		}
+		return this.toPx(units);
+	}
+	suffixWidths(text) {
+		const widths = [0];
+		let units = 0;
+		for (let index = text.length - 1; index >= 0; index--) {
+			const charUnits = this.charUnits(text, index);
+			if (charUnits === void 0) return;
+			units += charUnits;
+			widths.push(this.toPx(units));
+		}
+		return widths.reverse();
+	}
+	charUnits(text, index) {
+		const advance = this.advanceUnits(text[index]);
+		return advance === void 0 ? void 0 : advance + (KERNING[text.slice(index, index + 2)] ?? 0);
+	}
+	toPx(units) {
 		return units * this.sizePx / UNITS_PER_EM;
 	}
 	advanceUnits(char) {
@@ -1740,31 +1758,40 @@ var LABEL_FONT = new ArialFont(11);
 var LINE_HEIGHT = 13.2;
 var SOFT_BREAK = "­";
 var WORD_SEPARATOR = /[\s\u00AD-]/;
+var WORD_SEPARATORS = new RegExp(WORD_SEPARATOR, "g");
 var EXPLICIT_LINE_BREAK = /\u00AD?\r?\n/;
 var ExternalLabelLayout = class {
 	constructor(text) {
-		_defineProperty(this, "text", void 0);
-		_defineProperty(this, "lineWidths", void 0);
-		this.text = text;
-		this.lineWidths = text.split(EXPLICIT_LINE_BREAK).map((line) => this.measure(line));
+		_defineProperty(this, "explicitLines", void 0);
+		const explicitLines = [];
+		for (const line of text.split(EXPLICIT_LINE_BREAK)) {
+			const suffixWidths = LABEL_FONT.suffixWidths(line.trimEnd());
+			if (suffixWidths === void 0) {
+				this.explicitLines = void 0;
+				return;
+			}
+			explicitLines.push({
+				text: line,
+				suffixWidths
+			});
+		}
+		this.explicitLines = explicitLines;
 	}
-	brokenWord(labelWidth) {
-		const lineWidths = this.lineWidths;
-		if (!lineWidths.every((width) => width !== void 0)) return;
-		const word = this.firstBrokenWord(labelWidth);
+	brokenWord(labelWidth, maxWidth) {
+		const explicitLines = this.explicitLines;
+		if (explicitLines === void 0) return;
+		const word = this.firstBrokenWord(explicitLines, labelWidth);
 		if (word === void 0) return;
-		const widestLine = Math.ceil(Math.max(...lineWidths));
-		let requiredWidth = Math.floor(labelWidth) + 1;
-		while (requiredWidth < widestLine && this.firstBrokenWord(requiredWidth) !== void 0) requiredWidth += 1;
-		return {
+		const widestLine = Math.ceil(explicitLines.reduce((widest, { suffixWidths }) => Math.max(widest, suffixWidths[0]), 0));
+		for (let width = Math.floor(labelWidth) + 1; width <= maxWidth; width += 1) if (width >= widestLine || this.firstBrokenWord(explicitLines, width) === void 0) return {
 			word,
-			requiredWidth
+			requiredWidth: width
 		};
 	}
 	drawnBounds(bounds) {
+		if (this.explicitLines === void 0) return;
 		const width = Math.round(bounds.width);
-		const lineCount = this.lineCount(width);
-		if (lineCount === void 0) return;
+		const lineCount = [...this.drawnLines(this.explicitLines, width)].length;
 		return {
 			x: Math.round(bounds.x),
 			y: Math.round(bounds.y),
@@ -1772,52 +1799,46 @@ var ExternalLabelLayout = class {
 			height: Math.ceil(lineCount * LINE_HEIGHT)
 		};
 	}
-	lineCount(maxWidth) {
-		if (!this.lineWidths.every((width) => width !== void 0)) return;
-		const lines = this.text.split(EXPLICIT_LINE_BREAK);
-		let lineCount = 0;
-		while (lines.length) {
-			const originalLine = lines.shift();
-			const fitLine = this.fitLine(originalLine, maxWidth);
-			lineCount += 1;
-			if (fitLine.length < originalLine.length) lines.unshift(originalLine.slice(fitLine.length).trim());
-		}
-		return lineCount;
+	firstBrokenWord(explicitLines, maxWidth) {
+		for (const { rest, fitLength } of this.drawnLines(explicitLines, maxWidth)) if (fitLength < rest.length && this.isInsideWord(rest, fitLength)) return this.wordAround(rest, fitLength);
 	}
-	firstBrokenWord(maxWidth) {
-		const lines = this.text.split(EXPLICIT_LINE_BREAK);
-		while (lines.length) {
-			const originalLine = lines.shift();
-			const fitLine = this.fitLine(originalLine, maxWidth);
-			if (fitLine.length < originalLine.length) {
-				if (this.isInsideWord(originalLine, fitLine.length)) return this.wordAround(originalLine, fitLine.length);
-				lines.unshift(originalLine.slice(fitLine.length).trim());
+	*drawnLines(explicitLines, maxWidth) {
+		for (const { text, suffixWidths } of explicitLines) {
+			let rest = text;
+			for (;;) {
+				const restWidth = suffixWidths[suffixWidths.length - 1 - rest.trimEnd().length];
+				const fitLength = this.fitLine(rest, restWidth, maxWidth).length;
+				yield {
+					rest,
+					fitLength
+				};
+				if (fitLength === rest.length) break;
+				rest = rest.slice(fitLength).trim();
 			}
 		}
 	}
-	fitLine(line, maxWidth) {
+	fitLine(line, width, maxWidth) {
 		let fitLine = line;
-		let width = this.measure(fitLine);
-		while (fitLine !== " " && fitLine !== "" && width > maxWidth && fitLine.length >= 2) {
-			fitLine = this.shortenLine(fitLine, width, maxWidth);
-			width = this.measure(fitLine);
+		let fitWidth = width;
+		while (fitLine !== " " && fitLine !== "" && fitWidth > maxWidth && fitLine.length >= 2) {
+			fitLine = this.shortenLine(fitLine, fitWidth, maxWidth);
+			fitWidth = this.measure(fitLine);
 		}
 		return fitLine;
 	}
 	measure(line) {
-		return line ? LABEL_FONT.width(line.replace(/\s+$/, "")) : 0;
+		return line ? LABEL_FONT.width(line.trimEnd()) : 0;
 	}
 	shortenLine(line, width, maxWidth) {
 		const length = Math.max(line.length * (maxWidth / width), 1);
 		return this.semanticShorten(line, length) || line.slice(0, Math.max(Math.round(length - 1), 1));
 	}
 	semanticShorten(line, maxLength) {
-		const parts = line.split(/(\s|-|\u00AD)/g);
 		const shortenedParts = [];
 		let length = 0;
-		if (parts.length > 1) {
-			let part;
-			while (part = parts.shift()) if (part.length + length < maxLength) {
+		if (WORD_SEPARATOR.test(line)) for (const part of this.splitAtSeparators(line)) {
+			if (!part) break;
+			if (part.length + length < maxLength) {
 				shortenedParts.push(part);
 				length += part.length;
 			} else {
@@ -1827,6 +1848,15 @@ var ExternalLabelLayout = class {
 		}
 		if (shortenedParts.at(-1) === SOFT_BREAK) shortenedParts[shortenedParts.length - 1] = "-";
 		return shortenedParts.join("");
+	}
+	*splitAtSeparators(line) {
+		let partStart = 0;
+		for (const separator of line.matchAll(WORD_SEPARATORS)) {
+			yield line.slice(partStart, separator.index);
+			yield separator[0];
+			partStart = separator.index + 1;
+		}
+		yield line.slice(partStart);
 	}
 	isInsideWord(line, index) {
 		return !WORD_SEPARATOR.test(line[index - 1]) && !WORD_SEPARATOR.test(line[index]);
@@ -1839,7 +1869,7 @@ var ExternalLabelLayout = class {
 		return line.slice(start, end);
 	}
 };
-// ../../node_modules/@miragon/bpmnlint-plugin-rules/dist/chunk-QQNA6QUM.js
+// ../../node_modules/@miragon/bpmnlint-plugin-rules/dist/chunk-QMWPM43Q.js
 var GRAZE_TOLERANCE$1 = 2;
 var DEFAULT_MAX_WIDTH = 90;
 var LabelPlacement = class extends PlaneRule {
@@ -1879,8 +1909,8 @@ var LabelPlacement = class extends PlaneRule {
 		return flow.el === labelOwner ? flowSegments.filter(([start, end]) => start.x !== end.x) : flowSegments;
 	}
 	reportBrokenWord(el, name, bounds, reporter) {
-		const brokenWord = new ExternalLabelLayout(name).brokenWord(bounds.width);
-		if (brokenWord && brokenWord.requiredWidth <= this.maxWidth) reporter.report(el.id, `Label is too narrow, so bpmn-js breaks the word "${brokenWord.word}"; widen it to at least ${brokenWord.requiredWidth}px`);
+		const brokenWord = new ExternalLabelLayout(name).brokenWord(bounds.width, this.maxWidth);
+		if (brokenWord) reporter.report(el.id, `Label is too narrow, so bpmn-js breaks the word "${brokenWord.word}"; widen it to at least ${brokenWord.requiredWidth}px`);
 	}
 	isOwnerOrHost(shape, el) {
 		return shape.el === el || inst(el, "bpmn:BoundaryEvent") && shape.el.id === el.attachedToRef?.id;
@@ -1890,7 +1920,7 @@ var label_placement_default = defineRule({
 	ruleName: "label-placement",
 	kind: "layout-hint"
 }, LabelPlacement);
-// ../../node_modules/@miragon/bpmnlint-plugin-rules/dist/chunk-WTRFNDV6.js
+// ../../node_modules/@miragon/bpmnlint-plugin-rules/dist/chunk-IX7OQLHO.js
 var CENTRE_TOLERANCE = 2;
 var GRAZE_TOLERANCE = 2;
 var LabelAlignment = class extends PlaneRule {
@@ -11184,7 +11214,10 @@ var miragonRecommendedForAutomation = frozenConfig({ rules: {
 	"bpmnlint/standard-size": "warn",
 	...severityPolicy.ruleSetFor("recommended-for-automation")
 } });
-var miragonStrict = frozenConfig({ rules: severityPolicy.ruleSetFor("strict") });
+var miragonStrict = frozenConfig({ rules: {
+	"bpmnlint/fake-join": "error",
+	...severityPolicy.ruleSetFor("strict")
+} });
 var miragonLayers = Object.freeze({
 	"recommended-for-modeling": miragonRecommendedForModeling,
 	"recommended-for-automation": miragonRecommendedForAutomation,
