@@ -1,4 +1,4 @@
-import { Q as SimpleBpmnModdle } from "./callerFeature-DNBjvNzS.js";
+import { Q as SimpleBpmnModdle } from "./callerFeature-DZcfASzK.js";
 import { A as init_dist, B as map, U as pick, _ as assign } from "./editorLayout-DUcla3zo.js";
 // ../../node_modules/bpmn-auto-layout/dist/index.js
 init_dist();

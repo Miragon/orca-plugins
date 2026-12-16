@@ -1,8 +1,8 @@
-import { _ as elementIdsOf, a as layout, b as formatWithoutLayout, c as elementIds, d as createAppendAnything, f as appendMenu, g as wireContentSaved, h as layoutOf, l as nativeCopyPaste, m as lintElementIdConvention, n as tokenSimulation, o as i18n, p as lintHandleOf, r as popupMenuAnnotations, s as flowNavigation, t as lint, u as clipboard, v as appendMenuOf, x as Modeler, y as cleanupWithoutLayout } from "./lintFeature-C-Fs0IuF.js";
-import { rn as DisposableStore } from "./preact.module-Cw6lILTA.js";
+import { _ as elementIdsOf, a as layout, b as formatWithoutLayout, c as elementIds, d as createAppendAnything, f as appendMenu, g as wireContentSaved, h as layoutOf, l as nativeCopyPaste, m as lintElementIdConvention, n as tokenSimulation, o as i18n, p as lintHandleOf, r as popupMenuAnnotations, s as flowNavigation, t as lint, u as clipboard, v as appendMenuOf, x as Modeler, y as cleanupWithoutLayout } from "./lintFeature-BSgFlMX3.js";
+import { rn as DisposableStore } from "./preact.module-fECqkyhU.js";
 import { Jt as _defineProperty, qt as i18n$1 } from "./editorLayout-DUcla3zo.js";
-import { S as initOrTeardown, _ as requireOneKeyPerModdlePrefix, b as createReporter, g as minimap, t as callerFeature, u as propertiesPanel, v as buildSurface } from "./callerFeature-DNBjvNzS.js";
-import { t as neutralPanel } from "./neutralPanelFeature-zvYkV0m8.js";
+import { S as initOrTeardown, _ as requireOneKeyPerModdlePrefix, b as createReporter, g as minimap, t as callerFeature, u as propertiesPanel, v as buildSurface } from "./callerFeature-DZcfASzK.js";
+import { t as neutralPanel } from "./neutralPanelFeature-BiXHbmev.js";
 // ../../packages/bpmn-modeler/src/composition/presets/bpmnDesigner.ts
 var _BpmnDesigner;
 var NO_SUBSCRIPTION = () => void 0;

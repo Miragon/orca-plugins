@@ -1544,7 +1544,7 @@ var init_dist$2 = __esmMin((() => {
 	ruleNodeProp = new NodeProp({ combine(a, b) {
 		let cur, root, take;
 		while (a || b) {
-			if (!a || b && a.depth >= b.depth) {
+			if (!a || b && a.depth <= b.depth) {
 				take = b;
 				b = b.next;
 			} else {

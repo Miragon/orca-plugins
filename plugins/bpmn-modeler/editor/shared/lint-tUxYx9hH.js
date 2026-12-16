@@ -3,7 +3,7 @@ import { A as init_dist$2, B as map, Jt as _defineProperty, L as isString, O as 
 import { n as escapeHTML, r as domify } from "./EscapeUtil-nv3XXMsT.js";
 import { F as SURFACE_MODE_CHANGED, H as MODELER_NAMESPACE_URI, N as is$1, R as surfaceModeSupports, W as executionPlatformAttributeNames } from "../bpmn/main.js";
 import { t as BOTTOM_LEFT_CORNER } from "./kernelNames-MLinqm3T.js";
-import { a as dist_exports$3, d as styleTags, i as init_dist$3, n as ExternalTokenizer, o as init_dist$5, p as tags, r as LRParser, t as ContextTracker, u as init_dist$4 } from "./dist-BNGNf8ae.js";
+import { a as dist_exports$3, d as styleTags, i as init_dist$3, n as ExternalTokenizer, o as init_dist$5, p as tags, r as LRParser, t as ContextTracker, u as init_dist$4 } from "./dist-3fSKQaIq.js";
 import { a as LINT_TIER, i as LINT_SERVICE, n as LINT_CHIP, r as LINT_RULES, t as LINT_CALLBACKS } from "./lintNames-Cfd_sm2v.js";
 // ../../libs/modeler-types/src/engine/domain/executionPlatformAttributes.ts
 var ExecutionPlatformAttributes = class {
