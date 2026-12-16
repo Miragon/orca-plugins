@@ -818,7 +818,7 @@ Moddle.prototype.getPropertyDescriptor = function(element, property) {
 Moddle.prototype.getTypeDescriptor = function(type) {
 	return this.registry.typeMap[type];
 };
-// ../../node_modules/saxen/dist/index.js
+// ../../node_modules/moddle-xml/node_modules/saxen/dist/index.js
 var fromCharCode = String.fromCharCode;
 var hasOwnProperty$1 = Object.prototype.hasOwnProperty;
 var ENTITY_PATTERN = /&#(\d+);|&#x([0-9a-f]+);|&(\w+);/gi;

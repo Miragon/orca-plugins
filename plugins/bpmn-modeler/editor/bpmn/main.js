@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["../shared/lint-hSTPE2Ns.js","../shared/rolldown-runtime-IU03mCrw.js","../shared/editorLayout-DUcla3zo.js","../shared/editorLayout-CdjGRMqP.css","../shared/EscapeUtil-nv3XXMsT.js","../shared/kernelNames-MLinqm3T.js","../shared/dist-BNGNf8ae.js","../shared/lintNames-Cfd_sm2v.js","../shared/lint-XhK15vK4.css","../shared/viewFeatures-CCdtVNND.js","../shared/callerFeature-DNBjvNzS.js","../shared/preact.module-Cw6lILTA.js","../shared/neutralPanelFeature-zvYkV0m8.js","../shared/index.esm-nEKdEODl.js","../shared/flushableDebounceInput-CWDGKTfp.js","../shared/designFeatures-3kPDFTdF.js","../shared/lintFeature-C-Fs0IuF.js","../shared/clipboard-DPmgIsL8.js","../shared/lintFeature-CiuwAOSN.css","../shared/designFeatures-mA0cAGQ7.css","../shared/implementFeatures-BIRyGgpO.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["../shared/lint-tUxYx9hH.js","../shared/rolldown-runtime-IU03mCrw.js","../shared/editorLayout-DUcla3zo.js","../shared/editorLayout-CdjGRMqP.css","../shared/EscapeUtil-nv3XXMsT.js","../shared/kernelNames-MLinqm3T.js","../shared/dist-3fSKQaIq.js","../shared/lintNames-Cfd_sm2v.js","../shared/lint-CsO03dWy.css","../shared/viewFeatures-21lDhPLy.js","../shared/callerFeature-DZcfASzK.js","../shared/preact.module-fECqkyhU.js","../shared/neutralPanelFeature-BiXHbmev.js","../shared/index.esm-mYLfMUvp.js","../shared/flushableDebounceInput-DdbKqZSH.js","../shared/designFeatures-cDMqba41.js","../shared/lintFeature-BSgFlMX3.js","../shared/clipboard-Bc8M-DkI.js","../shared/lintFeature-CiuwAOSN.css","../shared/designFeatures-mA0cAGQ7.css","../shared/implementFeatures-DXsHi-XH.js"])))=>i.map(i=>d[i]);
 import { A as init_dist, At as EDITING_LOCK_REFUSED, Gt as extras, Jt as _defineProperty, _ as assign, a as openOrcaSession, c as isLabel, d as ReadOnlyCanvas, f as createElement, h as installZoomKeyGuard, i as followOrcaTheme, jt as EDITING_LOCK_SERVICE, kt as EDITING_LOCK_CHANGED, m as unreadableCauseOf, n as syncDocument, o as orcaLanguage, p as emptyDocument, q as some, qt as i18n, r as currentOrcaTheme, t as mountEditorLayout, u as applyPageThemeScope, wt as isBlankDocument } from "../shared/editorLayout-DUcla3zo.js";
 // ../../libs/modeler-types/src/engine/domain/engine.ts
 var ENGINES = ["c7", "c8"];
@@ -1361,11 +1361,11 @@ var __vitePreload = function preload(baseModule, deps, importerUrl) {
 };
 // src/adapter/out/bpmnCanvas.ts
 function surfaceFactories(panelParent, clipboard) {
-	const linting = async () => ({ linting: { module: await __vitePreload(() => import("../shared/lint-hSTPE2Ns.js"), __vite__mapDeps([0,1,2,3,4,5,6,7,8]), import.meta.url) } });
+	const linting = async () => ({ linting: { module: await __vitePreload(() => import("../shared/lint-tUxYx9hH.js"), __vite__mapDeps([0,1,2,3,4,5,6,7,8]), import.meta.url) } });
 	return {
 		view: async ({ container, theme }) => {
 			const { createViewModeler } = await __vitePreload(async () => {
-				const { createViewModeler } = await import("../shared/viewFeatures-CCdtVNND.js");
+				const { createViewModeler } = await import("../shared/viewFeatures-21lDhPLy.js");
 				return { createViewModeler };
 			}, __vite__mapDeps([9,10,1,2,3,11,4,5,12,13,6,14]), import.meta.url);
 			return createViewModeler(container, {
@@ -1375,7 +1375,7 @@ function surfaceFactories(panelParent, clipboard) {
 		},
 		design: async ({ container, theme }) => {
 			const { createDesignModeler } = await __vitePreload(async () => {
-				const { createDesignModeler } = await import("../shared/designFeatures-3kPDFTdF.js");
+				const { createDesignModeler } = await import("../shared/designFeatures-cDMqba41.js");
 				return { createDesignModeler };
 			}, __vite__mapDeps([15,16,1,2,3,11,4,10,5,17,7,18,12,13,6,14,19]), import.meta.url);
 			return createDesignModeler(container, {
@@ -1387,7 +1387,7 @@ function surfaceFactories(panelParent, clipboard) {
 		},
 		implement: async ({ container, theme, mode, engine }) => {
 			const { createImplementModeler } = await __vitePreload(async () => {
-				const { createImplementModeler } = await import("../shared/implementFeatures-BIRyGgpO.js");
+				const { createImplementModeler } = await import("../shared/implementFeatures-DXsHi-XH.js");
 				return { createImplementModeler };
 			}, __vite__mapDeps([20,2,1,3,16,11,4,10,5,17,7,18]), import.meta.url);
 			return createImplementModeler(container, {

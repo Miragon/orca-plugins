@@ -1,11 +1,11 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./c7EngineModules-CBvXJlWt.js","../bpmn/main.js","./editorLayout-DUcla3zo.js","./rolldown-runtime-IU03mCrw.js","./editorLayout-CdjGRMqP.css","./bpmn-D3iqmgzm.css","./preact.module-Cw6lILTA.js","./EscapeUtil-nv3XXMsT.js","./upstreamPanel-F3HE5PuM.js","./callerFeature-DNBjvNzS.js","./kernelNames-MLinqm3T.js","./index.esm-nEKdEODl.js","./dist-BNGNf8ae.js","./flushableDebounceInput-CWDGKTfp.js","./c8EngineModules-Db3SHzDt.js","./lib-Bn1Slue5.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./c7EngineModules-CaDNhKdo.js","../bpmn/main.js","./editorLayout-DUcla3zo.js","./rolldown-runtime-IU03mCrw.js","./editorLayout-CdjGRMqP.css","./bpmn-D3iqmgzm.css","./preact.module-fECqkyhU.js","./EscapeUtil-nv3XXMsT.js","./upstreamPanel-jqID4L9s.js","./callerFeature-DZcfASzK.js","./kernelNames-MLinqm3T.js","./index.esm-mYLfMUvp.js","./dist-3fSKQaIq.js","./flushableDebounceInput-DdbKqZSH.js","./c8EngineModules-BOoelC3j.js","./lib-Bn1Slue5.js"])))=>i.map(i=>d[i]);
 import { A as init_dist, F as isNumber, Ht as getLatestVersion, Jt as _defineProperty, St as fitCanvasToContent, _ as assign, qt as i18n } from "./editorLayout-DUcla3zo.js";
-import { S as elementIdSettingsOf, _ as elementIdsOf, a as layout, b as formatWithoutLayout, c as elementIds, d as createAppendAnything, f as appendMenu, g as wireContentSaved, h as layoutOf, i as POPUP_MENU_ANNOTATION_OVERRIDES, l as nativeCopyPaste, m as lintElementIdConvention, n as tokenSimulation, o as i18n$1, p as lintHandleOf, r as popupMenuAnnotations, s as flowNavigation, t as lint, u as clipboard, v as appendMenuOf, x as Modeler, y as cleanupWithoutLayout } from "./lintFeature-C-Fs0IuF.js";
+import { S as elementIdSettingsOf, _ as elementIdsOf, a as layout, b as formatWithoutLayout, c as elementIds, d as createAppendAnything, f as appendMenu, g as wireContentSaved, h as layoutOf, i as POPUP_MENU_ANNOTATION_OVERRIDES, l as nativeCopyPaste, m as lintElementIdConvention, n as tokenSimulation, o as i18n$1, p as lintHandleOf, r as popupMenuAnnotations, s as flowNavigation, t as lint, u as clipboard, v as appendMenuOf, x as Modeler, y as cleanupWithoutLayout } from "./lintFeature-BSgFlMX3.js";
 import { a as DIAGRAM_TEMPLATE } from "./kernelNames-MLinqm3T.js";
 import { G as isEngine, N as is, P as isAny, a as editingLockOf, j as getBusinessObject, t as __vitePreload, z as ENGINE_EXECUTION_PLATFORM } from "../bpmn/main.js";
-import { At as create, Et as attr, Kt as query, Ot as clear, an as subscribe, rn as DisposableStore, sn as UnsupportedEngineError, tt as getMid, wt as append } from "./preact.module-Cw6lILTA.js";
-import { E as quantize$1 } from "./clipboard-DPmgIsL8.js";
-import { S as initOrTeardown, _ as requireOneKeyPerModdlePrefix, b as createReporter, g as minimap, t as callerFeature, u as propertiesPanel, v as buildSurface, x as normalizeMode } from "./callerFeature-DNBjvNzS.js";
+import { At as create, Et as attr, Kt as query, Ot as clear, an as subscribe, rn as DisposableStore, sn as UnsupportedEngineError, tt as getMid, wt as append } from "./preact.module-fECqkyhU.js";
+import { E as quantize$1 } from "./clipboard-Bc8M-DkI.js";
+import { S as initOrTeardown, _ as requireOneKeyPerModdlePrefix, b as createReporter, g as minimap, t as callerFeature, u as propertiesPanel, v as buildSurface, x as normalizeMode } from "./callerFeature-DZcfASzK.js";
 // ../../libs/modeler-types/src/scripting/domain/scriptSurface.ts
 var SCRIPT_SURFACES = {
 	"script-task": {
@@ -588,7 +588,7 @@ function engineFeature(id, engine, { modules, moddleExtensions, propertiesPanelD
 // ../../packages/bpmn-modeler/src/engines/adapter/in/camunda7Feature.ts
 async function camunda7(options = {}) {
 	const { c7EngineModules } = await __vitePreload(async () => {
-		const { c7EngineModules } = await import("./c7EngineModules-CBvXJlWt.js");
+		const { c7EngineModules } = await import("./c7EngineModules-CaDNhKdo.js");
 		return { c7EngineModules };
 	}, __vite__mapDeps([0,1,2,3,4,5,6,7,8,9,10,11,12,13]), import.meta.url);
 	return engineFeature("camunda7", "c7", c7EngineModules, C7_POPUP_MENU_ANNOTATIONS, options);
@@ -596,7 +596,7 @@ async function camunda7(options = {}) {
 // ../../packages/bpmn-modeler/src/engines/adapter/in/camunda8Feature.ts
 async function camunda8(options = {}) {
 	const { c8EngineModules } = await __vitePreload(async () => {
-		const { c8EngineModules } = await import("./c8EngineModules-Db3SHzDt.js");
+		const { c8EngineModules } = await import("./c8EngineModules-BOoelC3j.js");
 		return { c8EngineModules };
 	}, __vite__mapDeps([14,1,2,3,4,5,6,7,8,9,10,11,12,13]), import.meta.url);
 	return engineFeature("camunda8", "c8", c8EngineModules, C8_POPUP_MENU_ANNOTATIONS, options);
