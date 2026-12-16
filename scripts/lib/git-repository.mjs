@@ -1,4 +1,5 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, rmSync } from "node:fs";
+import { join } from "node:path";
 import { run, runOrThrow } from "./command.mjs";
 
 export class GitRepository {
@@ -52,13 +53,10 @@ export class GitRepository {
   }
 
   extract(commit, path, directory) {
-    runOrThrow("sh", [
-      "-c",
-      'git archive "$0" "$1" | tar -x -C "$2"',
-      commit,
-      path,
-      directory,
-    ]);
+    const archive = join(directory, "release.tar");
+    this.#git("archive", `--output=${archive}`, commit, path);
+    runOrThrow("tar", ["-x", "-f", archive, "-C", directory]);
+    rmSync(archive);
   }
 
   #git(...args) {
