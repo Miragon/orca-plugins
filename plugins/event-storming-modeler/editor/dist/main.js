@@ -16507,24 +16507,30 @@ function parseDSLWithDiagnostics(text) {
     });
     return true;
   };
-  const diag = (message, atLine = lineNo, text_ = currentLine) => diagnostics.push({ line: atLine, message, text: text_ });
-  const failed = (l3) => {
+  const diag = (code, message, atLine = lineNo, text_ = currentLine) => diagnostics.push({ line: atLine, code, message, text: text_ });
+  const failed = (l3, code) => {
     rawPassthrough.push(l3);
-    diag("Couldn't read this line. It stays in the file unchanged.");
+    diag(code, "Couldn't read this line. It stays in the file unchanged.");
   };
   const pos = (x3, y3) => ({ x: x3, y: y3 });
   const claimedId = (suffix, kind) => {
     const unreadable = suffix.idInvalid ?? suffix.invalid;
     if (unreadable) {
       diag(
+        "id-unreadable",
         `Couldn't read the id \u201C${unreadable.trim()}\u201D. An id has letters, digits, \u201C_\u201D or \u201C-\u201D, as in (id order_1).`
       );
     }
     if (suffix.id === void 0) return void 0;
     if (ids3.claim(suffix.id)) return suffix.id;
-    diag(
-      isEngineId(suffix.id) ? `The id \u201C${suffix.id}\u201D belongs to the board itself, so this ${kind} got a new id.` : `The id \u201C${suffix.id}\u201D is already taken, so this ${kind} got a new id.`
-    );
+    if (isEngineId(suffix.id)) {
+      diag(
+        "id-reserved",
+        `The id \u201C${suffix.id}\u201D belongs to the board itself, so this ${kind} got a new id.`
+      );
+    } else {
+      diag("id-duplicate", `The id \u201C${suffix.id}\u201D is already taken, so this ${kind} got a new id.`);
+    }
     return void 0;
   };
   const sourceLines = text.split(/\r?\n/);
@@ -16580,13 +16586,13 @@ function parseDSLWithDiagnostics(text) {
       case "style": {
         const s3 = after.toLowerCase();
         if (KNOWN_STYLES.has(s3)) config2 = { ...config2, style: s3 };
-        else failed(line);
+        else failed(line, "style-unknown");
         break;
       }
       case "level": {
         const l3 = after.toLowerCase();
         if (KNOWN_LEVELS.has(l3)) config2 = { ...config2, level: l3 };
-        else failed(line);
+        else failed(line, "level-unknown");
         break;
       }
       case "event":
@@ -16599,7 +16605,7 @@ function parseDSLWithDiagnostics(text) {
       case "hotspot": {
         const node3 = parseSticky(after);
         if (!node3) {
-          failed(line);
+          failed(line, "sticky-unreadable");
           break;
         }
         const id = claimedId(node3, "sticky") ?? ids3.alloc(STICKY_ID_PREFIXES[kw], node3.name);
@@ -16622,21 +16628,24 @@ function parseDSLWithDiagnostics(text) {
               lineNo
             });
           } else {
-            diag(`A ${kw} can't be pinned. Only an actor, a hotspot or a note takes (on \u2026).`);
+            diag(
+              "pin-not-allowed",
+              `A ${kw} can't be pinned. Only an actor, a hotspot or a note takes (on \u2026).`
+            );
           }
         }
         if (node3.sizeSuffix) {
-          diag(`A ${kw} can't be resized. Only a note takes (size \u2026).`);
+          diag("size-not-allowed", `A ${kw} can't be resized. Only a note takes (size \u2026).`);
         }
         if (node3.alignSuffix) {
-          diag(`A ${kw} can't be aligned. Only a note takes (align \u2026).`);
+          diag("align-not-allowed", `A ${kw} can't be aligned. Only a note takes (align \u2026).`);
         }
         break;
       }
       case "note": {
         const split = splitAtCoords(after);
         if (!split && after.includes("[")) {
-          failed(line);
+          failed(line, "note-unreadable");
           break;
         }
         const on = parseOn(split ? split.suffix : after);
@@ -16646,11 +16655,13 @@ function parseDSLWithDiagnostics(text) {
         const col = parseColor(idp.rest);
         if (al.invalid) {
           diag(
+            "align-unreadable",
             `Couldn't read the alignment \u201C${al.invalid.trim()}\u201D. Write (align left|center|right top|middle|bottom).`
           );
         }
         if (sz.invalid) {
           diag(
+            "size-unreadable",
             `Couldn't read the size \u201C${sz.invalid.trim()}\u201D. Write (size <w>x<h>) with positive numbers.`
           );
         }
@@ -16675,20 +16686,23 @@ function parseDSLWithDiagnostics(text) {
         const col = parseColor(after);
         const multi = parseMultiCoords(col.rest);
         if (!multi || multi.tuples.length < 2) {
-          failed(line);
+          failed(line, "drawing-unreadable");
           break;
         }
         const onDrawing = parseOn(multi.rest);
         if (onDrawing.host !== void 0) {
-          diag("A drawing can't be pinned. Only an actor, a hotspot or a note takes (on \u2026).");
+          diag(
+            "pin-not-allowed",
+            "A drawing can't be pinned. Only an actor, a hotspot or a note takes (on \u2026)."
+          );
         }
         const szDrawing = parseSize(onDrawing.rest);
         if (szDrawing.size || szDrawing.invalid) {
-          diag("A drawing can't be resized. Only a note takes (size \u2026).");
+          diag("size-not-allowed", "A drawing can't be resized. Only a note takes (size \u2026).");
         }
         const alDrawing = parseAlign(onDrawing.rest);
         if (alDrawing.align || alDrawing.invalid) {
-          diag("A drawing can't be aligned. Only a note takes (align \u2026).");
+          diag("align-not-allowed", "A drawing can't be aligned. Only a note takes (align \u2026).");
         }
         const idDrawing = parseId(onDrawing.rest);
         const flags = onDrawing.rest.toLowerCase();
@@ -16723,11 +16737,17 @@ function parseDSLWithDiagnostics(text) {
   for (const att of pendingAttachments) {
     const host = resolve(att.host);
     if (!host) {
-      diag(`There's no \u201C${att.host}\u201D on the board to pin this to.`, att.lineNo, att.raw);
+      diag(
+        "pin-host-not-found",
+        `There's no \u201C${att.host}\u201D on the board to pin this to.`,
+        att.lineNo,
+        att.raw
+      );
       continue;
     }
     if (!HOST_KINDS.has(host.elementType)) {
       diag(
+        "pin-host-not-allowed",
         `\u201C${att.host}\u201D is a ${host.elementType}. An actor, a hotspot or a note is pinned to an event, a command, an aggregate, a policy, a read model or an external system.`,
         att.lineNo,
         att.raw
@@ -16749,17 +16769,28 @@ function parseDSLWithDiagnostics(text) {
     const to = resolve(arrow.right);
     if (!from || !to) {
       rawPassthrough.push(arrow.raw);
-      diag(
-        !from ? `This arrow starts at \u201C${arrow.left}\u201D, which isn't on the board.` : `This arrow points to \u201C${arrow.right}\u201D, which isn't on the board.`,
-        arrow.lineNo,
-        arrow.raw
-      );
+      if (!from) {
+        diag(
+          "arrow-source-not-found",
+          `This arrow starts at \u201C${arrow.left}\u201D, which isn't on the board.`,
+          arrow.lineNo,
+          arrow.raw
+        );
+      } else {
+        diag(
+          "arrow-target-not-found",
+          `This arrow points to \u201C${arrow.right}\u201D, which isn't on the board.`,
+          arrow.lineNo,
+          arrow.raw
+        );
+      }
       continue;
     }
     const nonSticky = !STICKY_KINDS.has(from.elementType) ? [arrow.left, from] : !STICKY_KINDS.has(to.elementType) ? [arrow.right, to] : void 0;
     if (nonSticky) {
       rawPassthrough.push(arrow.raw);
       diag(
+        "arrow-end-not-allowed",
         `\u201C${nonSticky[0]}\u201D is a ${nonSticky[1].elementType}, and an arrow only connects stickies.`,
         arrow.lineNo,
         arrow.raw
@@ -33475,7 +33506,7 @@ function connectDiagramJs(shell, diagram, options) {
   return { viewport, destroy };
 }
 
-// ../../../../packages/shell/dist/chunk-IS3MD2HI.js
+// ../../../../packages/shell/dist/chunk-OOOCRD2K.js
 function withBeforeDestroy(shell, beforeDestroy) {
   return {
     get root() {
@@ -37030,7 +37061,7 @@ function carryOwnMode(root, theme, ledger) {
   ledger.defer(() => observer.disconnect());
 }
 
-// ../../../../packages/shell/dist/chunk-FCFOOWYF.js
+// ../../../../packages/shell/dist/chunk-YNKYCNPH.js
 var NO_TRANSITION_CLASS2 = "cd-shell-no-transition";
 var latestSwitch = /* @__PURE__ */ new WeakMap();
 function applyAppearance(appearance, element2) {

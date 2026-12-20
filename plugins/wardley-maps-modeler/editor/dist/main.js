@@ -16176,6 +16176,10 @@ function indexOfLineComment(line3) {
   }
   return -1;
 }
+function linkCore(line3) {
+  const semi = line3.indexOf(";");
+  return semi >= 0 ? line3.slice(0, semi) : line3;
+}
 function readUrlDefinition(after) {
   const open2 = after.indexOf("[");
   const close = after.lastIndexOf("]");
@@ -16409,6 +16413,77 @@ var UniqueNames = class {
     this.used.add(name);
   }
 };
+function withoutOuterLineBreaks(sourceName) {
+  return lineBreaksAsWritten(readLineBreaks(sourceName).trim());
+}
+
+// ../../packages/dsl/src/diagnostics.ts
+function unknownStatement(line3) {
+  const core = linkCore(line3);
+  if (/->|\+('[^']*')?(<>|>|<)/.test(core)) {
+    return { code: "link-name-missing", message: "Link needs a name on both sides" };
+  }
+  const flowValue = /\+'[^']*'/.exec(core);
+  if (flowValue) {
+    const message = `Flow ${flowValue[0]} has no direction: add ">", "<" or "<>"`;
+    return { code: "flow-direction-missing", message };
+  }
+  return { code: "statement-unknown", message: `Unknown statement "${line3.split(/\s/)[0]}"` };
+}
+function duplicateName(sourceName, name) {
+  return {
+    code: "name-duplicate",
+    message: `Duplicate name "${sourceName}": renamed to "${name}"; links bind to the first "${sourceName}"`
+  };
+}
+function renameDiagnostic(sourceName, name) {
+  const trimmed = withoutOuterLineBreaks(sourceName);
+  if (!trimmed) {
+    const message = `Name "${sourceName}" has only line breaks: renamed to "${name}"`;
+    return { code: "name-empty", message };
+  }
+  if (name === trimmed) return void 0;
+  return {
+    code: "name-reserved-text-escaped",
+    message: `Name "${sourceName}" renamed to "${name}", because a name cannot hold link operators ("->", "+>", "+<", "+'"), comment markers or a leading "{"`
+  };
+}
+function unreadableNumberMessage(text3) {
+  return `Unreadable number in "${text3}": ignored`;
+}
+function yAxisLabelsMessage(read) {
+  return `y-axis takes "Label" or "Label->Bottom->Top": read as "${read.join("->")}"`;
+}
+function quotedSpans(text3, spans) {
+  const pieces = [];
+  let start = spans[0].at;
+  let end = start + spans[0].text.length;
+  for (let i3 = 1; i3 < spans.length; i3++) {
+    const span = spans[i3];
+    if (text3.slice(end, span.at).trim() !== "") {
+      pieces.push(text3.slice(start, end));
+      start = span.at;
+    }
+    end = span.at + span.text.length;
+  }
+  pieces.push(text3.slice(start, end));
+  return pieces.map((piece) => `"${piece}"`).join(", ");
+}
+function misplacedEvolveSuffixHint(misplaced) {
+  const { name, suffix } = misplaced;
+  return suffix.startsWith("(") ? `; for component "${name}", write "${suffix}" after the target` : `; for component "${name}", write "${suffix}" on its component line`;
+}
+function sizeOutsideLimits(width, height) {
+  const below = width < PLOT_MIN.width || height < PLOT_MIN.height;
+  const above = width > PLOT_MAX.width || height > PLOT_MAX.height;
+  if (!below && !above) return null;
+  const drawnWidth = drawnPlotLength(width, "width");
+  const drawnHeight = drawnPlotLength(height, "height");
+  const minimum = `${PLOT_MIN.width}\xD7${PLOT_MIN.height}`;
+  const maximum = `${PLOT_MAX.width}\xD7${PLOT_MAX.height}`;
+  const limit = below && above ? `outside ${minimum} to ${maximum}` : below ? `below the minimum ${minimum}` : `above the maximum ${maximum}`;
+  return `Map size ${width}\xD7${height} is ${limit}: drawn at ${drawnWidth}\xD7${drawnHeight}`;
+}
 
 // ../../packages/dsl/src/parser.ts
 function splitDependency(core) {
@@ -16471,10 +16546,6 @@ function compact(obj) {
   for (const [k3, v3] of Object.entries(obj)) if (v3 !== void 0) out[k3] = v3;
   return out;
 }
-function linkCore(line3) {
-  const semi = line3.indexOf(";");
-  return semi >= 0 ? line3.slice(0, semi) : line3;
-}
 function readLink(line3, lineNo, text3) {
   const semi = line3.indexOf(";");
   const core = (semi >= 0 ? line3.slice(0, semi) : line3).trim();
@@ -16507,13 +16578,6 @@ function namesAsWritten(link) {
 }
 function leftNameIsDeclared(link, names) {
   return names.has(link.left) || names.has(namesAsWritten(link).left);
-}
-function unknownStatementMessage(line3) {
-  const core = linkCore(line3);
-  if (/->|\+('[^']*')?(<>|>|<)/.test(core)) return "Link needs a name on both sides";
-  const flowValue = /\+'[^']*'/.exec(core);
-  if (flowValue) return `Flow ${flowValue[0]} has no direction: add ">", "<" or "<>"`;
-  return `Unknown statement "${line3.split(/\s/)[0]}"`;
 }
 function buildEdges(links, idOfName, unresolved, labelOf, built) {
   let dependencies = 0;
@@ -16630,21 +16694,21 @@ var MapReader = class {
     lines[end] = this.lineNo;
     this.blockLines.set(pipeline, lines);
   }
-  report = (message) => this.diag(message);
-  reportAt = (message, line3, text3) => this.diag(message, line3, text3);
-  diag(message, atLine = this.lineNo, text3 = this.currentLine) {
-    this.diagnostics.push({ line: atLine, message, text: text3 });
+  report = (code, message) => this.diag(code, message);
+  reportAt = (code, message, line3, text3) => this.diag(code, message, line3, text3);
+  diag(code, message, atLine = this.lineNo, text3 = this.currentLine) {
+    this.diagnostics.push({ line: atLine, message, text: text3, code });
   }
   keepLine(statement, lineNo = this.lineNo, source = this.currentLine) {
     this.passthrough.push({ text: statement, isComment: false, lineNo, source });
   }
-  keep(statement, message) {
+  keep(statement, code, message) {
     this.keepLine(statement);
-    this.diag(message);
+    this.diag(code, message);
   }
   /** For a line that looks like a known construct but cannot be parsed. */
   failed(line3) {
-    this.keep(line3, "Line not understood: kept as written");
+    this.keep(line3, "line-unreadable", "Line not understood: kept as written");
   }
   // A reference binds to the name as written first, so `X 2` stays bound to an explicit "X 2" even
   // when a duplicate "X" was renamed to "X 2"; the serializer then writes that reference by the
@@ -16659,7 +16723,7 @@ var MapReader = class {
   setConfig(keyword, update) {
     const earlier = this.lineThatSetConfig.get(keyword);
     if (earlier !== void 0) {
-      this.diag(`Repeated "${keyword}": replaces the one on line ${earlier}`);
+      this.diag("config-repeated", `Repeated "${keyword}": replaces the one on line ${earlier}`);
     }
     this.lineThatSetConfig.set(keyword, this.lineNo);
     const configLines2 = this.configLinesByKeyword.get(keyword) ?? [];
@@ -16667,9 +16731,10 @@ var MapReader = class {
     this.configLinesByKeyword.set(keyword, configLines2);
     this.config = update;
   }
-  keepUnusedConfigLine(keyword, statement, reason) {
+  keepUnusedConfigLine(keyword, statement, code, reason) {
     this.unusedConfigLines.push({
       keyword,
+      code,
       reason,
       index: this.passthrough.length,
       line: this.lineNo,
@@ -16697,23 +16762,32 @@ var MapReader = class {
       return true;
     }
     this.keywordLinks.push(link);
-    if (leftDeclared) this.diag(`Link: "${link.right}" not found; read as a "${kw}" statement`);
+    if (leftDeclared) {
+      const message = `Link: "${link.right}" not found; read as a "${kw}" statement`;
+      this.diag("keyword-link-element-not-found", message);
+    }
     return false;
   }
   /** Clamps a normalized value to [0,1] — with a diagnostic instead of a later validation crash. */
   clamp(n3, report = this.report) {
-    if (n3 < 0 || n3 > 1) report(`Coordinate ${n3} is outside [0,1] and was clamped`);
+    if (n3 < 0 || n3 > 1) {
+      report("coordinate-clamped", `Coordinate ${n3} is outside [0,1] and was clamped`);
+    }
     return n3 < 0 ? 0 : n3 > 1 ? 1 : n3;
   }
   position(visibility, evolution) {
     return { visibility: this.clamp(visibility), evolution: this.clamp(evolution) };
   }
+  reportUnreadableNumbers(texts) {
+    for (const text3 of texts) this.diag("number-unreadable", unreadableNumberMessage(text3));
+  }
   reportTextBefore(before) {
-    if (before) this.diag(`Ignored text before the coordinates: "${before}"`);
+    if (!before) return;
+    this.diag("text-before-ignored", `Ignored text before the coordinates: "${before}"`);
   }
   /** A suffix written in front of the coordinates is part of the name or text (OWM). */
   reportMisplacedSuffix(groups, where, fix) {
-    if (groups.length) this.diag(`"${groups.join(" ")}" ${where}: ${fix}`);
+    if (groups.length) this.diag("suffix-misplaced", `"${groups.join(" ")}" ${where}: ${fix}`);
   }
   /**
    * A text as the serializer writes it. Its comment markers are protected only by flow values
@@ -16724,6 +16798,7 @@ var MapReader = class {
     const written = escapeCommentMarkers(text3);
     if (written !== text3) {
       this.diag(
+        "comment-marker-escaped",
         `"${text3}" read as "${written}", because "//" or "/*" there would start a comment once saved`,
         line3,
         source
@@ -16739,8 +16814,8 @@ var MapReader = class {
   nameElement(sourceName, elementType, atLine = this.lineNo, atText = this.currentLine) {
     const base = writtenName(readLineBreaks(sourceName), elementType);
     const name = this.namesInUse.claim(base);
-    const message = name !== base && withoutOuterLineBreaks(sourceName) ? `Duplicate name "${sourceName}": renamed to "${name}"; links bind to the first "${sourceName}"` : renameDiagnostic(sourceName, name);
-    if (message) this.diag(message, atLine, atText);
+    const finding = name !== base && withoutOuterLineBreaks(sourceName) ? duplicateName(sourceName, name) : renameDiagnostic(sourceName, name);
+    if (finding) this.diag(finding.code, finding.message, atLine, atText);
     return readLineBreaks(name);
   }
   openBlock() {
@@ -16748,19 +16823,23 @@ var MapReader = class {
       this.blockPipeline = this.lastPipeline;
       this.recordBlockLine(this.blockPipeline, "open");
       this.blockOpening = { line: this.lineNo, text: this.currentLine };
-    } else this.diag('Ignored "{": a block must directly follow a pipeline line');
+    } else this.reportStrayBlockOpening();
     this.lastPipeline = null;
+  }
+  reportStrayBlockOpening() {
+    this.diag("block-open-ignored", 'Ignored "{": a block must directly follow a pipeline line');
   }
   closeBlock() {
     if (this.blockPipeline) {
       this.recordBlockLine(this.blockPipeline, "close");
       this.blockPipeline = null;
-    } else this.diag('Ignored "}": no pipeline block is open');
+    } else this.diag("block-close-ignored", 'Ignored "}": no pipeline block is open');
     this.lastPipeline = null;
   }
   endUnclosedBlock() {
     if (!this.blockPipeline) return;
     this.diag(
+      "pipeline-block-unclosed",
       `Pipeline block of "${this.blockPipeline.name}" is never closed: add "}"`,
       this.blockOpening.line,
       this.blockOpening.text
@@ -16802,6 +16881,7 @@ var MapReader = class {
     if (blockCommentStart) {
       const { line: line3, text: startText } = blockCommentStart;
       this.diag(
+        "block-comment-unclosed",
         'Block comment "/*" is never closed: the rest of the file is a comment',
         line3,
         startText
@@ -16885,7 +16965,10 @@ var MapReader = class {
       default: {
         const link = readLink(line3, this.lineNo, this.currentLine);
         if (link) this.pendingLinks.push(link);
-        else this.keep(line3, unknownStatementMessage(line3));
+        else {
+          const unknown2 = unknownStatement(line3);
+          this.keep(line3, unknown2.code, unknown2.message);
+        }
       }
     }
   }
@@ -16903,6 +16986,7 @@ var MapReader = class {
     }
     if (splitAtCoords(after)?.name) {
       this.diag(
+        "block-component-misplaced",
         `Component with [visibility, maturity] inside the block of pipeline "${blockPipeline.name}" is not a child: use [maturity]`
       );
     }
@@ -16971,20 +17055,20 @@ var MapReader = class {
     let body = after;
     let opensBlock = false;
     while (body.endsWith("{")) {
-      if (opensBlock) this.diag('Ignored "{": a block must directly follow a pipeline line');
+      if (opensBlock) this.reportStrayBlockOpening();
       opensBlock = true;
       body = body.slice(0, -1).trim();
     }
     const { name, range, suffixText, misplaced } = splitPipelineLine(body);
     if (!name) return this.failed(line3);
-    if (range && !range.coords) this.diag(unreadableNumberMessage(range.tuple));
+    if (range && !range.coords) this.reportUnreadableNumbers([range.tuple]);
     this.reportMisplacedSuffix(
       misplaced,
       "before the coordinates is read as part of the name",
       "write it after them"
     );
     const notes = [];
-    const note = (message) => notes.push(message);
+    const note = (code, message) => notes.push({ code, message });
     const suffix = readSuffix(suffixText, PIPELINE_SUFFIXES, note);
     const coords = range?.coords;
     const pending = {
@@ -17007,7 +17091,7 @@ var MapReader = class {
   }
   readEvolve(line3, after) {
     const notes = [];
-    const note = (message) => notes.push(message);
+    const note = (code, message) => notes.push({ code, message });
     const evolve = parseEvolve(after, note);
     if (!evolve) return this.failed(line3);
     this.pendingEvolve.push({
@@ -17035,9 +17119,10 @@ var MapReader = class {
     readSuffix(split.suffix, NO_SUFFIXES, this.report);
     this.setConfig("size", { ...this.config, size: { width: coords.a, height: coords.b } });
     const problem = sizeOutsideLimits(coords.a, coords.b);
-    if (problem) this.diag(problem);
+    if (problem) this.diag("size-outside-limits", problem);
     if (!Number.isInteger(coords.a) || !Number.isInteger(coords.b)) {
       this.diag(
+        "size-not-whole-pixels",
         `Map size ${coords.a}\xD7${coords.b} is not in whole pixels: OWM only reads whole-pixel sizes`
       );
     }
@@ -17050,14 +17135,17 @@ var MapReader = class {
       this.setConfig("evolution", { ...this.config, evolutionLabels });
     } else {
       const reason = `Evolution needs exactly four stages, found ${parts.length}`;
-      this.keepUnusedConfigLine("evolution", line3, reason);
+      this.keepUnusedConfigLine("evolution", line3, "evolution-stages-unreadable", reason);
     }
   }
   /** `y-axis Label->BottomLabel->TopLabel` — keeps the end labels losslessly too. */
   readYAxis(line3, after) {
     const written = after.split("->").map((s3) => s3.trim());
     const [label2, bottom, top] = written.filter(Boolean).map((part) => this.readText(part));
-    if (!label2) return this.keepUnusedConfigLine("y-axis", line3, "y-axis has no label");
+    if (!label2) {
+      const reason = "y-axis has no label";
+      return this.keepUnusedConfigLine("y-axis", line3, "y-axis-label-missing", reason);
+    }
     const { yAxisEndLabels: _replaced, ...otherConfig } = this.config;
     const ends = bottom && top ? [bottom, top] : void 0;
     this.setConfig("y-axis", {
@@ -17066,8 +17154,7 @@ var MapReader = class {
       ...ends ? { yAxisEndLabels: ends } : {}
     });
     if (written.length !== 1 && !(written.length === 3 && written.every(Boolean))) {
-      const read = [label2, ...ends ?? []].join("->");
-      this.diag(`y-axis takes "Label" or "Label->Bottom->Top": read as "${read}"`);
+      this.diag("y-axis-labels-unreadable", yAxisLabelsMessage([label2, ...ends ?? []]));
     }
   }
   readAnnotationsBox(line3, after) {
@@ -17075,6 +17162,7 @@ var MapReader = class {
     if (!split) {
       return this.keep(
         line3,
+        "annotations-box-position-missing",
         "Annotations box has no position: not used; add [visibility, maturity]"
       );
     }
@@ -17090,10 +17178,11 @@ var MapReader = class {
     if (!Number.isSafeInteger(number4)) return this.failed(line3);
     const found = parsePositions(after.replace(/^\s*\d+\s*/, ""));
     if (!found) {
-      return this.keep(line3, "Annotation has no position: not drawn; add [visibility, maturity]");
+      const message = "Annotation has no position: not drawn; add [visibility, maturity]";
+      return this.keep(line3, "annotation-position-missing", message);
     }
     if (!found.tuples.length) return this.failed(line3);
-    for (const unreadable of found.unreadable) this.diag(unreadableNumberMessage(unreadable));
+    this.reportUnreadableNumbers(found.unreadable);
     this.reportTextBefore(found.before);
     const { color, rest } = splitLeadingColor(found.after);
     this.reportMisplacedSuffix(
@@ -17119,7 +17208,7 @@ var MapReader = class {
   readDrawing(line3, after) {
     const list = parseMultiCoords(after);
     if (!list || list.tuples.length < 2) return this.failed(line3);
-    for (const unreadable of list.unreadable) this.diag(unreadableNumberMessage(unreadable));
+    this.reportUnreadableNumbers(list.unreadable);
     this.reportTextBefore(list.before);
     const suffix = readSuffix(list.after, DRAWING_SUFFIXES, this.report);
     const points = list.tuples.map((t4) => this.position(t4.a, t4.b));
@@ -17159,7 +17248,9 @@ var MapReader = class {
    */
   readMethod(line3, after, kw) {
     if (this.pushComponent(after, kw)) return;
-    if (!after) return this.keep(line3, `${kw}: needs a component name; not used`);
+    if (!after) {
+      return this.keep(line3, "method-name-missing", `${kw}: needs a component name; not used`);
+    }
     this.pendingMethod.push({
       name: after,
       method: kw,
@@ -17239,7 +17330,7 @@ var MapReader = class {
       (name) => this.idOfName(name),
       (link, missing) => {
         this.keepLine(link.raw, link.lineNo, link.text);
-        this.diag(`Link: "${missing}" not found`, link.lineNo, link.text);
+        this.diag("link-element-not-found", `Link: "${missing}" not found`, link.lineNo, link.text);
       },
       (link) => link.label && this.readText(link.label, link.lineNo, link.text),
       (edge, link) => edgeLineById.set(edge.id, link.lineNo)
@@ -17332,6 +17423,7 @@ var MapReader = class {
         this.keepLine(p3.raw, p3.lineNo, p3.text);
         if (!component) {
           this.diag(
+            "pipeline-range-missing",
             `Pipeline "${p3.name}" has no range: not drawn; add [start, end] or child components`,
             p3.lineNo,
             p3.text
@@ -17339,13 +17431,14 @@ var MapReader = class {
         }
         continue;
       }
-      for (const message of p3.notes) this.diag(message, p3.lineNo, p3.text);
+      for (const { code, message } of p3.notes) this.diag(code, message, p3.lineNo, p3.text);
       const renamed = renameDiagnostic(p3.name, label2);
-      if (renamed) this.diag(renamed, p3.lineNo, p3.text);
+      if (renamed) this.diag(renamed.code, renamed.message, p3.lineNo, p3.text);
       const range = widenEmptyRange(writtenRange);
       const widened = range.start !== writtenRange.start || range.end !== writtenRange.end;
       if (widened && !writtenRange.fromChildren) {
         this.diag(
+          "pipeline-range-empty",
           `Pipeline "${p3.name}" range is empty or reversed: changed to [${range.start}, ${range.end}]`,
           p3.lineNo,
           p3.text
@@ -17389,15 +17482,16 @@ var MapReader = class {
         this.keepLine(ev.raw, ev.lineNo, ev.text);
         const misplaced = splitMisplacedEvolveSuffix(ev.name);
         const hint = misplaced && this.componentIndex(misplaced.name, indexById2) >= 0 ? misplacedEvolveSuffixHint(misplaced) : "";
-        this.diag(`evolve: component "${ev.name}" not found${hint}`, ev.lineNo, ev.text);
+        const message = `evolve: component "${ev.name}" not found${hint}`;
+        this.diag("evolve-component-not-found", message, ev.lineNo, ev.text);
         continue;
       }
-      for (const message of ev.notes) this.diag(message, ev.lineNo, ev.text);
+      for (const { code, message } of ev.notes) this.diag(code, message, ev.lineNo, ev.text);
       const component = this.elements[index2];
       const earlier = evolveLineOf.get(component.id);
       if (earlier !== void 0) {
         const message = `Repeated evolve for "${ev.name}": replaces the one on line ${earlier}`;
-        this.diag(message, ev.lineNo, ev.text);
+        this.diag("evolve-repeated", message, ev.lineNo, ev.text);
       }
       evolveLineOf.set(component.id, ev.lineNo);
       const evolveLines = this.evolveLinesById.get(component.id) ?? [];
@@ -17418,14 +17512,15 @@ var MapReader = class {
       const index2 = this.componentIndex(pm.name, indexById2);
       if (index2 < 0) {
         this.keepLine(pm.raw, pm.lineNo, pm.text);
-        this.diag(`${pm.method}: component "${pm.name}" not found`, pm.lineNo, pm.text);
+        const message = `${pm.method}: component "${pm.name}" not found`;
+        this.diag("method-component-not-found", message, pm.lineNo, pm.text);
         continue;
       }
       const el = this.elements[index2];
       const replaced = el.decorators?.method;
       if (replaced && replaced !== pm.method) {
         const message = `${pm.method}: replaces the method "${replaced}" of "${pm.name}"`;
-        this.diag(message, pm.lineNo, pm.text);
+        this.diag("method-replaced", message, pm.lineNo, pm.text);
       }
       this.elements[index2] = { ...el, decorators: { ...el.decorators, method: pm.method } };
       const methodLines = this.methodLinesById.get(el.id) ?? [];
@@ -17434,15 +17529,6 @@ var MapReader = class {
     }
   }
 };
-function withoutOuterLineBreaks(sourceName) {
-  return lineBreaksAsWritten(readLineBreaks(sourceName).trim());
-}
-function renameDiagnostic(sourceName, name) {
-  const trimmed = withoutOuterLineBreaks(sourceName);
-  if (!trimmed) return `Name "${sourceName}" has only line breaks: renamed to "${name}"`;
-  if (name === trimmed) return void 0;
-  return `Name "${sourceName}" renamed to "${name}", because a name cannot hold link operators ("->", "+>", "+<", "+'"), comment markers or a leading "{"`;
-}
 function addressSpan(rawLine, statement, address) {
   const statementStart = rawLine.lastIndexOf("]") + 1 - statement.length;
   if (statementStart < 0 || !rawLine.startsWith(statement, statementStart)) return void 0;
@@ -17461,6 +17547,7 @@ function withoutClosersOfKeptComments(entries, report) {
     if (!entry.isComment && nextParse.insideBlockComment && text3.includes("*/")) {
       text3 = text3.replaceAll("*/", " ");
       report(
+        "comment-close-ignored",
         'Ignored "*/": this line is kept after an unclosed "/*" and would end that comment',
         entry.lineNo,
         entry.source
@@ -17480,7 +17567,7 @@ function replacedConfigLines(unusedLines, config2, report) {
     const replaced = configIsSet[unused.keyword];
     if (replaced) replacedIndexes.add(unused.index);
     const outcome = replaced ? `removed; another "${unused.keyword}" line sets it` : "not used";
-    report(`${unused.reason}: ${outcome}`, unused.line, unused.text);
+    report(unused.code, `${unused.reason}: ${outcome}`, unused.line, unused.text);
   }
   return replacedIndexes;
 }
@@ -17492,6 +17579,7 @@ function resolveUrlReferences(elements, refs, definitions, report, resolved) {
     if (earlier) {
       replaced.add(earlier);
       report(
+        "url-definition-repeated",
         `Repeated url definition "${definition.name}": replaces the one on line ${earlier.lineNo}, which is kept unused`,
         definition.lineNo,
         definition.text
@@ -17505,7 +17593,8 @@ function resolveUrlReferences(elements, refs, definitions, report, resolved) {
     if (definition) used.add(definition);
     const address = definition?.address ?? (/^[a-z][\w+.-]*:\/\//i.test(ref) ? ref : void 0);
     if (!address) {
-      report(`url(${ref}) has no matching "url ${ref} [address]" line: ignored`, line3, text3);
+      const message = `url(${ref}) has no matching "url ${ref} [address]" line: ignored`;
+      report("url-reference-not-found", message, line3, text3);
       continue;
     }
     const el = elements[index2];
@@ -17577,7 +17666,7 @@ function readSuffix(text3, slots, report, place = "after the coordinates", keywo
       case "height":
         if (firstOf(token, "height")) {
           const height = readUnclampedNumber(token.value);
-          if (height === null) report(unreadableNumberMessage(token.text));
+          if (height === null) report("number-unreadable", unreadableNumberMessage(token.text));
           else reading.height = height;
         } else ignored.push(token);
         break;
@@ -17585,8 +17674,9 @@ function readSuffix(text3, slots, report, place = "after the coordinates", keywo
         if (firstOf(token, "label")) {
           const dx = readUnclampedNumber(token.dx);
           const dy = readUnclampedNumber(token.dy);
-          if (dx === null || dy === null) report(unreadableNumberMessage(token.text));
-          else reading.labelOffset = { dx, dy };
+          if (dx === null || dy === null) {
+            report("number-unreadable", unreadableNumberMessage(token.text));
+          } else reading.labelOffset = { dx, dy };
         } else ignored.push(token);
         break;
       case "url":
@@ -17607,23 +17697,10 @@ function readSuffix(text3, slots, report, place = "after the coordinates", keywo
         ignored.push(token);
     }
   }
-  if (ignored.length) report(`Ignored text ${place}: ${quotedSpans(text3, ignored)}`);
-  return compact({ ...reading, decorators });
-}
-function quotedSpans(text3, spans) {
-  const pieces = [];
-  let start = spans[0].at;
-  let end = start + spans[0].text.length;
-  for (let i3 = 1; i3 < spans.length; i3++) {
-    const span = spans[i3];
-    if (text3.slice(end, span.at).trim() !== "") {
-      pieces.push(text3.slice(start, end));
-      start = span.at;
-    }
-    end = span.at + span.text.length;
+  if (ignored.length) {
+    report("text-after-ignored", `Ignored text ${place}: ${quotedSpans(text3, ignored)}`);
   }
-  pieces.push(text3.slice(start, end));
-  return pieces.map((piece) => `"${piece}"`).join(", ");
+  return compact({ ...reading, decorators });
 }
 function splitPipelineLine(body) {
   const kinds = { color: true, height: true };
@@ -17638,9 +17715,6 @@ function splitPipelineLine(body) {
   }
   const { rest, groups } = splitTrailingGroups(body, kinds);
   return { name: rest, range: null, suffixText: groups.join(" "), misplaced: [] };
-}
-function unreadableNumberMessage(text3) {
-  return `Unreadable number in "${text3}": ignored`;
 }
 function pipelineRange(p3) {
   if (p3.start !== void 0 && p3.end !== void 0) {
@@ -17731,9 +17805,6 @@ function splitMisplacedEvolveSuffix(name) {
   const rest = name.slice(0, m4.index).trimEnd();
   return rest ? { name: rest, suffix: m4[0] } : null;
 }
-function misplacedEvolveSuffixHint({ name, suffix }) {
-  return suffix.startsWith("(") ? `; for component "${name}", write "${suffix}" after the target` : `; for component "${name}", write "${suffix}" on its component line`;
-}
 var NUMBER_TOKEN_RE = /(^|\s)([-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[-+]?\d+)?)(?=\s|\(|$)/gi;
 function parseEvolve(after, report) {
   const lo = parseLabelOffset(after);
@@ -17744,7 +17815,7 @@ function parseEvolve(after, report) {
   const namePart = lo.rest.slice(0, targetAt).trim();
   const target = Number(targetMatch[2]);
   if (!namePart || !Number.isFinite(target)) return null;
-  if (lo.unreadable) report(unreadableNumberMessage(lo.unreadable));
+  if (lo.unreadable) report("number-unreadable", unreadableNumberMessage(lo.unreadable));
   const tail = readSuffix(
     lo.rest.slice(targetAt + targetMatch[2].length),
     EVOLVE_SUFFIXES,
@@ -17761,17 +17832,6 @@ function parseEvolve(after, report) {
     method: tail.decorators.method,
     labelOffset: lo.labelOffset ?? void 0
   });
-}
-function sizeOutsideLimits(width, height) {
-  const below = width < PLOT_MIN.width || height < PLOT_MIN.height;
-  const above = width > PLOT_MAX.width || height > PLOT_MAX.height;
-  if (!below && !above) return null;
-  const drawnWidth = drawnPlotLength(width, "width");
-  const drawnHeight = drawnPlotLength(height, "height");
-  const minimum = `${PLOT_MIN.width}\xD7${PLOT_MIN.height}`;
-  const maximum = `${PLOT_MAX.width}\xD7${PLOT_MAX.height}`;
-  const limit = below && above ? `outside ${minimum} to ${maximum}` : below ? `below the minimum ${minimum}` : `above the maximum ${maximum}`;
-  return `Map size ${width}\xD7${height} is ${limit}: drawn at ${drawnWidth}\xD7${drawnHeight}`;
 }
 
 // ../../packages/dsl/src/serializer.ts
@@ -39232,7 +39292,7 @@ function connectDiagramJs(shell, diagram, options) {
   return { viewport, destroy };
 }
 
-// ../../../../packages/shell/dist/chunk-IS3MD2HI.js
+// ../../../../packages/shell/dist/chunk-OOOCRD2K.js
 function withBeforeDestroy(shell, beforeDestroy) {
   return {
     get root() {
@@ -42783,7 +42843,7 @@ function carryOwnMode(root, theme, ledger) {
   ledger.defer(() => observer.disconnect());
 }
 
-// ../../../../packages/shell/dist/chunk-FCFOOWYF.js
+// ../../../../packages/shell/dist/chunk-YNKYCNPH.js
 var NO_TRANSITION_CLASS2 = "cd-shell-no-transition";
 var latestSwitch = /* @__PURE__ */ new WeakMap();
 function applyAppearance(appearance, element2) {
