@@ -31192,11 +31192,26 @@ var FONT = {
   annotation: 12
 };
 
+// ../../packages/renderer/src/draw/text-metrics.ts
+var ESTIMATED_CHARACTER_WIDTH = 0.58;
+var measureContext;
+function textWidth(text, style) {
+  if (measureContext === void 0) {
+    measureContext = typeof document === "undefined" ? null : document.createElement("canvas").getContext("2d");
+  }
+  const characterCount = Array.from(text).length;
+  const letterSpacing = (style.letterSpacingEm ?? 0) * style.fontSize * characterCount;
+  if (!measureContext) {
+    return characterCount * style.fontSize * ESTIMATED_CHARACTER_WIDTH + letterSpacing;
+  }
+  measureContext.font = `${style.fontWeight} ${style.fontSize}px ${FONT.family}`;
+  return measureContext.measureText(text).width + letterSpacing;
+}
+
 // ../../packages/renderer/src/draw/label-layout.ts
 var LABEL_INSET = 10;
 var ANNOTATION_PADDING = { left: 10, right: 6, top: 6, bottom: 6 };
 var LINE_HEIGHT = 1.2;
-var CHARACTER_WIDTH = 0.58;
 var MIN_TEXT_CONTRAST = 4.5;
 function readableTextColour(fill) {
   const fillRgb = parseHexColour(fill);
@@ -31239,7 +31254,7 @@ function labelLayout(element) {
       align: "center",
       fontSize: FONT.small,
       fontWeight: "600",
-      letterSpacing: "0.06em",
+      letterSpacingEm: 0.06,
       fill: INK_MUTED
     };
   }
@@ -31251,8 +31266,7 @@ function labelLayout(element) {
     fill: shapeTextColour(element)
   };
 }
-function wrapLabel(text, maxWidth, fontSize) {
-  const maxChars = Math.max(4, Math.floor(maxWidth / (fontSize * CHARACTER_WIDTH)));
+function wrapLabel(text, maxWidth, measure) {
   const paragraphs = text.split(/\r?\n/);
   const lines = [];
   for (const paragraph of paragraphs) {
@@ -31260,7 +31274,7 @@ function wrapLabel(text, maxWidth, fontSize) {
     let current = "";
     for (const word of words) {
       const candidate = current ? `${current} ${word}` : word;
-      if (candidate.length > maxChars && current) {
+      if (current && measure(candidate) > maxWidth) {
         lines.push(current);
         current = word;
       } else {
@@ -31273,12 +31287,15 @@ function wrapLabel(text, maxWidth, fontSize) {
   while (lines.length > 0 && lines[0] === "") lines.shift();
   return lines;
 }
+function labelLines(text, layout) {
+  return wrapLabel(text, layout.box.width, (line) => textWidth(line, layout));
+}
 function labelTextBox(element) {
   const layout = labelLayout(element);
   const { box, fontSize } = layout;
-  const lines = wrapLabel(element.ttLabel ?? "", box.width, fontSize);
+  const lines = labelLines(element.ttLabel ?? "", layout);
   if (lines.length === 0) return void 0;
-  const width = Math.max(...lines.map((line) => line.length)) * fontSize * CHARACTER_WIDTH;
+  const width = Math.max(...lines.map((line) => textWidth(line, layout)));
   const height = lines.length * fontSize * LINE_HEIGHT;
   if (layout.align === "left-top") return { x: box.x, y: box.y, width, height };
   return {
@@ -31806,6 +31823,27 @@ CroppingConnectionDocking.prototype._getGfx = function(element) {
   return this._elementRegistry.getGraphics(element);
 };
 
+// ../../packages/renderer/src/draw/TtLabelFontRedraw.ts
+var TtLabelFontRedraw = class {
+  constructor(eventBus, elementRegistry, graphicsFactory) {
+    this.elementRegistry = elementRegistry;
+    this.graphicsFactory = graphicsFactory;
+    const fonts = typeof document === "undefined" ? void 0 : document.fonts;
+    if (!fonts) return;
+    const redraw = () => this.redrawLabelledElements();
+    fonts.addEventListener("loadingdone", redraw);
+    eventBus.on("diagram.destroy", () => fonts.removeEventListener("loadingdone", redraw));
+  }
+  elementRegistry;
+  graphicsFactory;
+  static $inject = ["eventBus", "elementRegistry", "graphicsFactory"];
+  redrawLabelledElements() {
+    for (const element of this.elementRegistry.filter(isTtElement)) {
+      this.graphicsFactory.update("shape", element, this.elementRegistry.getGraphics(element));
+    }
+  }
+};
+
 // ../../packages/renderer/src/draw/underlay.ts
 var HIGH_CONTRAST_UNDERLAY_CLASS = "cd-c-unterleger-hoch";
 var UNDERLAY_EXTRA_WIDTH = 2;
@@ -31996,7 +32034,7 @@ var TeamTopologiesRenderer = class extends BaseRenderer {
   // --- shared label rendering (wrapped, no halo) ---------------------------
   appendLabel(visuals, text, layout) {
     const { box, fontSize } = layout;
-    const lines = wrapLabel(text, box.width, fontSize);
+    const lines = labelLines(text, layout);
     const lineHeight = fontSize * LINE_HEIGHT;
     const centred = layout.align === "center";
     const x3 = centred ? box.x + box.width / 2 : box.x;
@@ -32012,7 +32050,7 @@ var TeamTopologiesRenderer = class extends BaseRenderer {
         "text-anchor": centred ? "middle" : "start",
         "dominant-baseline": "central",
         "font-weight": layout.fontWeight,
-        ...layout.letterSpacing ? { "letter-spacing": layout.letterSpacing } : {}
+        ...layout.letterSpacingEm ? { "letter-spacing": `${layout.letterSpacingEm}em` } : {}
       });
       t4.textContent = ln;
       append(visuals, t4);
@@ -32056,8 +32094,9 @@ function waypointsPath(waypoints) {
 
 // ../../packages/renderer/src/draw/index.ts
 var ttDrawModule = {
-  __init__: ["ttRenderer"],
+  __init__: ["ttRenderer", "ttLabelFontRedraw"],
   ttRenderer: ["type", TeamTopologiesRenderer],
+  ttLabelFontRedraw: ["type", TtLabelFontRedraw],
   connectionDocking: ["type", CroppingConnectionDocking]
 };
 
@@ -40236,7 +40275,7 @@ var TtLabelEditing = class {
     Object.assign(editor2.style, {
       fontFamily: FONT.family,
       fontWeight: layout.fontWeight,
-      letterSpacing: layout.letterSpacing ?? "normal",
+      letterSpacing: layout.letterSpacingEm ? `${layout.letterSpacingEm}em` : "normal",
       lineHeight: String(LINE_HEIGHT),
       color: layout.fill,
       textAlign: centred ? "center" : "left"
@@ -41023,6 +41062,13 @@ function mergeRecord(lastSynced, external, draft, options = {}) {
 }
 var MODELER_API_VERSION = "2.0.0";
 
+// ../../packages/renderer/src/collaborative/document-text.ts
+function parseDocumentText(text) {
+  const result = parseDocument2(text.trim() === "" ? {} : JSON.parse(text));
+  if (!result.ok) throw new Error(result.error);
+  return result.document;
+}
+
 // ../../packages/renderer/src/theme/themes.ts
 var TEAM_TOPOLOGIES_THEMES = Object.freeze(["light"]);
 
@@ -41177,11 +41223,6 @@ function createCollaborativeModeler(options = {}) {
 }
 function diagramOptions(options) {
   return { width: "100%", height: "100%", additionalModules: options.additionalModules ?? [] };
-}
-function parseDocumentText(text) {
-  const result = parseDocument2(text.trim() === "" ? {} : JSON.parse(text));
-  if (!result.ok) throw new Error(result.error);
-  return result.document;
 }
 function collaborative(diagram, editable, fitOnImport) {
   const eventBus = diagram.get("eventBus");
@@ -43300,7 +43341,7 @@ function connectDiagramJs(shell, diagram, options) {
   return { viewport, destroy };
 }
 
-// ../../../../packages/shell/dist/chunk-IS3MD2HI.js
+// ../../../../packages/shell/dist/chunk-OOOCRD2K.js
 function withBeforeDestroy(shell, beforeDestroy) {
   return {
     get root() {
@@ -46851,7 +46892,7 @@ function carryOwnMode(root, theme, ledger) {
   ledger.defer(() => observer.disconnect());
 }
 
-// ../../../../packages/shell/dist/chunk-FCFOOWYF.js
+// ../../../../packages/shell/dist/chunk-YNKYCNPH.js
 var NO_TRANSITION_CLASS2 = "cd-shell-no-transition";
 var latestSwitch = /* @__PURE__ */ new WeakMap();
 function applyAppearance(appearance, element) {

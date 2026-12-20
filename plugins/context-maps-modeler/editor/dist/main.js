@@ -30824,7 +30824,7 @@ function connectDiagramJs(shell, diagram, options) {
   return { viewport, destroy };
 }
 
-// ../../../../packages/shell/dist/chunk-IS3MD2HI.js
+// ../../../../packages/shell/dist/chunk-OOOCRD2K.js
 function withBeforeDestroy(shell, beforeDestroy) {
   return {
     get root() {
@@ -34375,7 +34375,7 @@ function carryOwnMode(root, theme, ledger) {
   ledger.defer(() => observer.disconnect());
 }
 
-// ../../../../packages/shell/dist/chunk-FCFOOWYF.js
+// ../../../../packages/shell/dist/chunk-YNKYCNPH.js
 var NO_TRANSITION_CLASS2 = "cd-shell-no-transition";
 var latestSwitch = /* @__PURE__ */ new WeakMap();
 function applyAppearance(appearance, element2) {
