@@ -1,7 +1,7 @@
-import { N as is, P as isAny, j as getBusinessObject } from "../bpmn/main.js";
-import { A as init_dist, C as find, I as isObject, M as isDefined, R as isUndefined, V as matchPattern, k as has, q as some } from "./editorLayout-DUcla3zo.js";
-import { C as CommandInterceptor, dt as add, pt as remove } from "./preact.module-fECqkyhU.js";
-import { c as index, f as DeleteParticipantBehaviour, m as removeExtensionElements, n as colors_default, o as TooltipProvider, p as getExtensionElementsList, r as CamundaVariableResolverModule, t as UpstreamPropertiesPanelModule, u as index$2 } from "./upstreamPanel-jqID4L9s.js";
+import { F as isAny, M as getBusinessObject, P as is } from "../bpmn/main.js";
+import { A as has, H as matchPattern, J as some, L as isObject, N as isDefined, j as init_dist, w as find, z as isUndefined } from "./editorLayout-DwEW11zY.js";
+import { C as CommandInterceptor, ft as add, mt as remove } from "./preact.module-ChoaHxIL.js";
+import { d as index$2, h as removeExtensionElements, i as CamundaVariableResolverModule, l as index, m as getExtensionElementsList, n as UpstreamPropertiesPanelModule, p as DeleteParticipantBehaviour, r as colors_default, s as TooltipProvider, t as VariableResolverPatchModule } from "./variableResolverPatch-C-zzryXv.js";
 var camunda_default = {
 	name: "Camunda",
 	uri: "http://camunda.org/schema/1.0/bpmn",
@@ -1422,7 +1422,8 @@ var c7EngineModules = {
 		},
 		index,
 		colors_default,
-		CamundaVariableResolverModule
+		CamundaVariableResolverModule,
+		VariableResolverPatchModule
 	],
 	moddleExtensions: { camunda: camunda_default },
 	propertiesPanelDefaults: { tooltip: TooltipProvider }

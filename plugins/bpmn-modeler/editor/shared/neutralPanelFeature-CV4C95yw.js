@@ -1,10 +1,10 @@
-import { A as u, D as usePrevious, E as isEdited$9, F as x, M as d, N as h, O as $, P as q, S as isEdited$3, a as FeelLanguageContext, b as isEdited, c as Header, f as PropertiesPanel, g as TextfieldEntry, h as TextAreaEntry, j as T, p as SelectEntry, s as Group, t as CheckboxEntry, v as index, x as isEdited$1 } from "./index.esm-mYLfMUvp.js";
-import { $ as without, A as init_dist, C as find, E as forEach, J as sortBy, W as reduce, j as isArray } from "./editorLayout-DUcla3zo.js";
-import { E as getLabel, N as is, P as isAny, j as getBusinessObject } from "../bpmn/main.js";
-import { It as Ids, Kt as query, Wt as event, c as X, dt as add, i as R, nn as isUndo, tn as isRedo } from "./preact.module-fECqkyhU.js";
+import { A as u, D as usePrevious, E as isEdited$9, F as x, M as d, N as h, O as $, P as q, S as isEdited$3, a as FeelLanguageContext, b as isEdited, c as Header, f as PropertiesPanel, g as TextfieldEntry, h as TextAreaEntry, j as T, p as SelectEntry, s as Group, t as CheckboxEntry, v as index, x as isEdited$1 } from "./index.esm-D__dXUFh.js";
+import { D as forEach, G as reduce, M as isArray, Y as sortBy, et as without, j as init_dist, w as find } from "./editorLayout-DwEW11zY.js";
+import { D as getLabel, F as isAny, M as getBusinessObject, P as is } from "../bpmn/main.js";
+import { Gt as event, Lt as Ids, c as X, ft as add, i as R, nn as isRedo, qt as query, rn as isUndo } from "./preact.module-ChoaHxIL.js";
 import { r as domify } from "./EscapeUtil-nv3XXMsT.js";
-import { J as isExpanded, X as isInterrupting, h as applyReadonly, q as isEventSubProcess } from "./callerFeature-DZcfASzK.js";
-import { t as FlushableDebounceInputModule } from "./flushableDebounceInput-DdbKqZSH.js";
+import { Q as isInterrupting, X as isExpanded, Y as isEventSubProcess, h as applyReadonly } from "./callerFeature-CsSX69rb.js";
+import { t as FlushableDebounceInputModule } from "./flushableDebounceInput-DAsnknby.js";
 // ../../libs/properties-panel/src/provider/utils/EntryIdUtil.ts
 init_dist();
 function getBpmnEntryId(element, path) {

@@ -1,5 +1,5 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["../shared/lint-tUxYx9hH.js","../shared/rolldown-runtime-IU03mCrw.js","../shared/editorLayout-DUcla3zo.js","../shared/editorLayout-CdjGRMqP.css","../shared/EscapeUtil-nv3XXMsT.js","../shared/kernelNames-MLinqm3T.js","../shared/dist-3fSKQaIq.js","../shared/lintNames-Cfd_sm2v.js","../shared/lint-CsO03dWy.css","../shared/viewFeatures-21lDhPLy.js","../shared/callerFeature-DZcfASzK.js","../shared/preact.module-fECqkyhU.js","../shared/neutralPanelFeature-BiXHbmev.js","../shared/index.esm-mYLfMUvp.js","../shared/flushableDebounceInput-DdbKqZSH.js","../shared/designFeatures-cDMqba41.js","../shared/lintFeature-BSgFlMX3.js","../shared/clipboard-Bc8M-DkI.js","../shared/lintFeature-CiuwAOSN.css","../shared/designFeatures-mA0cAGQ7.css","../shared/implementFeatures-DXsHi-XH.js"])))=>i.map(i=>d[i]);
-import { A as init_dist, At as EDITING_LOCK_REFUSED, Gt as extras, Jt as _defineProperty, _ as assign, a as openOrcaSession, c as isLabel, d as ReadOnlyCanvas, f as createElement, h as installZoomKeyGuard, i as followOrcaTheme, jt as EDITING_LOCK_SERVICE, kt as EDITING_LOCK_CHANGED, m as unreadableCauseOf, n as syncDocument, o as orcaLanguage, p as emptyDocument, q as some, qt as i18n, r as currentOrcaTheme, t as mountEditorLayout, u as applyPageThemeScope, wt as isBlankDocument } from "../shared/editorLayout-DUcla3zo.js";
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["../shared/lint-BNBVdr2l.js","../shared/rolldown-runtime-IU03mCrw.js","../shared/editorLayout-DwEW11zY.js","../shared/editorLayout-DTXAMxdB.css","../shared/EscapeUtil-nv3XXMsT.js","../shared/kernelNames-D0OnXzO7.js","../shared/dist-Bw4AHBI7.js","../shared/lintNames-Cfd_sm2v.js","../shared/lint-DWEYstAp.css","../shared/viewFeatures-DM6OSHC9.js","../shared/callerFeature-CsSX69rb.js","../shared/preact.module-ChoaHxIL.js","../shared/neutralPanelFeature-CV4C95yw.js","../shared/index.esm-D__dXUFh.js","../shared/flushableDebounceInput-DAsnknby.js","../shared/designFeatures-dfS5cHtU.js","../shared/lintFeature-CfRHIjPe.js","../shared/clipboard-CEAaj-pT.js","../shared/lintFeature-Dn72QXNU.css","../shared/designFeatures-mA0cAGQ7.css","../shared/implementFeatures-BvRN7xPl.js"])))=>i.map(i=>d[i]);
+import { J as some, Mt as EDITING_LOCK_REFUSED, Nt as EDITING_LOCK_SERVICE, Tt as isBlankDocument, Xt as _defineProperty, Yt as i18n, a as openOrcaSession, c as isLabel, d as ReadOnlyCanvas, f as createElement, h as installZoomKeyGuard, i as followOrcaTheme, j as init_dist, jt as EDITING_LOCK_CHANGED, m as unreadableCauseOf, n as syncDocument, o as orcaLanguage, p as emptyDocument, qt as extras, r as currentOrcaTheme, t as mountEditorLayout, u as applyPageThemeScope, v as assign } from "../shared/editorLayout-DwEW11zY.js";
 // ../../libs/modeler-types/src/engine/domain/engine.ts
 var ENGINES = ["c7", "c8"];
 function isEngine(value) {
@@ -37,6 +37,12 @@ var ENGINE_NAMESPACE = {
 		uri: "http://camunda.org/schema/zeebe/1.0"
 	}
 };
+function detectEngineWithNamespaceFallback(xml) {
+	const detected = detectEngine(xml);
+	if (detected !== void 0) return detected;
+	const namespaceUris = (readDefinitionsStartTag(xml)?.attributes ?? []).filter(({ name }) => name.startsWith("xmlns:")).map(({ value }) => value);
+	return ENGINES.find((engine) => namespaceUris.includes(ENGINE_NAMESPACE[engine].uri));
+}
 function executionPlatformAttributeNames(attributes) {
 	const binding = attributes.find(({ name, value }) => name.startsWith("xmlns:") && value === "http://camunda.org/schema/modeler/1.0");
 	const prefix = binding ? binding.name.slice(6) : MODELER_DEFAULT_PREFIX;
@@ -456,6 +462,13 @@ var HELD_ELEMENT = {
 };
 function heldElementOf(prefix, data) {
 	return isCarried(prefix) ? HELD_ELEMENT[prefix](data) : data.shape ?? data.context?.shape;
+}
+var HOLDS_UNKNOWN = new Set(["spaceTool", "create"]);
+function elementsHeldByDrag(prefix, data) {
+	if (KEPT.has(prefix)) return [];
+	if (!isCarried(prefix) || HOLDS_UNKNOWN.has(prefix)) return void 0;
+	const moved = prefix === "shape.move" ? data.context?.shapes : [];
+	return [HELD_ELEMENT[prefix](data), ...moved ?? []].filter((element) => element !== void 0);
 }
 function carried(prefix) {
 	return isCarried(prefix) ? CARRIED[prefix] : void 0;
@@ -1361,11 +1374,11 @@ var __vitePreload = function preload(baseModule, deps, importerUrl) {
 };
 // src/adapter/out/bpmnCanvas.ts
 function surfaceFactories(panelParent, clipboard) {
-	const linting = async () => ({ linting: { module: await __vitePreload(() => import("../shared/lint-tUxYx9hH.js"), __vite__mapDeps([0,1,2,3,4,5,6,7,8]), import.meta.url) } });
+	const linting = async () => ({ linting: { module: await __vitePreload(() => import("../shared/lint-BNBVdr2l.js"), __vite__mapDeps([0,1,2,3,4,5,6,7,8]), import.meta.url) } });
 	return {
 		view: async ({ container, theme }) => {
 			const { createViewModeler } = await __vitePreload(async () => {
-				const { createViewModeler } = await import("../shared/viewFeatures-21lDhPLy.js");
+				const { createViewModeler } = await import("../shared/viewFeatures-DM6OSHC9.js");
 				return { createViewModeler };
 			}, __vite__mapDeps([9,10,1,2,3,11,4,5,12,13,6,14]), import.meta.url);
 			return createViewModeler(container, {
@@ -1375,7 +1388,7 @@ function surfaceFactories(panelParent, clipboard) {
 		},
 		design: async ({ container, theme }) => {
 			const { createDesignModeler } = await __vitePreload(async () => {
-				const { createDesignModeler } = await import("../shared/designFeatures-cDMqba41.js");
+				const { createDesignModeler } = await import("../shared/designFeatures-dfS5cHtU.js");
 				return { createDesignModeler };
 			}, __vite__mapDeps([15,16,1,2,3,11,4,10,5,17,7,18,12,13,6,14,19]), import.meta.url);
 			return createDesignModeler(container, {
@@ -1387,7 +1400,7 @@ function surfaceFactories(panelParent, clipboard) {
 		},
 		implement: async ({ container, theme, mode, engine }) => {
 			const { createImplementModeler } = await __vitePreload(async () => {
-				const { createImplementModeler } = await import("../shared/implementFeatures-DXsHi-XH.js");
+				const { createImplementModeler } = await import("../shared/implementFeatures-BvRN7xPl.js");
 				return { createImplementModeler };
 			}, __vite__mapDeps([20,2,1,3,16,11,4,10,5,17,7,18]), import.meta.url);
 			return createImplementModeler(container, {
@@ -1431,7 +1444,7 @@ function createBpmnCanvas(options) {
 		return liveSession;
 	}
 	async function sessionFor(text) {
-		const nextEngine = detectEngine(text);
+		const nextEngine = detectEngineWithNamespaceFallback(text);
 		if (!session) return startSession(nextEngine);
 		let engineSwitch = engineSwitchFor(engine, nextEngine);
 		if (engineSwitch === "checkReadable") {
@@ -1524,4 +1537,4 @@ async function startBpmnEditor(root) {
 }
 // src/bpmn.ts
 startBpmnEditor(document.getElementById("app"));
-export { setLabel as A, ENGINE_LABEL as B, DEFAULT_LABEL_SIZE as C, hasExternalLabel as D, getLabel as E, SURFACE_MODE_CHANGED as F, isEngine as G, MODELER_NAMESPACE_URI as H, SURFACE_MODE_SERVICE as I, parseEditableMode as L, getDi as M, is as N, isExternalLabel as O, isAny as P, surfaceModeSupports as R, commandContextElement as S, getExternalLabelMid as T, detectEngine as U, ENGINE_NAMESPACE as V, executionPlatformAttributeNames as W, dragAcrossImport as _, editingLockOf as a, holdsExistingElements as b, lostElementOf as c, COMMAND_STACK_CALLS as d, droppedPanelCallLoss as f, labelEditAcrossImport as g, panelInputAcrossImport as h, createEditingLockModule as i, getBusinessObject as j, isLabelExternal as k, lostInputReport as l, panelFocusAcrossImport as m, DIAGRAM_TEXT_GUARD as n, ElementNames as o, heldPanelField as p, EditingGuard as r, shownNameOf as s, __vitePreload as t, stoppedCommandReport as u, followShape as v, getExternalLabelBounds as w, waypointGrabCarries as x, heldElementOf as y, ENGINE_EXECUTION_PLATFORM as z };
+export { isLabelExternal as A, ENGINE_EXECUTION_PLATFORM as B, commandContextElement as C, getLabel as D, getExternalLabelMid as E, isAny as F, executionPlatformAttributeNames as G, ENGINE_NAMESPACE as H, SURFACE_MODE_CHANGED as I, isEngine as K, SURFACE_MODE_SERVICE as L, getBusinessObject as M, getDi as N, hasExternalLabel as O, is as P, parseEditableMode as R, waypointGrabCarries as S, getExternalLabelBounds as T, MODELER_NAMESPACE_URI as U, ENGINE_LABEL as V, detectEngine as W, dragAcrossImport as _, editingLockOf as a, heldElementOf as b, lostElementOf as c, COMMAND_STACK_CALLS as d, droppedPanelCallLoss as f, labelEditAcrossImport as g, panelInputAcrossImport as h, createEditingLockModule as i, setLabel as j, isExternalLabel as k, lostInputReport as l, panelFocusAcrossImport as m, DIAGRAM_TEXT_GUARD as n, ElementNames as o, heldPanelField as p, EditingGuard as r, shownNameOf as s, __vitePreload as t, stoppedCommandReport as u, elementsHeldByDrag as v, DEFAULT_LABEL_SIZE as w, holdsExistingElements as x, followShape as y, surfaceModeSupports as z };

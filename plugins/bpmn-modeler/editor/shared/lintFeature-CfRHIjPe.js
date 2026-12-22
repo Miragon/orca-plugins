@@ -1,12 +1,12 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./callerFeature-DZcfASzK.js","./rolldown-runtime-IU03mCrw.js","./editorLayout-DUcla3zo.js","./editorLayout-CdjGRMqP.css","../bpmn/main.js","./bpmn-D3iqmgzm.css","./preact.module-fECqkyhU.js","./EscapeUtil-nv3XXMsT.js","./kernelNames-MLinqm3T.js","./dist-CvW9k-vQ.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./callerFeature-CsSX69rb.js","./rolldown-runtime-IU03mCrw.js","./editorLayout-DwEW11zY.js","./editorLayout-DTXAMxdB.css","../bpmn/main.js","./bpmn-DUW3WNo7.css","./preact.module-ChoaHxIL.js","./EscapeUtil-nv3XXMsT.js","./kernelNames-D0OnXzO7.js","./dist-CqzNGpCu.js"])))=>i.map(i=>d[i]);
 import { r as __exportAll } from "./rolldown-runtime-IU03mCrw.js";
-import { $ as without, A as init_dist, B as map, Bt as templatePropertyBadges, C as find$2, E as forEach$3, F as isNumber$1, Ft as TEMPLATE_LIST_TEXTS, Gt as extras, H as omit, I as isObject$1, It as applyTemplatePreset, J as sortBy, Jt as _defineProperty, Kt as TranslateModule, L as isString, Lt as extractImplementationDetail, M as isDefined, Nt as TEMPLATE_DETAIL_TEXTS, O as groupBy, P as isNil$3, Pt as TEMPLATE_KEYS, Q as values, R as isUndefined$3, Rt as partitionVisibleProperties, S as filter, T as flatten, U as pick, V as matchPattern, Vt as templatePropertyDisplayText, W as reduce, Wt as asyncDebounce, X as unionBy, _ as assign$1, _t as R, bt as l, c as isLabel$1, g as isTextEditingSurface, j as isArray$3, jt as EDITING_LOCK_SERVICE, k as has$3, q as some$1, qt as i18n$1, s as isConnection$1, vt as S, w as findIndex, x as every, yt as k, z as keys, zt as propertyDisplayLabel } from "./editorLayout-DUcla3zo.js";
-import { A as setLabel, C as DEFAULT_LABEL_SIZE, D as hasExternalLabel, E as getLabel, M as getDi$1, N as is$1, P as isAny$1, T as getExternalLabelMid, j as getBusinessObject$1, k as isLabelExternal, t as __vitePreload } from "../bpmn/main.js";
-import { $t as isCmd$1, A as delta, At as create, Bt as classes$1, C as CommandInterceptor$1, Ct as updateLine, Dt as classes, E as set, Et as attr, F as hasPrimaryModifier, Ft as e$1, I as hasSecondaryModifier, It as Ids, J as ElementFactory$1, K as translate, Kt as query$1, Lt as all, M as IdGenerator, Mt as remove$1, N as selection_default, O as zoomscroll_default, Ot as clear, Q as asTRBL, Rt as assign$2, S as KeyboardBindings$2, St as createLine, Ut as delegate, V as translate_default, Wt as event, _t as getEnclosedElements, an as subscribe, b as keyboard_move_default, bt as selfAndChildren, ct as pointInRect, d as computeChildrenBBox, dt as add, et as getElementLineIntersection, ft as indexOf, g as substractTRBL, gt as getClosure, ht as getBBox, it as roundPoint, l as k$1, lt as pointsAligned, mt as eachElement, nt as getOrientation, pt as remove, q as getVisual, qt as remove$2, rn as DisposableStore, rt as roundBounds, st as pointDistance, tt as getMid, ut as pointsOnLine, v as outline_default, vt as getParents$1, w as movecanvas_default, wt as append, x as keyboard_default$1, y as change_support_default, yt as selfAndAllChildren, zt as attr$1 } from "./preact.module-fECqkyhU.js";
-import { A as getParent, B as getRoundRectPath, C as outline_default$1, D as computeLanesResize, E as collectLanes, F as getPlaneIdFromShape, G as hasEscalationEventDefinition, H as getElementAnnotations, I as getShapeIdFromPlane, J as isExpanded$1, K as hasEventDefinition$3, L as isPlane, M as NavigatedViewer, N as keep_selection_visible_default, O as getChildLanes, P as Viewer, R as toPlaneId, T as BpmnUpdater, U as hasCompensateEventDefinition, V as collectElementsAnnotations, W as hasErrorEventDefinition, X as isInterrupting, Y as isHorizontal$1, Z as BaseViewer, a as TOGGLE_MODE_EVENT, c as SimulationControlsModule, et as installForDiagramLifetime, i as ToggleOnIcon, j as isDirectionHorizontal, k as getLanesRoot, l as SimulateIslandModule, n as base_default, o as behaviors_default$1, q as isEventSubProcess, r as ToggleOffIcon, s as behaviors_default, w as UpdateFlowNodeRefsHandler, z as getCirclePath } from "./callerFeature-DZcfASzK.js";
-import { $ as AutoResize, A as connection_preview_default, B as isSnapped, D as editor_actions_default$2, F as preview_support_default, G as getDistancePointPoint, H as setSnapped, I as connect_default, J as auto_scroll_default, K as rotateVector, L as context_pad_default$1, M as popup_menu_default$1, N as search_default$1, O as EditorActions$1, P as create_default, Q as rules_default$1, R as bendpoints_default, S as command_default, T as grid_snapping_default$1, U as topLeft, V as mid$1, W as getAngle, X as AutoResizeProvider, Y as dragging_default, Z as RuleProvider$1, _ as getResizedTargetAnchor, a as hand_tool_default, at as search_pad_default, b as saveClear, c as tool_manager_default, ct as _, d as move_default, dt as q, et as auto_place_default$1, f as CroppingConnectionDocking, g as getResizedSourceAnchor, h as getDirection, i as resize_default, it as align_elements_default$1, j as replace_default$1, k as distribute_elements_default$1, l as palette_default$1, lt as d, m as Modeling$1, n as snapping_default$1, nt as generateGetNextPosition, o as lasso_tool_default, ot as A, p as BaseLayouter, q as getApproxIntersection, r as CreateMoveSnapping, rt as getConnectedDistance, s as mouse_default, st as T, t as clipboard_default, tt as findFreePosition, u as OrderingProvider, ut as h, v as getNewAttachPoint, w as keyboard_move_selection_default, x as lib_default$2, y as getNewAttachShapeDelta, z as bottomRight } from "./clipboard-Bc8M-DkI.js";
+import { $ as values, A as has$3, B as keys, Bt as partitionVisibleProperties, C as filter, D as forEach$3, E as flatten, F as isNil$3, Ft as TEMPLATE_DETAIL_TEXTS, G as reduce, H as matchPattern, Ht as templatePropertyBadges, I as isNumber$1, It as TEMPLATE_KEYS, J as some$1, Jt as TranslateModule, Kt as asyncDebounce, L as isObject$1, Lt as TEMPLATE_LIST_TEXTS, M as isArray$3, N as isDefined, Nt as EDITING_LOCK_SERVICE, R as isString, Rt as applyTemplatePreset, S as every, T as findIndex, U as omit, Ut as templatePropertyDisplayText, V as map, Vt as propertyDisplayLabel, W as pick, Xt as _defineProperty, Y as sortBy, Yt as i18n$1, Z as unionBy, _ as isTextEditingSurface, bt as k, c as isLabel$1, et as without, j as init_dist, k as groupBy, qt as extras, s as isConnection$1, v as assign$1, vt as R, w as find$2, xt as l, yt as S, z as isUndefined$3, zt as extractImplementationDetail } from "./editorLayout-DwEW11zY.js";
+import { A as isLabelExternal, D as getLabel, E as getExternalLabelMid, F as isAny$1, M as getBusinessObject$1, N as getDi$1, O as hasExternalLabel, P as is$1, j as setLabel, t as __vitePreload, w as DEFAULT_LABEL_SIZE } from "../bpmn/main.js";
+import { A as delta, Bt as attr$1, C as CommandInterceptor$1, Ct as createLine, Dt as attr, E as set, F as hasPrimaryModifier, Gt as event, I as hasSecondaryModifier, It as e$1, J as ElementFactory$1, Jt as remove$2, K as translate, Lt as Ids, M as IdGenerator, N as selection_default, Nt as remove$1, O as zoomscroll_default, Ot as classes, Q as asTRBL, Rt as all, S as KeyboardBindings$2, Tt as append, V as translate_default, Vt as classes$1, Wt as delegate, _t as getClosure, at as roundPoint, b as keyboard_move_default, bt as selfAndAllChildren, ct as pointDistance, d as computeChildrenBBox, dt as pointsOnLine, en as isCmd$1, ft as add, g as substractTRBL, gt as getBBox, ht as eachElement, in as DisposableStore, it as roundBounds, jt as create, kt as clear, l as k$1, lt as pointInRect, mt as remove, nt as getMid, on as subscribe, pt as indexOf, q as getVisual, qt as query$1, rt as getOrientation, tt as getElementLineIntersection, ut as pointsAligned, v as outline_default, vt as getEnclosedElements, w as movecanvas_default, wt as updateLine, x as keyboard_default$1, xt as selfAndChildren, y as change_support_default, yt as getParents$1, zt as assign$2 } from "./preact.module-ChoaHxIL.js";
+import { $ as BaseViewer, A as getChildLanes, B as toPlaneId, C as outline_default$1, D as lineIntersect, E as ImportDockingFix, F as keep_selection_visible_default, G as hasCompensateEventDefinition, H as getRoundRectPath, I as Viewer, J as hasEventDefinition$3, K as hasErrorEventDefinition, L as getPlaneIdFromShape, M as getParent, N as isDirectionHorizontal, O as collectLanes, P as NavigatedViewer, Q as isInterrupting, R as getShapeIdFromPlane, T as BpmnUpdater, U as collectElementsAnnotations, V as getCirclePath, W as getElementAnnotations, X as isExpanded$1, Y as isEventSubProcess, Z as isHorizontal$1, a as TOGGLE_MODE_EVENT, c as SimulationControlsModule, i as ToggleOnIcon, j as getLanesRoot, k as computeLanesResize, l as SimulateIslandModule, n as base_default, o as behaviors_default$1, q as hasEscalationEventDefinition, r as ToggleOffIcon, rt as installForDiagramLifetime, s as behaviors_default, w as UpdateFlowNodeRefsHandler, z as isPlane } from "./callerFeature-CsSX69rb.js";
+import { o as SURFACE_ROOTS, p as DIAGRAM_PATCHED } from "./kernelNames-D0OnXzO7.js";
+import { $ as AutoResize, A as connection_preview_default, B as isSnapped, D as editor_actions_default$2, F as preview_support_default, G as getDistancePointPoint, H as setSnapped, I as connect_default, J as auto_scroll_default, K as rotateVector, L as context_pad_default$1, M as popup_menu_default$1, N as search_default$1, O as EditorActions$1, P as create_default, Q as rules_default$1, R as bendpoints_default, S as command_default, T as grid_snapping_default$1, U as topLeft, V as mid$1, W as getAngle, X as AutoResizeProvider, Y as dragging_default, Z as RuleProvider$1, _ as getResizedTargetAnchor, a as hand_tool_default, at as search_pad_default, b as saveClear, c as tool_manager_default, ct as _, d as move_default, dt as q, et as auto_place_default$1, f as CroppingConnectionDocking, g as getResizedSourceAnchor, h as getDirection, i as resize_default, it as align_elements_default$1, j as replace_default$1, k as distribute_elements_default$1, l as palette_default$1, lt as d, m as Modeling$1, n as snapping_default$1, nt as generateGetNextPosition, o as lasso_tool_default, ot as A, p as BaseLayouter, q as getApproxIntersection, r as CreateMoveSnapping, rt as getConnectedDistance, s as mouse_default, st as T, t as clipboard_default, tt as findFreePosition, u as OrderingProvider, ut as h, v as getNewAttachPoint, w as keyboard_move_selection_default, x as lib_default$2, y as getNewAttachShapeDelta, z as bottomRight } from "./clipboard-CEAaj-pT.js";
 import { r as domify, t as escapeCSS } from "./EscapeUtil-nv3XXMsT.js";
-import { o as SURFACE_ROOTS } from "./kernelNames-MLinqm3T.js";
 import { i as LINT_SERVICE } from "./lintNames-Cfd_sm2v.js";
 // ../../libs/modeler-types/src/elements/domain/elementIds.ts
 function elementIdSettingsOf(settings) {
@@ -298,9 +298,9 @@ function getFlowNodePosition(source, element, placeHorizontally) {
 	}
 	var position = placeHorizontally ? {
 		x: sourceTrbl.right + connectedDistance + element.width / 2,
-		y: sourceMid.y + getDistance$2(orientation, minDistance, placement)
+		y: sourceMid.y + getDistance$1(orientation, minDistance, placement)
 	} : {
-		x: sourceMid.x + getDistance$2(orientation, minDistance, placement),
+		x: sourceMid.x + getDistance$1(orientation, minDistance, placement),
 		y: sourceTrbl.bottom + connectedDistance + element.height / 2
 	};
 	var nextPosition = {
@@ -309,7 +309,7 @@ function getFlowNodePosition(source, element, placeHorizontally) {
 	};
 	return findFreePosition(source, element, position, generateGetNextPosition(placeHorizontally ? { y: nextPosition } : { x: nextPosition }));
 }
-function getDistance$2(orientation, minDistance, placement) {
+function getDistance$1(orientation, minDistance, placement) {
 	if (orientation.includes(placement.start)) return -1 * minDistance;
 	else if (orientation.includes(placement.end)) return minDistance;
 	else return 0;
@@ -1648,52 +1648,6 @@ GroupBehavior.$inject = [
 	"moddleCopy"
 ];
 e$1(GroupBehavior, CommandInterceptor$1);
-// ../../node_modules/bpmn-js/lib/features/modeling/behavior/util/LineIntersect.js
-function lineIntersect(l1s, l1e, l2s, l2e) {
-	var denominator = (l2e.y - l2s.y) * (l1e.x - l1s.x) - (l2e.x - l2s.x) * (l1e.y - l1s.y), a, b, c, numerator;
-	if (denominator == 0) return null;
-	a = l1s.y - l2s.y;
-	b = l1s.x - l2s.x;
-	numerator = (l2e.x - l2s.x) * a - (l2e.y - l2s.y) * b;
-	c = numerator / denominator;
-	return {
-		x: Math.round(l1s.x + c * (l1e.x - l1s.x)),
-		y: Math.round(l1s.y + c * (l1e.y - l1s.y))
-	};
-}
-// ../../node_modules/bpmn-js/lib/features/modeling/behavior/ImportDockingFix.js
-function ImportDockingFix(eventBus) {
-	function adjustDocking(startPoint, nextPoint, elementMid) {
-		var elementTop = {
-			x: elementMid.x,
-			y: elementMid.y - 50
-		};
-		var elementLeft = {
-			x: elementMid.x - 50,
-			y: elementMid.y
-		};
-		var verticalIntersect = lineIntersect(startPoint, nextPoint, elementMid, elementTop), horizontalIntersect = lineIntersect(startPoint, nextPoint, elementMid, elementLeft);
-		var centerIntersect;
-		if (verticalIntersect && horizontalIntersect) {
-			if (getDistance$1(verticalIntersect, elementMid) > getDistance$1(horizontalIntersect, elementMid)) centerIntersect = horizontalIntersect;
-			else centerIntersect = verticalIntersect;
-		} else centerIntersect = verticalIntersect || horizontalIntersect;
-		startPoint.original = centerIntersect;
-	}
-	function fixDockings(connection) {
-		var waypoints = connection.waypoints;
-		adjustDocking(waypoints[0], waypoints[1], getMid(connection.source));
-		adjustDocking(waypoints[waypoints.length - 1], waypoints[waypoints.length - 2], getMid(connection.target));
-	}
-	eventBus.on("bpmnElement.added", function(e) {
-		var element = e.element;
-		if (element.waypoints) fixDockings(element);
-	});
-}
-ImportDockingFix.$inject = ["eventBus"];
-function getDistance$1(p1, p2) {
-	return Math.sqrt(Math.pow(p1.x - p2.x, 2) + Math.pow(p1.y - p2.y, 2));
-}
 // ../../node_modules/bpmn-js/lib/features/modeling/behavior/IsHorizontalFix.js
 function IsHorizontalFix(eventBus) {
 	CommandInterceptor$1.call(this, eventBus);
@@ -10162,7 +10116,7 @@ function resolveBpmnModdleFactory(module) {
 }
 // ../../libs/bpmn-diff/src/moddle/service/loadBpmnModdle.ts
 async function loadBpmnModdle() {
-	return resolveBpmnModdleFactory(await __vitePreload(() => import("./callerFeature-DZcfASzK.js").then((n) => n.$), __vite__mapDeps([0,1,2,3,4,5,6,7,8]), import.meta.url));
+	return resolveBpmnModdleFactory(await __vitePreload(() => import("./callerFeature-CsSX69rb.js").then((n) => n.tt), __vite__mapDeps([0,1,2,3,4,5,6,7,8]), import.meta.url));
 }
 // ../../libs/bpmn-layout/src/domain/layoutEngineError.ts
 var LayoutEngineError = class extends Error {
@@ -10242,7 +10196,7 @@ var BpmnAutoLayoutEngine = class {
 	async computeLayout(xml) {
 		let laidOutXml;
 		let diagnostics;
-		const autoLayout = await __vitePreload(() => import("./dist-CvW9k-vQ.js"), __vite__mapDeps([9,0,1,2,3,4,5,6,7,8]), import.meta.url).catch((error) => {
+		const autoLayout = await __vitePreload(() => import("./dist-CqzNGpCu.js"), __vite__mapDeps([9,0,1,2,3,4,5,6,7,8]), import.meta.url).catch((error) => {
 			throw new LayoutEngineError(`Could not load the layout engine: ${messageOf$1(error)}`, error);
 		});
 		try {
@@ -10810,7 +10764,8 @@ var _Layouter;
 var INVALIDATING_EVENTS = [
 	"commandStack.changed",
 	"import.done",
-	"diagram.clear"
+	"diagram.clear",
+	DIAGRAM_PATCHED
 ];
 var STALE_OUTCOME = {
 	status: "failed",
@@ -15074,9 +15029,13 @@ var BridgedClipboard = class {
 			});
 			return false;
 		});
+		let isDiagramDestroyed = false;
+		eventBus.on("diagram.destroy", () => {
+			isDiagramDestroyed = true;
+		});
 		eventBus.on("selection.changed", () => {
 			requestAnimationFrame(() => {
-				if (!document.hasFocus()) return;
+				if (isDiagramDestroyed || !document.hasFocus()) return;
 				if (isTextEditingElement(document.activeElement)) return;
 				canvas.focus();
 			});

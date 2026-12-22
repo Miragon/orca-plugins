@@ -1,9 +1,9 @@
 import { a as __toESM, r as __exportAll, t as __commonJSMin } from "./rolldown-runtime-IU03mCrw.js";
-import { A as init_dist, B as map$1, C as find, Dt as isCanvasSized, E as forEach, F as isNumber, H as omit, I as isObject$1, Jt as _defineProperty, L as isString, Mt as unreadableText, Ot as isUsableViewbox, S as filter, St as fitCanvasToContent, _ as assign, at as PAUSE, c as isLabel$3, ct as SCROLL_TEXT, dt as X, et as focusCanvasFromKeystroke, ft as islandIcon, it as MAP, jt as EDITING_LOCK_SERVICE, k as has, kt as EDITING_LOCK_CHANGED, lt as SQUARE, mt as registerCornerTooltips, ot as PLAY, pt as cancelPendingTooltip, q as some, st as ROTATE_CCW, tt as ViewCorner, x as every, xt as CanvasCorner, y as debounce } from "./editorLayout-DUcla3zo.js";
-import { B as ENGINE_LABEL, C as DEFAULT_LABEL_SIZE, E as getLabel, F as SURFACE_MODE_CHANGED, I as SURFACE_MODE_SERVICE, L as parseEditableMode, M as getDi, N as is$1, O as isExternalLabel, P as isAny$1, R as surfaceModeSupports, S as commandContextElement, U as detectEngine, V as ENGINE_NAMESPACE, _ as dragAcrossImport, b as holdsExistingElements, c as lostElementOf, d as COMMAND_STACK_CALLS, f as droppedPanelCallLoss, g as labelEditAcrossImport, h as panelInputAcrossImport, i as createEditingLockModule, j as getBusinessObject, k as isLabelExternal, l as lostInputReport, m as panelFocusAcrossImport, n as DIAGRAM_TEXT_GUARD, o as ElementNames, p as heldPanelField, r as EditingGuard, s as shownNameOf, u as stoppedCommandReport, v as followShape, w as getExternalLabelBounds, x as waypointGrabCarries, y as heldElementOf } from "../bpmn/main.js";
-import { A as delta, At as create, Bt as classes, C as CommandInterceptor, Dt as classes$1, Et as attr, Ft as e, G as transform, H as Text, It as Ids, Jt as Reader, K as translate, Kt as query, Lt as all, M as IdGenerator, Mt as remove$2, N as selection_default, Nt as BaseRenderer, O as zoomscroll_default, Ot as clear, Q as asTRBL, Qt as ThemeController, Rt as assign$1, St as createLine, Tt as appendTo, U as Diagram, Ut as delegate, V as translate_default, Vt as clear$1, W as rotate, Wt as event, Xt as Moddle, Yt as Writer, Z as asBounds, _ as hover_tooltip_default, an as subscribe, b as keyboard_move_default, bt as selfAndChildren, cn as formatErrors, dt as add, g as substractTRBL, h as resizeTRBL, ht as getBBox, i as R, in as MutableDisposable, j as overlays_default, jt as innerSVG, kt as clone, l as k, ln as observeCanvasSize, on as NoModelerError, pt as remove$1, q as getVisual, qt as remove, rn as DisposableStore, t as C, tt as getMid, v as outline_default$1, w as movecanvas_default, wt as append, xt as componentsToPath, y as change_support_default, yt as selfAndAllChildren, zt as attr$1 } from "./preact.module-fECqkyhU.js";
+import { A as has, At as restoresViewboxOn, C as filter, Ct as fitCanvasToContent, D as forEach, I as isNumber, J as some, L as isObject$3, Nt as EDITING_LOCK_SERVICE, Ot as isCanvasSized, Pt as unreadableText, R as isString, S as every, St as CanvasCorner, U as omit, V as map$1, Xt as _defineProperty, at as MAP, b as debounce, c as isLabel$3, ct as ROTATE_CCW, ft as X, g as SearchPadAcrossImport, ht as registerCornerTooltips, j as init_dist, jt as EDITING_LOCK_CHANGED, kt as isUsableViewbox, lt as SCROLL_TEXT, mt as cancelPendingTooltip, nt as ViewCorner, ot as PAUSE, pt as islandIcon, st as PLAY, tt as focusCanvasFromKeystroke, ut as SQUARE, v as assign, w as find } from "./editorLayout-DwEW11zY.js";
+import { A as isLabelExternal, C as commandContextElement, D as getLabel, F as isAny$1, H as ENGINE_NAMESPACE, I as SURFACE_MODE_CHANGED, L as SURFACE_MODE_SERVICE, M as getBusinessObject, N as getDi, P as is$1, R as parseEditableMode, S as waypointGrabCarries, T as getExternalLabelBounds, V as ENGINE_LABEL, W as detectEngine, _ as dragAcrossImport, b as heldElementOf, c as lostElementOf, d as COMMAND_STACK_CALLS, f as droppedPanelCallLoss, g as labelEditAcrossImport, h as panelInputAcrossImport, i as createEditingLockModule, k as isExternalLabel, l as lostInputReport, m as panelFocusAcrossImport, n as DIAGRAM_TEXT_GUARD, o as ElementNames, p as heldPanelField, r as EditingGuard, s as shownNameOf, u as stoppedCommandReport, v as elementsHeldByDrag, w as DEFAULT_LABEL_SIZE, x as holdsExistingElements, y as followShape, z as surfaceModeSupports } from "../bpmn/main.js";
+import { $t as ThemeController, A as delta, At as clone, Bt as attr$1, C as CommandInterceptor, Ct as createLine, Dt as attr, Et as appendTo, G as transform, Gt as event, H as Text, Ht as clear$1, It as e, Jt as remove, K as translate, Lt as Ids, M as IdGenerator, Mt as innerSVG, N as selection_default, Nt as remove$2, O as zoomscroll_default, Ot as classes$1, Pt as BaseRenderer, Q as asTRBL, Rt as all, St as componentsToPath, Tt as append, U as Diagram, V as translate_default, Vt as classes, W as rotate, Wt as delegate, Xt as Writer, Yt as Reader, Z as asBounds, Zt as Moddle, _ as hover_tooltip_default, an as MutableDisposable, b as keyboard_move_default, bt as selfAndAllChildren, et as getBoundsMid, ft as add, g as substractTRBL, gt as getBBox, h as resizeTRBL, i as R, in as DisposableStore, j as overlays_default, jt as create, kt as clear, l as k, ln as formatErrors, mt as remove$1, nt as getMid, on as subscribe, q as getVisual, qt as query, sn as NoModelerError, t as C, un as observeCanvasSize, v as outline_default$1, w as movecanvas_default, xt as selfAndChildren, y as change_support_default, zt as assign$1 } from "./preact.module-ChoaHxIL.js";
+import { a as DIAGRAM_TEMPLATE, c as mergeFeatures, d as BPMN_JS_MODDLE_PACKAGES, f as DIAGRAM_RELOADS, i as DEBOUNCE_INPUT, l as moddlePrefixOf, n as BOTTOM_LEFT_CORNER_TEXTS, o as SURFACE_ROOTS, p as DIAGRAM_PATCHED, r as BOTTOM_RIGHT_CORNER, s as kernelVocabularyOf, t as BOTTOM_LEFT_CORNER, u as settleFeatures } from "./kernelNames-D0OnXzO7.js";
 import { n as escapeHTML, r as domify, t as escapeCSS } from "./EscapeUtil-nv3XXMsT.js";
-import { a as DIAGRAM_TEMPLATE, c as mergeFeatures, d as BPMN_JS_MODDLE_PACKAGES, i as DEBOUNCE_INPUT, l as moddlePrefixOf, n as BOTTOM_LEFT_CORNER_TEXTS, o as SURFACE_ROOTS, r as BOTTOM_RIGHT_CORNER, s as kernelVocabularyOf, t as BOTTOM_LEFT_CORNER, u as settleFeatures } from "./kernelNames-MLinqm3T.js";
 // ../../libs/modeler-browser/src/canvas/service/diagramLifetime.ts
 var AFTER_EVERY_MODULE$1 = -1e3;
 var BEFORE_THE_CANVAS$2 = 1500;
@@ -17,9 +17,33 @@ function installForDiagramLifetime(eventBus, install) {
 		dispose = void 0;
 	});
 }
+// ../../libs/modeler-types/src/scripting/domain/scripting.ts
+var OPEN_SCRIPT_EDITORS_STORE = "openScriptEditorsStore";
+// ../../packages/bpmn-modeler/src/kernel/service/diagramReloads.ts
+init_dist();
+var DiagramReloads = class {
+	constructor() {
+		_defineProperty(this, "redraws", 0);
+		_defineProperty(this, "lastReload", void 0);
+		_defineProperty(this, "droppedSteps", false);
+	}
+	get patches() {
+		return this.redraws === 0;
+	}
+	async redrawing(reload) {
+		this.redraws++;
+		try {
+			return await reload();
+		} finally {
+			this.redraws--;
+		}
+	}
+};
+function createDiagramReloadsModule() {
+	return { [DIAGRAM_RELOADS]: ["type", DiagramReloads] };
+}
 // ../../node_modules/bpmn-moddle/dist/index.js
 var dist_exports = __exportAll({ BpmnModdle: () => SimpleBpmnModdle });
-init_dist();
 function BpmnModdle(packages, options) {
 	Moddle.call(this, packages, options);
 }
@@ -4029,7 +4053,7 @@ function BpmnRenderer(config, eventBus, styles, pathMap, canvas, textRenderer, p
 		});
 	}
 	function drawCircle(parentGfx, width, height, offset, attrs = {}) {
-		if (isObject$1(offset)) {
+		if (isObject$3(offset)) {
 			attrs = offset;
 			offset = 0;
 		}
@@ -4046,7 +4070,7 @@ function BpmnRenderer(config, eventBus, styles, pathMap, canvas, textRenderer, p
 		return circle;
 	}
 	function drawRect(parentGfx, width, height, r, offset, attrs) {
-		if (isObject$1(offset)) {
+		if (isObject$3(offset)) {
 			attrs = offset;
 			offset = 0;
 		}
@@ -6486,6 +6510,52 @@ function computeLanesResize(shape, newBounds) {
 	});
 	return resizeNeeded;
 }
+// ../../node_modules/bpmn-js/lib/features/modeling/behavior/util/LineIntersect.js
+function lineIntersect(l1s, l1e, l2s, l2e) {
+	var denominator = (l2e.y - l2s.y) * (l1e.x - l1s.x) - (l2e.x - l2s.x) * (l1e.y - l1s.y), a, b, c, numerator;
+	if (denominator == 0) return null;
+	a = l1s.y - l2s.y;
+	b = l1s.x - l2s.x;
+	numerator = (l2e.x - l2s.x) * a - (l2e.y - l2s.y) * b;
+	c = numerator / denominator;
+	return {
+		x: Math.round(l1s.x + c * (l1e.x - l1s.x)),
+		y: Math.round(l1s.y + c * (l1e.y - l1s.y))
+	};
+}
+// ../../node_modules/bpmn-js/lib/features/modeling/behavior/ImportDockingFix.js
+function ImportDockingFix(eventBus) {
+	function adjustDocking(startPoint, nextPoint, elementMid) {
+		var elementTop = {
+			x: elementMid.x,
+			y: elementMid.y - 50
+		};
+		var elementLeft = {
+			x: elementMid.x - 50,
+			y: elementMid.y
+		};
+		var verticalIntersect = lineIntersect(startPoint, nextPoint, elementMid, elementTop), horizontalIntersect = lineIntersect(startPoint, nextPoint, elementMid, elementLeft);
+		var centerIntersect;
+		if (verticalIntersect && horizontalIntersect) {
+			if (getDistance(verticalIntersect, elementMid) > getDistance(horizontalIntersect, elementMid)) centerIntersect = horizontalIntersect;
+			else centerIntersect = verticalIntersect;
+		} else centerIntersect = verticalIntersect || horizontalIntersect;
+		startPoint.original = centerIntersect;
+	}
+	function fixDockings(connection) {
+		var waypoints = connection.waypoints;
+		adjustDocking(waypoints[0], waypoints[1], getMid(connection.source));
+		adjustDocking(waypoints[waypoints.length - 1], waypoints[waypoints.length - 2], getMid(connection.target));
+	}
+	eventBus.on("bpmnElement.added", function(e) {
+		var element = e.element;
+		if (element.waypoints) fixDockings(element);
+	});
+}
+ImportDockingFix.$inject = ["eventBus"];
+function getDistance(p1, p2) {
+	return Math.sqrt(Math.pow(p1.x - p2.x, 2) + Math.pow(p1.y - p2.y, 2));
+}
 // ../../node_modules/bpmn-js/lib/features/modeling/BpmnUpdater.js
 init_dist();
 function BpmnUpdater(eventBus, bpmnFactory, connectionDocking) {
@@ -7128,8 +7198,9 @@ var UpstreamShapeError = class extends Error {
 	}
 };
 var noop$1 = () => void 0;
-function standInDiagram(asked) {
+function standInDiagram(asked, steps) {
 	const roots = new Map();
+	const stepOf = new Map();
 	const addRoot = (id) => {
 		const root = {};
 		if (!id) return root;
@@ -7139,9 +7210,20 @@ function standInDiagram(asked) {
 	};
 	const services = {
 		bpmnImporter: { add(semantic, di, parent) {
-			if (di?.$instanceOf("bpmndi:BPMNPlane")) return addRoot(semantic.$instanceOf("bpmn:SubProcess") ? `${semantic.id}_plane` : semantic.id);
+			const drawn = (element) => {
+				if (!di) return element;
+				const step = {
+					semantic,
+					di,
+					parent: parent && stepOf.get(parent)
+				};
+				steps.push(step);
+				stepOf.set(element, step);
+				return element;
+			};
+			if (di?.$instanceOf("bpmndi:BPMNPlane")) return drawn(addRoot(semantic.$instanceOf("bpmn:SubProcess") ? `${semantic.id}_plane` : semantic.id));
 			if (!parent) throw new Error(`no plane to draw ${semantic.id} on`);
-			return {};
+			return drawn({});
 		} },
 		eventBus: { fire: noop$1 },
 		canvas: {
@@ -7175,6 +7257,14 @@ function laneCountsOf(definitions) {
 	for (const laneSet of (definitions?.rootElements ?? []).flatMap((root) => [...laneSetsIn(root)])) for (const flowNode of flowNodesIn(laneSet)) if (flowNode && !counts.has(flowNode)) counts.set(flowNode, flowNode.lanes?.length ?? 0);
 	return counts;
 }
+function lanesWired(steps) {
+	const lanes = new Map();
+	for (const { semantic } of steps) {
+		const wired = semantic.lanes;
+		if (wired?.length) lanes.set(semantic.id, wired.map(({ id }) => id));
+	}
+	return lanes;
+}
 function walkFillsOf(definitions) {
 	const planes = (definitions?.diagrams ?? []).map((diagram) => diagram.plane).filter((plane) => !!plane && !plane.bpmnElement);
 	const laneCounts = laneCountsOf(definitions);
@@ -7184,10 +7274,17 @@ function walkFillsOf(definitions) {
 	};
 }
 async function dryRunImport(definitions, asked = []) {
+	const steps = [];
 	const undoWalkFills = walkFillsOf(definitions);
 	try {
-		await importBpmnDiagram(standInDiagram(asked), definitions);
-		return { kind: "drawable" };
+		await importBpmnDiagram(standInDiagram(asked, steps), definitions);
+		return {
+			kind: "drawable",
+			walk: {
+				steps,
+				lanes: lanesWired(steps)
+			}
+		};
 	} catch (error) {
 		if (isStructuralRejection(error)) return {
 			kind: "nothingToDraw",
@@ -7261,6 +7358,7 @@ var KernelDiagramTextGuard = class {
 			return rejectedText("nothingToDraw", dryRun.error.message, warnings, cause);
 		}
 		if (dryRun.kind === "unchecked") this.onUnchecked(dryRun.error);
+		else parsed.walk = dryRun.walk;
 		return {
 			kind: "accepted",
 			xml,
@@ -7279,18 +7377,21 @@ function createDiagramTextGuardModule() {
 // ../../packages/bpmn-modeler/src/kernel/service/diagramXml.ts
 function createDiagramImport(reportError) {
 	const reportOnce = onceEach(reportError);
-	return async (importer, xml) => {
-		const moddle = importer.get("moddle");
-		const verdict = await new KernelDiagramTextGuard(moddle, (error) => reportOnce("unchecked", error)).inspect(xml);
+	const inspect = (importer, xml) => {
+		return new KernelDiagramTextGuard(importer.get("moddle"), (error) => reportOnce("unchecked", error)).inspect(xml);
+	};
+	const importDiagram = async (importer, xml, inspected) => {
+		const verdict = inspected ?? await inspect(importer, xml);
 		if (verdict.kind === "rejected") throw verdict.error;
 		try {
-			const { result, parse } = await importWithParsedText(moddle, (text) => importer.importXML(text), verdict.xml, verdict.parsed);
+			const { result, parse } = await importWithParsedText(importer.get("moddle"), (text) => importer.importXML(text), verdict.xml, verdict.parsed);
 			if (parse === "notAsked") reportOnce("parsedTwice", new UpstreamShapeError("importXML to parse through moddle.fromXML at once"));
 			return result;
 		} catch (error) {
 			throw toImportError(error);
 		}
 	};
+	return Object.assign(importDiagram, { inspect });
 }
 function onceEach(report) {
 	const reported = new Set();
@@ -7406,16 +7507,16 @@ function repaired(kept, plane, origin) {
 // ../../packages/bpmn-modeler/src/kernel/service/upstreamInternals/diOrderingInternals.ts
 var DI_ORDERING_SERVICE = "bpmnDiOrdering";
 var SHAPE_REPLACED = "commandStack.shape.replace.postExecuted";
-var isObject = (value) => typeof value === "object" && value !== null;
+var isObject$2 = (value) => typeof value === "object" && value !== null;
 function replacedShapesOf(context) {
 	const shapes = context;
-	return isObject(shapes?.oldShape) && isObject(shapes.newShape) ? {
+	return isObject$2(shapes?.oldShape) && isObject$2(shapes.newShape) ? {
 		oldShape: shapes.oldShape,
 		newShape: shapes.newShape
 	} : void 0;
 }
 // ../../packages/bpmn-modeler/src/kernel/service/diOrder.ts
-var DEFAULT_PRIORITY = 1e3;
+var DEFAULT_PRIORITY$1 = 1e3;
 var ORDER_ON_SAVE = 2e3;
 var PLANE_ELEMENT = "planeElement";
 var diOf = (element) => getDi(element);
@@ -7431,8 +7532,8 @@ var FileDiOrdering = class {
 		_defineProperty(this, "replaced", new WeakMap());
 		_defineProperty(this, "followedOnOpen", new WeakMap());
 		this.canvas = canvas;
-		eventBus.on("import.done", DEFAULT_PRIORITY, () => this.rememberFileOrder());
-		eventBus.on(SHAPE_REPLACED, DEFAULT_PRIORITY, ({ context }) => {
+		eventBus.on("import.done", DEFAULT_PRIORITY$1, () => this.rememberFileOrder());
+		eventBus.on(SHAPE_REPLACED, DEFAULT_PRIORITY$1, ({ context }) => {
 			const shapes = replacedShapesOf(context);
 			if (shapes) this.replaced.set(diOf(shapes.newShape), diOf(shapes.oldShape));
 		});
@@ -7462,12 +7563,24 @@ var FileDiOrdering = class {
 };
 _defineProperty(FileDiOrdering, "$inject", ["eventBus", "canvas"]);
 // ../../packages/bpmn-modeler/src/kernel/service/upstreamInternals/bpmnUpdaterInternals.ts
+var LABEL_ORIGINS = "labelOrigins";
 var PlaceKeepingBpmnUpdater = class extends BpmnUpdater {
+	constructor(...services) {
+		const [eventBus, bpmnFactory, connectionDocking, labelBounds] = services;
+		super(eventBus, bpmnFactory, connectionDocking);
+		_defineProperty(this, "labelBounds", void 0);
+		this.labelBounds = labelBounds;
+	}
+	updateBounds(shape) {
+		const write = () => super.updateBounds(shape);
+		if (shape.type === "label") this.labelBounds.settle(shape, write);
+		else write();
+	}
 	updateSemanticParent(businessObject, newParent, visualParent) {
 		super.updateSemanticParent(businessObject, semanticParentFor(businessObject, newParent), visualParent);
 	}
 };
-_defineProperty(PlaceKeepingBpmnUpdater, "$inject", BpmnUpdater.$inject);
+_defineProperty(PlaceKeepingBpmnUpdater, "$inject", [...BpmnUpdater.$inject, LABEL_ORIGINS]);
 function isLaneRefUpdate(value) {
 	const update = value;
 	return typeof update === "object" && update !== null && "flowNode" in update && Array.isArray(update.add) && Array.isArray(update.remove);
@@ -7478,9 +7591,496 @@ function laneRefUpdatesOf(flowNodeShapes, laneShapes) {
 	const updates = compute.call(UpdateFlowNodeRefsHandler.prototype, flowNodeShapes, laneShapes);
 	return Array.isArray(updates) && updates.every(isLaneRefUpdate) ? updates : void 0;
 }
+function labelReachedBy(context) {
+	const element = context.shape ?? context.connection ?? context.element;
+	const label = element?.type === "label" ? element : element?.label;
+	if (!label) return void 0;
+	const { labelTarget } = label;
+	return {
+		label,
+		target: labelTarget ?? context.labelTarget
+	};
+}
+// ../../packages/bpmn-modeler/src/kernel/service/labelOrigins.ts
+var DEFAULT_PRIORITY = 1e3;
+var pointsOf$1 = ({ waypoints, x, y, width, height }) => waypoints ? waypoints.map((point) => [point.x, point.y]) : [
+	x,
+	y,
+	width,
+	height
+];
+var placeOf = (label, target) => JSON.stringify([pointsOf$1(label), pointsOf$1(target)]);
+var labelDiOf = (label) => getDi(label);
+function clearBounds(di, hadLabel) {
+	if (!di.label) return;
+	delete di.label.bounds;
+	if (!hadLabel && isBareElement(di.label)) di.set("label", void 0);
+}
+var LabelOrigins = class {
+	constructor(eventBus) {
+		_defineProperty(this, "origins", new WeakMap());
+		_defineProperty(this, "written", new WeakSet());
+		_defineProperty(this, "reached", new Set());
+		_defineProperty(this, "unlabelled", new WeakMap());
+		eventBus.on("commandStack.execute", DEFAULT_PRIORITY, ({ context }) => {
+			const found = context && labelReachedBy(context);
+			if (found) this.reach(found.label, found.target);
+		});
+		eventBus.on("commandStack.label.create.execute", DEFAULT_PRIORITY, ({ context }) => {
+			const di = labelDiOf(labelReachedBy(context).label);
+			if (di.label?.bounds) return;
+			this.unlabelled.set(context, {
+				di,
+				hadLabel: di.label !== void 0
+			});
+		});
+		eventBus.on("commandStack.label.create.reverted", DEFAULT_PRIORITY, ({ context }) => {
+			const found = this.unlabelled.get(context);
+			if (found) clearBounds(found.di, found.hadLabel);
+		});
+		eventBus.on("commandStack.changed", DEFAULT_PRIORITY, () => this.reached.clear());
+	}
+	reach(label, target) {
+		if (this.reached.has(label)) return;
+		this.reached.add(label);
+		if (!target || !label.parent) return;
+		const di = labelDiOf(label);
+		if (di.label?.bounds) return;
+		this.origins.set(label, {
+			place: placeOf(label, target),
+			hadLabel: di.label !== void 0
+		});
+	}
+	settle(label, write) {
+		if (this.release(label)) return;
+		const bare = this.origins.has(label) && !labelDiOf(label).label?.bounds;
+		write();
+		const bounds = labelDiOf(label).label?.bounds;
+		if (bare && bounds) this.written.add(bounds);
+	}
+	release(label) {
+		const origin = this.origins.get(label);
+		if (!origin || !label.labelTarget) return false;
+		if (placeOf(label, label.labelTarget) !== origin.place) return false;
+		const di = labelDiOf(label);
+		const bounds = di.label?.bounds;
+		if (bounds && !this.written.has(bounds)) return false;
+		clearBounds(di, origin.hadLabel);
+		return true;
+	}
+};
+_defineProperty(LabelOrigins, "$inject", ["eventBus"]);
+// ../../packages/bpmn-modeler/src/kernel/service/upstreamInternals/labelPropertyInternals.ts
+var NAMED = [
+	"bpmn:FlowElement",
+	"bpmn:Participant",
+	"bpmn:Lane",
+	"bpmn:SequenceFlow",
+	"bpmn:MessageFlow",
+	"bpmn:DataInput",
+	"bpmn:DataOutput"
+];
+function labelTextOf(businessObject) {
+	const isA = (type) => is$1(businessObject, type);
+	const holder = isA("bpmn:Group") ? businessObject.categoryValueRef : businessObject;
+	const key = NAMED.some(isA) ? "name" : isA("bpmn:TextAnnotation") ? "text" : isA("bpmn:Group") ? "value" : void 0;
+	return holder && key ? {
+		holder,
+		key
+	} : void 0;
+}
+function labelPropertyOf(businessObject) {
+	const { holder, key } = labelTextOf(businessObject) ?? {};
+	return key && typeof holder?.id === "string" ? {
+		owner: holder.id,
+		key
+	} : void 0;
+}
+// ../../libs/bpmn-diff/src/moddle/domain/moddleElement.ts
+function isType(element, type) {
+	return element.$type === type || element.$instanceOf?.(type) === true;
+}
+function isModdleElement(value) {
+	return Boolean(value && typeof value === "object" && "$type" in value && "$descriptor" in value);
+}
+function moddleElements(value) {
+	return Array.isArray(value) ? value.filter(isModdleElement) : [];
+}
+function idOf(value) {
+	return isModdleElement(value) ? value.id : void 0;
+}
+function idsOf(value) {
+	return Array.isArray(value) ? value.map(idOf).filter((id) => id !== void 0) : [];
+}
+function isNamespaceDeclaration(attributeName) {
+	return attributeName === "xmlns" || attributeName.startsWith("xmlns:");
+}
+// ../../libs/bpmn-diff/src/parse/domain/moddleContainment.ts
+function walkContainment(root, visit) {
+	const seen = new Set();
+	const walk = (element) => {
+		if (seen.has(element)) return;
+		seen.add(element);
+		visit(element);
+		for (const property of containmentProperties(element)) {
+			const value = element[property];
+			if (Array.isArray(value)) {
+				for (const child of value) if (isModdleElement(child)) walk(child);
+			} else if (isModdleElement(value)) walk(value);
+		}
+	};
+	walk(root);
+}
+function containmentProperties(element) {
+	if (element.$descriptor.isGeneric) return element.$children ? ["$children"] : [];
+	return (element.$descriptor.properties ?? []).filter((property) => !property.isVirtual && !property.isReference && !property.isAttr && !property.isAttribute).map((property) => property.name);
+}
+function* ownAttributeEntries(element) {
+	const ownPrefix = element.$descriptor.ns?.prefix;
+	for (const property of element.$descriptor.properties ?? []) {
+		if (property.isMany || property.isVirtual || !property.isAttr) continue;
+		if (!Object.prototype.hasOwnProperty.call(element, property.name)) continue;
+		const raw = element[property.name];
+		if (raw === property.default) continue;
+		const value = isModdleElement(raw) ? raw.id : attributeText(raw);
+		if (value === void 0) continue;
+		yield {
+			property,
+			name: (property.ns?.prefix === ownPrefix ? property.ns?.localName : property.ns?.name) ?? property.name,
+			value
+		};
+	}
+	for (const [name, value] of Object.entries(element.$attrs ?? {})) if (!isNamespaceDeclaration(name)) yield {
+		name,
+		value
+	};
+}
+function attributeText(value) {
+	return typeof value === "string" || typeof value === "number" || typeof value === "boolean" ? String(value) : void 0;
+}
+// ../../packages/bpmn-modeler/src/kernel/domain/listPlace.ts
+function placeIn(list, member) {
+	const index = list.indexOf(member);
+	return index < 0 ? void 0 : {
+		before: list[index - 1],
+		after: list[index + 1],
+		index
+	};
+}
+var itself = (list, member) => list.indexOf(member);
+var twin = (list, member) => {
+	const id = idOf(member);
+	return id === void 0 ? -1 : list.findIndex((other) => idOf(other) === id);
+};
+function indexAt(list, place) {
+	if (place.before === void 0) return 0;
+	for (const find of [itself, twin]) {
+		const before = find(list, place.before);
+		if (before >= 0) return before + 1;
+		const after = find(list, place.after);
+		if (after >= 0) return after;
+	}
+	return Math.min(place.index, list.length);
+}
+// ../../packages/bpmn-modeler/src/kernel/service/upstreamInternals/listMembershipInternals.ts
+function listsHolding(owner, member) {
+	return Object.entries(owner ?? {}).flatMap(([property, value]) => Array.isArray(value) && value.includes(member) ? [{
+		owner,
+		property,
+		member
+	}] : []);
+}
+var contained = (element) => element ? listsHolding(element.$parent, element).map((list) => ({
+	...list,
+	contained: true
+})) : [];
+var containerOf = (member) => listsHolding(member.$parent, member)[0]?.owner;
+function dataObjectOf({ dataObjectRef }) {
+	if (!dataObjectRef || containerOf(dataObjectRef)) return contained(dataObjectRef);
+	return [{
+		owner: void 0,
+		property: "flowElements",
+		member: dataObjectRef,
+		contained: true
+	}];
+}
+var isElsewhere = ({ owner, member, contained }) => contained === true && containerOf(member) !== owner;
+var asContained = (membership) => membership.contained ? {
+	...membership,
+	owner: containerOf(membership.member)
+} : membership;
+function giveContainerBack({ owner, property, member }) {
+	for (const held of listsHolding(containerOf(member), member)) {
+		const list = held.owner[held.property];
+		list.splice(list.indexOf(member), 1);
+	}
+	if (owner) (owner[property] ??= []).push(member);
+	member.$parent = owner ?? null;
+}
+function membershipsOfBusinessObject(element) {
+	if (!element) return [];
+	const flow = element.$type === "bpmn:SequenceFlow";
+	return [
+		...contained(element),
+		...dataObjectOf(element),
+		...contained(element.processRef),
+		...flow && element.sourceRef ? [{
+			owner: element.sourceRef,
+			property: "outgoing",
+			member: element
+		}] : [],
+		...flow && element.targetRef ? [{
+			owner: element.targetRef,
+			property: "incoming",
+			member: element
+		}] : []
+	];
+}
+function membershipsOfElement(element) {
+	if (!element || element.type === "label") return [];
+	return [...[[element.source, "outgoing"], [element.target, "incoming"]].flatMap(([owner, property]) => owner ? [{
+		owner,
+		property,
+		member: element
+	}] : []), ...membershipsOfBusinessObject(element.businessObject)];
+}
+var laneRefs = ({ updates }) => (Array.isArray(updates) ? updates : []).flatMap(({ flowNode, remove }) => remove.map((owner) => ({
+	owner,
+	property: "flowNodeRef",
+	member: flowNode
+})));
+function categoryValueRefs(context, diagram) {
+	return (context.affectedGroupEntries?.length ? diagram.all() : context.affectedFlowElements ?? []).flatMap(({ businessObject }) => {
+		const values = businessObject?.categoryValueRef;
+		return Array.isArray(values) ? values.map((member) => ({
+			owner: businessObject,
+			property: "categoryValueRef",
+			member
+		})) : [];
+	});
+}
+function diagramOf(element, definitions) {
+	const businessObject = element?.businessObject;
+	if (!definitions || !businessObject || element.type === "label") return [];
+	const member = definitions.diagrams?.find(({ plane }) => plane?.bpmnElement === businessObject);
+	return member ? [{
+		owner: definitions,
+		property: "diagrams",
+		member
+	}] : [];
+}
+function membershipsAt(command, context, diagram) {
+	switch (command) {
+		case "canvas.updateRoot": {
+			const root = diagram.root();
+			return [root, ...root.children ?? []].flatMap(membershipsOfElement);
+		}
+		case "dataStore.updateContainment": return contained(context.dataStoreBo);
+		case "lane.updateRefs": return laneRefs(context);
+		case "group.updateRefs": return categoryValueRefs(context, diagram);
+		default: return [
+			...membershipsOfElement(context.shape ?? context.connection),
+			...diagramOf(context.shape, diagram.definitions()),
+			...contained(context.categoryValue),
+			...contained(context.categoryValue?.$parent)
+		];
+	}
+}
+// ../../packages/bpmn-modeler/src/kernel/service/undonePlaces.ts
+var AFTER_ALL = 100;
+var listOf = ({ owner, property }) => {
+	const list = owner?.[property];
+	return Array.isArray(list) ? list : void 0;
+};
+function held(memberships) {
+	return memberships.flatMap((membership) => {
+		const place = placeIn(listOf(membership) ?? [], membership.member);
+		return place || !membership.owner ? [{
+			...membership,
+			place
+		}] : [];
+	}).sort((a, b) => (a.place?.index ?? 0) - (b.place?.index ?? 0));
+}
+var isMoved = (member) => member.place ? listOf(member)?.[member.place.index] !== member.member : isElsewhere(member);
+function putBack(member) {
+	if (isElsewhere(member)) giveContainerBack(member);
+	const list = listOf(member);
+	const current = list?.indexOf(member.member) ?? -1;
+	if (!list || !member.place || current < 0) return;
+	list.splice(current, 1);
+	list.splice(indexAt(list, member.place), 0, member.member);
+}
+var UndonePlaces = class {
+	constructor(eventBus, injector) {
+		_defineProperty(this, "before", new WeakMap());
+		_defineProperty(this, "unmoved", new WeakMap());
+		const diagram = {
+			root: () => injector.get("canvas").getRootElement(),
+			all: () => injector.get("elementRegistry").getAll(),
+			definitions: () => injector.get("bpmnjs").getDefinitions()
+		};
+		eventBus.on("commandStack.execute", AFTER_ALL, ({ command, context }) => {
+			this.before.set(context, held(membershipsAt(command, context, diagram)));
+		});
+		eventBus.on("commandStack.executed", AFTER_ALL, ({ context }) => {
+			const members = this.before.get(context) ?? [];
+			this.before.set(context, members.filter(isMoved));
+			this.unmoved.set(context, members.filter((member) => !isMoved(member)));
+		});
+		eventBus.on("commandStack.revert", AFTER_ALL, ({ context }) => {
+			this.unmoved.set(context, held((this.unmoved.get(context) ?? []).map(asContained)));
+		});
+		eventBus.on("commandStack.reverted", AFTER_ALL, ({ context }) => {
+			(this.before.get(context) ?? []).forEach(putBack);
+			(this.unmoved.get(context) ?? []).forEach(putBack);
+		});
+	}
+};
+_defineProperty(UndonePlaces, "$inject", ["eventBus", "injector"]);
+// ../../packages/bpmn-modeler/src/kernel/service/upstreamInternals/undoneReferenceInternals.ts
+var newSourceOf = (context) => context.newSource?.businessObject;
+var TARGET_PROPERTY_COMMANDS = [
+	"connection.create",
+	"connection.delete",
+	"connection.move",
+	"connection.reconnect"
+];
+var PLACEHOLDER_NAME = "__targetRef_placeholder";
+var associationOf = ({ connection }) => is$1(connection?.businessObject, "bpmn:DataInputAssociation") ? connection.businessObject : void 0;
+var placeholderOf = (owner) => owner.properties?.find(({ name }) => name === PLACEHOLDER_NAME);
+function associationTargetsOf(context) {
+	const association = associationOf(context);
+	if (!association) return void 0;
+	const { connection, newTarget } = context;
+	const owners = new Set([connection.target, newTarget].flatMap((end) => end ? [end.businessObject] : []));
+	return {
+		targetRef: association.targetRef,
+		placeholders: [...owners].map((owner) => {
+			const property = placeholderOf(owner);
+			return {
+				owner,
+				property,
+				place: property && placeIn(owner.properties, property)
+			};
+		})
+	};
+}
+function giveTargetsBack(context, wanted) {
+	const association = associationOf(context);
+	association.targetRef = wanted.targetRef;
+	for (const { owner, property, place } of wanted.placeholders) {
+		const made = placeholderOf(owner);
+		if (made === property) continue;
+		const properties = owner.properties ??= [];
+		if (made) properties.splice(properties.indexOf(made), 1);
+		if (property && place) properties.splice(indexAt(properties, place), 0, property);
+	}
+}
+function detachedPlaneOf(context) {
+	return context.oldShape && context.oldRoot ? [context.oldShape, context.oldRoot] : void 0;
+}
+function dataStorePlaneOf(context) {
+	if (!is$1(context.shape?.businessObject, "bpmn:DataStoreReference")) return void 0;
+	const di = getDi(context.shape);
+	return di.$parent ? {
+		di,
+		plane: di.$parent
+	} : void 0;
+}
+function labelledGroupOf({ labelTarget }) {
+	const target = labelTarget?.businessObject;
+	return is$1(target, "bpmn:Group") ? target : void 0;
+}
+// ../../packages/bpmn-modeler/src/kernel/service/undoneReferences.ts
+var AFTER_BPMN_JS$1 = 500;
+var BEFORE_BPMN_JS = 1500;
+var UndoneReferences = class {
+	constructor(eventBus, injector) {
+		_defineProperty(this, "eventBus", void 0);
+		_defineProperty(this, "injector", void 0);
+		this.eventBus = eventBus;
+		this.injector = injector;
+		this.keepDefaultFlow();
+		this.keepTargetProperty();
+		this.keepPlane();
+		this.keepDataStorePlane();
+		this.keepCategoryValue();
+	}
+	keepDefaultFlow() {
+		const defaults = new WeakMap();
+		const event = "commandStack.connection.reconnect";
+		this.eventBus.on(`${event}.revert`, AFTER_BPMN_JS$1, ({ context }) => {
+			defaults.set(context, newSourceOf(context)?.default);
+		});
+		this.eventBus.on(`${event}.reverted`, AFTER_BPMN_JS$1, ({ context }) => {
+			const flow = defaults.get(context);
+			if (flow) newSourceOf(context).default = flow;
+		});
+	}
+	keepTargetProperty() {
+		const before = new WeakMap();
+		const after = new WeakMap();
+		for (const command of TARGET_PROPERTY_COMMANDS) {
+			const on = (step, listener) => this.eventBus.on(`commandStack.${command}.${step}`, AFTER_BPMN_JS$1, ({ context }) => listener(context));
+			const remember = (context, targets) => {
+				const found = associationTargetsOf(context);
+				if (found) targets.set(context, found);
+			};
+			on("execute", (context) => remember(context, before));
+			on("executed", (context) => {
+				const made = after.get(context);
+				if (made) giveTargetsBack(context, made);
+				else remember(context, after);
+			});
+			on("reverted", (context) => {
+				const found = before.get(context);
+				if (found) giveTargetsBack(context, found);
+			});
+		}
+	}
+	keepPlane() {
+		const planes = new WeakMap();
+		this.eventBus.on("commandStack.shape.replace.preExecuted", AFTER_BPMN_JS$1, ({ context }) => {
+			const detached = detachedPlaneOf(context);
+			if (detached) planes.set(...detached);
+		});
+		this.eventBus.on("commandStack.shape.delete.executed", AFTER_BPMN_JS$1, ({ context }) => {
+			context.newRootElement ??= context.shape && planes.get(context.shape);
+		});
+	}
+	keepDataStorePlane() {
+		const planes = new WeakMap();
+		for (const command of ["shape.delete", "shape.move"]) {
+			const event = `commandStack.${command}`;
+			this.eventBus.on(`${event}.execute`, AFTER_BPMN_JS$1, ({ context }) => {
+				const found = dataStorePlaneOf(context);
+				if (found) planes.set(context, found);
+			});
+			this.eventBus.on(`${event}.reverted`, AFTER_BPMN_JS$1, ({ context }) => {
+				const found = planes.get(context);
+				if (found) this.injector.get("bpmnUpdater").updateDiParent(found.di, found.plane);
+			});
+		}
+	}
+	keepCategoryValue() {
+		const values = new WeakMap();
+		const event = "commandStack.label.create";
+		this.eventBus.on(`${event}.execute`, BEFORE_BPMN_JS, ({ context }) => {
+			values.set(context, labelledGroupOf(context)?.categoryValueRef);
+		});
+		this.eventBus.on(`${event}.reverted`, AFTER_BPMN_JS$1, ({ context }) => {
+			const value = values.get(context);
+			if (value) labelledGroupOf(context).categoryValueRef = value;
+		});
+	}
+};
+_defineProperty(UndoneReferences, "$inject", ["eventBus", "injector"]);
 // ../../packages/bpmn-modeler/src/kernel/service/minimalWrites.ts
 var MINIMAL_WRITES = "minimalWrites";
+var UNDONE_PLACES = "undonePlaces";
+var UNDONE_REFERENCES = "undoneReferences";
 var AFTER_BPMN_UPDATER = 500;
+var AFTER_BPMN_JS = 400;
 function internalLabelDi(element) {
 	const di = getDi(element);
 	return di?.$instanceOf("bpmndi:BPMNShape") && !isLabelExternal(element) ? di : void 0;
@@ -7494,10 +8094,27 @@ var MinimalWrites = class {
 		for (const step of RENAME_STEPS) eventBus.on(`commandStack.element.updateLabel.${step}`, AFTER_BPMN_UPDATER, ({ context }) => {
 			this.settleLabel(step, context);
 		});
+		this.keepAbsent(eventBus, "element.updateLabel", ({ element }) => labelTextOf(element.businessObject));
+		this.keepAbsent(eventBus, "shape.toggleCollapse", ({ shape }) => ({
+			holder: getDi(shape),
+			key: "isExpanded"
+		}));
 		eventBus.on("commandStack.lane.updateRefs.execute", AFTER_BPMN_UPDATER, ({ context }) => {
 			if (context.updates) return;
 			const updates = laneRefUpdatesOf(context.flowNodeShapes, context.laneShapes);
 			if (updates) context.updates = withoutUnchangedLanes(updates);
+		});
+	}
+	keepAbsent(eventBus, command, propertyOf) {
+		const absent = new WeakMap();
+		eventBus.on(`commandStack.${command}.execute`, AFTER_BPMN_JS, ({ context }) => {
+			const property = propertyOf(context);
+			const isAbsent = (property?.holder[property.key] ?? void 0) === void 0;
+			absent.set(context, isAbsent ? property : void 0);
+		});
+		eventBus.on(`commandStack.${command}.reverted`, AFTER_BPMN_JS, ({ context }) => {
+			const property = absent.get(context);
+			if (property) delete property.holder[property.key];
 		});
 	}
 	settleLabel(step, context) {
@@ -7510,11 +8127,45 @@ var MinimalWrites = class {
 _defineProperty(MinimalWrites, "$inject", ["eventBus"]);
 function createMinimalWritesModule() {
 	return {
-		__init__: [MINIMAL_WRITES],
+		__init__: [
+			MINIMAL_WRITES,
+			UNDONE_REFERENCES,
+			UNDONE_PLACES
+		],
 		[MINIMAL_WRITES]: ["type", MinimalWrites],
+		[LABEL_ORIGINS]: ["type", LabelOrigins],
+		[UNDONE_REFERENCES]: ["type", UndoneReferences],
+		[UNDONE_PLACES]: ["type", UndonePlaces],
 		bpmnUpdater: ["type", PlaceKeepingBpmnUpdater],
 		[DI_ORDERING_SERVICE]: ["type", FileDiOrdering]
 	};
+}
+// ../../packages/bpmn-modeler/src/kernel/domain/heldInputAcrossPatch.ts
+var HOLDS_NOTHING = {
+	kind: "elements",
+	ids: [],
+	remembered: []
+};
+var HOLDS_UNKNOWN = { kind: "unknown" };
+function holdsElements(ids, remembered = []) {
+	return {
+		kind: "elements",
+		ids,
+		remembered
+	};
+}
+function holdsHeldPropertiesOf(ids) {
+	return {
+		kind: "heldProperties",
+		ids
+	};
+}
+function patchSparesHeldInput(touched, held) {
+	return held.every((input) => {
+		if (input.kind === "unknown") return false;
+		if (input.kind === "heldProperties") return !input.ids.some((id) => touched.holdingIds.has(id));
+		return !input.ids.some((id) => touched.ids.has(id)) && !input.remembered.some((element) => touched.drops(element));
+	});
 }
 // ../../packages/bpmn-modeler/src/kernel/domain/importOutcome.ts
 function restoresInputAfter(outcome) {
@@ -7522,6 +8173,18 @@ function restoresInputAfter(outcome) {
 }
 function restoresViewAfter(outcome, cleared) {
 	return outcome === "imported" || cleared;
+}
+// ../../packages/bpmn-modeler/src/kernel/domain/namedElements.ts
+var isObject$1 = (value) => typeof value === "object" && value !== null;
+var isDiagramElement = (value) => isObject$1(value) && typeof value.id === "string" && "businessObject" in value;
+var isModelElement = (value) => typeof value.$type === "string";
+var isPlain = (value) => [Object.prototype, null].includes(Object.getPrototypeOf(value));
+var DEPTH = 6;
+function* namedIn(value, depth = 0, seen = new Set()) {
+	if (!isObject$1(value) || seen.has(value) || depth > DEPTH) return;
+	seen.add(value);
+	if (isDiagramElement(value) || isModelElement(value)) yield value;
+	else if (Array.isArray(value) || isPlain(value)) for (const child of Object.values(value)) yield* namedIn(child, depth + 1, seen);
 }
 // ../../packages/bpmn-modeler/src/kernel/service/heldDrag.ts
 function elementOf(value) {
@@ -7616,7 +8279,11 @@ function holdDrag(context, selectedIds) {
 	};
 }
 // ../../packages/bpmn-modeler/src/kernel/service/gestureCarry.ts
-var NOTHING$2 = {};
+var NOTHING$3 = {};
+function diagramIdOf(element) {
+	const { id, businessObject } = element;
+	return typeof businessObject?.id === "string" ? businessObject.id : id;
+}
 var GestureCarry = class {
 	constructor(services) {
 		_defineProperty(this, "services", void 0);
@@ -7629,19 +8296,30 @@ var GestureCarry = class {
 			hasSource: Boolean(context.data.context?.source)
 		}) : false;
 	}
+	heldElements() {
+		const context = this.dragging()?.context();
+		if (!context) return HOLDS_NOTHING;
+		const { prefix, payload, data } = context;
+		const held = elementsHeldByDrag(prefix, data);
+		const remembered = [...namedIn({
+			payload,
+			data
+		})].filter(isDiagramElement);
+		return held ? holdsElements(held.map(diagramIdOf), remembered) : HOLDS_UNKNOWN;
+	}
 	capture() {
 		const dragging = this.dragging();
 		const context = dragging?.context();
-		if (!dragging || !context) return NOTHING$2;
+		if (!dragging || !context) return NOTHING$3;
 		const decision = dragAcrossImport(context.prefix);
-		if (decision.kind === "keep") return NOTHING$2;
+		if (decision.kind === "keep") return NOTHING$3;
 		if (decision.kind === "end") {
 			dragging.cancel(false);
 			return context.active ? { resume: (outcome) => [{
 				kind: "gesture",
 				drag: context.prefix,
 				reason: restoresInputAfter(outcome) ? "unknownDrag" : "failed"
-			}] } : NOTHING$2;
+			}] } : NOTHING$3;
 		}
 		const held = holdDrag({
 			...context,
@@ -7750,6 +8428,16 @@ var ImportCarry = class {
 			this.carried = NOTHING_CARRIED;
 		}
 	}
+	heldInput() {
+		return this.participants.map((participant) => {
+			try {
+				return participant.heldElements?.() ?? HOLDS_NOTHING;
+			} catch (error) {
+				this.reporter.reportError(error);
+				return HOLDS_UNKNOWN;
+			}
+		});
+	}
 	endHeldInput() {
 		this.captureAll((participant) => !participant.keptWhileLocked);
 		this.resumeAll("failed");
@@ -7800,20 +8488,20 @@ var ImportCarry = class {
 	}
 };
 // ../../packages/bpmn-modeler/src/kernel/service/upstreamInternals/commandStackInternals.ts
-function shapeChanged$3(expected) {
+function shapeChanged$2(expected) {
 	return new Error(`diagram-js CommandStack internal shape changed: expected ${expected}. Update the kernel's commandStackInternals.ts and its shape test.`);
 }
 function currentExecution(commandStack) {
 	const execution = commandStack?._currentExecution;
-	if (!Array.isArray(execution?.actions)) throw shapeChanged$3("`commandStack._currentExecution.actions` to be an array");
-	if (!Array.isArray(execution.dirty)) throw shapeChanged$3("`commandStack._currentExecution.dirty` to be an array");
+	if (!Array.isArray(execution?.actions)) throw shapeChanged$2("`commandStack._currentExecution.actions` to be an array");
+	if (!Array.isArray(execution.dirty)) throw shapeChanged$2("`commandStack._currentExecution.dirty` to be an array");
 	return execution;
 }
 function resetOpenExecution(commandStack) {
 	const execution = currentExecution(commandStack);
 	if (execution.actions.length === 0) return;
 	const command = execution.actions[execution.actions.length - 1].command;
-	if (typeof command !== "string") throw shapeChanged$3("each action in `commandStack._currentExecution.actions` to name its command");
+	if (typeof command !== "string") throw shapeChanged$2("each action in `commandStack._currentExecution.actions` to name its command");
 	const element = commandContextElement(execution.actions[0].context);
 	execution.actions.length = 0;
 	execution.dirty.length = 0;
@@ -7822,6 +8510,35 @@ function resetOpenExecution(commandStack) {
 		command,
 		element
 	} : { command };
+}
+function stackOf(commandStack) {
+	const shape = commandStack;
+	if (!Array.isArray(shape?._stack)) throw shapeChanged$2("`commandStack._stack` to be an array");
+	const index = shape._stackIdx;
+	if (typeof index !== "number" || index < -1 || index >= shape._stack.length) throw shapeChanged$2("`commandStack._stackIdx` to index `_stack`");
+	return shape;
+}
+function stackedActions(commandStack) {
+	const stack = stackOf(commandStack);
+	return {
+		actions: stack._stack.map((action) => {
+			if (typeof action.command !== "string" || action.id === void 0) throw shapeChanged$2("each action in `commandStack._stack` to name its command and id");
+			return {
+				step: action.id,
+				command: action.command,
+				context: action.context
+			};
+		}),
+		undoable: stack._stackIdx + 1
+	};
+}
+function dropStackedActions(commandStack, oldest, newest) {
+	const stack = stackOf(commandStack);
+	const undoable = stack._stackIdx + 1;
+	if (oldest > undoable || newest > stack._stack.length - undoable) throw new RangeError(`cannot drop ${oldest} undoable and ${newest} redoable actions`);
+	stack._stack.length -= newest;
+	stack._stack.splice(0, oldest);
+	stack._stackIdx -= oldest;
 }
 // ../../packages/bpmn-modeler/src/kernel/service/commandStackRecovery.ts
 function reasonOf(error) {
@@ -7998,17 +8715,17 @@ function writeTextAndCaret(content, text, caret) {
 	selection?.addRange(range);
 }
 // ../../packages/bpmn-modeler/src/kernel/service/upstreamInternals/directEditingInternals.ts
-function shapeChanged$2(expected) {
+function shapeChanged$1(expected) {
 	return new Error(`diagram-js-direct-editing internal shape changed: expected ${expected}. Update the kernel's directEditingInternals.ts and its shape test.`);
 }
 function readOpenLabelEditor(directEditing) {
 	const { _active: active, _textbox: textbox } = directEditing ?? {};
 	const element = active?.element;
-	if (typeof element?.id !== "string") throw shapeChanged$2("`directEditing._active.element.id` to be a string");
+	if (typeof element?.id !== "string") throw shapeChanged$1("`directEditing._active.element.id` to be a string");
 	const startText = active?.context?.text;
-	if (typeof startText !== "string") throw shapeChanged$2("`directEditing._active.context.text` to be a string");
+	if (typeof startText !== "string") throw shapeChanged$1("`directEditing._active.context.text` to be a string");
 	const content = textbox?.content;
-	if (!(content instanceof HTMLElement)) throw shapeChanged$2("`directEditing._textbox.content` to be an HTMLElement");
+	if (!(content instanceof HTMLElement)) throw shapeChanged$1("`directEditing._textbox.content` to be an HTMLElement");
 	return {
 		element,
 		startText,
@@ -8016,16 +8733,24 @@ function readOpenLabelEditor(directEditing) {
 	};
 }
 // ../../packages/bpmn-modeler/src/kernel/service/labelEditorCarry.ts
-var NOTHING$1 = {};
+var NOTHING$2 = {};
 var LabelEditorCarry = class {
 	constructor(services) {
 		_defineProperty(this, "services", void 0);
 		_defineProperty(this, "keptWhileLocked", true);
 		this.services = services;
 	}
+	heldElements() {
+		const directEditing = this.services.liveService("directEditing");
+		if (!directEditing?.isActive()) return HOLDS_NOTHING;
+		const { element } = readOpenLabelEditor(directEditing);
+		const businessObjectId = element.businessObject?.id;
+		const selected = this.services.liveService("selection")?.get() ?? [];
+		return holdsElements([typeof businessObjectId === "string" ? businessObjectId : element.id], selected);
+	}
 	capture() {
 		const directEditing = this.services.liveService("directEditing");
-		if (!directEditing?.isActive()) return NOTHING$1;
+		if (!directEditing?.isActive()) return NOTHING$2;
 		const { element, startText, content } = readOpenLabelEditor(directEditing);
 		const businessObjectId = element.businessObject?.id;
 		const { text, caret } = readTextAndCaret(content);
@@ -8254,6 +8979,11 @@ var PanelInputCarry = class {
 		this.pending = pending;
 		this.services = services;
 	}
+	heldElements() {
+		if (!this.pending.hasPending()) return HOLDS_NOTHING;
+		const elementId = this.pending.hasWaitingInput() ? this.pending.restore()?.focusedField()?.elementId : void 0;
+		return elementId === void 0 ? HOLDS_UNKNOWN : holdsElements([elementId]);
+	}
 	capture() {
 		const focused = this.pending.restore()?.focusedField();
 		const dropped = this.pending.cancel();
@@ -8321,6 +9051,1606 @@ var PendingPanelInput = class {
 		return typeof input?.hasPending === "function" && typeof input.flush === "function" ? input : void 0;
 	}
 };
+// ../../packages/bpmn-modeler/src/kernel/domain/elementKey.ts
+var drawnElementOf = (di) => isModdleElement(di.bpmnElement) ? di.bpmnElement : void 0;
+function keyOf(element) {
+	if (typeof element.id === "string") return element.id;
+	const drawn = drawnElementOf(element);
+	return drawn?.id === void 0 ? void 0 : `${element.$type}@${drawn.id}`;
+}
+var isDiType = (type) => /^(bpmndi|di|dc):/.test(type);
+// ../../packages/bpmn-modeler/src/kernel/domain/heldProperties.ts
+var isTakenList = (value) => Array.isArray(value);
+var IMPORT_READS = new Set([
+	"artifacts",
+	"attachedToRef",
+	"categoryValueRef",
+	"childLaneSet",
+	"conversationLinks",
+	"conversations",
+	"dataInputAssociations",
+	"dataInputs",
+	"dataOutputAssociations",
+	"dataOutputs",
+	"diagrams",
+	"flowElements",
+	"flowNodeRef",
+	"ioSpecification",
+	"lanes",
+	"laneSets",
+	"messageFlows",
+	"participants",
+	"processRef",
+	"rootElements",
+	"sourceRef",
+	"targetRef"
+]);
+var REDRAWING_REFERENCES = new Set([
+	"attachedToRef",
+	"categoryValueRef",
+	"processRef",
+	"sourceRef",
+	"targetRef"
+]);
+var STANDING_TYPES = [
+	"bpmn:FlowElement",
+	"bpmn:RootElement",
+	"bpmn:Artifact",
+	"bpmn:Participant",
+	"bpmn:Lane",
+	"bpmn:MessageFlow",
+	"bpmn:Definitions"
+];
+var GENERIC_CONTENT = new Set(["$body", "$children"]);
+var ATTRIBUTE = "@";
+var localName$1 = (name) => name.slice(name.indexOf(":") + 1);
+var HeldProperties = class {
+	constructor(twins, replaced) {
+		_defineProperty(this, "twins", void 0);
+		_defineProperty(this, "replaced", void 0);
+		_defineProperty(this, "found", []);
+		_defineProperty(this, "touched", new Set());
+		_defineProperty(this, "redrawn", new Set());
+		this.twins = twins;
+		this.replaced = replaced;
+	}
+	contentOf(key, next) {
+		return refusingUntakeable(key, () => this.contentTaken(next));
+	}
+	compare(key, current, next, listed) {
+		if (isDiType(next.$type) || next.$descriptor.isGeneric) return void 0;
+		for (const name of propertyNames(current, next)) {
+			if (compared$1(name, listed)) continue;
+			const property = descriptorOf(current, name);
+			const [before, after] = [stored(current, name), stored(next, name)];
+			const same = sameValue(before, after);
+			if (same && !this.namesReplaced(before)) continue;
+			const attribute = name.startsWith(ATTRIBUTE);
+			const shown = attribute ? name.slice(1) : name;
+			if (!same && IMPORT_READS.has(localName$1(shown))) {
+				if (REDRAWING_REFERENCES.has(localName$1(shown))) this.redrawn.add(key);
+				else if (property?.isReference || ![before, after].every(noneOrKeyed)) return `${key}.${shown} changes what the import draws`;
+			}
+			const value = refusingUntakeable(`${key}.${shown}`, () => [this.taken(after, property)]);
+			if (typeof value === "string") return value;
+			const owners = ownersOf(current);
+			const repointed = same && Boolean(property?.isReference);
+			this.found.push({
+				kind: "property",
+				element: current,
+				property: shown,
+				attribute,
+				value: value[0],
+				owners,
+				repointed,
+				keys: repointed ? [] : [...heldKeysOf(current, shown, before, after), ...holdingListKeys(current, owners.at(-1))]
+			});
+			if (repointed) continue;
+			for (const owner of owners) if (typeof owner.id === "string") this.touched.add(owner.id);
+		}
+	}
+	namesReplaced(value) {
+		if (!this.replaced) return false;
+		if (Array.isArray(value)) return value.some((item) => this.namesReplaced(item));
+		if (!isModdleElement(value)) return false;
+		const key = keyOf(value);
+		if (key !== void 0) return this.twins.get(key) !== value;
+		return serializedNames(value).some((name) => this.namesReplaced(stored(value, name)));
+	}
+	contentTaken(element) {
+		const content = {};
+		for (const name of serializedNames(element)) {
+			if (name.startsWith(ATTRIBUTE)) continue;
+			content[name] = this.taken(element[name], descriptorOf(element, name));
+		}
+		return content;
+	}
+	taken(value, property) {
+		if (Array.isArray(value)) return value.map((item) => this.taken(item, property));
+		if (!isModdleElement(value)) return value;
+		const key = keyOf(value);
+		if (key !== void 0) {
+			const element = this.twins.get(key);
+			if (!element) throw new Untakeable(`names ${key}, which the diagram lacks`);
+			return {
+				kind: "live",
+				element,
+				contained: !property?.isReference
+			};
+		}
+		if (property?.isReference) throw new Untakeable("names an element without an id");
+		if (value.$descriptor.isGeneric) throw new Untakeable(`holds ${value.$type}, which no package types`);
+		return {
+			kind: "copy",
+			type: value.$type,
+			properties: this.contentTaken(value),
+			attrs: { ...value.$attrs }
+		};
+	}
+};
+function compared$1(name, listed) {
+	if (name === "id" || name === "name" || listed.has(name)) return true;
+	return name.startsWith(ATTRIBUTE) && isNamespaceDeclaration(name.slice(1));
+}
+var Untakeable = class extends Error {};
+function refusingUntakeable(subject, take) {
+	try {
+		return take();
+	} catch (error) {
+		if (error instanceof Untakeable) return `${subject} ${error.message}`;
+		throw error;
+	}
+}
+var noneOrKeyed = (value) => value === void 0 || isModdleElement(value) && keyOf(value) !== void 0;
+function descriptorOf(element, name) {
+	if (name.startsWith(ATTRIBUTE)) return void 0;
+	return element.$descriptor.propertiesByName?.[name];
+}
+var isReference = (element, name) => isModdleElement(element) && Boolean(descriptorOf(element, name)?.isReference);
+function referencedIds(element) {
+	return (element.$descriptor.properties ?? []).filter(({ isReference, isVirtual }) => isReference && !isVirtual).flatMap(({ name }) => idsOf([element[name]].flat()));
+}
+function serializedNames(element) {
+	return [...element.$descriptor.isGeneric ? Object.keys(element).filter((name) => !name.startsWith("$") || GENERIC_CONTENT.has(name)) : (element.$descriptor.properties ?? []).filter((property) => !property.isVirtual && Object.prototype.hasOwnProperty.call(element, property.name)).map((property) => property.name), ...Object.keys(element.$attrs ?? {}).map((name) => ATTRIBUTE + name)];
+}
+function propertyNames(current, next) {
+	return [...new Set([...serializedNames(current), ...serializedNames(next)])];
+}
+function stored(element, name) {
+	if (name.startsWith(ATTRIBUTE)) return element.$attrs?.[name.slice(1)];
+	if (!Object.prototype.hasOwnProperty.call(element, name)) return void 0;
+	const value = element[name];
+	if (value === descriptorOf(element, name)?.default) return void 0;
+	return Array.isArray(value) && value.length === 0 ? void 0 : value;
+}
+function sameValue(left, right) {
+	if (left === right) return true;
+	if (Array.isArray(left) || Array.isArray(right)) return Array.isArray(left) && Array.isArray(right) && left.length === right.length && left.every((item, index) => sameValue(item, right[index]));
+	if (!isModdleElement(left) || !isModdleElement(right)) return false;
+	const [leftKey, rightKey] = [keyOf(left), keyOf(right)];
+	if (leftKey !== void 0 || rightKey !== void 0) return leftKey === rightKey;
+	return left.$type === right.$type && propertyNames(left, right).every((name) => sameValue(stored(left, name), stored(right, name)));
+}
+var standing = (element) => STANDING_TYPES.some((type) => isType(element, type)) && !isType(element, "bpmn:EventDefinition");
+function ownersOf(element) {
+	const owners = [element];
+	let current = element;
+	while (!standing(current) && isModdleElement(current.$parent)) {
+		current = current.$parent;
+		if (keyOf(current) !== void 0) owners.push(current);
+	}
+	return owners;
+}
+function keyedOwnerOf(element) {
+	for (let current = element; isModdleElement(current); current = current.$parent) if (typeof current.id === "string") return current;
+}
+function heldKey(holder, key) {
+	const owner = keyedOwnerOf(holder);
+	if (!owner) return void 0;
+	return {
+		owner,
+		key: owner === holder ? localName$1(key) : unkeyedStepKeys(holder.$type, key)[0]
+	};
+}
+function unkeyedWithin(value, found = []) {
+	if (Array.isArray(value)) for (const item of value) unkeyedWithin(item, found);
+	else if (isModdleElement(value) && keyOf(value) === void 0) {
+		found.push(value);
+		for (const name of serializedNames(value)) unkeyedWithin(stored(value, name), found);
+	}
+	return found;
+}
+var unkeyedStepKeys = (type, key) => [`${type}.${localName$1(key)}`, type];
+function heldKeysOf(element, name, before, after) {
+	const keys = [{
+		owner: element,
+		key: localName$1(name)
+	}];
+	for (const holder of [...unkeyedWithin(before), ...unkeyedWithin(after)]) if (!keys.some(({ key }) => key === holder.$type)) keys.push({
+		owner: element,
+		key: holder.$type
+	});
+	return keys;
+}
+function* containedIn(root, keyed = void 0) {
+	const owner = typeof root.id === "string" ? root : keyed;
+	yield {
+		element: root,
+		keyed: owner
+	};
+	for (const name of serializedNames(root)) {
+		if (descriptorOf(root, name)?.isReference) continue;
+		const value = stored(root, name);
+		for (const child of Array.isArray(value) ? value : [value]) if (isModdleElement(child)) yield* containedIn(child, owner);
+	}
+}
+function keyedHolderIn(roots, target) {
+	for (const root of roots) for (const { element, keyed } of containedIn(root)) if (element === target) return keyed;
+}
+function holdingListKeys(element, top) {
+	const keys = [];
+	for (let child = element; child !== top && isModdleElement(child.$parent);) {
+		const parent = child.$parent;
+		const name = Object.keys(parent).find((candidate) => {
+			const value = parent[candidate];
+			return value === child || Array.isArray(value) && value.includes(child);
+		});
+		const key = name === void 0 ? void 0 : heldKey(parent, name);
+		if (key) keys.push(key);
+		child = parent;
+	}
+	return keys;
+}
+// ../../packages/bpmn-modeler/src/kernel/domain/peerTwins.ts
+var DIAGRAM = "bpmndi:BPMNDiagram";
+var DRAWING_DI = [
+	"bpmndi:BPMNShape",
+	"bpmndi:BPMNEdge",
+	"bpmndi:BPMNPlane"
+];
+var SHOWN_ROOTS = ["bpmn:Process", "bpmn:Category"];
+function needsNew(current, next, live, created) {
+	if (current.$type !== next.$type) return true;
+	if (next.$type === DIAGRAM) {
+		const drawn = isModdleElement(next.plane) ? drawnElementOf(next.plane)?.id : void 0;
+		return drawn !== void 0 && created.has(drawn);
+	}
+	if (!DRAWING_DI.includes(next.$type)) return false;
+	const drawn = drawnElementOf(next)?.id;
+	return current.isExpanded !== next.isExpanded || drawn !== void 0 && (created.has(drawn) || drawnElementOf(current) !== live.get(drawn));
+}
+var shownNowhere = (element) => isModdleElement(element.$parent) && element.$parent.$type === "bpmn:Definitions" && !isDiType(element.$type) && !SHOWN_ROOTS.includes(element.$type);
+function peerTwinsOf(live, incoming, create) {
+	const twins = new Map();
+	const created = new Set();
+	const removed = [];
+	for (const [key, next] of incoming) {
+		const current = live.get(key);
+		if (current && !needsNew(current, next, live, created)) {
+			twins.set(key, current);
+			continue;
+		}
+		if (shownNowhere(next)) return `nothing shows ${key}, which is new`;
+		created.add(key);
+		twins.set(key, create(next.$type));
+		if (current) removed.push(current);
+	}
+	for (const [key, current] of live) {
+		if (incoming.has(key)) continue;
+		if (shownNowhere(current)) return `nothing shows ${key}, which is gone`;
+		removed.push(current);
+	}
+	return {
+		twins,
+		created,
+		removed
+	};
+}
+// ../../packages/bpmn-modeler/src/kernel/domain/peerChange.ts
+var SHAPE = "bpmndi:BPMNShape";
+var EDGE = "bpmndi:BPMNEdge";
+var PLANE = "bpmndi:BPMNPlane";
+var REFERENCE_LISTS = ["flowNodeRef"];
+function full$1(reason) {
+	return {
+		kind: "full",
+		reason
+	};
+}
+function indexByKey(root) {
+	const byKey = new Map();
+	let duplicate;
+	walkContainment(root, (element) => {
+		const key = keyOf(element);
+		if (key === void 0) return;
+		if (byKey.has(key)) duplicate ??= key;
+		byKey.set(key, element);
+	});
+	return duplicate ?? byKey;
+}
+function parentKeyOf(element) {
+	return isModdleElement(element.$parent) ? keyOf(element.$parent) : void 0;
+}
+function boundsOf(value) {
+	if (!isModdleElement(value)) return void 0;
+	const { x, y, width, height } = value;
+	return {
+		x,
+		y,
+		width,
+		height
+	};
+}
+function sameBounds(left, right) {
+	if (!left || !right) return left === right;
+	return left.x === right.x && left.y === right.y && left.width === right.width && left.height === right.height;
+}
+function pointsOf(value) {
+	return moddleElements(value).map((point) => ({
+		x: point.x,
+		y: point.y
+	}));
+}
+function samePoints(left, right) {
+	return left.length === right.length && left.every((point, index) => point.x === right[index].x && point.y === right[index].y);
+}
+var labelOf = (di) => isModdleElement(di.label) ? di.label : void 0;
+function setsAttribute(current, next) {
+	const held = new Map([...ownAttributeEntries(current)].map(({ name, value }) => [name, value]));
+	return [...ownAttributeEntries(next)].some(({ property, name, value }) => !property?.isReference && held.get(name) !== value);
+}
+function twinsIn(incoming, twins) {
+	const members = [];
+	for (const member of Array.isArray(incoming) ? incoming : []) {
+		const key = isModdleElement(member) ? keyOf(member) : void 0;
+		const twin = key === void 0 ? void 0 : twins.get(key);
+		if (!twin) return void 0;
+		members.push(twin);
+	}
+	return members;
+}
+var sameMembers = (left, right) => left.length === right.length && left.every((member, index) => member === right[index]);
+var Comparison = class {
+	constructor(twins, replaced) {
+		_defineProperty(this, "twins", void 0);
+		_defineProperty(this, "edits", []);
+		_defineProperty(this, "held", void 0);
+		_defineProperty(this, "planes", []);
+		_defineProperty(this, "touchedIds", new Set());
+		_defineProperty(this, "redrawn", new Set());
+		_defineProperty(this, "moved", []);
+		this.twins = twins;
+		this.held = new HeldProperties(twins, replaced);
+	}
+	pair(current, next) {
+		const key = keyOf(next);
+		if (parentKeyOf(current) !== parentKeyOf(next)) this.redrawn.add(key);
+		const parent = this.parentOf(next);
+		if (parent && current.$parent !== parent) this.moved.push({
+			element: current,
+			parent
+		});
+		if (next.$type === SHAPE || next.$type === EDGE) return this.di(key, current, next);
+		if (next.$type === PLANE) return this.plane(key, current, next);
+		if (current.name !== next.name) {
+			this.edits.push({
+				kind: "name",
+				element: current,
+				name: next.name
+			});
+			this.touchedIds.add(key);
+		}
+		return this.held.compare(key, current, next, this.lists(key, current, next));
+	}
+	parentOf(next) {
+		const key = parentKeyOf(next);
+		return key === void 0 ? void 0 : this.twins.get(key);
+	}
+	di(key, current, next) {
+		const drawn = drawnElementOf(next)?.id;
+		if (drawn === void 0) return `${key} draws nothing`;
+		const touch = (edit) => {
+			this.edits.push(edit);
+			this.touchedIds.add(drawn);
+		};
+		if (next.$type === SHAPE) {
+			const bounds = boundsOf(next.bounds);
+			if (!bounds || !boundsOf(current.bounds)) return `${key} has no bounds`;
+			if (!sameBounds(boundsOf(current.bounds), bounds)) touch({
+				kind: "bounds",
+				di: current,
+				bounds
+			});
+		} else {
+			const waypoints = pointsOf(next.waypoint);
+			if (waypoints.length < 2) return `${key} has fewer than two waypoints`;
+			if (!samePoints(pointsOf(current.waypoint), waypoints)) touch({
+				kind: "waypoints",
+				di: current,
+				waypoints
+			});
+		}
+		const [label, nextLabel] = [labelOf(current), labelOf(next)];
+		if (Boolean(label) !== Boolean(nextLabel) || !sameBounds(boundsOf(label?.bounds), boundsOf(nextLabel?.bounds))) touch({
+			kind: "label",
+			di: current,
+			label: nextLabel && { bounds: boundsOf(nextLabel.bounds) }
+		});
+	}
+	plane(key, current, next) {
+		const planeElement = twinsIn(next.planeElement, this.twins);
+		if (!planeElement) return `${key} lists a DI element without a key`;
+		this.planes.push({
+			plane: current,
+			planeElement
+		});
+	}
+	lists(key, current, next) {
+		const listed = new Set();
+		const properties = [...containmentProperties(next), ...REFERENCE_LISTS];
+		for (const property of properties) {
+			if (!Array.isArray(next[property]) && !Array.isArray(current[property])) continue;
+			const members = twinsIn(next[property], this.twins);
+			const listedNow = Array.isArray(current[property]) ? current[property] : [];
+			if (!members || !listedNow.every((member) => isModdleElement(member) && keyOf(member))) continue;
+			listed.add(property);
+			const before = moddleElements(listedNow);
+			if (sameMembers(before, members)) continue;
+			this.edits.push({
+				kind: "list",
+				owner: current,
+				property,
+				members,
+				before
+			});
+			if (property === "eventDefinitions") this.redrawn.add(key);
+		}
+		return listed;
+	}
+};
+function comparePeerChange(live, incoming, create) {
+	return compared(live, incoming, create, false);
+}
+function compared(live, incoming, create, relinked) {
+	const liveByKey = indexByKey(live);
+	if (typeof liveByKey === "string") return full$1(`${liveByKey} is not unique`);
+	const incomingByKey = indexByKey(incoming);
+	if (typeof incomingByKey === "string") return full$1(`${incomingByKey} is not unique`);
+	const peerTwins = peerTwinsOf(liveByKey, incomingByKey, create);
+	if (typeof peerTwins === "string") return full$1(peerTwins);
+	const { twins, removed } = peerTwins;
+	const comparison = new Comparison(twins, relinked || removed.length > 0);
+	const created = [];
+	const di = [];
+	for (const [key, next] of incomingByKey) {
+		const element = twins.get(key);
+		if (peerTwins.created.has(key)) {
+			const content = comparison.held.contentOf(key, next);
+			if (typeof content === "string") return full$1(content);
+			created.push({
+				element,
+				content,
+				attrs: { ...next.$attrs },
+				parent: comparison.parentOf(next),
+				incoming: next
+			});
+			continue;
+		}
+		if (next.$type === SHAPE || next.$type === EDGE) di.push([element, next]);
+		const reason = comparison.pair(element, next);
+		if (reason) return full$1(reason);
+	}
+	const { edits, planes, touchedIds, held, moved } = comparison;
+	const redrawn = new Set([...comparison.redrawn, ...held.redrawn]);
+	const structural = created.length + removed.length + redrawn.size + moved.length > 0;
+	const dressed = structural && di.find(([current, next]) => setsAttribute(current, next));
+	if (dressed) return full$1(`${keyOf(dressed[1])} gets an attribute the patch does not write`);
+	return {
+		kind: "patch",
+		edits: [...edits, ...held.found],
+		planes,
+		touchedIds: new Set([...touchedIds, ...held.touched]),
+		holdingIds: held.touched,
+		...structural && { structure: {
+			created,
+			removed,
+			redrawn,
+			moved,
+			twins
+		} }
+	};
+}
+function patchHolds(exported, expected) {
+	return exported === expected;
+}
+function patchLinksHold(live, incoming) {
+	const nothingTaken = ($type) => ({ $type });
+	const left = compared(live, incoming, nothingTaken, true);
+	return left.kind === "patch" && left.edits.length === 0 && !left.structure;
+}
+// ../../packages/bpmn-modeler/src/kernel/domain/undoAcrossPatch.ts
+var propertyAspect = (id, key) => `${id}#${key}`;
+var laneMemberKey = (flowNodeId) => `flowNodeRef ${flowNodeId}`;
+var PROPERTY_COMMANDS = new Set([
+	"element.updateProperties",
+	"element.updateModdleProperties",
+	"element.updateLabel"
+]);
+var BOOKKEEPING_COMMANDS = new Set([
+	"id.updateClaim",
+	"lane.updateRefs",
+	"group.updateRefs"
+]);
+var WHOLE_SUBJECTS = {
+	"shape.create": ["shape"],
+	"shape.delete": ["shape"],
+	"shape.append": ["shape", "connection"],
+	"shape.replace": ["oldShape", "newShape"],
+	"connection.create": ["connection"],
+	"connection.delete": ["connection"],
+	"elements.create": ["elements"],
+	"elements.delete": ["elements"],
+	"label.create": ["shape", "labelTarget"],
+	"label.delete": ["shape", "labelTarget"]
+};
+var GEOMETRY_COMMANDS = new Set([
+	"shape.move",
+	"shape.resize",
+	"elements.move",
+	"elements.align",
+	"elements.distribute",
+	"connection.move",
+	"connection.layout",
+	"connection.updateWaypoints",
+	"connection.reconnect",
+	"element.updateAttachment",
+	"spaceTool",
+	"lane.add",
+	"lane.resize",
+	"lane.split"
+]);
+var END_KEYS = new Set([
+	"source",
+	"target",
+	"newSource",
+	"newTarget",
+	"oldSource",
+	"oldTarget"
+]);
+var RECONNECT_WRITES = {
+	connection: "conditionExpression",
+	oldSource: "default",
+	newSource: "default"
+};
+var CONTAINER_PAIRS = [
+	["oldParent", "newParent"],
+	["oldHost", "newHost"],
+	["oldRoot", "newRoot"]
+];
+var ROOT_KEYS = new Set(["oldRoot", "newRoot"]);
+var PARENT_KEYS = new Set([
+	"parent",
+	"connectionParent",
+	"host",
+	"rootElement",
+	...CONTAINER_PAIRS.flat()
+]);
+var CONTAINER_CHANGES = new Set([
+	"shape.move",
+	"connection.move",
+	"element.updateAttachment"
+]);
+function containersPlaced(action) {
+	const containers = action.held.filter((element) => PARENT_KEYS.has(element.key));
+	if (!CONTAINER_CHANGES.has(action.command)) return GEOMETRY_COMMANDS.has(action.command) ? [] : containers.map(({ id }) => id);
+	const idUnder = (key) => containers.find((element) => element.key === key)?.id;
+	return CONTAINER_PAIRS.flatMap(([before, after]) => idUnder(before) === idUnder(after) ? [] : containers.filter((element) => element.key === before || element.key === after).map(({ id }) => id));
+}
+function propertiesWritten(action) {
+	const named = action.properties.filter(({ di }) => !di);
+	const added = action.command === "connection.reconnect" ? action.held.filter(({ key }) => key in RECONNECT_WRITES) : [];
+	return new Set([...named.map(({ owner, key }) => propertyAspect(owner, key)), ...added.map(({ key, id }) => propertyAspect(id, RECONNECT_WRITES[key]))]);
+}
+function actionHoldings(action) {
+	const existence = new Set(action.held.map(({ id }) => id));
+	const geometry = new Set(action.properties.filter(({ di }) => di).map(({ owner }) => owner));
+	const subjects = new Set();
+	const properties = propertiesWritten(action);
+	const whole = new Set();
+	const holdings = {
+		existence,
+		geometry,
+		subjects,
+		properties,
+		whole
+	};
+	const bring = (brought) => {
+		for (const id of brought?.ids ?? []) whole.add(id);
+		for (const id of brought?.references ?? []) existence.add(id);
+	};
+	bring(action.brings?.());
+	if (PROPERTY_COMMANDS.has(action.command) || BOOKKEEPING_COMMANDS.has(action.command)) return holdings;
+	const wholes = WHOLE_SUBJECTS[action.command];
+	const known = wholes !== void 0 || GEOMETRY_COMMANDS.has(action.command);
+	for (const id of containersPlaced(action)) geometry.add(id);
+	for (const { key, id } of action.held) if (ROOT_KEYS.has(key)) subjects.add(id);
+	for (const element of action.held) {
+		if (PARENT_KEYS.has(element.key)) continue;
+		if (!known || wholes?.includes(element.key)) {
+			whole.add(element.id);
+			bring(element.brings?.());
+		} else if (END_KEYS.has(element.key)) geometry.add(element.id);
+		else if (!wholes) {
+			geometry.add(element.id);
+			subjects.add(element.id);
+		}
+		for (const end of element.ends) geometry.add(end);
+	}
+	return holdings;
+}
+var intersects = (left, right) => [...left].some((value) => right.has(value));
+var ownerOf$1 = (aspect) => aspect.slice(0, aspect.indexOf("#"));
+function stepConflicts(holdings, peer) {
+	return holdings.some((held) => intersects(peer.existence, held.existence) || intersects(peer.existence, held.whole) || intersects(peer.geometry, held.geometry) || intersects(peer.geometry, held.whole) || intersects(peer.joined, held.subjects) || intersects(peer.joined, held.whole) || intersects(peer.properties, held.properties) || [...peer.properties].some((aspect) => held.whole.has(ownerOf$1(aspect))));
+}
+function trimmedHistory(steps, peer) {
+	const undo = steps.filter((step) => step.undoable);
+	const redo = steps.filter((step) => !step.undoable);
+	const conflicts = (step) => stepConflicts(step.holdings, peer);
+	const newestUndo = undo.findLastIndex(conflicts);
+	const firstRedo = redo.findIndex(conflicts);
+	return {
+		dropUndo: newestUndo + 1,
+		dropRedo: firstRedo < 0 ? 0 : redo.length - firstRedo
+	};
+}
+var joinedOrLeft = (before, members) => [...members.filter((member) => !before.includes(member)), ...before.filter((member) => !members.includes(member))];
+function referencedIn(value) {
+	if (isTakenList(value)) return value.flatMap(referencedIn);
+	if (typeof value !== "object") return [];
+	if (value.kind === "copy") return Object.values(value.properties).flatMap(referencedIn);
+	return value.contained ? [] : [value.element];
+}
+function peerAspectsOf(change, cascade) {
+	const comeOrGone = [...(change.structure?.created ?? []).map(({ incoming }) => incoming), ...change.structure?.removed ?? []];
+	const existence = new Set([...cascade.redrawn, ...idsOf(comeOrGone)]);
+	const geometry = new Set([...cascade.placed, ...existence]);
+	const joined = new Set([
+		...cascade.joined,
+		...comeOrGone.flatMap((element) => idsOf(moddleElements(element.flowNodeRef))),
+		...(change.structure?.created ?? []).flatMap(({ content }) => idsOf(Object.values(content).flatMap(referencedIn)))
+	]);
+	const properties = new Set();
+	for (const edit of change.edits) {
+		if (edit.kind === "list") {
+			if (edit.property !== "flowNodeRef") continue;
+			const members = idsOf(joinedOrLeft(edit.before, edit.members));
+			for (const lane of idsOf([edit.owner])) {
+				for (const id of [lane, ...members]) joined.add(id);
+				for (const id of members) properties.add(propertyAspect(lane, laneMemberKey(id)));
+			}
+			continue;
+		}
+		if (edit.kind === "property") {
+			if (!edit.repointed) for (const id of idsOf(referencedIn(edit.value))) joined.add(id);
+			for (const { owner, key } of edit.keys) {
+				const id = idOf(owner);
+				if (id === void 0) return {
+					kind: "incomplete",
+					reason: `${key} has an owner without an id`
+				};
+				properties.add(propertyAspect(id, key));
+			}
+			continue;
+		}
+		const id = idOf(edit.kind === "name" ? edit.element : edit.di.bpmnElement);
+		if (id === void 0) return {
+			kind: "incomplete",
+			reason: `a ${edit.kind} edit has no id`
+		};
+		if (edit.kind === "name") properties.add(propertyAspect(id, "name"));
+		else geometry.add(id);
+	}
+	return {
+		kind: "complete",
+		aspects: {
+			existence,
+			geometry,
+			joined,
+			properties
+		}
+	};
+}
+// ../../packages/bpmn-modeler/src/kernel/domain/drawingMarkup.ts
+var escaped = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function withoutIds(markup) {
+	const numbers = new Map();
+	for (const [, id] of markup.matchAll(/\bid="([^"]+)"/g)) if (!numbers.has(id)) numbers.set(id, `#${numbers.size}`);
+	if (numbers.size === 0) return markup;
+	const alternatives = [...numbers.keys()].sort((a, b) => b.length - a.length).map(escaped);
+	const whole = new RegExp(`(?<![\\w.:-])(?:${alternatives.join("|")})(?![\\w.:-])`, "g");
+	return markup.replace(whole, (id) => numbers.get(id));
+}
+// ../../packages/bpmn-modeler/src/kernel/service/upstreamInternals/structuralPatchInternals.ts
+function renewDrilldown(overlays, shape) {
+	if (overlays._canDrillDown(shape)) overlays._addOverlay(shape);
+	else overlays._removeOverlay(shape);
+}
+function markAsDrawn(incoming, drawn) {
+	if (drawn.isMarkerVisible === true) incoming.isMarkerVisible ??= true;
+}
+var ENDS = [
+	"source",
+	"target",
+	"host"
+];
+var endsOf = (element) => ENDS.filter((end) => end === "host" ? is$1(element, "bpmn:BoundaryEvent") : Boolean(element.waypoints));
+var isSubProcess = (element) => is$1(element, "bpmn:SubProcess");
+// ../../packages/bpmn-modeler/src/kernel/service/canvasRebuild.ts
+var isConnection$1 = (element) => Boolean(element.waypoints);
+function dropLabel(canvas, label) {
+	canvas.removeShape(label);
+	label.labelTarget = void 0;
+}
+function anchorsOf(semantic) {
+	const { sourceRef, targetRef, attachedToRef, $parent } = semantic;
+	return [
+		sourceRef,
+		targetRef,
+		attachedToRef,
+		$parent
+	].flat();
+}
+var CanvasRebuild = class {
+	constructor(services, structure, walk) {
+		_defineProperty(this, "services", void 0);
+		_defineProperty(this, "structure", void 0);
+		_defineProperty(this, "walk", void 0);
+		_defineProperty(this, "dropped", new Set());
+		_defineProperty(this, "added", []);
+		_defineProperty(this, "rewired", new Set());
+		_defineProperty(this, "missing", []);
+		_defineProperty(this, "drawnBy", new Map());
+		_defineProperty(this, "joinedElements", new Set());
+		this.services = services;
+		this.structure = structure;
+		this.walk = walk;
+	}
+	plan() {
+		const { redrawn } = this.structure;
+		const created = new Set(this.structure.created.map(({ element }) => element));
+		const drawn = this.services.elementRegistry.getAll().filter((element) => !element.labelTarget);
+		const byDi = new Map(drawn.map((element) => [element.di, element]));
+		const kept = new Set();
+		for (const step of this.walk) {
+			const { semantic, di } = this.twinsOf(step);
+			if (!semantic || !di) return `${step.semantic.id} has no twin`;
+			const element = byDi.get(di);
+			if (created.has(semantic) || created.has(di) || redrawn.has(keyOf(semantic)) || redrawn.has(keyOf(di)) || step.parent !== void 0 && !this.drawnBy.has(step.parent)) this.missing.push(step);
+			else if (element?.businessObject === semantic) {
+				kept.add(element);
+				this.drawnBy.set(step, element);
+			} else return `the canvas does not draw ${step.semantic.id} as the last text did`;
+		}
+		for (const element of drawn) {
+			if (kept.has(element)) continue;
+			this.dropped.add(element);
+			if (!element.parent && !isSubProcess(element)) return `${element.id} is the diagram's root`;
+		}
+		if (this.dropsAroundOpenPlane()) return "the open plane or a sub-process around it is gone";
+		for (const element of kept) if (ENDS.some((end) => this.drops(element[end]))) this.rewired.add(element);
+	}
+	dropsAroundOpenPlane() {
+		const around = new Set();
+		let open = this.services.canvas.getRootElement().businessObject;
+		for (; isModdleElement(open); open = open.$parent) around.add(open);
+		return [...this.dropped].some(({ businessObject }) => around.has(businessObject));
+	}
+	drops(element) {
+		return element !== void 0 && this.dropped.has(element.labelTarget ?? element);
+	}
+	leavesAlone(element) {
+		return !this.dropped.has(element) && !this.rewired.has(element);
+	}
+	touched() {
+		const dropped = [...this.dropped].flatMap((element) => [
+			element,
+			element.source,
+			element.target,
+			element.host,
+			element.parent
+		].map((touched) => touched?.businessObject));
+		const drawn = this.missing.flatMap(({ semantic, parent }) => [
+			semantic,
+			...anchorsOf(semantic),
+			parent?.semantic
+		]);
+		const rewired = [...this.rewired].map(({ businessObject }) => businessObject);
+		return new Set(idsOf([
+			...dropped,
+			...drawn,
+			...rewired
+		]));
+	}
+	drop() {
+		const { canvas } = this.services;
+		const depth = (element) => element.parent ? 1 + depth(element.parent) : 0;
+		const connections = [...this.dropped].filter(isConnection$1);
+		const deepestFirst = [...this.dropped].filter((element) => !isConnection$1(element)).map((element) => ({
+			element,
+			depth: depth(element)
+		})).sort((a, b) => b.depth - a.depth).map(({ element }) => element);
+		for (const element of [...connections, ...deepestFirst]) {
+			this.join(element);
+			if (element.label) dropLabel(canvas, element.label);
+			if (element.children?.length) throw new Error(`${element.id} still holds children`);
+			if (isConnection$1(element)) {
+				canvas.removeConnection(element);
+				element.source = void 0;
+				element.target = void 0;
+			} else if (element.parent) {
+				canvas.removeShape(element);
+				element.host = void 0;
+			} else canvas.removeRootElement(element);
+		}
+	}
+	draw() {
+		for (const step of this.missing) {
+			const { semantic, di } = this.twinsOf(step);
+			const parent = step.parent && this.drawnBy.get(step.parent);
+			let element;
+			try {
+				element = this.services.bpmnImporter.add(semantic, di, parent);
+			} catch (error) {
+				return `the importer does not draw ${semantic.id}: ${String(error)}`;
+			}
+			this.drawnBy.set(step, element);
+			this.added.push(element);
+			this.join(element);
+		}
+		const { elementRegistry } = this.services;
+		for (const element of this.rewired) for (const end of ENDS) {
+			const old = element[end];
+			if (!old || !this.dropped.has(old)) continue;
+			const next = elementRegistry.get(old.id);
+			if (!next) return `${element.id} lost its ${end}`;
+			element[end] = next;
+		}
+		for (const element of [...this.added, ...this.rewired]) if ([element, ...endsOf(element).map((end) => element[end])].some((other) => !other || elementRegistry.get(other.id) !== other)) return `${element.id} hangs on an element the canvas does not hold`;
+		this.renewDrilldowns();
+	}
+	get changed() {
+		const planes = [...this.joinedElements].filter((element) => !element.parent);
+		return [
+			...this.added,
+			...this.rewired,
+			...this.dropped,
+			...this.subProcessesOf(planes)
+		];
+	}
+	get redrawnIds() {
+		const elements = [...this.dropped, ...this.added];
+		return new Set(idsOf(elements.map((element) => element.businessObject)));
+	}
+	get joinedIds() {
+		return new Set(idsOf([...this.joinedElements].map((element) => element.businessObject)));
+	}
+	renewDrilldowns() {
+		const overlays = this.services.drilldownOverlayBehavior;
+		if (!overlays) return;
+		const elements = [
+			...this.added,
+			...this.joinedElements,
+			...this.dropped
+		];
+		for (const shape of this.subProcessesOf(elements)) renewDrilldown(overlays, shape);
+	}
+	subProcessesOf(elements) {
+		const shapes = elements.filter(isSubProcess).map((element) => this.services.elementRegistry.get(element.businessObject.id));
+		return new Set(shapes.filter((shape) => Boolean(shape?.parent)));
+	}
+	join(element) {
+		for (const other of [
+			element.source,
+			element.target,
+			element.host,
+			element.parent
+		]) if (other) this.joinedElements.add(other);
+	}
+	twinsOf({ semantic, di }) {
+		const { twins } = this.structure;
+		return {
+			semantic: twins.get(String(semantic.id)),
+			di: twins.get(keyOf(di) ?? "")
+		};
+	}
+};
+// ../../packages/bpmn-modeler/src/kernel/service/upstreamInternals/canvasPatchInternals.ts
+function importedLabel(target, textRenderer) {
+	const element = target;
+	let bounds = getExternalLabelBounds(target.di, element);
+	const text = getLabel(element);
+	if (text && target.di.label?.bounds && bounds.width > 0) {
+		const dimensions = textRenderer.getDimensions(text, {
+			box: bounds,
+			style: textRenderer.getExternalStyle()
+		});
+		bounds = {
+			...bounds,
+			height: Math.ceil(dimensions.height)
+		};
+	} else if (text) bounds = textRenderer.getExternalLabelBounds(bounds, text);
+	return {
+		x: Math.round(bounds.x),
+		y: Math.round(bounds.y),
+		width: Math.round(bounds.width),
+		height: Math.round(bounds.height),
+		hidden: Boolean(target.hidden) || !text
+	};
+}
+function keepingLabelDi(targets, fire) {
+	const kept = targets.map(({ di }) => {
+		const bounds = di.label?.bounds;
+		const copy = bounds && {
+			x: bounds.x,
+			y: bounds.y,
+			width: bounds.width,
+			height: bounds.height
+		};
+		return {
+			di,
+			label: di.label,
+			bounds: copy
+		};
+	});
+	fire();
+	for (const { di, label, bounds } of kept) {
+		if (label === void 0) {
+			delete di.label;
+			continue;
+		}
+		di.label = label;
+		if (bounds === void 0) delete label.bounds;
+		else if (label.bounds) Object.assign(label.bounds, bounds);
+	}
+}
+function importDrawsLabel(element) {
+	const semantic = element.businessObject;
+	return isLabelExternal(semantic) && Boolean(getLabel(element));
+}
+function dockAsImported(connection) {
+	new ImportDockingFix({ on: (_event, fixDockings) => fixDockings({ element: connection }) });
+}
+var rootOf = (element) => element.parent ? rootOf(element.parent) : element;
+function importedDataStoreParent(semanticParent, bounds) {
+	if (!semanticParent.parent) return semanticParent;
+	const { x, y } = getBoundsMid(bounds);
+	const { x: left = 0, y: top = 0, width = 0, height = 0 } = semanticParent;
+	return x >= left && x <= left + width && y >= top && y <= top + height ? semanticParent : rootOf(semanticParent);
+}
+function importedChildren(children, indexOf) {
+	const lanes = [];
+	const others = [];
+	const labels = new Map();
+	for (const element of children) {
+		if (element.labelTarget) {
+			labels.set(element.labelTarget, [...labels.get(element.labelTarget) ?? [], element]);
+			continue;
+		}
+		const index = indexOf(element);
+		if (index === void 0) return void 0;
+		(is$1(element.businessObject, "bpmn:Lane") ? lanes : others).push({
+			element,
+			index
+		});
+	}
+	lanes.sort((a, b) => b.index - a.index);
+	others.sort((a, b) => a.index - b.index);
+	const ordered = [...lanes, ...others].flatMap(({ element }) => [element, ...labels.get(element) ?? []]);
+	return ordered.length === children.length ? ordered : void 0;
+}
+function importedOrder(elements, indexOf) {
+	const indexed = elements.map((element) => ({
+		element,
+		index: indexOf(element)
+	}));
+	if (indexed.some(({ index }) => index === void 0)) return void 0;
+	return indexed.sort((a, b) => a.index - b.index).map(({ element }) => element);
+}
+// ../../packages/bpmn-modeler/src/kernel/service/canvasPatch.ts
+var WALKED_LISTS = [
+	"attachers",
+	"incoming",
+	"outgoing"
+];
+function referencedBy(value) {
+	return (Array.isArray(value) ? value : [value]).filter((item) => isModdleElement(item) && typeof item.id === "string");
+}
+var roundedBounds = ({ x, y, width, height }) => ({
+	x: Math.round(x),
+	y: Math.round(y),
+	width: Math.round(width),
+	height: Math.round(height)
+});
+var setTyped = (element, property, value) => element.set(property, value);
+var CanvasPatch = class {
+	constructor(services, patch, walk) {
+		_defineProperty(this, "services", void 0);
+		_defineProperty(this, "patch", void 0);
+		_defineProperty(this, "walk", void 0);
+		_defineProperty(this, "changed", new Set());
+		_defineProperty(this, "placed", new Set());
+		_defineProperty(this, "relabelled", new Set());
+		_defineProperty(this, "reshaped", new Set());
+		_defineProperty(this, "rendered", new Set());
+		_defineProperty(this, "byDi", void 0);
+		_defineProperty(this, "byBusinessObject", void 0);
+		_defineProperty(this, "rebuild", void 0);
+		_defineProperty(this, "unnamed", void 0);
+		this.services = services;
+		this.patch = patch;
+		this.walk = walk;
+		this.unnamed = new Set(patch.edits.flatMap((edit) => edit.kind === "name" && !edit.name ? [edit.element] : []));
+		if (patch.structure && walk) this.rebuild = new CanvasRebuild(services, patch.structure, walk.steps);
+	}
+	plan() {
+		if (this.walk) return this.rebuild?.plan();
+		return this.patch.structure || this.patch.edits.some((edit) => edit.kind === "list") ? "the import's walk of the text is unknown" : void 0;
+	}
+	touched() {
+		return this.rebuild?.touched() ?? new Set();
+	}
+	drops(element) {
+		const drawn = element;
+		return Boolean(this.rebuild?.drops(drawn)) || Boolean(drawn.labelTarget && this.unnamed.has(drawn.businessObject));
+	}
+	apply() {
+		const { patch, rebuild } = this;
+		if (rebuild) this.indexDrawn();
+		const refusal = this.takeProperties() ?? this.redraw(() => {
+			for (const edit of patch.edits) {
+				const refused = edit.kind === "property" ? void 0 : this.edit(edit);
+				if (refused) return refused;
+			}
+		}) ?? this.dataStoreParents() ?? this.drawInWalkOrder();
+		if (refusal) return refusal;
+		for (const { plane, planeElement } of patch.planes) plane.planeElement = [...planeElement];
+		this.dockConnections();
+		this.placeLabels();
+		this.announce();
+		for (const { semantic, di } of this.walk?.steps ?? []) {
+			const drawn = this.services.elementRegistry.get(String(semantic.id))?.di;
+			if (drawn) markAsDrawn(di, drawn);
+		}
+	}
+	takeProperties() {
+		for (const { element, content, attrs, parent } of this.patch.structure?.created ?? []) {
+			if (parent) element.$parent = parent;
+			for (const [name, value] of Object.entries(content)) setTyped(element, name, this.taken(value, element));
+			Object.assign(element.$attrs ??= {}, attrs);
+		}
+		for (const edit of this.patch.edits) {
+			const refusal = edit.kind === "property" ? this.property(edit) : void 0;
+			if (refusal) return refusal;
+		}
+		return this.drawingKept();
+	}
+	redraw(edit) {
+		const { rebuild } = this;
+		const { structure } = this.patch;
+		if (!rebuild || !structure) return edit();
+		const { selection, contextPad, elementRegistry } = this.services;
+		const selected = [...selection?.get() ?? []];
+		if ([...rebuild.dropped].some((element) => contextPad?.isOpen(element))) contextPad.close();
+		rebuild.drop();
+		const refusal = edit() ?? this.rewire(structure) ?? rebuild.draw();
+		if (refusal) return refusal;
+		for (const element of [...this.changed]) if (this.drops(element)) this.changed.delete(element);
+		for (const element of rebuild.changed) this.changed.add(element);
+		this.indexDrawn();
+		if (selected.some((element) => this.drops(element))) {
+			const standing = selected.map(({ id }) => elementRegistry.get(id));
+			selection.select(standing.filter((element) => element !== void 0));
+		}
+	}
+	rewire({ created, removed, moved }) {
+		const { ids } = this.services.moddle;
+		for (const { id } of removed) if (id !== void 0) ids?.unclaim(id);
+		for (const { element } of created) if (element.id !== void 0) ids?.claim(element.id, element);
+		for (const { element, parent } of moved) element.$parent = parent;
+		for (const lane of removed) this.rewireLanes(lane, moddleElements(lane.flowNodeRef), []);
+		for (const { element: lane } of created) this.rewireLanes(lane, [], moddleElements(lane.flowNodeRef));
+	}
+	announce() {
+		const elements = [...this.changed];
+		if (elements.length === 0) return;
+		keepingLabelDi(elements.flatMap((element) => element.labelTarget ? [element.labelTarget] : []), () => this.services.eventBus.fire("elements.changed", { elements }));
+	}
+	edit(edit) {
+		switch (edit.kind) {
+			case "name": return this.rename(edit.element, edit.name);
+			case "list": return this.list(edit.owner, edit.property, edit.members);
+			default: return this.geometry(edit);
+		}
+	}
+	property(edit) {
+		const shown = edit.owners.flatMap((owner) => this.drawnFor(owner));
+		if (shown.length === 0 && !edit.repointed) return `${String(edit.element.id)} is drawn nowhere`;
+		const element = edit.element;
+		const before = edit.attribute ? element.$attrs?.[edit.property] : element[edit.property];
+		const value = this.taken(edit.value, element);
+		if (!edit.attribute) setTyped(element, edit.property, value);
+		else if (value === void 0) delete element.$attrs?.[edit.property];
+		else (element.$attrs ??= {})[edit.property] = value;
+		if (edit.repointed) return void 0;
+		for (const drawn of shown) {
+			this.changed.add(drawn);
+			this.rendered.add(drawn);
+		}
+		for (const referenced of [...referencedBy(before), ...referencedBy(value)]) for (const drawn of this.drawnFor(referenced)) this.rendered.add(drawn);
+	}
+	taken(value, parent) {
+		if (isTakenList(value)) return value.map((item) => this.taken(item, parent));
+		if (typeof value !== "object") return value;
+		if (value.kind === "live") {
+			if (value.contained) value.element.$parent = parent;
+			return value.element;
+		}
+		const copy = this.created(value.type, parent);
+		for (const [name, property] of Object.entries(value.properties)) setTyped(copy, name, this.taken(property, copy));
+		Object.assign(copy.$attrs ??= {}, value.attrs);
+		return copy;
+	}
+	drawingKept() {
+		for (const element of this.rendered) {
+			if (this.rebuild && !this.rebuild.leavesAlone(element)) continue;
+			const visual = [...this.services.elementRegistry.getGraphics(element)?.children ?? []].find((child) => child.classList.contains("djs-visual"));
+			if (!visual) continue;
+			const drawn = document.createElementNS("http://www.w3.org/2000/svg", "g");
+			if (element.waypoints) this.services.graphicsFactory.drawConnection(drawn, element);
+			else this.services.graphicsFactory.drawShape(drawn, element);
+			if (withoutIds(drawn.innerHTML) !== withoutIds(visual.innerHTML)) return `${element.id} would be drawn otherwise`;
+		}
+	}
+	rename(businessObject, name) {
+		const drawn = this.drawnFor(businessObject);
+		if (drawn.length === 0) return `${String(businessObject.id)} is drawn nowhere`;
+		if (name === void 0) delete businessObject.name;
+		else businessObject.name = name;
+		for (const element of drawn) {
+			if (this.drops(element)) continue;
+			this.changed.add(element);
+			if (isLabelExternal(element)) this.renewLabel(element);
+		}
+	}
+	renewLabel(element) {
+		const { bpmnImporter, canvas } = this.services;
+		if (importDrawsLabel(element) === !!element.label) return;
+		this.relabelled.add(String(element.businessObject.id));
+		if (element.label) {
+			dropLabel(canvas, element.label);
+			return;
+		}
+		const label = bpmnImporter.addLabel(element.businessObject, element.di, element);
+		const siblings = element.parent.children;
+		siblings.splice(siblings.indexOf(label), 1);
+		siblings.splice(siblings.indexOf(element) + 1, 0, label);
+	}
+	list(owner, property, members) {
+		const list = moddleElements(owner[property]);
+		const same = members.length === list.length && members.every((m) => list.includes(m));
+		if (property === "flowNodeRef") this.rewireLanes(owner, list, members);
+		else if (!same) for (const drawn of this.drawnFor(owner)) this.changed.add(drawn);
+		else if (!members.some((member) => this.drawnFor(member).length > 0)) return `${String(owner.id)}.${property} lists elements nothing draws`;
+		setTyped(owner, property, [...members]);
+	}
+	drawInWalkOrder() {
+		const { walk, patch } = this;
+		if (!walk || !(patch.structure || patch.edits.some((edit) => edit.kind === "list"))) return;
+		const places = new Map(walk.steps.map(({ semantic, di }, index) => [`${semantic.id}#${di.$type}`, index]));
+		const indexOf = (element) => places.get(`${String(element.businessObject?.id)}#${element.di?.$type}`);
+		const elements = this.services.elementRegistry.getAll();
+		for (const label of elements) {
+			const parent = label.labelTarget?.parent;
+			if (!parent || label.parent === parent) continue;
+			label.parent = parent;
+			this.changed.add(label);
+		}
+		for (const element of elements) {
+			const children = element.children ?? [];
+			const ordered = importedChildren(children, indexOf);
+			if (!ordered) return `${element.id} has a child the import's walk does not reach`;
+			if (ordered.some((child, index) => child !== children[index])) {
+				children.splice(0, children.length, ...ordered);
+				this.changed.add(ordered[0]);
+			}
+			for (const property of WALKED_LISTS) {
+				const list = element[property] ?? [];
+				const sorted = importedOrder(list, indexOf);
+				if (!sorted) return `${element.id}.${property} lists what the walk does not reach`;
+				list.splice(0, list.length, ...sorted);
+			}
+			const lanes = moddleElements(element.businessObject?.lanes);
+			const order = walk.lanes.get(String(element.businessObject?.id));
+			if (lanes.length > 1 && order) {
+				const laneAt = ({ id }) => order.indexOf(id);
+				element.businessObject.lanes = lanes.sort((a, b) => laneAt(a) - laneAt(b));
+			}
+		}
+	}
+	rewireLanes(lane, before, after) {
+		for (const flowNode of before.filter((member) => !after.includes(member))) {
+			const lanes = moddleElements(flowNode.lanes).filter((member) => member !== lane);
+			setTyped(flowNode, "lanes", lanes.length > 0 ? lanes : void 0);
+		}
+		for (const flowNode of after.filter((member) => !before.includes(member))) setTyped(flowNode, "lanes", [...moddleElements(flowNode.lanes), lane]);
+	}
+	geometry(edit) {
+		const element = this.drawnByDi(edit.di);
+		if (!element) return `${String(edit.di.id)} is not drawn`;
+		const di = edit.di;
+		if (edit.kind === "bounds") {
+			Object.assign(di.bounds, edit.bounds);
+			Object.assign(element, roundedBounds(edit.bounds));
+		} else if (edit.kind === "waypoints") {
+			const points = moddleElements(di.waypoint);
+			if (points.length === edit.waypoints.length) points.forEach((point, index) => Object.assign(point, edit.waypoints[index]));
+			else di.waypoint = edit.waypoints.map((point) => this.created("dc:Point", di, point));
+			element.waypoints = edit.waypoints.map(({ x, y }) => ({
+				x,
+				y
+			}));
+		} else if (!edit.label) delete di.label;
+		else {
+			const label = di.label ??= this.created("bpmndi:BPMNLabel", di);
+			const bounds = edit.label.bounds;
+			if (!bounds) delete label.bounds;
+			else if (label.bounds) Object.assign(label.bounds, bounds);
+			else label.bounds = this.created("dc:Bounds", label, bounds);
+		}
+		if (edit.kind !== "label") this.reshaped.add(element);
+		this.changed.add(element);
+	}
+	dockConnections() {
+		const reached = [...this.reshaped].flatMap((element) => [
+			...element.waypoints ? [element] : [],
+			...element.incoming ?? [],
+			...element.outgoing ?? []
+		]);
+		const { rebuild } = this;
+		const rewired = rebuild ? this.drawn().filter((one) => one.waypoints && !rebuild.leavesAlone(one)) : [];
+		for (const connection of new Set([...reached, ...rewired])) if (!this.drops(connection)) dockAsImported(connection);
+	}
+	dataStoreParents() {
+		if (!this.rebuild && !this.patch.edits.some((edit) => edit.kind === "bounds")) return;
+		for (const store of this.drawn()) {
+			if (!is$1(store, "bpmn:DataStoreReference")) continue;
+			const container = this.containerOf(store.businessObject.$parent);
+			if (!container) return `${store.id} has no drawn container`;
+			if (importedDataStoreParent(container, store.di.bounds) !== store.parent) return `${store.id} would be drawn in another parent`;
+		}
+	}
+	containerOf(process) {
+		const shapes = [...this.drawnFor(process), ...this.drawn().filter((element) => is$1(element, "bpmn:Participant") && element.businessObject?.processRef === process)];
+		return shapes.find((shape) => !shape.parent) ?? shapes[0];
+	}
+	created(type, parent, attrs) {
+		const element = this.services.moddle.create(type, attrs && { ...attrs });
+		element.$parent = parent;
+		return element;
+	}
+	get cascade() {
+		return {
+			placed: this.placed,
+			redrawn: new Set([...this.rebuild?.redrawnIds ?? [], ...this.relabelled]),
+			joined: this.rebuild?.joinedIds ?? new Set()
+		};
+	}
+	placeLabels() {
+		for (const element of [...this.changed]) {
+			const label = element.label;
+			if (!label) continue;
+			const { hidden, ...bounds } = importedLabel(element, this.services.textRenderer);
+			const before = [
+				label.x,
+				label.y,
+				label.width,
+				label.height,
+				Boolean(label.hidden)
+			];
+			Object.assign(label, bounds);
+			label.hidden = hidden;
+			if ([
+				label.x,
+				label.y,
+				label.width,
+				label.height,
+				hidden
+			].some((value, index) => value !== before[index])) this.placed.add(element.id);
+			this.changed.add(label);
+		}
+	}
+	drawnByDi(di) {
+		if (!this.byDi) this.indexDrawn();
+		return this.byDi.get(di);
+	}
+	drawnFor(businessObject) {
+		if (!this.byBusinessObject) this.indexDrawn();
+		return this.byBusinessObject.get(businessObject) ?? [];
+	}
+	indexDrawn() {
+		const byDi = this.byDi = new Map();
+		const byBusinessObject = this.byBusinessObject = new Map();
+		for (const element of this.drawn()) {
+			if (element.di) byDi.set(element.di, element);
+			if (!element.businessObject) continue;
+			const shown = byBusinessObject.get(element.businessObject);
+			if (shown) shown.push(element);
+			else byBusinessObject.set(element.businessObject, [element]);
+		}
+	}
+	drawn() {
+		return this.services.elementRegistry.getAll().filter((element) => !element.labelTarget);
+	}
+};
+// ../../packages/bpmn-modeler/src/kernel/service/undoAcrossPatch.ts
+var isObject = (value) => typeof value === "object" && value !== null;
+var isModdle = (value) => typeof value.$type === "string";
+var isDi = (moddle) => isDiType(moddle.$type);
+function ownerOf(moddle) {
+	for (let current = moddle; current; current = current.$parent) {
+		if (typeof current.bpmnElement?.id === "string") return current.bpmnElement.id;
+		if (typeof current.id === "string" && !isDi(current)) return current.id;
+	}
+}
+var rootsOf = (businessObject) => [businessObject, businessObject.processRef].filter((root) => isObject(root) && isModdle(root));
+function broughtIn(roots) {
+	const ids = [];
+	const references = [];
+	for (const root of roots) walkContainment(root, (element) => {
+		if (typeof element.id === "string") ids.push(element.id);
+		references.push(...referencedIds(element));
+	});
+	return {
+		ids,
+		references
+	};
+}
+function broughtBy({ businessObject, di }) {
+	const { ids, references } = broughtIn(rootsOf(businessObject ?? {}));
+	const beside = [di, businessObject?.categoryValueRef];
+	return {
+		ids: [...ids, ...idsOf(beside)],
+		references
+	};
+}
+function heldElement(key, element) {
+	const target = element.labelTarget ?? element;
+	const ends = Array.isArray(target.waypoints) && target.source && target.target ? [target.source.id, target.target.id] : [];
+	const targetId = element.labelTarget?.id ?? element.businessObject?.id;
+	return {
+		key,
+		id: typeof targetId === "string" && (element.type === "label" || element.id === `${targetId}_plane`) ? targetId : target.id,
+		ends,
+		brings: () => broughtBy(target)
+	};
+}
+function heldBy(context) {
+	if (!isObject(context)) return [];
+	return Object.entries(context).flatMap(([key, value]) => [...namedIn(value)].flatMap((named) => {
+		if (isDiagramElement(named)) return [heldElement(key, named)];
+		const owner = ownerOf(named);
+		return owner === void 0 ? [] : [{
+			key,
+			id: owner,
+			ends: []
+		}];
+	}));
+}
+var localName = (key) => key.slice(key.indexOf(":") + 1);
+function businessObjectOf(element) {
+	if (!isObject(element)) return void 0;
+	const businessObject = element.businessObject;
+	return isObject(businessObject) ? businessObject : void 0;
+}
+function holderOf(moddle, businessObject) {
+	if (!businessObject) return void 0;
+	const holder = keyedHolderIn(rootsOf(businessObject), moddle);
+	return typeof holder?.id === "string" ? holder.id : void 0;
+}
+var laneMembersOf = (updates) => updates.flatMap(({ flowNode, remove, add }) => [...remove, ...add].flatMap(({ id }) => typeof id === "string" && typeof flowNode.id === "string" ? [{
+	owner: id,
+	key: laneMemberKey(flowNode.id),
+	di: false
+}] : []));
+function idsGiven(context) {
+	if (!isObject(context)) return [];
+	const { id, properties, oldProperties } = context;
+	return [id, ...[properties, oldProperties].map((values) => isObject(values) && values.id)].filter((given) => typeof given === "string").map((given) => ({
+		key: "id",
+		id: given,
+		ends: []
+	}));
+}
+function propertiesOf(command, context) {
+	if (!isObject(context)) return [];
+	if (command === "lane.updateRefs") return laneMembersOf(context.updates ?? []);
+	const keys = isObject(context.properties) ? Object.keys(context.properties) : [];
+	const businessObject = businessObjectOf(context.element);
+	const owner = ownerOf(businessObject);
+	if (command === "element.updateLabel") {
+		const label = businessObject && labelPropertyOf(businessObject);
+		return label ? [{
+			...label,
+			di: false
+		}] : [];
+	}
+	if (command === "element.updateModdleProperties" && isObject(context.moddleElement)) {
+		const moddle = context.moddleElement;
+		const di = isDi(moddle);
+		const moddleOwner = di ? owner : ownerOf(moddle) ?? holderOf(moddle, businessObject) ?? owner;
+		if (moddleOwner === void 0) return [];
+		if (di || typeof moddle.id === "string") return keys.map((key) => ({
+			owner: moddleOwner,
+			key: localName(key),
+			di
+		}));
+		return [...new Set(keys.flatMap((key) => unkeyedStepKeys(moddle.$type, key)))].map((key) => ({
+			owner: moddleOwner,
+			key,
+			di
+		}));
+	}
+	if (owner === void 0) return [];
+	return keys.map((key) => ({
+		owner,
+		key: localName(key),
+		di: key === "di"
+	}));
+}
+function broughtByValues(context) {
+	if (!isObject(context) || !isObject(context.properties)) return broughtIn([]);
+	const holder = context.moddleElement ?? businessObjectOf(context.element);
+	const old = isObject(context.oldProperties) ? context.oldProperties : {};
+	const onOneSide = [];
+	for (const [name, value] of Object.entries(context.properties)) {
+		if (isReference(holder, name)) continue;
+		const [after, before] = [moddleElements([value].flat()), moddleElements([old[name]].flat())];
+		onOneSide.push(...after.filter((element) => !before.includes(element)), ...before.filter((element) => !after.includes(element)));
+	}
+	return broughtIn(onOneSide);
+}
+function stackActionOf({ command, context }) {
+	return {
+		command,
+		held: [...heldBy(context), ...idsGiven(context)],
+		properties: propertiesOf(command, context),
+		brings: () => broughtByValues(context)
+	};
+}
+function stepsOf(actions, undoable) {
+	const steps = [];
+	actions.forEach((action, index) => {
+		const last = steps.at(-1);
+		const holdings = actionHoldings(stackActionOf(action));
+		if (last && actions[index - 1].step === action.step) {
+			last.holdings.push(holdings);
+			last.size++;
+		} else steps.push({
+			holdings: [holdings],
+			undoable: index < undoable,
+			size: 1
+		});
+	});
+	return steps.map(({ size, ...step }) => ({
+		step,
+		size
+	}));
+}
+function keepUndoAcross(commandStack, peer) {
+	const { actions, undoable } = stackedActions(commandStack);
+	const steps = stepsOf(actions, undoable);
+	const trim = trimmedHistory(steps.map(({ step }) => step), peer);
+	const undoSteps = steps.filter(({ step }) => step.undoable);
+	const redoSteps = steps.filter(({ step }) => !step.undoable);
+	const sizeOf = (list) => list.reduce((sum, { size }) => sum + size, 0);
+	dropStackedActions(commandStack, sizeOf(undoSteps.slice(0, trim.dropUndo)), sizeOf(redoSteps.slice(redoSteps.length - trim.dropRedo)));
+	return trim;
+}
+// ../../packages/bpmn-modeler/src/kernel/service/peerPatch.ts
+var full = (reason, inspected) => ({
+	kind: "full",
+	reason,
+	inspected
+});
+var PeerPatch = class {
+	constructor(services, importDiagram, heldInput, reportError) {
+		_defineProperty(this, "services", void 0);
+		_defineProperty(this, "importDiagram", void 0);
+		_defineProperty(this, "heldInput", void 0);
+		_defineProperty(this, "reportError", void 0);
+		this.services = services;
+		this.importDiagram = importDiagram;
+		this.heldInput = heldInput;
+		this.reportError = reportError;
+	}
+	async attempt(xml) {
+		const instance = this.services.instance;
+		if (!instance.getDefinitions?.()) return full("no diagram is open");
+		const inspected = await this.importDiagram.inspect(instance, xml);
+		if (inspected.kind === "rejected") return full("the text is unreadable", inspected);
+		try {
+			return await this.patch(xml, inspected);
+		} catch (error) {
+			return {
+				kind: "full",
+				reason: "the patch threw",
+				inspected,
+				error
+			};
+		}
+	}
+	async patch(xml, inspected) {
+		const instance = this.services.instance;
+		const parsed = inspected.parsed;
+		const live = instance.getDefinitions?.();
+		if (!live) return full("no diagram is open", inspected);
+		const moddle = this.services.service("moddle");
+		const change = comparePeerChange(live, parsed.rootElement, (type) => moddle.create(type));
+		if (change.kind === "full") return full(change.reason, inspected);
+		const canvasPatch = new CanvasPatch(this.canvasServices(), change, parsed.walk);
+		const refusal = canvasPatch.plan() ?? this.inputInTheWay(change, canvasPatch) ?? canvasPatch.apply();
+		if (refusal) return full(refusal, inspected);
+		if (change.structure && !patchLinksHold(live, parsed.rootElement)) return full("the patched definitions are linked otherwise than the text", inspected);
+		const droppedSteps = this.keepUndo(change, canvasPatch.cascade);
+		this.services.optionalService(DI_ORDERING_SERVICE)?.rememberFileOrder();
+		const [exported, expected] = await Promise.all([instance.saveXML({ format: true }), this.services.service("moddle").toXML(parsed.rootElement, { format: true })]);
+		if (!patchHolds(exported.xml ?? "", expected.xml)) return full("the patched export differs from the text", inspected);
+		this.services.service("eventBus").fire(DIAGRAM_PATCHED, { xml });
+		return {
+			kind: "patched",
+			result: { warnings: [...parsed.warnings] },
+			droppedSteps
+		};
+	}
+	keepUndo(change, cascade) {
+		const commandStack = this.services.optionalService("commandStack");
+		if (!commandStack) return false;
+		const hadSteps = commandStack.canUndo() || commandStack.canRedo();
+		const report = peerAspectsOf(change, cascade);
+		if (report.kind === "complete") try {
+			const trim = keepUndoAcross(commandStack, report.aspects);
+			return trim.dropUndo + trim.dropRedo > 0;
+		} catch (error) {
+			this.reportError(error);
+		}
+		commandStack.clear(false);
+		return hadSteps;
+	}
+	inputInTheWay(change, canvasPatch) {
+		const drawnAnew = canvasPatch.touched();
+		return patchSparesHeldInput({
+			ids: new Set([...change.touchedIds, ...drawnAnew]),
+			holdingIds: new Set([...change.holdingIds, ...drawnAnew]),
+			drops: (element) => canvasPatch.drops(element)
+		}, this.heldInput.heldInput()) ? void 0 : "the change touches input the user holds";
+	}
+	canvasServices() {
+		const services = this.services;
+		return {
+			elementRegistry: services.service("elementRegistry"),
+			moddle: services.service("moddle"),
+			textRenderer: services.service("textRenderer"),
+			eventBus: services.service("eventBus"),
+			graphicsFactory: services.service("graphicsFactory"),
+			canvas: services.service("canvas"),
+			bpmnImporter: services.service("bpmnImporter"),
+			drilldownOverlayBehavior: services.optionalService("drilldownOverlayBehavior"),
+			selection: services.optionalService("selection"),
+			contextPad: services.optionalService("contextPad")
+		};
+	}
+};
 // ../../packages/bpmn-modeler/src/kernel/service/reporting.ts
 function createReporter(sinks) {
 	return {
@@ -8339,76 +10669,19 @@ function createReporter(sinks) {
 		}
 	};
 }
-// ../../packages/bpmn-modeler/src/kernel/domain/viewState.ts
-function restoresViewboxOn(capturedRootId, shownRootId) {
-	return capturedRootId === void 0 || capturedRootId === shownRootId;
-}
-// ../../packages/bpmn-modeler/src/kernel/domain/searchAcrossImport.ts
-function searchAcrossImport(held, reimported) {
-	const { resultIds, rootIds, elementIds } = reimported;
-	const rootId = rootIds.find((id) => id === held.rootId) ?? rootIds[0];
-	return {
-		preselectId: resultIds.find((id) => id === held.preselectedId) ?? resultIds[0],
-		rootId,
-		selectedIds: held.selectedIds.filter((id) => elementIds.has(id)),
-		restoresViewbox: restoresViewboxOn(held.rootId, rootId)
-	};
-}
-// ../../packages/bpmn-modeler/src/kernel/service/upstreamInternals/searchPadInternals.ts
-var METHODS = [
-	"_search",
-	"_clearResults",
-	"_getCurrentResult",
-	"_scrollToNode",
-	"_preselect"
-];
-function shapeChanged$1(expected) {
-	return new Error(`diagram-js SearchPad internal shape changed: expected ${expected}. Update the kernel's searchPadInternals.ts and its shape test.`);
-}
-function asSearchPad(searchPad) {
-	const pad = searchPad ?? {};
-	for (const method of METHODS) if (typeof pad[method] !== "function") throw shapeChanged$1(`\`searchPad.${method}\` to be a function`);
-	if (!(pad._searchInput instanceof HTMLInputElement)) throw shapeChanged$1("`searchPad._searchInput` to be an HTMLInputElement");
-	if (typeof pad._results !== "object" || pad._results === null) throw shapeChanged$1("`searchPad._results` to be an object");
-	return pad;
-}
-var SearchPadInternals = class {
-	constructor(searchPad) {
-		_defineProperty(this, "pad", void 0);
-		this.pad = asSearchPad(searchPad);
+// ../../packages/bpmn-modeler/src/kernel/service/scriptTabHolding.ts
+var NOTHING$1 = {};
+var ScriptTabHolding = class {
+	constructor(services) {
+		_defineProperty(this, "services", void 0);
+		this.services = services;
 	}
-	takeHeld() {
-		const pad = this.pad;
-		const current = pad._getCurrentResult();
-		const preselectedId = Object.keys(pad._results).find((id) => pad._results[id].node === current);
-		const held = {
-			query: pad._searchInput.value,
-			...preselectedId === void 0 ? {} : { preselectedId },
-			...pad._cachedRootElement ? { rootId: pad._cachedRootElement.id } : {},
-			selectedIds: (pad._cachedSelection ?? []).map((element) => element.id),
-			viewbox: pad._cachedViewbox
-		};
-		pad._cachedRootElement = null;
-		pad._cachedSelection = null;
-		pad._cachedViewbox = null;
-		pad._clearResults();
-		return held;
+	heldElements() {
+		const open = this.services.liveService(OPEN_SCRIPT_EDITORS_STORE)?.all();
+		return open?.length ? holdsHeldPropertiesOf(open.map((script) => script.elementId)) : HOLDS_NOTHING;
 	}
-	search(query) {
-		this.pad._search(query);
-		return Object.keys(this.pad._results);
-	}
-	preselect(id) {
-		const node = this.pad._results[id]?.node;
-		if (node) {
-			this.pad._scrollToNode(node);
-			this.pad._preselect(node);
-		}
-	}
-	restoreTo({ root, selection, viewbox }) {
-		this.pad._cachedRootElement = root;
-		this.pad._cachedSelection = [...selection];
-		this.pad._cachedViewbox = viewbox;
+	capture() {
+		return NOTHING$1;
 	}
 };
 // ../../packages/bpmn-modeler/src/kernel/service/searchPadCarry.ts
@@ -8419,33 +10692,23 @@ var SearchPadCarry = class {
 		_defineProperty(this, "keptWhileLocked", true);
 		this.services = services;
 	}
+	heldElements() {
+		return this.searchPad()?.isOpen() ? HOLDS_UNKNOWN : HOLDS_NOTHING;
+	}
 	capture() {
-		const pad = this.openPad();
-		if (!pad) return NOTHING;
-		const held = pad.takeHeld();
-		return { resume: () => this.resume(held) };
+		const held = SearchPadAcrossImport.holdOpen(this.searchPad());
+		return held ? { resume: () => this.resume(held) } : NOTHING;
 	}
 	resume(held) {
-		const pad = this.openPad();
-		const canvas = this.services.liveService("canvas");
-		const registry = this.services.liveService("elementRegistry");
-		if (!pad || !canvas || !registry) return [];
-		const after = searchAcrossImport(held, {
-			resultIds: pad.search(held.query),
-			rootIds: canvas.getRootElements().map((root) => root.id),
-			elementIds: new Set(registry.getAll().map((element) => element.id))
-		});
-		if (after.preselectId !== void 0) pad.preselect(after.preselectId);
-		pad.restoreTo({
-			root: after.rootId === void 0 ? null : registry.get(after.rootId) ?? null,
-			selection: after.selectedIds.flatMap((id) => registry.get(id) ?? []),
-			viewbox: after.restoresViewbox ? held.viewbox : null
+		held.refreshOn({
+			searchPad: this.searchPad(),
+			canvas: this.services.liveService("canvas"),
+			elementRegistry: this.services.liveService("elementRegistry")
 		});
 		return [];
 	}
-	openPad() {
-		const searchPad = this.services.liveService("searchPad");
-		return searchPad?.isOpen() ? new SearchPadInternals(searchPad) : void 0;
+	searchPad() {
+		return this.services.liveService("searchPad");
 	}
 };
 // ../../packages/bpmn-modeler/src/kernel/service/surfaceBase.ts
@@ -8893,6 +11156,7 @@ var KernelSurface = class {
 		_defineProperty(this, "editing", void 0);
 		_defineProperty(this, "missingEngineModdle", void 0);
 		_defineProperty(this, "importDiagram", void 0);
+		_defineProperty(this, "peerPatch", void 0);
 		_defineProperty(this, "store", new DisposableStore());
 		_defineProperty(this, "kind", void 0);
 		_defineProperty(this, "modal", false);
@@ -8910,11 +11174,13 @@ var KernelSurface = class {
 			new PanelInputCarry(this.pendingInput, this.core),
 			new GestureCarry(this.core),
 			new SearchPadCarry(this.core),
-			new LabelEditorCarry(this.core)
+			new LabelEditorCarry(this.core),
+			new ScriptTabHolding(this.core)
 		], this.reporter, new ElementNames(this.core));
 		this.wiring = new InstanceWiring(this.core, this.carry, this.reporter, options);
 		this.editing = new EditingGuard(this.core, this.carry, this.reporter);
 		this.importDiagram = createDiagramImport((error) => this.reporter.reportError(error));
+		this.peerPatch = new PeerPatch(this.core, this.importDiagram, this.carry, (error) => this.reporter.reportError(error));
 		this.missingEngineModdle = new MissingEngineModdleReport(this.core, this.reporter, options.reportMissingEngineModdle !== false);
 	}
 	get isModal() {
@@ -8950,7 +11216,11 @@ var KernelSurface = class {
 		const mode = this.modeOn(kind);
 		const kernelModules = [
 			...mode === void 0 ? [] : [createSurfaceModeModule(mode)],
-			...kind === "modeler" ? [createEditingLockModule(), createMinimalWritesModule()] : [],
+			...kind === "modeler" ? [
+				createEditingLockModule(),
+				createMinimalWritesModule(),
+				createDiagramReloadsModule()
+			] : [],
 			createDiagramTextGuardModule(),
 			this.core.rootsModule()
 		];
@@ -8993,14 +11263,35 @@ var KernelSurface = class {
 	loadDiagram(xml) {
 		return this.editing.duringImport(() => this.carry.discardAcross(() => this.importAndArm(xml)));
 	}
-	async importAndArm(xml) {
-		const result = await this.importDiagram(this.core.instance, xml);
+	async importAndArm(xml, inspected) {
+		const result = await this.importDiagram(this.core.instance, xml, inspected);
 		this.core.armInitialViewport();
 		this.missingEngineModdle.check(xml, this.kind);
 		return result;
 	}
 	reloadDiagram(xml) {
-		return this.editing.duringImport(() => this.carry.carryAcross(() => this.core.keepViewAcross(() => this.importAndArm(xml))));
+		return this.editing.duringImport(async () => {
+			const reloads = this.core.optionalService(DIAGRAM_RELOADS);
+			const attempt = reloads?.patches ? await this.peerPatch.attempt(xml).catch((error) => {
+				this.reporter.reportError(error);
+				return {
+					kind: "full",
+					inspected: void 0,
+					error: void 0
+				};
+			}) : {
+				kind: "full",
+				inspected: void 0,
+				error: void 0
+			};
+			if (attempt.kind === "full" && attempt.error !== void 0) this.reporter.reportError(attempt.error);
+			if (reloads) {
+				reloads.lastReload = attempt.kind === "patched" ? "patched" : "imported";
+				reloads.droppedSteps = attempt.kind === "patched" && attempt.droppedSteps;
+			}
+			if (attempt.kind === "patched") return attempt.result;
+			return this.carry.carryAcross(() => this.core.keepViewAcross(() => this.importAndArm(xml, attempt.inspected)));
+		});
 	}
 	newDiagram() {
 		return this.editing.duringImport(() => this.carry.discardAcross(async () => {
@@ -9108,6 +11399,7 @@ function surfaceHandleOf(kernel) {
 }
 // ../../packages/bpmn-modeler/src/kernel/adapter/in/keyboardFocus.ts
 function installKeyboardFocus(deps) {
+	const installation = new AbortController();
 	const handler = (event) => {
 		if (event.key !== "Escape") return;
 		const target = event.target;
@@ -9117,17 +11409,20 @@ function installKeyboardFocus(deps) {
 		if (event.defaultPrevented) return;
 		if (deps.isSearchPadOpen()) {
 			deps.closeSearchPad();
-			focusCanvasFromKeystroke(deps.focusCanvas);
+			focusCanvasFromKeystroke(deps.focusCanvas, installation.signal);
 			return;
 		}
 		if (deps.isCanvasFocused() && deps.hasSelection()) {
 			deps.clearSelection();
 			return;
 		}
-		focusCanvasFromKeystroke(deps.focusCanvas);
+		focusCanvasFromKeystroke(deps.focusCanvas, installation.signal);
 	};
 	document.addEventListener("keydown", handler);
-	return () => document.removeEventListener("keydown", handler);
+	return () => {
+		document.removeEventListener("keydown", handler);
+		installation.abort();
+	};
 }
 // ../../packages/bpmn-modeler/src/kernel/adapter/in/keyboardFocusModule.ts
 function createKeyboardFocusModule({ handleGlobalEscape = false }) {
@@ -9815,7 +12110,7 @@ function toCoordinatesString(x, y) {
 }
 function validViewbox(viewBox) {
 	return every(viewBox, function(value) {
-		if (isObject$1(value)) return validViewbox(value);
+		if (isObject$3(value)) return validViewbox(value);
 		return isNumber(value) && isFinite(value);
 	});
 }
@@ -10509,6 +12804,11 @@ var SPEEDS$1 = [
 ];
 var PROCESS_LEVEL = /^bpmn:(Process|Participant)$/;
 var IMPLICIT_START = /^bpmn:(Task|\w+Task|SubProcess|CallActivity|Transaction)$/;
+var REDRAWN = [
+	"bpmnElement.added",
+	"shape.remove",
+	"connection.remove"
+];
 var SimulationRun = class SimulationRun {
 	constructor(eventBus, injector) {
 		_defineProperty(this, "injector", void 0);
@@ -10518,12 +12818,20 @@ var SimulationRun = class SimulationRun {
 		_defineProperty(this, "active", false);
 		_defineProperty(this, "running", false);
 		_defineProperty(this, "paused", false);
+		_defineProperty(this, "redrawn", false);
 		_defineProperty(this, "speed", void 0);
 		this.injector = injector;
 		this.speed = this.service("animation")?.getAnimationSpeed() ?? 1;
 		eventBus.on("tokenSimulation.toggleMode", ({ active }) => {
 			this.active = active;
+			this.redrawn = false;
 			this.clearRun();
+		});
+		for (const event of REDRAWN) eventBus.on(event, () => {
+			this.redrawn = this.active;
+		});
+		eventBus.on(DIAGRAM_PATCHED, () => {
+			if (this.redrawn) this.restart();
 		});
 		eventBus.on("tokenSimulation.resetSimulation", () => this.clearRun());
 		eventBus.on("tokenSimulation.playSimulation", () => this.update(() => this.paused = false));
@@ -10563,6 +12871,11 @@ var SimulationRun = class SimulationRun {
 	cycleSpeed() {
 		const next = SPEEDS$1[(SPEEDS$1.indexOf(this.speed) + 1) % SPEEDS$1.length];
 		this.service("animation")?.setAnimationSpeed(next);
+	}
+	restart() {
+		const toggleMode = this.service("toggleMode");
+		toggleMode?.toggleMode(false);
+		toggleMode?.toggleMode(true);
 	}
 	start() {
 		if (!this.active) this.service("toggleMode")?.toggleMode(true);
@@ -14825,4 +17138,4 @@ function callerFeature({ additionalModules, moddleExtensions }) {
 		...moddleExtensions != null && { moddleExtensions: packagesOf(moddleExtensions) }
 	};
 }
-export { dist_exports as $, getParent as A, getRoundRectPath as B, outline_default as C, computeLanesResize as D, collectLanes as E, getPlaneIdFromShape as F, hasEscalationEventDefinition as G, getElementAnnotations as H, getShapeIdFromPlane as I, isExpanded as J, hasEventDefinition as K, isPlane as L, NavigatedViewer as M, keep_selection_visible_default as N, getChildLanes as O, Viewer as P, SimpleBpmnModdle as Q, toPlaneId as R, initOrTeardown as S, BpmnUpdater as T, hasCompensateEventDefinition as U, collectElementsAnnotations as V, hasErrorEventDefinition as W, isInterrupting$1 as X, isHorizontal as Y, BaseViewer as Z, requireOneKeyPerModdlePrefix as _, TOGGLE_MODE_EVENT as a, createReporter as b, SimulationControlsModule as c, PANEL_ENTRIES_IGNORE_DISABLED as d, installForDiagramLifetime as et, isInClosedListItem as f, minimap as g, applyReadonly as h, ToggleOnIcon as i, isDirectionHorizontal as j, getLanesRoot as k, SimulateIslandModule as l, singleElementId as m, base_default as n, behaviors_default as o, PanelShownElement as p, isEventSubProcess$1 as q, ToggleOffIcon as r, behaviors_default$1 as s, callerFeature as t, propertiesPanel as u, buildSurface as v, UpdateFlowNodeRefsHandler as w, normalizeMode as x, createSurface as y, getCirclePath as z };
+export { BaseViewer as $, getChildLanes as A, toPlaneId as B, outline_default as C, lineIntersect as D, ImportDockingFix as E, keep_selection_visible_default as F, hasCompensateEventDefinition as G, getRoundRectPath as H, Viewer as I, hasEventDefinition as J, hasErrorEventDefinition as K, getPlaneIdFromShape as L, getParent as M, isDirectionHorizontal as N, collectLanes as O, NavigatedViewer as P, isInterrupting$1 as Q, getShapeIdFromPlane as R, initOrTeardown as S, BpmnUpdater as T, collectElementsAnnotations as U, getCirclePath as V, getElementAnnotations as W, isExpanded as X, isEventSubProcess$1 as Y, isHorizontal as Z, requireOneKeyPerModdlePrefix as _, TOGGLE_MODE_EVENT as a, createReporter as b, SimulationControlsModule as c, PANEL_ENTRIES_IGNORE_DISABLED as d, SimpleBpmnModdle as et, isInClosedListItem as f, minimap as g, applyReadonly as h, ToggleOnIcon as i, getLanesRoot as j, computeLanesResize as k, SimulateIslandModule as l, singleElementId as m, base_default as n, OPEN_SCRIPT_EDITORS_STORE as nt, behaviors_default as o, PanelShownElement as p, hasEscalationEventDefinition as q, ToggleOffIcon as r, installForDiagramLifetime as rt, behaviors_default$1 as s, callerFeature as t, dist_exports as tt, propertiesPanel as u, buildSurface as v, UpdateFlowNodeRefsHandler as w, normalizeMode as x, createSurface as y, isPlane as z };

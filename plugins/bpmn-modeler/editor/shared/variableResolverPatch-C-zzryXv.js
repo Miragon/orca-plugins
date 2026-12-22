@@ -1,11 +1,12 @@
-import { $ as without, A as init_dist, B as map, C as find, E as forEach, J as sortBy, M as isDefined, O as groupBy, P as isNil, R as isUndefined, S as filter, T as flatten, W as reduce, j as isArray, k as has, w as findIndex, z as keys } from "./editorLayout-DUcla3zo.js";
-import { E as getLabel, N as is$3, P as isAny, j as getBusinessObject$1 } from "../bpmn/main.js";
-import { C as CommandInterceptor, It as Ids, Kt as query, Wt as event, c as X, dt as add$2, i as R, nn as isUndo, t as C, tn as isRedo } from "./preact.module-fECqkyhU.js";
-import { J as isExpanded, X as isInterrupting$1, d as PANEL_ENTRIES_IGNORE_DISABLED, q as isEventSubProcess } from "./callerFeature-DZcfASzK.js";
+import { A as has, B as keys, C as filter, D as forEach, E as flatten, F as isNil, G as reduce, M as isArray, N as isDefined, T as findIndex, V as map, Xt as _defineProperty, Y as sortBy, et as without, j as init_dist, k as groupBy, w as find, z as isUndefined } from "./editorLayout-DwEW11zY.js";
+import { D as getLabel, F as isAny, M as getBusinessObject$1, P as is$3 } from "../bpmn/main.js";
+import { C as CommandInterceptor, Gt as event, Lt as Ids, c as X, ft as add$2, i as R, nn as isRedo, qt as query, rn as isUndo, t as C } from "./preact.module-ChoaHxIL.js";
+import { Q as isInterrupting$1, X as isExpanded, Y as isEventSubProcess, d as PANEL_ENTRIES_IGNORE_DISABLED } from "./callerFeature-CsSX69rb.js";
+import { p as DIAGRAM_PATCHED } from "./kernelNames-D0OnXzO7.js";
 import { r as domify } from "./EscapeUtil-nv3XXMsT.js";
-import { A as u, B as VariableContext, C as isEdited$5, D as usePrevious, E as isEdited$9, F as x, H as trackVariables, L as camundaBuiltins, M as d, N as h, O as $, P as q, R as camundaReservedNameBuiltins, S as isEdited$3, V as parser, _ as ToggleSwitchEntry, a as FeelLanguageContext, b as isEdited, c as Header$1, d as ListGroup, f as PropertiesPanel, g as TextfieldEntry, h as TextAreaEntry, i as FeelEntry, j as T, k as gn, m as Simple, n as CheckboxGroup, o as FeelNumberEntry, p as SelectEntry, r as CollapsibleEntry, s as Group, t as CheckboxEntry, u as List, v as index$4, w as isEdited$7, x as isEdited$1, y as index$1$1, z as FeelAnalyzer } from "./index.esm-mYLfMUvp.js";
-import { i as init_dist$1, t as ContextTracker } from "./dist-3fSKQaIq.js";
-import { t as FlushableDebounceInputModule } from "./flushableDebounceInput-DdbKqZSH.js";
+import { A as u, B as VariableContext, C as isEdited$5, D as usePrevious, E as isEdited$9, F as x, H as trackVariables, L as camundaBuiltins, M as d, N as h, O as $, P as q, R as camundaReservedNameBuiltins, S as isEdited$3, V as parser, _ as ToggleSwitchEntry, a as FeelLanguageContext, b as isEdited, c as Header$1, d as ListGroup, f as PropertiesPanel, g as TextfieldEntry, h as TextAreaEntry, i as FeelEntry, j as T, k as gn, m as Simple, n as CheckboxGroup, o as FeelNumberEntry, p as SelectEntry, r as CollapsibleEntry, s as Group, t as CheckboxEntry, u as List, v as index$4, w as isEdited$7, x as isEdited$1, y as index$1$1, z as FeelAnalyzer } from "./index.esm-D__dXUFh.js";
+import { i as init_dist$1, t as ContextTracker } from "./dist-Bw4AHBI7.js";
+import { t as FlushableDebounceInputModule } from "./flushableDebounceInput-DAsnknby.js";
 // ../../node_modules/camunda-bpmn-js-behaviors/lib/util/ExtensionElementsUtil.js
 init_dist();
 function getExtensionElementsList$2(element, type = void 0) {
@@ -16143,22 +16144,96 @@ var TooltipProvider = { "historyTimeToLive": (element) => {
 } };
 // ../../node_modules/@bpmn-io/variable-resolver/lib/base/util/CachedValue.js
 var CachedValue = class {
-	constructor(generatorFunction) {
+	constructor(generatorFunction, options = {}) {
 		this._generate = generatorFunction;
+		this._defer = options.defer;
 		this.value = null;
 		this.valid = false;
+		this._scheduled = null;
+		this._computing = false;
 	}
 	invalidate() {
+		const scheduled = this._scheduled;
+		if (scheduled) {
+			if (!scheduled.cancel) return;
+			scheduled.cancel();
+			return this._schedule(scheduled);
+		}
 		this.valid = false;
 	}
 	get() {
 		if (!this.valid) {
-			this.value = this._generate();
+			this.value = this._defer ? this._deferred() : this._generate();
 			this.valid = true;
 		}
 		return this.value;
 	}
+	dispose(value) {
+		const scheduled = this._scheduled;
+		this._defer = null;
+		this._scheduled = null;
+		if (scheduled) {
+			if (scheduled.cancel) scheduled.cancel();
+			scheduled.resolve(value);
+		}
+	}
+	_deferred() {
+		return new Promise((resolve) => {
+			const scheduled = this._scheduled = { resolve };
+			if (!this._computing) this._schedule(scheduled);
+		});
+	}
+	_schedule(scheduled) {
+		const start = () => {
+			if (this._scheduled !== scheduled || scheduled.start !== start) return;
+			this._scheduled = null;
+			this._computing = true;
+			let result;
+			try {
+				result = this._generate();
+			} catch (error) {
+				result = Promise.reject(error);
+			}
+			scheduled.resolve(result);
+			Promise.resolve(result).then(settled, settled);
+		};
+		const settled = () => {
+			this._computing = false;
+			if (this._scheduled) this._schedule(this._scheduled);
+		};
+		scheduled.start = start;
+		scheduled.cancel = this._defer(start);
+	}
 };
+// ../../node_modules/@bpmn-io/variable-resolver/lib/base/util/scheduleUtil.js
+var FRAME_TIMEOUT = 1e3;
+function afterPaint(callback) {
+	let done = false, frame, fallback, timeout;
+	function cancel() {
+		done = true;
+		if (frame && typeof cancelAnimationFrame === "function") cancelAnimationFrame(frame);
+		frame = null;
+		clearTimeout(fallback);
+		clearTimeout(timeout);
+	}
+	function run() {
+		if (done) return;
+		cancel();
+		callback();
+	}
+	if (typeof requestAnimationFrame !== "function") {
+		timeout = setTimeout(run, 0);
+		return cancel;
+	}
+	frame = requestAnimationFrame(() => {
+		frame = null;
+		if (done) return;
+		clearTimeout(fallback);
+		timeout = setTimeout(run, 0);
+	});
+	fallback = setTimeout(run, FRAME_TIMEOUT);
+	return cancel;
+}
 // ../../node_modules/@bpmn-io/variable-resolver/lib/base/util/listUtil.js
 function mergeList(target, source, separator, sort = false) {
 	if (!target) return source;
@@ -16184,12 +16259,20 @@ var BaseVariableResolver = class {
 		this.providers = [];
 		this._eventBus = eventBus;
 		this._bpmnjs = bpmnjs;
-		this.rawVariables = new CachedValue(this._generateRawVariables.bind(this));
+		this.rawVariables = new CachedValue(() => this._generateRawVariables());
+		this._abortController = new AbortController();
 		this.parsedVariables = new CachedValue(async () => {
-			const context = { variables: await this.getRawVariables() };
-			eventBus.fire("variableResolver.parseVariables", context);
-			return context.variables;
-		});
+			const { signal } = this._abortController;
+			try {
+				signal.throwIfAborted();
+				const rawVariables = await this.getRawVariables();
+				signal.throwIfAborted();
+				return await this._computeVariables(rawVariables);
+			} catch (error) {
+				if (signal.aborted) return {};
+				throw error;
+			}
+		}, { defer: afterPaint });
 		eventBus.on([
 			"commandStack.changed",
 			"diagram.clear",
@@ -16197,6 +16280,10 @@ var BaseVariableResolver = class {
 			"variables.changed"
 		], () => {
 			this.invalidateCache();
+		});
+		eventBus.on("diagram.destroy", () => {
+			this._abortController.abort();
+			this.parsedVariables.dispose({});
 		});
 		eventBus.on("variableResolver.parseVariables", (e, context) => {
 			context.variables = this._parseVariables(context.variables);
@@ -16210,6 +16297,11 @@ var BaseVariableResolver = class {
 	}
 	async getVariables() {
 		return await this.parsedVariables.get();
+	}
+	async _computeVariables(rawVariables) {
+		const context = { variables: rawVariables };
+		this._eventBus.fire("variableResolver.parseVariables", context);
+		return context.variables;
 	}
 	invalidateCache() {
 		this.rawVariables.invalidate();
@@ -16556,34 +16648,33 @@ var feelAnalyzer = new FeelAnalyzer({
 	builtins: camundaBuiltins,
 	reservedNameBuiltins: camundaReservedNameBuiltins
 });
-function parseVariables(variables) {
+function* parseVariablesSteps(variables) {
 	const variablesToResolve = [];
 	const analysisResults = [];
-	variables.forEach((variable) => {
-		variable.origin.forEach((origin) => {
-			const expressionCandidates = findExpressions(variable, origin);
-			if (expressionCandidates.length === 0) return;
-			const expression = selectPrimaryExpression(expressionCandidates);
-			if (isNil(expression)) return;
-			const expressionDetails = getExpressionDetails(expression);
-			const { unresolved } = expressionDetails;
-			variablesToResolve.push({
-				variable,
-				origin,
-				expression,
-				unresolved
-			});
-			const requirementAnalyses = collectRequirementAnalyses(expressionCandidates, expression, expressionDetails);
-			for (const { expressionType, inputs } of requirementAnalyses) analysisResults.push({
-				origin,
-				scope: origin,
-				targetName: variable.name,
-				inputs,
-				expressionType
-			});
+	for (const variable of variables) for (const origin of variable.origin) {
+		const expressionCandidates = findExpressions(variable, origin);
+		if (expressionCandidates.length === 0) continue;
+		const expression = selectPrimaryExpression(expressionCandidates);
+		if (isNil(expression)) continue;
+		const expressionDetails = getExpressionDetails(expression);
+		const { unresolved } = expressionDetails;
+		variablesToResolve.push({
+			variable,
+			origin,
+			expression,
+			unresolved
 		});
-	});
-	const resolvedVariables = resolveReferences(variablesToResolve, variables);
+		const requirementAnalyses = collectRequirementAnalyses(expressionCandidates, expression, expressionDetails);
+		for (const { expressionType, inputs } of requirementAnalyses) analysisResults.push({
+			origin,
+			scope: origin,
+			targetName: variable.name,
+			inputs,
+			expressionType
+		});
+		yield;
+	}
+	const resolvedVariables = yield* resolveReferences(variablesToResolve, variables);
 	const { consumed: consumedVariables, localUsages } = buildConsumedVariables(analysisResults);
 	for (const { variableName, targetName, origin, expressionType } of localUsages) {
 		const variable = findNearestScopedVariable(variables, variableName, origin);
@@ -16649,7 +16740,7 @@ function hasUsage(usages, usage) {
 		return existing && usage && existing.id && usage.id && existing.id === usage.id;
 	});
 }
-function resolveReferences(variablesToResolve, allVariables) {
+function* resolveReferences(variablesToResolve, allVariables) {
 	const sortedVariables = [];
 	variablesToResolve.forEach((details) => {
 		const { variable, unresolved } = details;
@@ -16676,7 +16767,7 @@ function resolveReferences(variablesToResolve, allVariables) {
 		})).filter((v) => v.scope))
 	};
 	const newVariables = [];
-	sortedVariables.forEach(({ variable, origin, expression, unresolved }) => {
+	for (const { variable, origin, expression, unresolved } of sortedVariables) {
 		const scopedContext = filterForScope(rootContext, variable);
 		let computedResult = getResultContext(expression, scopedContext).computedValue();
 		if (!(computedResult instanceof EntriesContext)) computedResult = EntriesContext.of(computedResult);
@@ -16703,7 +16794,8 @@ function resolveReferences(variablesToResolve, allVariables) {
 			if (mergedType) computedResult.value.type = mergedType;
 		}
 		rootContext.entries[variable.name] = computedResult;
-	});
+		yield;
+	}
 	return newVariables.map(({ newVariable, oldVariable, origin }) => {
 		if (oldVariable) return {
 			...newVariable,
@@ -16897,7 +16989,7 @@ function getElementNamesToRemove(moddleElement, inputOutput) {
 	}
 	return namesToFilter;
 }
-function extractConsumedVariablesFromElements(elements = []) {
+function* extractConsumedVariablesFromElementsSteps(elements = []) {
 	const consumedVariables = new Map();
 	const inputMappingTargetsCache = new Map();
 	const elementExpressions = getElementExpressions(elements);
@@ -16921,6 +17013,7 @@ function extractConsumedVariablesFromElements(elements = []) {
 			if (inputVar.entries && inputVar.entries.length) mergeEntries(existingVariable, { entries: inputVar.entries });
 			if (!hasUsage(existingVariable.usedBy, element)) existingVariable.usedBy.push(element);
 		}
+		yield;
 	}
 	return Array.from(consumedVariables.values());
 }
@@ -17122,15 +17215,37 @@ function getAvailableLocalTargets(origin, expressionType, targetName, inputMappi
 	}
 	return availableTargets;
 }
+async function runSliced(iterator, signal) {
+	let deadline = performance.now() + 8;
+	let step = iterator.next();
+	while (!step.done) {
+		if (performance.now() >= deadline) {
+			await yieldToMain();
+			signal?.throwIfAborted();
+			deadline = performance.now() + 8;
+		}
+		step = iterator.next();
+	}
+	return step.value;
+}
+function yieldToMain() {
+	return new Promise((resolve) => {
+		if (typeof MessageChannel !== "function") return setTimeout(resolve, 0);
+		const { port1, port2 } = new MessageChannel();
+		port1.onmessage = () => {
+			port1.close();
+			resolve();
+		};
+		port2.postMessage(null);
+	});
+}
 // ../../node_modules/@bpmn-io/variable-resolver/lib/zeebe/VariableResolver.js
 var HIGH_PRIORITY = 2e3;
-var HIGHER_PRIORITY = 2250;
 var ZeebeVariableResolver = class extends BaseVariableResolver {
 	constructor(eventBus, bpmnjs) {
 		super(eventBus, bpmnjs);
 		this._baseExtractor = getProcessVariables$1;
 		this._getScope = getScope$1$1;
-		eventBus.on("variableResolver.parseVariables", HIGHER_PRIORITY, this._resolveVariables.bind(this));
 		eventBus.on("variableResolver.parseVariables", HIGH_PRIORITY, this._expandVariables);
 	}
 	async getVariablesForElement(element, optionsOrModdleElement, options) {
@@ -17153,25 +17268,27 @@ var ZeebeVariableResolver = class extends BaseVariableResolver {
 		for (const key in rawVariables) mappedVariables[key] = expandHierarchicalNames(rawVariables[key]);
 		context.variables = mappedVariables;
 	}
-	_resolveVariables(e, context) {
-		const rawVariables = context.variables;
-		const definitions = this._bpmnjs.getDefinitions();
-		const mappedVariables = {};
-		for (const key in rawVariables) {
-			const variables = rawVariables[key];
-			const { resolvedVariables, consumedVariables } = parseVariables(variables);
-			const rootElement = getRootElementById(definitions, key);
-			const elementConsumedVariables = rootElement ? extractConsumedVariablesFromElements([rootElement, ...getFlowElements(rootElement)]) : [];
-			mappedVariables[key] = [
-				...variables,
-				...resolvedVariables,
-				...consumedVariables,
-				...elementConsumedVariables
-			];
-		}
-		context.variables = mappedVariables;
+	async _computeVariables(rawVariables) {
+		const resolvedVariables = await runSliced(resolveVariables(rawVariables, this._bpmnjs.getDefinitions()), this._abortController.signal);
+		return super._computeVariables(resolvedVariables);
 	}
 };
+function* resolveVariables(rawVariables, definitions) {
+	const mappedVariables = {};
+	for (const key in rawVariables) {
+		const variables = rawVariables[key];
+		const { resolvedVariables, consumedVariables } = yield* parseVariablesSteps(variables);
+		const rootElement = getRootElementById(definitions, key);
+		const elementConsumedVariables = rootElement ? yield* extractConsumedVariablesFromElementsSteps([rootElement, ...getFlowElements(rootElement)]) : [];
+		mappedVariables[key] = [
+			...variables,
+			...resolvedVariables,
+			...consumedVariables,
+			...elementConsumedVariables
+		];
+	}
+	return mappedVariables;
+}
 function normalizeGetVariablesForElementArguments(optionsOrModdleElement, options) {
 	if (isFilterOptions(optionsOrModdleElement)) return {
 		moddleElement: null,
@@ -17411,4 +17528,15 @@ var UpstreamPropertiesPanelModule = {
 	__depends__: [index$3, FlushableDebounceInputModule],
 	[PANEL_ENTRIES_IGNORE_DISABLED]: ["value", true]
 };
-export { VariableProvider as a, index as c, useService as d, DeleteParticipantBehaviour as f, ZeebeVariableResolverModule as i, index$1 as l, removeExtensionElements$1 as m, colors_default as n, TooltipProvider as o, getExtensionElementsList$2 as p, CamundaVariableResolverModule as r, TooltipProvider$1 as s, UpstreamPropertiesPanelModule as t, index$2 as u };
+// ../../packages/bpmn-modeler/src/engines/adapter/in/variableResolverPatch.ts
+var VariableResolverPatch = class {
+	constructor(eventBus) {
+		eventBus.on(DIAGRAM_PATCHED, () => eventBus.fire("variables.changed"));
+	}
+};
+_defineProperty(VariableResolverPatch, "$inject", ["eventBus"]);
+var VariableResolverPatchModule = {
+	__init__: ["variableResolverPatch"],
+	variableResolverPatch: ["type", VariableResolverPatch]
+};
+export { ZeebeVariableResolverModule as a, TooltipProvider$1 as c, index$2 as d, useService as f, removeExtensionElements$1 as h, CamundaVariableResolverModule as i, index as l, getExtensionElementsList$2 as m, UpstreamPropertiesPanelModule as n, VariableProvider as o, DeleteParticipantBehaviour as p, colors_default as r, TooltipProvider as s, VariableResolverPatchModule as t, index$1 as u };

@@ -1,8 +1,8 @@
-import { N as is, P as isAny, j as getBusinessObject } from "../bpmn/main.js";
-import { C as CommandInterceptor, It as Ids } from "./preact.module-fECqkyhU.js";
-import { $ as without, A as init_dist, C as find, I as isObject, M as isDefined, R as isUndefined, gt as m, k as has, q as some } from "./editorLayout-DUcla3zo.js";
-import { a as VariableProvider, d as useService, f as DeleteParticipantBehaviour, i as ZeebeVariableResolverModule, l as index$1, m as removeExtensionElements, n as colors_default, p as getExtensionElementsList, s as TooltipProvider$1, t as UpstreamPropertiesPanelModule, u as index$2 } from "./upstreamPanel-jqID4L9s.js";
-import { T as isEdited$8, l as JsonEditorEntry, s as Group } from "./index.esm-mYLfMUvp.js";
+import { F as isAny, M as getBusinessObject, P as is } from "../bpmn/main.js";
+import { C as CommandInterceptor, Lt as Ids } from "./preact.module-ChoaHxIL.js";
+import { A as has, J as some, L as isObject, N as isDefined, _t as m, et as without, j as init_dist, w as find, z as isUndefined } from "./editorLayout-DwEW11zY.js";
+import { a as ZeebeVariableResolverModule, c as TooltipProvider$1, d as index$2, f as useService, h as removeExtensionElements, m as getExtensionElementsList, n as UpstreamPropertiesPanelModule, o as VariableProvider, p as DeleteParticipantBehaviour, r as colors_default, t as VariableResolverPatchModule, u as index$1 } from "./variableResolverPatch-C-zzryXv.js";
+import { T as isEdited$8, l as JsonEditorEntry, s as Group } from "./index.esm-D__dXUFh.js";
 var zeebe_default = {
 	name: "zeebe",
 	prefix: "zeebe",
@@ -525,6 +525,27 @@ var zeebe_default = {
 				"name": "value",
 				"type": "String",
 				"isAttr": true
+			}]
+		},
+		{
+			"name": "Case",
+			"superClass": ["Element"],
+			"meta": { "allowedIn": ["bpmn:Process"] },
+			"properties": [{
+				"name": "title",
+				"type": "String",
+				"isAttr": true
+			}]
+		},
+		{
+			"name": "Stage",
+			"superClass": ["Element"],
+			"meta": { "allowedIn": ["bpmn:SubProcess"] },
+			"properties": [{
+				"name": "alternative",
+				"type": "Boolean",
+				"isAttr": true,
+				"default": false
 			}]
 		},
 		{
@@ -1779,6 +1800,7 @@ var c8EngineModules = {
 		index$1,
 		colors_default,
 		ZeebeVariableResolverModule,
+		VariableResolverPatchModule,
 		lib_default
 	],
 	moddleExtensions: { zeebe: zeebe_default },

@@ -1,9 +1,9 @@
 import { a as __toESM, i as __toCommonJS, n as __esmMin, r as __exportAll, t as __commonJSMin } from "./rolldown-runtime-IU03mCrw.js";
-import { A as init_dist$2, B as map, Jt as _defineProperty, L as isString, O as groupBy, P as isNil, R as isUndefined, W as reduce, _ as assign, b as dist_exports$2, ft as islandIcon, k as has, rt as CIRCLE_X, ut as TRIANGLE_ALERT } from "./editorLayout-DUcla3zo.js";
+import { A as has, F as isNil, G as reduce, R as isString, V as map, Xt as _defineProperty, dt as TRIANGLE_ALERT, it as CIRCLE_X, j as init_dist$2, k as groupBy, pt as islandIcon, v as assign, x as dist_exports$2, z as isUndefined } from "./editorLayout-DwEW11zY.js";
 import { n as escapeHTML, r as domify } from "./EscapeUtil-nv3XXMsT.js";
-import { F as SURFACE_MODE_CHANGED, H as MODELER_NAMESPACE_URI, N as is$1, R as surfaceModeSupports, W as executionPlatformAttributeNames } from "../bpmn/main.js";
-import { t as BOTTOM_LEFT_CORNER } from "./kernelNames-MLinqm3T.js";
-import { a as dist_exports$3, d as styleTags, i as init_dist$3, n as ExternalTokenizer, o as init_dist$5, p as tags, r as LRParser, t as ContextTracker, u as init_dist$4 } from "./dist-3fSKQaIq.js";
+import { G as executionPlatformAttributeNames, I as SURFACE_MODE_CHANGED, P as is$1, U as MODELER_NAMESPACE_URI, z as surfaceModeSupports } from "../bpmn/main.js";
+import { p as DIAGRAM_PATCHED, t as BOTTOM_LEFT_CORNER } from "./kernelNames-D0OnXzO7.js";
+import { a as dist_exports$3, d as styleTags, i as init_dist$3, n as ExternalTokenizer, o as init_dist$5, p as tags, r as LRParser, t as ContextTracker, u as init_dist$4 } from "./dist-Bw4AHBI7.js";
 import { a as LINT_TIER, i as LINT_SERVICE, n as LINT_CHIP, r as LINT_RULES, t as LINT_CALLBACKS } from "./lintNames-Cfd_sm2v.js";
 // ../../libs/modeler-types/src/engine/domain/executionPlatformAttributes.ts
 var ExecutionPlatformAttributes = class {
@@ -12498,6 +12498,7 @@ var LintTierMachine = class LintTierMachine {
 	reduce(event, diagramLoaded) {
 		switch (event.type) {
 			case "diagramImported": return this.importDiagram(event.engineVersion);
+			case "diagramPatched": return event.engineVersion === this.state.engineVersion ? this.stay() : this.importDiagram(event.engineVersion);
 			case "inPageLintingRequested": return this.requestInPageLinting(event.config, event.configToken, diagramLoaded);
 			case "modeChanged": return this.changeMode(event.mode, diagramLoaded);
 			case "hostResultsPushed": return this.moveTo({ tier: "external" }, [{
@@ -12631,6 +12632,12 @@ var LintConfigService = class {
 		eventBus.on("import.done", () => {
 			this.dispatch({
 				type: "diagramImported",
+				engineVersion: this.importedEngineVersion()
+			});
+		});
+		eventBus.on(DIAGRAM_PATCHED, () => {
+			this.dispatch({
+				type: "diagramPatched",
 				engineVersion: this.importedEngineVersion()
 			});
 		});

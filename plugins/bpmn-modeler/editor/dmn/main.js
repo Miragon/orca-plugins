@@ -1,9 +1,9 @@
 import { a as __toESM, t as __commonJSMin } from "../shared/rolldown-runtime-IU03mCrw.js";
-import { A as init_dist, B as map, C as find, Ct as EMPTY_DMN_DIAGRAM, E as forEach, F as isNumber$4, Gt as extras, I as isObject$1, J as sortBy, Jt as _defineProperty$3, Kt as TranslateModule, L as isString$3, M as isDefined, N as isFunction$2, O as groupBy, P as isNil$1, S as filter$1, U as pick, Ut as createFlushableDebounceInput, W as reduce, Y as throttle, _ as assign, a as openOrcaSession, ft as islandIcon, h as installZoomKeyGuard, i as followOrcaTheme, j as isArray$3, k as has$1, lt as SQUARE, mt as registerCornerTooltips, n as syncDocument, nt as ARROW_LEFT, o as orcaLanguage, ot as PLAY, pt as cancelPendingTooltip, q as some, qt as i18n, r as currentOrcaTheme, t as mountEditorLayout, tt as ViewCorner, u as applyPageThemeScope, w as findIndex, wt as isBlankDocument, x as every, xt as CanvasCorner, y as debounce, z as keys } from "../shared/editorLayout-DUcla3zo.js";
-import { $t as isCmd$5, At as create$1, Bt as classes, C as CommandInterceptor, Et as attr, F as hasPrimaryModifier, Ft as e, Gt as matches$1, H as Text, Ht as closest, It as Ids, J as ElementFactory$3, Jt as Reader, K as translate, Kt as query, L as isPrimaryButton, Lt as all, N as selection_default$1, Nt as BaseRenderer, O as zoomscroll_default, Ot as clear, Pt as Injector$1, Q as asTRBL, Qt as ThemeController, S as KeyboardBindings$1, St as createLine, U as Diagram, Ut as delegate, V as translate_default, Wt as event, X as Refs, Xt as Moddle, Yt as Writer, Zt as EventBus, b as keyboard_move_default, c as X, dt as add$1, i as R, in as MutableDisposable, j as overlays_default, jt as innerSVG, kt as clone, l as k, ln as observeCanvasSize, nn as isUndo, nt as getOrientation, on as NoModelerError, pt as remove$2, qt as remove$1, rn as DisposableStore, t as C, tn as isRedo, tt as getMid, v as outline_default$1, w as movecanvas_default, wt as append, x as keyboard_default$4, y as change_support_default, zt as attr$1 } from "../shared/preact.module-fECqkyhU.js";
-import { $ as AutoResize, A as connection_preview_default, C as CommandStack, D as editor_actions_default$5, I as connect_default, J as auto_scroll_default, L as context_pad_default$1, M as popup_menu_default$1, O as EditorActions$3, P as create_default, Q as rules_default$3, R as bendpoints_default, S as command_default, T as grid_snapping_default, X as AutoResizeProvider, Y as dragging_default, Z as RuleProvider, a as hand_tool_default, at as search_pad_default, d as move_default, et as auto_place_default$1, f as CroppingConnectionDocking, i as resize_default, it as align_elements_default, j as replace_default$1, k as distribute_elements_default$1, l as palette_default$1, m as Modeling$5, n as snapping_default$1, nt as generateGetNextPosition, o as lasso_tool_default, p as BaseLayouter, rt as getConnectedDistance, t as clipboard_default, tt as findFreePosition, u as OrderingProvider, w as keyboard_move_selection_default, x as lib_default$1 } from "../shared/clipboard-Bc8M-DkI.js";
+import { A as has$1, B as keys, C as filter$1, D as forEach, F as isNil$1, G as reduce, Gt as createFlushableDebounceInput, I as isNumber$4, J as some, Jt as TranslateModule, L as isObject$1, M as isArray$3, N as isDefined, P as isFunction$2, R as isString$3, S as every, St as CanvasCorner, T as findIndex, Tt as isBlankDocument, V as map, W as pick, X as throttle, Xt as _defineProperty$3, Y as sortBy, Yt as i18n, a as openOrcaSession, b as debounce, g as SearchPadAcrossImport, h as installZoomKeyGuard, ht as registerCornerTooltips, i as followOrcaTheme, j as init_dist, k as groupBy, mt as cancelPendingTooltip, n as syncDocument, nt as ViewCorner, o as orcaLanguage, pt as islandIcon, qt as extras, r as currentOrcaTheme, rt as ARROW_LEFT, st as PLAY, t as mountEditorLayout, u as applyPageThemeScope, ut as SQUARE, v as assign, w as find, wt as EMPTY_DMN_DIAGRAM } from "../shared/editorLayout-DwEW11zY.js";
+import { $t as ThemeController, At as clone, Bt as attr$1, C as CommandInterceptor, Ct as createLine, Dt as attr, F as hasPrimaryModifier, Ft as Injector$1, Gt as event, H as Text, It as e, J as ElementFactory$3, Jt as remove$1, K as translate, Kt as matches$1, L as isPrimaryButton, Lt as Ids, Mt as innerSVG, N as selection_default$1, O as zoomscroll_default, Pt as BaseRenderer, Q as asTRBL, Qt as EventBus, Rt as all, S as KeyboardBindings$1, Tt as append, U as Diagram, Ut as closest, V as translate_default, Vt as classes, Wt as delegate, X as Refs, Xt as Writer, Yt as Reader, Zt as Moddle, an as MutableDisposable, b as keyboard_move_default, c as X, en as isCmd$5, ft as add$1, i as R, in as DisposableStore, j as overlays_default, jt as create$1, kt as clear, l as k, mt as remove$2, nn as isRedo, nt as getMid, qt as query, rn as isUndo, rt as getOrientation, sn as NoModelerError, t as C, un as observeCanvasSize, v as outline_default$1, w as movecanvas_default, x as keyboard_default$4, y as change_support_default } from "../shared/preact.module-ChoaHxIL.js";
+import { $ as AutoResize, A as connection_preview_default, C as CommandStack, D as editor_actions_default$5, I as connect_default, J as auto_scroll_default, L as context_pad_default$1, M as popup_menu_default$1, O as EditorActions$3, P as create_default, Q as rules_default$3, R as bendpoints_default, S as command_default, T as grid_snapping_default, X as AutoResizeProvider, Y as dragging_default, Z as RuleProvider, a as hand_tool_default, at as search_pad_default, d as move_default, et as auto_place_default$1, f as CroppingConnectionDocking, i as resize_default, it as align_elements_default, j as replace_default$1, k as distribute_elements_default$1, l as palette_default$1, m as Modeling$5, n as snapping_default$1, nt as generateGetNextPosition, o as lasso_tool_default, p as BaseLayouter, rt as getConnectedDistance, t as clipboard_default, tt as findFreePosition, u as OrderingProvider, w as keyboard_move_selection_default, x as lib_default$1 } from "../shared/clipboard-CEAaj-pT.js";
 import { r as domify } from "../shared/EscapeUtil-nv3XXMsT.js";
-import { A as u, F as x, I as FeelEditor$3, P as q, U as EditorView, b as isEdited, f as PropertiesPanel, g as TextfieldEntry, h as TextAreaEntry, j as T, p as SelectEntry, s as Group, v as index, x as isEdited$1, y as index$1$1 } from "../shared/index.esm-mYLfMUvp.js";
+import { A as u, F as x, I as FeelEditor$3, P as q, U as EditorView, b as isEdited, f as PropertiesPanel, g as TextfieldEntry, h as TextAreaEntry, j as T, p as SelectEntry, s as Group, v as index, x as isEdited$1, y as index$1$1 } from "../shared/index.esm-D__dXUFh.js";
 // ../../libs/modeler-browser/src/dom/adapter/in/dom.ts
 function createElement$2(tag, className, text) {
 	const node = document.createElement(tag);
@@ -31512,6 +31512,12 @@ function inputFlushWarning(error) {
 		error: error instanceof Error ? error : { message: String(error) }
 	};
 }
+function searchPadWarning(error) {
+	return {
+		message: "Unable to refresh the open DRD search pad",
+		error: error instanceof Error ? error : { message: String(error) }
+	};
+}
 function getWarnings(error) {
 	if (typeof error !== "object" || error === null || !("warnings" in error)) return [];
 	const warnings = error.warnings;
@@ -31601,6 +31607,42 @@ function flushInputBeforeClearModule(debounceInput, clearEvent, onFlushFailed) {
 		}
 	});
 	return { __init__: [["eventBus", flushBeforeClear]] };
+}
+// ../../packages/dmn-modeler/src/searchPad/adapter/in/searchPadAcrossImport.ts
+function searchPadAcrossImportModule(onFailed) {
+	const carrySearchPad = (eventBus, injector) => {
+		const diagram = () => ({
+			searchPad: injector.get("searchPad", false),
+			canvas: injector.get("canvas", false),
+			elementRegistry: injector.get("elementRegistry", false)
+		});
+		let holding = false;
+		let held;
+		const reported = (step) => {
+			try {
+				step();
+			} catch (error) {
+				onFailed(error);
+			}
+		};
+		eventBus.on("diagram.clear", () => {
+			if (!holding) {
+				holding = true;
+				reported(() => held = SearchPadAcrossImport.holdOpen(diagram().searchPad));
+			}
+		});
+		eventBus.on("import.done", () => {
+			const refreshing = held;
+			holding = false;
+			held = void 0;
+			reported(() => refreshing?.refreshOn(diagram()));
+		});
+	};
+	return { __init__: [[
+		"eventBus",
+		"injector",
+		carrySearchPad
+	]] };
 }
 // ../../packages/dmn-modeler/src/simulation/domain/simulationTexts.ts
 var SIMULATION_TEXTS = {
@@ -31808,6 +31850,7 @@ var DmnModeler = class DmnModeler {
 					SimulationShortcutModule,
 					debounceInputModule(this.propertiesPanelInput),
 					NoDefinitionsBoxModule,
+					searchPadAcrossImportModule((error) => this.reportWarnings([searchPadWarning(error)])),
 					...additionalModules.drd ?? []
 				]
 			},
