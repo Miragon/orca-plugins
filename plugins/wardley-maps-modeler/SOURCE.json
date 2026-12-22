@@ -1,6 +1,6 @@
 {
   "repository": "Miragon/modeler-suite",
-  "commit": "d4f212ce27527f3ed5a2c6a0ad28877583f5a208",
-  "tag": "wardley-maps-orca-v0.4.9",
-  "workflowRun": "https://github.com/Miragon/modeler-suite/actions/runs/50657198994"
+  "commit": "e633fd1acebd3ebaa22fcce39373a2a74def7f47",
+  "tag": "wardley-maps-orca-v0.5.0",
+  "workflowRun": "https://github.com/Miragon/modeler-suite/actions/runs/51013245756"
 }
