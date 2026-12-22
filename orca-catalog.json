@@ -4929,6 +4929,102 @@
       ],
       "releases": [
         {
+          "version": "0.11.0",
+          "commit": "f67510075939dd7dc5b4ba04fa00c1cb3cca8f5d",
+          "contentHash": "85d20b1ef7b96b983bc579b73b0cc100698cd1575a88f33805958281c5c7e155",
+          "execution": "sandboxed-ui",
+          "minimumOrca": "1.4.248",
+          "name": "BPMN & DMN Modeler",
+          "contributes": [
+            {
+              "kind": "customEditors",
+              "name": "BPMN Modeler",
+              "detail": ".bpmn"
+            },
+            {
+              "kind": "customEditors",
+              "name": "DMN Modeler",
+              "detail": ".dmn"
+            },
+            {
+              "kind": "newFiles",
+              "name": "New BPMN process from example",
+              "detail": ".bpmn"
+            },
+            {
+              "kind": "newFiles",
+              "name": "New DMN decision from example",
+              "detail": ".dmn"
+            }
+          ],
+          "fileTypes": [
+            "bpmn",
+            "dmn"
+          ],
+          "editorFileTypes": [
+            "bpmn",
+            "dmn"
+          ],
+          "images": {
+            "icon": {
+              "path": "assets/miragon.bpmn-modeler/c0730da4918a86a7.png",
+              "alt": "BPMN & DMN Modeler",
+              "sha256": "c0730da4918a86a7354f01668bc0cf4d98086c86abd027f618490000f760cbf4",
+              "width": 256,
+              "height": 256
+            },
+            "cover": {
+              "path": "assets/miragon.bpmn-modeler/ea777f4cc935a7aa.webp",
+              "alt": "Miragon Modeler for BPMN: processes and decisions from plain .bpmn and .dmn files, edited by you and your agents.",
+              "sha256": "ea777f4cc935a7aa35bbf85302f5db39f9f3361c9c94415fb77b61f96eb824da",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/miragon.bpmn-modeler/ea777f4cc935a7aa.webp",
+                "alt": "Miragon Modeler for BPMN: processes and decisions from plain .bpmn and .dmn files, edited by you and your agents.",
+                "sha256": "ea777f4cc935a7aa35bbf85302f5db39f9f3361c9c94415fb77b61f96eb824da",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/miragon.bpmn-modeler/37512b721ca76d49.webp",
+                "alt": "Orca with order-fulfilment.bpmn open, the user task Pack order selected and its implementation, assignment and form groups in the properties panel",
+                "sha256": "37512b721ca76d490ff79367ad42bbad043f6d46d991622f46cec42b8225ae32",
+                "width": 1919,
+                "height": 1199
+              },
+              {
+                "path": "assets/miragon.bpmn-modeler/75b13300bbd956c9.webp",
+                "alt": "Token simulation of the order fulfilment process: a token leaving Pack order, the simulation toolbar beside Stop, and the log listing the first four steps",
+                "sha256": "75b13300bbd956c9fcddaf8a15ce92a5b86a41e1b4dcf086f0afd9de35c5ea2b",
+                "width": 1919,
+                "height": 1199
+              },
+              {
+                "path": "assets/miragon.bpmn-modeler/bc7a5fb7e9ba1c77.webp",
+                "alt": "return-handling.bpmn with red error markers on a service task without a job type and on two flows without a condition, and 3 errors in the lint chip",
+                "sha256": "bc7a5fb7e9ba1c772746dbaacb3a7c90d5765bacbb7f3f30b0842cd3ebe84e05",
+                "width": 1919,
+                "height": 1199
+              },
+              {
+                "path": "assets/miragon.bpmn-modeler/569c5ccf3d14de5d.webp",
+                "alt": "The Choose carrier decision table from shipping.dmn, simulated for a 3 kg express parcel without a country: rule 8 matches, UPS Express for 39",
+                "sha256": "569c5ccf3d14de5df80d694aba0d9e23758967fde255a614e4a2cd70a1762d0b",
+                "width": 1919,
+                "height": 1199
+              }
+            ]
+          },
+          "license": "Apache-2.0",
+          "repository": "https://github.com/Miragon/bpmn-modeler",
+          "homepage": "https://miragon.github.io/bpmn-modeler/",
+          "updatedAt": "2026-12-22",
+          "changelog": "\n\n### ⚠ BREAKING CHANGES\n\n* **bpmn-modeler:** patch the canvas for a peer's rename or move ([#3201](https://github.com/Miragon/bpmn-modeler/issues/3201)) [sync 2366b44]\n\n### 🎉 New Features\n\n* **bpmn-modeler:** keep undo steps a peer's patched change does not touch ([#3223](https://github.com/Miragon/bpmn-modeler/issues/3223)) [sync d47d2cd] ([93865f4](https://github.com/Miragon/bpmn-modeler/commit/93865f49f2de1c989d4a230e5b7d49b6966cad3b))\n* **bpmn-modeler:** patch a co-writer's added, removed or replaced element ([#3263](https://github.com/Miragon/bpmn-modeler/issues/3263)) [sync c153900] ([a0eab6c](https://github.com/Miragon/bpmn-modeler/commit/a0eab6c1ac61e9eb3a5b6a4707762ea05a5db3bc))\n* **bpmn-modeler:** patch a peer's change of a text the parse warns about ([#3232](https://github.com/Miragon/bpmn-modeler/issues/3232)) [sync f59fb04] ([d132f47](https://github.com/Miragon/bpmn-modeler/commit/d132f47cd2914e15eadbf6ee6a23d44b9229bf4f))\n* **bpmn-modeler:** patch a peer's change of properties nothing draws ([#3241](https://github.com/Miragon/bpmn-modeler/issues/3241)) [sync f5fa1cd] ([d47a61c](https://github.com/Miragon/bpmn-modeler/commit/d47a61ce4d02249dda9f1e562fc2322b898f8dd3))\n* **bpmn-modeler:** patch the canvas for a peer's rename or move ([#3201](https://github.com/Miragon/bpmn-modeler/issues/3201)) [sync 2366b44] ([e8f135b](https://github.com/Miragon/bpmn-modeler/commit/e8f135b85b290fddc63afb17a7c7f1f0c82553e3))\n\n\n### 🐞 Bug Fixes\n\n* **bpmn-modeler:** dock a patched connection as the import does ([#3259](https://github.com/Miragon/bpmn-modeler/issues/3259)) [sync bd6177e] ([980238a](https://github.com/Miragon/bpmn-modeler/commit/980238a29e031186d0d6ee55570f935c6e69ccb3))\n* **bpmn-modeler:** put an element back at its old place on undo ([#3257](https://github.com/Miragon/bpmn-modeler/issues/3257)) [sync 8798275] ([7b28b6a](https://github.com/Miragon/bpmn"
+        },
+        {
           "version": "0.10.1",
           "commit": "c7df693e5f4da36643b2cb8f3c2e8e8f7b363ad2",
           "contentHash": "3e28ad0cfd8c18277f8fb64fcc9b09bc9312c7b19b402455fc84e8eb48610d7d",
