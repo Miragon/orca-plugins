@@ -13272,7 +13272,7 @@ var extras = {
 		"Hide preview": "Vorschau ausblenden",
 		"Human": "Mensch",
 		"Implement": "Implementieren",
-		"Implement needs a Camunda execution platform — this model has none. Assign one to enable it.": "Für „Implementieren“ wird eine Camunda-Ausführungsplattform benötigt – dieses Modell hat keine. Weisen Sie eine zu, um es zu aktivieren.",
+		"Implement needs a Camunda execution platform — this model has none.": "Für „Implementieren“ wird eine Camunda-Ausführungsplattform benötigt – dieses Modell hat keine.",
 		"Is empty": "Ist leer",
 		"Is one of": "Ist einer von",
 		"Is shown": "Wird angezeigt",
@@ -13787,7 +13787,7 @@ var extras = {
 		"Hide preview": "Hide preview",
 		"Human": "Human",
 		"Implement": "Implement",
-		"Implement needs a Camunda execution platform — this model has none. Assign one to enable it.": "Implement needs a Camunda execution platform — this model has none. Assign one to enable it.",
+		"Implement needs a Camunda execution platform — this model has none.": "Implement needs a Camunda execution platform — this model has none.",
 		"Is empty": "Is empty",
 		"Is one of": "Is one of",
 		"Is shown": "Is shown",
@@ -14302,7 +14302,7 @@ var extras = {
 		"Hide preview": "Ocultar vista previa",
 		"Human": "Humano",
 		"Implement": "Implementar",
-		"Implement needs a Camunda execution platform — this model has none. Assign one to enable it.": "Implementar necesita una plataforma de ejecución de Camunda; este modelo no tiene ninguna. Asigne una para habilitarlo.",
+		"Implement needs a Camunda execution platform — this model has none.": "Implementar necesita una plataforma de ejecución de Camunda; este modelo no tiene ninguna.",
 		"Is empty": "Está vacío",
 		"Is one of": "Es uno de",
 		"Is shown": "Está visible",
@@ -14817,7 +14817,7 @@ var extras = {
 		"Hide preview": "Masquer l'aperçu",
 		"Human": "Humain",
 		"Implement": "Implémenter",
-		"Implement needs a Camunda execution platform — this model has none. Assign one to enable it.": "« Implémenter » nécessite une plateforme d'exécution Camunda ; ce modèle n'en a aucune. Attribuez-en une pour l'activer.",
+		"Implement needs a Camunda execution platform — this model has none.": "« Implémenter » nécessite une plateforme d'exécution Camunda ; ce modèle n'en a aucune.",
 		"Is empty": "Est vide",
 		"Is one of": "Est l'un de",
 		"Is shown": "Est affiché",
@@ -15332,7 +15332,7 @@ var extras = {
 		"Hide preview": "Nascondi anteprima",
 		"Human": "Umano",
 		"Implement": "Implementa",
-		"Implement needs a Camunda execution platform — this model has none. Assign one to enable it.": "«Implementa» richiede una piattaforma di esecuzione Camunda; questo modello non ne ha una. Assegnane una per abilitarla.",
+		"Implement needs a Camunda execution platform — this model has none.": "«Implementa» richiede una piattaforma di esecuzione Camunda; questo modello non ne ha una.",
 		"Is empty": "È vuoto",
 		"Is one of": "È uno di",
 		"Is shown": "È visibile",
@@ -15847,7 +15847,7 @@ var extras = {
 		"Hide preview": "プレビューを非表示",
 		"Human": "人",
 		"Implement": "実装",
-		"Implement needs a Camunda execution platform — this model has none. Assign one to enable it.": "実装には Camunda 実行プラットフォームが必要ですが、このモデルにはありません。有効にするには割り当ててください。",
+		"Implement needs a Camunda execution platform — this model has none.": "実装には Camunda 実行プラットフォームが必要ですが、このモデルにはありません。",
 		"Is empty": "空である",
 		"Is one of": "次のいずれか",
 		"Is shown": "表示されている",
@@ -16362,7 +16362,7 @@ var extras = {
 		"Hide preview": "미리 보기 숨기기",
 		"Human": "사람",
 		"Implement": "구현",
-		"Implement needs a Camunda execution platform — this model has none. Assign one to enable it.": "구현하려면 Camunda 실행 플랫폼이 필요하지만 이 모델에는 없습니다. 사용하려면 하나를 지정하세요.",
+		"Implement needs a Camunda execution platform — this model has none.": "구현하려면 Camunda 실행 플랫폼이 필요하지만 이 모델에는 없습니다.",
 		"Is empty": "비어 있음",
 		"Is one of": "다음 중 하나",
 		"Is shown": "표시됨",
@@ -16877,7 +16877,7 @@ var extras = {
 		"Hide preview": "Verberg voorbeeld",
 		"Human": "Mens",
 		"Implement": "Implementeren",
-		"Implement needs a Camunda execution platform — this model has none. Assign one to enable it.": "Voor Implementeren is een Camunda-uitvoeringsplatform nodig; dit model heeft er geen. Wijs er een toe om het in te schakelen.",
+		"Implement needs a Camunda execution platform — this model has none.": "Voor Implementeren is een Camunda-uitvoeringsplatform nodig; dit model heeft er geen.",
 		"Is empty": "Is leeg",
 		"Is one of": "Is een van",
 		"Is shown": "Wordt getoond",
@@ -17392,7 +17392,7 @@ var extras = {
 		"Hide preview": "Ocultar pré-visualização",
 		"Human": "Humano",
 		"Implement": "Implementar",
-		"Implement needs a Camunda execution platform — this model has none. Assign one to enable it.": "Implementar precisa de uma plataforma de execução Camunda; este modelo não tem nenhuma. Atribua uma para habilitá-la.",
+		"Implement needs a Camunda execution platform — this model has none.": "Implementar precisa de uma plataforma de execução Camunda; este modelo não tem nenhuma.",
 		"Is empty": "Está vazio",
 		"Is one of": "É um de",
 		"Is shown": "Está visível",
@@ -17907,7 +17907,7 @@ var extras = {
 		"Hide preview": "Скрыть предварительный просмотр",
 		"Human": "Человек",
 		"Implement": "Реализация",
-		"Implement needs a Camunda execution platform — this model has none. Assign one to enable it.": "Для «Реализации» нужна платформа исполнения Camunda, но у этой модели её нет. Назначьте её, чтобы включить.",
+		"Implement needs a Camunda execution platform — this model has none.": "Для «Реализации» нужна платформа исполнения Camunda, но у этой модели её нет.",
 		"Is empty": "Пусто",
 		"Is one of": "Одно из",
 		"Is shown": "Отображается",
@@ -18422,7 +18422,7 @@ var extras = {
 		"Hide preview": "隐藏预览",
 		"Human": "人工",
 		"Implement": "实现",
-		"Implement needs a Camunda execution platform — this model has none. Assign one to enable it.": "“实现”需要 Camunda 执行平台，但此模型没有。请分配一个以启用。",
+		"Implement needs a Camunda execution platform — this model has none.": "“实现”需要 Camunda 执行平台，但此模型没有。",
 		"Is empty": "为空",
 		"Is one of": "为以下之一",
 		"Is shown": "已显示",
@@ -18937,7 +18937,7 @@ var extras = {
 		"Hide preview": "隱藏預覽",
 		"Human": "人工",
 		"Implement": "實作",
-		"Implement needs a Camunda execution platform — this model has none. Assign one to enable it.": "「實作」需要 Camunda 執行平台，但此模型沒有。請指派一個以啟用。",
+		"Implement needs a Camunda execution platform — this model has none.": "「實作」需要 Camunda 執行平台，但此模型沒有。",
 		"Is empty": "為空",
 		"Is one of": "為下列之一",
 		"Is shown": "已顯示",
@@ -19836,6 +19836,21 @@ function isUnreadableText(error) {
 function hasRejectionCode(error, code) {
 	return typeof error === "object" && error !== null && error.code === code;
 }
+// ../../libs/modeler-types/src/surface/domain/planeViewbox.ts
+function restoresViewboxOn(capturedRootId, shownRootId) {
+	return capturedRootId === void 0 || capturedRootId === shownRootId;
+}
+// ../../libs/modeler-types/src/surface/domain/searchAcrossImport.ts
+function searchAcrossImport(held, reimported) {
+	const { resultIds, rootIds, elementIds } = reimported;
+	const rootId = rootIds.find((id) => id === held.rootId) ?? rootIds[0];
+	return {
+		preselectId: resultIds.find((id) => id === held.preselectedId) ?? resultIds[0],
+		rootId,
+		selectedIds: held.selectedIds.filter((id) => elementIds.has(id)),
+		restoresViewbox: restoresViewboxOn(held.rootId, rootId)
+	};
+}
 // ../../libs/modeler-types/src/diff/domain/diffVocabulary.ts
 var DIFF_CATEGORIES = [
 	"added",
@@ -20685,9 +20700,10 @@ var ViewCorner = class ViewCorner {
 	}
 };
 // ../../libs/modeler-browser/src/keyboard/adapter/in/focusCanvasFromKeystroke.ts
-function focusCanvasFromKeystroke(focusCanvas) {
+function focusCanvasFromKeystroke(focusCanvas, owner) {
 	focusCanvas();
 	setTimeout(() => {
+		if (owner?.aborted) return;
 		if (document.activeElement === null || document.activeElement === document.body) focusCanvas();
 	});
 }
@@ -21026,6 +21042,98 @@ function isTextEditingSurface(el) {
 	if (el instanceof HTMLElement && el.contentEditable === "true") return true;
 	return false;
 }
+// ../../libs/modeler-browser/src/searchPad/adapter/in/upstreamInternals/searchPadInternals.ts
+var METHODS = [
+	"_search",
+	"_clearResults",
+	"_getCurrentResult",
+	"_scrollToNode",
+	"_preselect"
+];
+function shapeChanged(expected) {
+	return new Error(`diagram-js SearchPad internal shape changed: expected ${expected}. Update modeler-browser's searchPadInternals.ts and its shape test.`);
+}
+function asSearchPad(searchPad) {
+	const pad = searchPad ?? {};
+	for (const method of METHODS) if (typeof pad[method] !== "function") throw shapeChanged(`\`searchPad.${method}\` to be a function`);
+	if (!(pad._searchInput instanceof HTMLInputElement)) throw shapeChanged("`searchPad._searchInput` to be an HTMLInputElement");
+	if (typeof pad._results !== "object" || pad._results === null) throw shapeChanged("`searchPad._results` to be an object");
+	return pad;
+}
+var SearchPadInternals = class {
+	constructor(searchPad) {
+		this.pad = asSearchPad(searchPad);
+	}
+	takeHeld() {
+		const pad = this.pad;
+		const current = pad._getCurrentResult();
+		const preselectedId = Object.keys(pad._results).find((id) => pad._results[id].node === current);
+		const held = {
+			query: pad._searchInput.value,
+			...preselectedId === void 0 ? {} : { preselectedId },
+			...pad._cachedRootElement ? { rootId: pad._cachedRootElement.id } : {},
+			selectedIds: (pad._cachedSelection ?? []).map((element) => element.id),
+			viewbox: pad._cachedViewbox
+		};
+		pad._cachedRootElement = null;
+		pad._cachedSelection = null;
+		pad._cachedViewbox = null;
+		pad._clearResults();
+		return held;
+	}
+	search(query) {
+		this.pad._search(query);
+		return Object.keys(this.pad._results);
+	}
+	preselect(id) {
+		const node = this.pad._results[id]?.node;
+		if (node) {
+			this.pad._scrollToNode(node);
+			this.pad._preselect(node);
+		}
+	}
+	hasFocus() {
+		return document.activeElement === this.pad._searchInput;
+	}
+	focus() {
+		this.pad._searchInput.focus();
+	}
+	restoreTo({ root, selection, viewbox }) {
+		this.pad._cachedRootElement = root;
+		this.pad._cachedSelection = [...selection];
+		this.pad._cachedViewbox = viewbox;
+	}
+};
+// ../../libs/modeler-browser/src/searchPad/adapter/in/searchPadAcrossImport.ts
+var SearchPadAcrossImport = class SearchPadAcrossImport {
+	constructor(held, hadFocus) {
+		this.held = held;
+		this.hadFocus = hadFocus;
+	}
+	static holdOpen(searchPad) {
+		if (!searchPad?.isOpen()) return;
+		const pad = new SearchPadInternals(searchPad);
+		const hadFocus = pad.hasFocus();
+		return new SearchPadAcrossImport(pad.takeHeld(), hadFocus);
+	}
+	refreshOn({ searchPad, canvas, elementRegistry }) {
+		if (!searchPad?.isOpen() || !canvas || !elementRegistry) return;
+		const pad = new SearchPadInternals(searchPad);
+		const held = this.held;
+		const after = searchAcrossImport(held, {
+			resultIds: pad.search(held.query),
+			rootIds: canvas.getRootElements().map((root) => root.id),
+			elementIds: new Set(elementRegistry.getAll().map((element) => element.id))
+		});
+		if (after.preselectId !== void 0) pad.preselect(after.preselectId);
+		pad.restoreTo({
+			root: after.rootId === void 0 ? null : elementRegistry.get(after.rootId) ?? null,
+			selection: after.selectedIds.flatMap((id) => elementRegistry.get(id) ?? []),
+			viewbox: after.restoresViewbox ? held.viewbox : null
+		});
+		if (this.hadFocus) pad.focus();
+	}
+};
 // ../../libs/editor-chrome/src/host/adapter/in/zoomKeyGuard.ts
 var MODAL = "[aria-modal=\"true\"], dialog[open]";
 function installZoomKeyGuard({ resetEverywhere = false, platform } = {}) {
@@ -21106,8 +21214,8 @@ var _UndoHistoryReset = class UndoHistoryReset {
 	afterEditorOpened(reopenedWithoutHistory) {
 		return reopenedWithoutHistory ? new UndoHistoryReset("pageRebuilt") : this;
 	}
-	afterHostImport({ hadHistoryBefore, importCompleted, hasHistoryAfter }) {
-		return hadHistoryBefore && (importCompleted || !hasHistoryAfter) ? new UndoHistoryReset("outsideChange") : this;
+	afterHostImport({ hadHistoryBefore, importCompleted, hasHistoryAfter, historyKept }) {
+		return hadHistoryBefore && !historyKept && (importCompleted || !hasHistoryAfter) ? new UndoHistoryReset("outsideChange") : this;
 	}
 	stepRequested(canTakeStep) {
 		if (canTakeStep || this.owed === void 0) return {
@@ -21512,7 +21620,7 @@ function installPanelShortcuts(deps, opts) {
 		if (deps.isEnabled && !deps.isEnabled()) return;
 		if (e.key === "Escape" && deps.escapeToCanvas) {
 			if (e.defaultPrevented) return;
-			focusCanvasFromKeystroke(deps.focusCanvas);
+			focusCanvasFromKeystroke(deps.focusCanvas, listenerScope.signal);
 			return;
 		}
 		if (e.defaultPrevented) return;
@@ -21753,9 +21861,12 @@ function mountPanelChrome(root, options) {
 		}
 	};
 }
+// ../../libs/editor-chrome/src/theme/adapter/in/darkPaintGate.ts
+var DARK_PAINT_GATE_CLASS = "modeler-dark-paint";
 // ../../libs/editor-chrome/src/theme/adapter/in/hostTheme.ts
 function applyPageThemeScope(attribute, kind) {
 	document.documentElement.setAttribute(attribute, kind);
+	document.documentElement.classList.toggle(DARK_PAINT_GATE_CLASS, kind === "dark");
 }
 // ../../node_modules/diagram-js/lib/util/ModelUtil.js
 function isConnection(value) {
@@ -21898,4 +22009,4 @@ function mountEditorLayout(root, editorKind, focus) {
 	chrome.visibility.hostDefaultSettled(void 0);
 	return chrome;
 }
-export { without as $, init_dist as A, EDITING_LOCK_REFUSED as At, map as B, templatePropertyBadges as Bt, find as C, EMPTY_DMN_DIAGRAM as Ct, get as D, isCanvasSized as Dt, forEach as E, DEFAULT_THEME_MODE as Et, isNumber as F, TEMPLATE_LIST_TEXTS as Ft, set as G, extras as Gt, omit as H, getLatestVersion as Ht, isObject as I, applyTemplatePreset as It, sortBy as J, _defineProperty as Jt, size as K, TranslateModule as Kt, isString as L, extractImplementationDetail as Lt, isDefined as M, unreadableText as Mt, isFunction as N, TEMPLATE_DETAIL_TEXTS as Nt, groupBy as O, isUsableViewbox as Ot, isNil as P, TEMPLATE_KEYS as Pt, values as Q, isUndefined as R, partitionVisibleProperties as Rt, filter as S, fitCanvasToContent as St, flatten as T, DEFAULT_CONTRAST as Tt, pick as U, createFlushableDebounceInput as Ut, matchPattern as V, templatePropertyDisplayText as Vt, reduce as W, asyncDebounce as Wt, unionBy as X, throttle as Y, uniqueBy as Z, assign as _, R as _t, openOrcaSession as a, PAUSE as at, dist_exports as b, l as bt, isLabel as c, SCROLL_TEXT as ct, ReadOnlyCanvas as d, X as dt, focusCanvasFromKeystroke as et, createElement as f, islandIcon as ft, isTextEditingSurface as g, m as gt, installZoomKeyGuard as h, PaletteTooltipComponent as ht, followOrcaTheme as i, MAP as it, isArray as j, EDITING_LOCK_SERVICE as jt, has as k, EDITING_LOCK_CHANGED as kt, isRoot as l, SQUARE as lt, unreadableCauseOf as m, registerCornerTooltips as mt, syncDocument as n, ARROW_LEFT as nt, orcaLanguage as o, PLAY as ot, emptyDocument as p, cancelPendingTooltip as pt, some as q, i18n as qt, currentOrcaTheme as r, CIRCLE_X as rt, isConnection as s, ROTATE_CCW as st, mountEditorLayout as t, ViewCorner as tt, applyPageThemeScope as u, TRIANGLE_ALERT as ut, bind as v, S as vt, findIndex as w, isBlankDocument as wt, every as x, CanvasCorner as xt, debounce as y, k as yt, keys as z, propertyDisplayLabel as zt };
+export { values as $, has as A, restoresViewboxOn as At, keys as B, partitionVisibleProperties as Bt, filter as C, fitCanvasToContent as Ct, forEach as D, DEFAULT_THEME_MODE as Dt, flatten as E, DEFAULT_CONTRAST as Et, isNil as F, TEMPLATE_DETAIL_TEXTS as Ft, reduce as G, createFlushableDebounceInput as Gt, matchPattern as H, templatePropertyBadges as Ht, isNumber as I, TEMPLATE_KEYS as It, some as J, TranslateModule as Jt, set as K, asyncDebounce as Kt, isObject as L, TEMPLATE_LIST_TEXTS as Lt, isArray as M, EDITING_LOCK_REFUSED as Mt, isDefined as N, EDITING_LOCK_SERVICE as Nt, get as O, isCanvasSized as Ot, isFunction as P, unreadableText as Pt, uniqueBy as Q, isString as R, applyTemplatePreset as Rt, every as S, CanvasCorner as St, findIndex as T, isBlankDocument as Tt, omit as U, templatePropertyDisplayText as Ut, map as V, propertyDisplayLabel as Vt, pick as W, getLatestVersion as Wt, throttle as X, _defineProperty as Xt, sortBy as Y, i18n as Yt, unionBy as Z, isTextEditingSurface as _, m as _t, openOrcaSession as a, MAP as at, debounce as b, k as bt, isLabel as c, ROTATE_CCW as ct, ReadOnlyCanvas as d, TRIANGLE_ALERT as dt, without as et, createElement as f, X as ft, SearchPadAcrossImport as g, PaletteTooltipComponent as gt, installZoomKeyGuard as h, registerCornerTooltips as ht, followOrcaTheme as i, CIRCLE_X as it, init_dist as j, EDITING_LOCK_CHANGED as jt, groupBy as k, isUsableViewbox as kt, isRoot as l, SCROLL_TEXT as lt, unreadableCauseOf as m, cancelPendingTooltip as mt, syncDocument as n, ViewCorner as nt, orcaLanguage as o, PAUSE as ot, emptyDocument as p, islandIcon as pt, size as q, extras as qt, currentOrcaTheme as r, ARROW_LEFT as rt, isConnection as s, PLAY as st, mountEditorLayout as t, focusCanvasFromKeystroke as tt, applyPageThemeScope as u, SQUARE as ut, assign as v, R as vt, find as w, EMPTY_DMN_DIAGRAM as wt, dist_exports as x, l as xt, bind as y, S as yt, isUndefined as z, extractImplementationDetail as zt };

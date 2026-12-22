@@ -92,7 +92,6 @@ function buildTree(data) {
 	let contextHash = 0, lookAhead = 0;
 	function takeNode(parentStart, minPos, children, positions, inRepeat, depth) {
 		let { id, start, end, size } = cursor;
-		let lookAheadAtStart = lookAhead, contextAtStart = contextHash;
 		if (size < 0) {
 			cursor.next();
 			if (size == -1) {
@@ -117,25 +116,35 @@ function buildTree(data) {
 			node = new TreeBuffer(data, end - buffer.start, nodeSet);
 			startPos = buffer.start - parentStart;
 		} else {
+			let lookAheadAtStart = lookAhead, contextAtStart = contextHash;
 			let endPos = cursor.pos - size;
 			cursor.next();
 			let localChildren = [], localPositions = [];
 			let localInRepeat = id >= minRepeatType ? id : -1;
-			let lastGroup = 0, lastEnd = end;
+			let lastGroup = 0, lastEnd = end, groupLookAhead = lookAheadAtStart;
 			while (cursor.pos > endPos) if (localInRepeat >= 0 && cursor.id == localInRepeat && cursor.size >= 0) {
 				if (cursor.end <= lastEnd - maxBufferLength) {
-					makeRepeatLeaf(localChildren, localPositions, start, lastGroup, cursor.end, lastEnd, localInRepeat, lookAheadAtStart, contextAtStart);
+					makeRepeatLeaf(localChildren, localPositions, start, lastGroup, cursor.end, lastEnd, localInRepeat, groupLookAhead, contextHash);
 					lastGroup = localChildren.length;
 					lastEnd = cursor.end;
+					groupLookAhead = lookAhead;
 				}
 				cursor.next();
 			} else if (depth > 2500) takeFlatNode(start, endPos, localChildren, localPositions);
-			else takeNode(start, endPos, localChildren, localPositions, localInRepeat, depth + 1);
-			if (localInRepeat >= 0 && lastGroup > 0 && lastGroup < localChildren.length) makeRepeatLeaf(localChildren, localPositions, start, lastGroup, start, lastEnd, localInRepeat, lookAheadAtStart, contextAtStart);
+			else {
+				if (localInRepeat >= 0 && cursor.size == -1 && reused[cursor.id].type == nodeSet.types[localInRepeat]) {
+					if (lastGroup < localChildren.length) makeRepeatLeaf(localChildren, localPositions, start, lastGroup, cursor.end, lastEnd, localInRepeat, groupLookAhead, contextHash);
+					lastGroup = localChildren.length + 1;
+					lastEnd = cursor.start;
+					groupLookAhead = lookAhead;
+				}
+				takeNode(start, endPos, localChildren, localPositions, localInRepeat, depth + 1);
+			}
+			if (localInRepeat >= 0 && lastGroup > 0 && lastGroup < localChildren.length) makeRepeatLeaf(localChildren, localPositions, start, lastGroup, start, lastEnd, localInRepeat, groupLookAhead, contextHash);
 			localChildren.reverse();
 			localPositions.reverse();
 			if (localInRepeat > -1 && lastGroup > 0) {
-				let make = makeBalanced(type, contextAtStart);
+				let make = makeBalanced(type);
 				node = balanceRange(type, localChildren, localPositions, 0, localChildren.length, 0, end - start, make, make);
 			} else node = makeTree(type, localChildren, localPositions, end - start, lookAheadAtStart - end, contextAtStart);
 		}
@@ -169,12 +178,18 @@ function buildTree(data) {
 			positions.push(start - parentStart);
 		}
 	}
-	function makeBalanced(type, contextHash) {
+	function makeBalanced(type) {
 		return (children, positions, length) => {
+			var _a;
 			let lookAhead = 0, lastI = children.length - 1, last, lookAheadProp;
 			if (lastI >= 0 && (last = children[lastI]) instanceof Tree) {
 				if (!lastI && last.type == type && last.length == length) return last;
-				if (lookAheadProp = last.prop(NodeProp.lookAhead)) lookAhead = positions[lastI] + last.length + lookAheadProp;
+				if (lookAheadProp = last.prop(NodeProp.lookAhead)) lookAhead = positions[lastI] + last.length + lookAheadProp - length;
+			}
+			let contextHash = 0;
+			for (let i = 0; i < children.length; i++) if (children[i] instanceof Tree) {
+				contextHash = (_a = children[i].prop(NodeProp.contextHash)) !== null && _a !== void 0 ? _a : 0;
+				break;
 			}
 			return makeTree(type, children, positions, length, lookAhead, contextHash);
 		};
@@ -357,6 +372,10 @@ function materialize(cursor) {
 		cursor.yield(new TreeNode(tree, pos + cursor.from, index, cursor._tree));
 	}
 }
+function fragEnd(frag) {
+	let stopped = frag.tree.prop(stoppedInner);
+	return stopped == null ? frag.to : Math.min(frag.to, stopped - frag.offset);
+}
 function punchRanges(outer, ranges) {
 	let copy = null, current = ranges;
 	for (let i = 1, j = 0; i < outer.length; i++) {
@@ -421,7 +440,7 @@ function enterFragments(mounts, ranges) {
 	}
 	return result;
 }
-var DefaultBufferLength, nextPropID, Range, NodeProp, MountedTree, noProps, NodeType, NodeSet, CachedNode, CachedInnerNode, IterMode, Tree, FlatBufferCursor, TreeBuffer, BaseNode, TreeNode, BufferContext, BufferNode, StackIterator, TreeCursor, nodeSizeCache, TreeFragment, Parser, StringInput, InnerParse, ActiveOverlay, stoppedInner, MixedParse, StructureCursor, FragmentCursor$1;
+var DefaultBufferLength, nextPropID, Range, NodeProp, MountedTree, noProps, NodeType, NodeSet, CachedNode, CachedInnerNode, IterMode, Tree, FlatBufferCursor, TreeBuffer, BaseNode, TreeNode, BufferContext, BufferNode, StackIterator, TreeCursor, nodeSizeCache, TreeFragment, Parser, StringInput, InnerParse, ActiveOverlay, stoppedInner, InnerScan, MixedParse, StructureCursor, FragmentCursor$1;
 var init_dist$3 = __esmMin((() => {
 	DefaultBufferLength = 1024;
 	nextPropID = 0;
@@ -1154,7 +1173,7 @@ var init_dist$3 = __esmMin((() => {
 					let cut = nextF;
 					if (pos >= cut.from || nextPos <= cut.to || off) {
 						let fFrom = Math.max(cut.from, pos) - off, fTo = Math.min(cut.to, nextPos) - off;
-						cut = fFrom >= fTo ? null : new TreeFragment(fFrom, fTo, cut.tree, cut.offset + off, cI > 0, !!nextC);
+						cut = fFrom >= fTo ? null : new TreeFragment(fFrom, fTo, cut.tree, cut.offset + off, cut.openStart || cI > 0, cut.openEnd || !!nextC);
 					}
 					if (cut) result.push(cut);
 					if (nextF.to > nextPos) break;
@@ -1223,6 +1242,14 @@ var init_dist$3 = __esmMin((() => {
 		}
 	};
 	stoppedInner = new NodeProp({ perNode: true });
+	InnerScan = class {
+		constructor(fragments, cursor) {
+			this.cursor = cursor;
+			this.overlay = null;
+			this.covered = null;
+			this.fragmentCursor = new FragmentCursor$1(fragments);
+		}
+	};
 	MixedParse = class {
 		constructor(base, nest, input, fragments, ranges) {
 			this.nest = nest;
@@ -1232,6 +1259,7 @@ var init_dist$3 = __esmMin((() => {
 			this.inner = [];
 			this.innerDone = 0;
 			this.baseTree = null;
+			this.scan = null;
 			this.stoppedAt = null;
 			this.baseParse = base;
 		}
@@ -1241,7 +1269,11 @@ var init_dist$3 = __esmMin((() => {
 				if (!done) return null;
 				this.baseParse = null;
 				this.baseTree = done;
-				this.startInner();
+				this.scan = new InnerScan(this.fragments, new TreeCursor(new TreeNode(done, this.ranges[0].from, 0, null), IterMode.IncludeAnonymous | IterMode.IgnoreMounts));
+			}
+			if (this.scan) {
+				if (!this.scanInner()) return null;
+				this.scan = null;
 				if (this.stoppedAt != null) for (let inner of this.inner) inner.parse.stopAt(this.stoppedAt);
 			}
 			if (this.innerDone == this.inner.length) {
@@ -1261,6 +1293,10 @@ var init_dist$3 = __esmMin((() => {
 		get parsedPos() {
 			if (this.baseParse) return 0;
 			let pos = this.input.length;
+			if (this.scan) {
+				pos = this.scan.cursor.from;
+				for (let o = this.scan.overlay; o; o = o.prev) pos = Math.min(pos, o.start);
+			}
 			for (let i = this.innerDone; i < this.inner.length; i++) if (this.inner[i].from < pos) pos = Math.min(pos, this.inner[i].parse.parsedPos);
 			return pos;
 		}
@@ -1269,12 +1305,17 @@ var init_dist$3 = __esmMin((() => {
 			if (this.baseParse) this.baseParse.stopAt(pos);
 			else for (let i = this.innerDone; i < this.inner.length; i++) this.inner[i].parse.stopAt(pos);
 		}
-		startInner() {
-			let fragmentCursor = new FragmentCursor$1(this.fragments);
-			let overlay = null;
-			let covered = null;
-			let cursor = new TreeCursor(new TreeNode(this.baseTree, this.ranges[0].from, 0, null), IterMode.IncludeAnonymous | IterMode.IgnoreMounts);
-			scan: for (let nest, isCovered;;) {
+		scanInner() {
+			let scan = this.scan, { fragmentCursor, cursor } = scan;
+			let { overlay, covered } = scan;
+			let work = 0;
+			walk: for (let nest, isCovered;;) {
+				if (work >= 2e3) {
+					scan.overlay = overlay;
+					scan.covered = covered;
+					return false;
+				}
+				work++;
 				let enter = true, range;
 				if (this.stoppedAt != null && cursor.from >= this.stoppedAt) enter = false;
 				else if (fragmentCursor.hasNode(cursor)) {
@@ -1300,7 +1341,10 @@ var init_dist$3 = __esmMin((() => {
 					if (typeof nest.overlay == "function") overlay = new ActiveOverlay(nest.parser, nest.overlay, oldMounts, this.inner.length, cursor.from, !!nest.bracketed, cursor.tree, overlay);
 					else {
 						let ranges = punchRanges(this.ranges, nest.overlay || (cursor.from < cursor.to ? [new Range(cursor.from, cursor.to)] : []));
-						if (ranges.length) checkRanges(ranges);
+						if (ranges.length) {
+							checkRanges(ranges);
+							work += 20;
+						}
 						if (ranges.length || !nest.overlay) this.inner.push(new InnerParse(nest.parser, ranges.length ? nest.parser.startParse(this.input, enterFragments(oldMounts, ranges), ranges) : nest.parser.startParse(""), nest.overlay ? nest.overlay.map((r) => new Range(r.from - cursor.from, r.to - cursor.from)) : null, !!nest.bracketed, cursor.tree, ranges.length ? ranges[0].from : cursor.from));
 						if (!nest.overlay) enter = false;
 						else if (ranges.length) covered = {
@@ -1325,11 +1369,12 @@ var init_dist$3 = __esmMin((() => {
 					if (covered) covered.depth++;
 				} else for (;;) {
 					if (cursor.nextSibling()) break;
-					if (!cursor.parent()) break scan;
+					if (!cursor.parent()) break walk;
 					if (overlay && !--overlay.depth) {
 						let ranges = punchRanges(this.ranges, overlay.ranges);
 						if (ranges.length) {
 							checkRanges(ranges);
+							work += 20;
 							this.inner.splice(overlay.index, 0, new InnerParse(overlay.parser, overlay.parser.startParse(this.input, enterFragments(overlay.mounts, ranges), ranges), overlay.ranges.map((r) => new Range(r.from - overlay.start, r.to - overlay.start)), overlay.bracketed, overlay.target, ranges[0].from));
 						}
 						overlay = overlay.prev;
@@ -1337,18 +1382,19 @@ var init_dist$3 = __esmMin((() => {
 					if (covered && !--covered.depth) covered = covered.prev;
 				}
 			}
+			return true;
 		}
 	};
 	StructureCursor = class {
 		constructor(root, offset) {
 			this.offset = offset;
 			this.done = false;
-			this.cursor = root.cursor(IterMode.IncludeAnonymous | IterMode.IgnoreMounts);
+			this.cursor = root.cursor(IterMode.IncludeAnonymous | IterMode.IgnoreMounts | IterMode.ExcludeBuffers);
 		}
 		moveTo(pos) {
 			let { cursor } = this, p = pos - this.offset;
-			while (!this.done && cursor.from < p) if (cursor.to >= pos && cursor.enter(p, 1, IterMode.IgnoreOverlays | IterMode.ExcludeBuffers));
-			else if (cursor.to <= pos) {
+			while (!this.done && cursor.from < p) if (cursor.to >= p && cursor.enter(p, 1, IterMode.IncludeAnonymous | IterMode.IgnoreMounts | IterMode.IgnoreOverlays | IterMode.ExcludeBuffers));
+			else if (cursor.to <= p) {
 				if (!cursor.next(false)) this.done = true;
 			} else break;
 		}
@@ -1364,13 +1410,12 @@ var init_dist$3 = __esmMin((() => {
 	};
 	FragmentCursor$1 = class {
 		constructor(fragments) {
-			var _a;
 			this.fragments = fragments;
 			this.curTo = 0;
 			this.fragI = 0;
 			if (fragments.length) {
 				let first = this.curFrag = fragments[0];
-				this.curTo = (_a = first.tree.prop(stoppedInner)) !== null && _a !== void 0 ? _a : first.to;
+				this.curTo = fragEnd(first);
 				this.inner = new StructureCursor(first.tree, -first.offset);
 			} else this.curFrag = this.inner = null;
 		}
@@ -1379,12 +1424,11 @@ var init_dist$3 = __esmMin((() => {
 			return this.curFrag && this.curFrag.from <= node.from && this.curTo >= node.to && this.inner.hasNode(node);
 		}
 		nextFrag() {
-			var _a;
 			this.fragI++;
 			if (this.fragI == this.fragments.length) this.curFrag = this.inner = null;
 			else {
 				let frag = this.curFrag = this.fragments[this.fragI];
-				this.curTo = (_a = frag.tree.prop(stoppedInner)) !== null && _a !== void 0 ? _a : frag.to;
+				this.curTo = fragEnd(frag);
 				this.inner = new StructureCursor(frag.tree, -frag.offset);
 			}
 		}

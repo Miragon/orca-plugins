@@ -9,7 +9,8 @@
  * keeps the light base at zero specificity, so dark wins whichever sheet loads last.
  */
 @layer modeler-roles {
-    :where([data-bpmn-theme], [data-dmn-theme]) {
+    :where([data-bpmn-theme]),
+    :where([data-dmn-theme]) {
         --modeler-canvas: hsl(0, 0%, 100%);
         --modeler-surface: hsl(0, 0%, 100%);
         --modeler-surface-raised: hsl(0, 0%, 100%);
@@ -114,7 +115,8 @@
  * instance root to that root's dark roles, for the variables no light role matches and for the dark
  * paint. Every root resets them here, so a light instance inside a dark one keeps the library's look.
  */
-:where([data-bpmn-theme], [data-dmn-theme]) {
+:where([data-bpmn-theme]),
+:where([data-dmn-theme]) {
     --_modeler-dark-canvas: initial;
     --_modeler-dark-drop-not-allowed: initial;
     --_modeler-dark-hover: initial;
@@ -189,7 +191,8 @@
  * the library class doubled, so it wins over the library sheets whatever the load order.
  */
 
-:where([data-bpmn-theme], [data-dmn-theme]) {
+:where([data-bpmn-theme]),
+:where([data-dmn-theme]) {
     --_modeler-contrast-bio-border-input: initial;
     --_modeler-contrast-bio-border-subtle: initial;
     --_modeler-contrast-bio-text-subtlest: initial;
@@ -295,7 +298,8 @@
 }
 
 /* High contrast raises the edges and the faint text that light keeps at bpmn-io's values. */
-:is([data-bpmn-contrast="high"], [data-dmn-contrast="high"]) {
+[data-bpmn-contrast="high"],
+[data-dmn-contrast="high"] {
     --_modeler-contrast-bio-border-input: var(--modeler-outline);
     --_modeler-contrast-bio-border-subtle: var(--modeler-outline);
     --_modeler-contrast-bio-text-subtlest: var(--modeler-text-subtle);
@@ -303,14 +307,15 @@
 /*
  * The islands: the small floating surfaces on the canvas (the BPMN and DRD palettes, and the corner
  * islands that put `.modeler-island` on themselves, and the minimap's map), on one grid, painted with
- * the roles. Each
- * later island adds its selector to the lists below, so the look stays in one rule. Only inside a
- * themed instance, so an unthemed embedder keeps diagram-js's palette. Unlayered, with the library
- * classes in front, so it wins over the libraries' own rules whatever the load order.
+ * the roles. Each later island adds its selector to the lists below, its class repeated to their
+ * weight, so the look stays in one rule. Only inside a themed instance, so an unthemed embedder keeps
+ * diagram-js's palette. Unlayered, with the library classes in front, so it wins over the libraries'
+ * own rules whatever the load order.
  */
 
 /* Layout constants of the canvas chrome, not roles: no theme sets them. */
-:where([data-bpmn-theme], [data-dmn-theme]) {
+:where([data-bpmn-theme]),
+:where([data-dmn-theme]) {
     --modeler-island-inset: 12px;
     /* 1 + 3 + 32 + 3 + 1 */
     --modeler-island-row: 40px;
@@ -330,12 +335,10 @@
     --modeler-above-islands: calc(var(--modeler-island-inset) + var(--modeler-island-row) + 8px);
 }
 
-:where([data-bpmn-theme], [data-dmn-theme])
-    :is(
-        .modeler-island,
-        .bjs-container .djs-palette.djs-palette,
-        .dmn-drd-container .djs-palette.djs-palette
-    ) {
+/* Our own classes repeat up to the palette selectors' weight, the one later rules count on. */
+:where([data-bpmn-theme], [data-dmn-theme]) .modeler-island.modeler-island.modeler-island,
+:where([data-bpmn-theme], [data-dmn-theme]) .bjs-container .djs-palette.djs-palette,
+:where([data-bpmn-theme], [data-dmn-theme]) .dmn-drd-container .djs-palette.djs-palette {
     box-sizing: border-box;
     padding: 3px;
     background: color-mix(
@@ -356,12 +359,9 @@
     height: var(--modeler-island-row);
 }
 
-:where([data-bpmn-theme], [data-dmn-theme])
-    :is(
-        .modeler-island-button,
-        .bjs-container .djs-palette.djs-palette .entry,
-        .dmn-drd-container .djs-palette.djs-palette .entry
-    ) {
+:where([data-bpmn-theme], [data-dmn-theme]) .modeler-island-button.modeler-island-button.modeler-island-button.modeler-island-button,
+:where([data-bpmn-theme], [data-dmn-theme]) .bjs-container .djs-palette.djs-palette .entry,
+:where([data-bpmn-theme], [data-dmn-theme]) .dmn-drd-container .djs-palette.djs-palette .entry {
     box-sizing: border-box;
     width: var(--modeler-island-target);
     height: var(--modeler-island-target);
@@ -370,12 +370,9 @@
     background: transparent;
 }
 
-:where([data-bpmn-theme], [data-dmn-theme])
-    :is(
-        .modeler-island-button,
-        .bjs-container .djs-palette.djs-palette .entry,
-        .dmn-drd-container .djs-palette.djs-palette .entry
-    ):hover {
+:where([data-bpmn-theme], [data-dmn-theme]) .modeler-island-button.modeler-island-button.modeler-island-button.modeler-island-button:hover,
+:where([data-bpmn-theme], [data-dmn-theme]) .bjs-container .djs-palette.djs-palette .entry:hover,
+:where([data-bpmn-theme], [data-dmn-theme]) .dmn-drd-container .djs-palette.djs-palette .entry:hover {
     background: var(--modeler-hover);
 }
 
@@ -384,52 +381,43 @@
 }
 
 /* The active tool: the hover surface and a ring, never a filled accent. */
-:where([data-bpmn-theme], [data-dmn-theme])
-    :is(
-        .modeler-island-button[aria-pressed="true"],
-        .bjs-container .djs-palette.djs-palette .highlighted-entry,
-        .dmn-drd-container .djs-palette.djs-palette .highlighted-entry
-    ) {
+:where([data-bpmn-theme], [data-dmn-theme]) .modeler-island-button.modeler-island-button.modeler-island-button[aria-pressed="true"],
+:where([data-bpmn-theme], [data-dmn-theme]) .bjs-container .djs-palette.djs-palette .highlighted-entry,
+:where([data-bpmn-theme], [data-dmn-theme]) .dmn-drd-container .djs-palette.djs-palette .highlighted-entry {
     background: var(--modeler-hover);
     box-shadow: inset 0 0 0 2px var(--modeler-interaction);
 }
 
 /* Inside a dense island the ring sits inside the target, on the active one inside its ring. */
-:where([data-bpmn-theme], [data-dmn-theme])
-    :is(
-        .modeler-island-button,
-        .bjs-container .djs-palette.djs-palette .entry,
-        .dmn-drd-container .djs-palette.djs-palette .entry
-    ):focus-visible {
+:where([data-bpmn-theme], [data-dmn-theme]) .modeler-island-button.modeler-island-button.modeler-island-button.modeler-island-button:focus-visible,
+:where([data-bpmn-theme], [data-dmn-theme]) .bjs-container .djs-palette.djs-palette .entry:focus-visible,
+:where([data-bpmn-theme], [data-dmn-theme]) .dmn-drd-container .djs-palette.djs-palette .entry:focus-visible {
     outline: 2px solid var(--modeler-focus);
     outline-offset: -2px;
 }
 
-:where([data-bpmn-theme], [data-dmn-theme])
-    :is(
-        .modeler-island-button[aria-pressed="true"],
-        .bjs-container .djs-palette.djs-palette .highlighted-entry,
-        .dmn-drd-container .djs-palette.djs-palette .highlighted-entry
-    ):focus-visible {
+:where([data-bpmn-theme], [data-dmn-theme]) .modeler-island-button.modeler-island-button.modeler-island-button[aria-pressed="true"]:focus-visible,
+:where([data-bpmn-theme], [data-dmn-theme]) .bjs-container .djs-palette.djs-palette .highlighted-entry:focus-visible,
+:where([data-bpmn-theme], [data-dmn-theme]) .dmn-drd-container .djs-palette.djs-palette .highlighted-entry:focus-visible {
     outline-offset: -5px;
 }
 
-:is([data-bpmn-contrast="high"], [data-dmn-contrast="high"])
-    :is(
-        .modeler-island-button,
-        .bjs-container .djs-palette.djs-palette .entry,
-        .dmn-drd-container .djs-palette.djs-palette .entry
-    ):focus-visible {
+[data-bpmn-contrast="high"] .modeler-island-button.modeler-island-button.modeler-island-button.modeler-island-button:focus-visible,
+[data-bpmn-contrast="high"] .bjs-container .djs-palette.djs-palette .entry:focus-visible,
+[data-bpmn-contrast="high"] .dmn-drd-container .djs-palette.djs-palette .entry:focus-visible,
+[data-dmn-contrast="high"] .modeler-island-button.modeler-island-button.modeler-island-button.modeler-island-button:focus-visible,
+[data-dmn-contrast="high"] .bjs-container .djs-palette.djs-palette .entry:focus-visible,
+[data-dmn-contrast="high"] .dmn-drd-container .djs-palette.djs-palette .entry:focus-visible {
     outline-width: 3px;
     outline-offset: -3px;
 }
 
-:is([data-bpmn-contrast="high"], [data-dmn-contrast="high"])
-    :is(
-        .modeler-island-button[aria-pressed="true"],
-        .bjs-container .djs-palette.djs-palette .highlighted-entry,
-        .dmn-drd-container .djs-palette.djs-palette .highlighted-entry
-    ):focus-visible {
+[data-bpmn-contrast="high"] .modeler-island-button.modeler-island-button.modeler-island-button[aria-pressed="true"]:focus-visible,
+[data-bpmn-contrast="high"] .bjs-container .djs-palette.djs-palette .highlighted-entry:focus-visible,
+[data-bpmn-contrast="high"] .dmn-drd-container .djs-palette.djs-palette .highlighted-entry:focus-visible,
+[data-dmn-contrast="high"] .modeler-island-button.modeler-island-button.modeler-island-button[aria-pressed="true"]:focus-visible,
+[data-dmn-contrast="high"] .bjs-container .djs-palette.djs-palette .highlighted-entry:focus-visible,
+[data-dmn-contrast="high"] .dmn-drd-container .djs-palette.djs-palette .highlighted-entry:focus-visible {
     outline-offset: -6px;
 }
 
@@ -488,7 +476,8 @@
     fill: currentColor;
 }
 
-:where([data-bpmn-theme], [data-dmn-theme]) .modeler-simulate :is(.simulate-start, .simulate-stop) {
+:where([data-bpmn-theme], [data-dmn-theme]) .modeler-simulate .simulate-start,
+:where([data-bpmn-theme], [data-dmn-theme]) .modeler-simulate .simulate-stop {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -732,22 +721,16 @@
 }
 
 @media (forced-colors: active) {
-    :where([data-bpmn-theme], [data-dmn-theme])
-        :is(
-            .modeler-island,
-            .bjs-container .djs-palette.djs-palette,
-            .dmn-drd-container .djs-palette.djs-palette
-        ) {
+    :where([data-bpmn-theme], [data-dmn-theme]) .modeler-island.modeler-island.modeler-island,
+    :where([data-bpmn-theme], [data-dmn-theme]) .bjs-container .djs-palette.djs-palette,
+    :where([data-bpmn-theme], [data-dmn-theme]) .dmn-drd-container .djs-palette.djs-palette {
         border-color: CanvasText;
         backdrop-filter: none;
     }
 
-    :where([data-bpmn-theme], [data-dmn-theme])
-        :is(
-            .modeler-island-button[aria-pressed="true"],
-            .bjs-container .djs-palette.djs-palette .highlighted-entry,
-            .dmn-drd-container .djs-palette.djs-palette .highlighted-entry
-        ) {
+    :where([data-bpmn-theme], [data-dmn-theme]) .modeler-island-button.modeler-island-button.modeler-island-button[aria-pressed="true"],
+    :where([data-bpmn-theme], [data-dmn-theme]) .bjs-container .djs-palette.djs-palette .highlighted-entry,
+    :where([data-bpmn-theme], [data-dmn-theme]) .dmn-drd-container .djs-palette.djs-palette .highlighted-entry {
         box-shadow: inset 0 0 0 2px Highlight;
     }
 
@@ -812,7 +795,8 @@
  * switch, which a package's dark sheet sets on a dark instance root and every root resets here.
  * Scoped to themed BPMN and DRD canvases, so an unthemed embedder keeps diagram-js's look.
  */
-:where([data-bpmn-theme], [data-dmn-theme]) {
+:where([data-bpmn-theme]),
+:where([data-dmn-theme]) {
     --_modeler-dark-chrome-canvas: initial;
     --_modeler-dark-chrome-hover: initial;
     --_modeler-dark-chrome-line: initial;
@@ -1034,9 +1018,12 @@
 }
 
 /* High contrast edges the floating chrome; the neutral popup and tooltip have none of their own. */
-:is([data-bpmn-contrast="high"], [data-dmn-contrast="high"])
-    :is(.bjs-container, .dmn-drd-container)
-    :is(.djs-popup, .djs-hover-tooltip, .djs-search-container) {
+[data-bpmn-contrast="high"] :is(.bjs-container, .dmn-drd-container) .djs-popup,
+[data-bpmn-contrast="high"] :is(.bjs-container, .dmn-drd-container) .djs-hover-tooltip,
+[data-bpmn-contrast="high"] :is(.bjs-container, .dmn-drd-container) .djs-search-container,
+[data-dmn-contrast="high"] :is(.bjs-container, .dmn-drd-container) .djs-popup,
+[data-dmn-contrast="high"] :is(.bjs-container, .dmn-drd-container) .djs-hover-tooltip,
+[data-dmn-contrast="high"] :is(.bjs-container, .dmn-drd-container) .djs-search-container {
     border: 1px solid var(--modeler-line);
 }
 /**
@@ -6348,10 +6335,11 @@ tbody tr.dmn-sim-candidate td {
     font-size: 13px;
 }
 
+:where([data-dmn-theme]) .dmn-simulation-bar .dmn-sim--inline .dmn-sim-inputs,
 :where([data-dmn-theme])
     .dmn-simulation-bar
     .dmn-sim--inline
-    :is(.dmn-sim-inputs, .dmn-sim-decision-requirements-diagram-fields) {
+    .dmn-sim-decision-requirements-diagram-fields {
     gap: 4px 12px;
 }
 
@@ -6491,8 +6479,9 @@ tbody tr.dmn-sim-candidate td {
 .dmn-sim-output > span + span::before {
     content: ", ";
 }
-/* The way back to the DRD (`ViewDrdButton`): an island at the top left, beside the open view. */
-:has(> .dmn-view-drd) {
+/* The way back to the DRD (`ViewDrdButton`): an island at the top left, beside the open view, in
+   dmn-js's parent of the views. */
+:where(.dmn-js-parent):has(> .dmn-view-drd) {
     position: relative;
 }
 
@@ -6716,27 +6705,22 @@ tbody tr.dmn-sim-candidate td {
  */
 
 /* defaultFillColor (white) → plot */
-[data-dmn-theme="dark"] .djs-shape > .djs-visual > [style*="fill: white"]:where(:not(:nth-child(1))),
-[data-dmn-theme="dark"] .djs-shape:not(:where(.connect-ok, .connect-not-ok, .drop-not-ok, .new-parent)) > .djs-visual > [style*="fill: white"] {
+.modeler-dark-paint:where([data-dmn-theme="dark"]) .djs-shape > .djs-visual > [style*="fill: white"]:where(:not(:nth-child(1))),
+.modeler-dark-paint:where([data-dmn-theme="dark"]) .djs-shape:not(:where(.connect-ok, .connect-not-ok, .drop-not-ok, .new-parent)) > .djs-visual > [style*="fill: white"] {
     fill: var(--_modeler-dark-plot, white) !important;
 }
 
 /* defaultStrokeColor used as a fill (filled throw markers, arrowheads) → text */
-[data-dmn-theme="dark"] .djs-shape > .djs-visual > [style*="fill: rgb(34, 36, 42)"]:where(:not(:nth-child(1))),
-[data-dmn-theme="dark"] .djs-shape:not(:where(.connect-ok, .connect-not-ok, .drop-not-ok, .new-parent)) > .djs-visual > [style*="fill: rgb(34, 36, 42)"],
-[data-dmn-theme="dark"] defs marker > [style*="fill: rgb(34, 36, 42)"] {
+.modeler-dark-paint:where([data-dmn-theme="dark"]) .djs-shape > .djs-visual > [style*="fill: rgb(34, 36, 42)"]:where(:not(:nth-child(1))), .modeler-dark-paint:where([data-dmn-theme="dark"]) .djs-shape:not(:where(.connect-ok, .connect-not-ok, .drop-not-ok, .new-parent)) > .djs-visual > [style*="fill: rgb(34, 36, 42)"], .modeler-dark-paint:where([data-dmn-theme="dark"]) defs marker > [style*="fill: rgb(34, 36, 42)"] {
     fill: var(--_modeler-dark-text, rgb(34, 36, 42)) !important;
 }
 
 /* defaultStrokeColor (rgb(34, 36, 42)) → text */
-[data-dmn-theme="dark"] .djs-shape > .djs-visual > [style*="stroke: rgb(34, 36, 42)"]:where(:not(:nth-child(1))),
-[data-dmn-theme="dark"] .djs-shape:not(:where(.attach-ok, .djs-frame.connect-not-ok, .djs-frame.drop-not-ok)) > .djs-visual > [style*="stroke: rgb(34, 36, 42)"],
-[data-dmn-theme="dark"] .djs-connection > .djs-visual > [style*="stroke: rgb(34, 36, 42)"],
-[data-dmn-theme="dark"] defs marker > [style*="stroke: rgb(34, 36, 42)"] {
+.modeler-dark-paint:where([data-dmn-theme="dark"]) .djs-shape > .djs-visual > [style*="stroke: rgb(34, 36, 42)"]:where(:not(:nth-child(1))), .modeler-dark-paint:where([data-dmn-theme="dark"]) .djs-shape:not(:where(.attach-ok, .djs-frame.connect-not-ok, .djs-frame.drop-not-ok)) > .djs-visual > [style*="stroke: rgb(34, 36, 42)"], .modeler-dark-paint:where([data-dmn-theme="dark"]) .djs-connection > .djs-visual > [style*="stroke: rgb(34, 36, 42)"], .modeler-dark-paint:where([data-dmn-theme="dark"]) defs marker > [style*="stroke: rgb(34, 36, 42)"] {
     stroke: var(--_modeler-dark-text, rgb(34, 36, 42)) !important;
 }
 
-[data-dmn-theme="dark"] .djs-shape > .djs-visual > text[style*="fill: rgb(34, 36, 42)"] {
+.modeler-dark-paint:where([data-dmn-theme="dark"]) .djs-shape > .djs-visual > text[style*="fill: rgb(34, 36, 42)"] {
     fill: var(--_modeler-dark-text, rgb(34, 36, 42)) !important;
 }
 
@@ -6763,80 +6747,89 @@ tbody tr.dmn-sim-candidate td {
  * controls, which follow the colour scheme, and the FEEL editor, whose light syntax theme stays on
  * because the panel never enables CodeMirror's dark mode.
  */
-:is([data-bpmn-theme="dark"], [data-dmn-theme="dark"])
-    :is(.bio-properties-panel, .bio-properties-panel-popup) {
+[data-bpmn-theme="dark"] .bio-properties-panel,
+[data-bpmn-theme="dark"] .bio-properties-panel-popup,
+[data-dmn-theme="dark"] .bio-properties-panel,
+[data-dmn-theme="dark"] .bio-properties-panel-popup {
     color-scheme: dark;
 }
 
 /* The panels' own wrapper, so the area under the last group is not the page's. */
-:is([data-bpmn-theme="dark"], [data-dmn-theme="dark"]) .bio-properties-panel-container {
+[data-bpmn-theme="dark"] .bio-properties-panel-container,
+[data-dmn-theme="dark"] .bio-properties-panel-container {
     background-color: var(--modeler-surface);
 }
 
-:is([data-bpmn-theme="dark"], [data-dmn-theme="dark"])
-    :is(.bio-properties-panel-feel-editor-container, .bio-properties-panel-feelers-editor-container)
-    .cm-editor {
+[data-bpmn-theme="dark"] :is(.bio-properties-panel-feel-editor-container, .bio-properties-panel-feelers-editor-container) .cm-editor,
+[data-dmn-theme="dark"] :is(.bio-properties-panel-feel-editor-container, .bio-properties-panel-feelers-editor-container) .cm-editor {
     color: var(--modeler-text);
 }
 
 /* CodeMirror's light theme sets the cursor and the syntax colours inline-scoped, hence !important. */
-:is([data-bpmn-theme="dark"], [data-dmn-theme="dark"])
-    :is(.bio-properties-panel-feel-editor-container, .bio-properties-panel-feelers-editor-container)
-    .cm-editor
-    :is(.cm-cursor, .cm-dropCursor) {
+[data-bpmn-theme="dark"] :is(.bio-properties-panel-feel-editor-container, .bio-properties-panel-feelers-editor-container) .cm-editor .cm-cursor,
+[data-bpmn-theme="dark"] :is(.bio-properties-panel-feel-editor-container, .bio-properties-panel-feelers-editor-container) .cm-editor .cm-dropCursor,
+[data-dmn-theme="dark"] :is(.bio-properties-panel-feel-editor-container, .bio-properties-panel-feelers-editor-container) .cm-editor .cm-cursor,
+[data-dmn-theme="dark"] :is(.bio-properties-panel-feel-editor-container, .bio-properties-panel-feelers-editor-container) .cm-editor .cm-dropCursor {
     border-left-color: var(--modeler-text) !important;
 }
 
-:is([data-bpmn-theme="dark"], [data-dmn-theme="dark"])
-    :is(.bio-properties-panel-feel-editor-container, .bio-properties-panel-feelers-editor-container)
-    .cm-editor
-    :is(.cm-content, .cm-line, .cm-line span) {
+/* CodeMirror draws its content and lines as divs; the type keeps them at the spans' weight. */
+[data-bpmn-theme="dark"] :is(.bio-properties-panel-feel-editor-container, .bio-properties-panel-feelers-editor-container) .cm-editor div.cm-content,
+[data-bpmn-theme="dark"] :is(.bio-properties-panel-feel-editor-container, .bio-properties-panel-feelers-editor-container) .cm-editor div.cm-line,
+[data-bpmn-theme="dark"] :is(.bio-properties-panel-feel-editor-container, .bio-properties-panel-feelers-editor-container) .cm-editor .cm-line span,
+[data-dmn-theme="dark"] :is(.bio-properties-panel-feel-editor-container, .bio-properties-panel-feelers-editor-container) .cm-editor div.cm-content,
+[data-dmn-theme="dark"] :is(.bio-properties-panel-feel-editor-container, .bio-properties-panel-feelers-editor-container) .cm-editor div.cm-line,
+[data-dmn-theme="dark"] :is(.bio-properties-panel-feel-editor-container, .bio-properties-panel-feelers-editor-container) .cm-editor .cm-line span {
     color: inherit !important;
     caret-color: var(--modeler-text);
 }
 
-:is([data-bpmn-theme="dark"], [data-dmn-theme="dark"]) .bio-properties-panel-popup .cm-gutters {
+[data-bpmn-theme="dark"] .bio-properties-panel-popup .cm-gutters,
+[data-dmn-theme="dark"] .bio-properties-panel-popup .cm-gutters {
     color: var(--modeler-text-subtle) !important;
 }
 
 /* The open-popup icon's path has no fill and would draw black. */
-:is([data-bpmn-theme="dark"], [data-dmn-theme="dark"]) .bio-properties-panel-open-feel-popup svg {
+[data-bpmn-theme="dark"] .bio-properties-panel-open-feel-popup svg,
+[data-dmn-theme="dark"] .bio-properties-panel-open-feel-popup svg {
     fill: var(--modeler-text);
 }
 
-:is([data-bpmn-theme="dark"], [data-dmn-theme="dark"]) .bio-properties-panel-popup__close {
+[data-bpmn-theme="dark"] .bio-properties-panel-popup__close,
+[data-dmn-theme="dark"] .bio-properties-panel-popup__close {
     color: var(--modeler-text);
     fill: var(--modeler-text);
 }
 
-:is([data-bpmn-theme="dark"], [data-dmn-theme="dark"])
-    .bio-properties-panel-popup__drag-handle
-    svg
-    path:last-child {
+[data-bpmn-theme="dark"] .bio-properties-panel-popup__drag-handle svg path:last-child,
+[data-dmn-theme="dark"] .bio-properties-panel-popup__drag-handle svg path:last-child {
     fill: var(--modeler-text-subtle);
 }
 
-:is([data-bpmn-theme="dark"], [data-dmn-theme="dark"])
-    .bio-properties-panel-feel-popup__title-link {
+[data-bpmn-theme="dark"] .bio-properties-panel-feel-popup__title-link,
+[data-dmn-theme="dark"] .bio-properties-panel-feel-popup__title-link {
     color: var(--modeler-link);
 }
 
 /* Autocomplete, completion info and diagnostics; the decision table's FEEL editor uses them too. */
-:is([data-bpmn-theme="dark"], [data-dmn-theme="dark"])
-    :is(.cm-tooltip, .cm-completionInfo, .cm-diagnostic) {
+[data-bpmn-theme="dark"] .cm-tooltip,
+[data-bpmn-theme="dark"] .cm-completionInfo,
+[data-bpmn-theme="dark"] .cm-diagnostic,
+[data-dmn-theme="dark"] .cm-tooltip,
+[data-dmn-theme="dark"] .cm-completionInfo,
+[data-dmn-theme="dark"] .cm-diagnostic {
     background-color: var(--modeler-surface-raised) !important;
     border: 1px solid var(--modeler-line) !important;
     color: var(--modeler-text) !important;
 }
 
-:is([data-bpmn-theme="dark"], [data-dmn-theme="dark"]) .cm-tooltip-autocomplete > ul > li {
+[data-bpmn-theme="dark"] .cm-tooltip-autocomplete > ul > li,
+[data-dmn-theme="dark"] .cm-tooltip-autocomplete > ul > li {
     color: var(--modeler-text-subtle) !important;
 }
 
-:is([data-bpmn-theme="dark"], [data-dmn-theme="dark"])
-    .cm-tooltip-autocomplete
-    > ul
-    > li[aria-selected] {
+[data-bpmn-theme="dark"] .cm-tooltip-autocomplete > ul > li[aria-selected],
+[data-dmn-theme="dark"] .cm-tooltip-autocomplete > ul > li[aria-selected] {
     background-color: var(--modeler-hover) !important;
     color: var(--modeler-text) !important;
 }
@@ -6913,23 +6906,29 @@ tbody tr.dmn-sim-candidate td {
 /* The BPMN diff's markers. The theme attribute sits on the pane itself or
    above it. Moved comes first: an element that also changed shows the change.
    The dark rules stay even where they read the light rule's role: only they
-   outrank the dark default paint. */
-.dmn-diff .djs-shape.diff-layout-changed .djs-visual > :nth-child(1) {
+   outrank the dark default paint. dmn-js draws each shape's body as a rect or
+   a path; naming them spares every other canvas node these rules, and
+   `:where()` keeps the BPMN diff's weight. */
+.dmn-diff .djs-shape.diff-layout-changed .djs-visual > :where(rect):nth-child(1),
+.dmn-diff .djs-shape.diff-layout-changed .djs-visual > :where(path):nth-child(1) {
     stroke: var(--modeler-text, hsl(225, 10%, 15%)) !important;
     stroke-width: 2px !important;
 }
 
-.dmn-diff .djs-shape.diff-added .djs-visual > :nth-child(1) {
+.dmn-diff .djs-shape.diff-added .djs-visual > :where(rect):nth-child(1),
+.dmn-diff .djs-shape.diff-added .djs-visual > :where(path):nth-child(1) {
     stroke: var(--modeler-text, hsl(225, 10%, 15%)) !important;
     stroke-width: 2px !important;
 }
 
-.dmn-diff .djs-shape.diff-removed .djs-visual > :nth-child(1) {
+.dmn-diff .djs-shape.diff-removed .djs-visual > :where(rect):nth-child(1),
+.dmn-diff .djs-shape.diff-removed .djs-visual > :where(path):nth-child(1) {
     stroke: var(--modeler-danger, hsl(360, 100%, 45%)) !important;
     stroke-width: 2px !important;
 }
 
-.dmn-diff .djs-shape.diff-changed .djs-visual > :nth-child(1) {
+.dmn-diff .djs-shape.diff-changed .djs-visual > :where(rect):nth-child(1),
+.dmn-diff .djs-shape.diff-changed .djs-visual > :where(path):nth-child(1) {
     stroke: var(--modeler-info, hsl(205, 100%, 40%)) !important;
     stroke-width: 2px !important;
 }
@@ -6937,35 +6936,55 @@ tbody tr.dmn-sim-candidate td {
 .dmn-diff:not([data-dmn-theme="dark"], [data-dmn-theme="dark"] *)
     .djs-shape.diff-layout-changed
     .djs-visual
-    > :nth-child(1) {
+    > :where(rect):nth-child(1),
+.dmn-diff:not([data-dmn-theme="dark"], [data-dmn-theme="dark"] *)
+    .djs-shape.diff-layout-changed
+    .djs-visual
+    > :where(path):nth-child(1) {
     fill: var(--modeler-warning-surface, hsl(36, 100%, 95%)) !important;
 }
 
 .dmn-diff:not([data-dmn-theme="dark"], [data-dmn-theme="dark"] *)
     .djs-shape.diff-added
     .djs-visual
-    > :nth-child(1) {
+    > :where(rect):nth-child(1),
+.dmn-diff:not([data-dmn-theme="dark"], [data-dmn-theme="dark"] *)
+    .djs-shape.diff-added
+    .djs-visual
+    > :where(path):nth-child(1) {
     fill: var(--modeler-success-surface, hsl(145, 63%, 95%)) !important;
 }
 
 .dmn-diff:not([data-dmn-theme="dark"], [data-dmn-theme="dark"] *)
     .djs-shape.diff-removed
     .djs-visual
-    > :nth-child(1) {
+    > :where(rect):nth-child(1),
+.dmn-diff:not([data-dmn-theme="dark"], [data-dmn-theme="dark"] *)
+    .djs-shape.diff-removed
+    .djs-visual
+    > :where(path):nth-child(1) {
     fill: var(--modeler-danger-surface, hsl(360, 100%, 97%)) !important;
 }
 
 .dmn-diff:not([data-dmn-theme="dark"], [data-dmn-theme="dark"] *)
     .djs-shape.diff-changed
     .djs-visual
-    > :nth-child(1) {
+    > :where(rect):nth-child(1),
+.dmn-diff:not([data-dmn-theme="dark"], [data-dmn-theme="dark"] *)
+    .djs-shape.diff-changed
+    .djs-visual
+    > :where(path):nth-child(1) {
     fill: var(--modeler-info-surface, hsl(205, 100%, 95%)) !important;
 }
 
 .dmn-diff:is([data-dmn-theme="dark"], [data-dmn-theme="dark"] *)
     .djs-shape.diff-layout-changed
     .djs-visual
-    > :nth-child(1) {
+    > :where(rect):nth-child(1),
+.dmn-diff:is([data-dmn-theme="dark"], [data-dmn-theme="dark"] *)
+    .djs-shape.diff-layout-changed
+    .djs-visual
+    > :where(path):nth-child(1) {
     stroke: var(--modeler-warning, hsl(36, 100%, 37%)) !important;
     stroke-width: 3px !important;
 }
@@ -6973,7 +6992,11 @@ tbody tr.dmn-sim-candidate td {
 .dmn-diff:is([data-dmn-theme="dark"], [data-dmn-theme="dark"] *)
     .djs-shape.diff-added
     .djs-visual
-    > :nth-child(1) {
+    > :where(rect):nth-child(1),
+.dmn-diff:is([data-dmn-theme="dark"], [data-dmn-theme="dark"] *)
+    .djs-shape.diff-added
+    .djs-visual
+    > :where(path):nth-child(1) {
     stroke: var(--modeler-success, hsl(145, 63%, 32%)) !important;
     stroke-width: 3px !important;
 }
@@ -6981,7 +7004,11 @@ tbody tr.dmn-sim-candidate td {
 .dmn-diff:is([data-dmn-theme="dark"], [data-dmn-theme="dark"] *)
     .djs-shape.diff-removed
     .djs-visual
-    > :nth-child(1) {
+    > :where(rect):nth-child(1),
+.dmn-diff:is([data-dmn-theme="dark"], [data-dmn-theme="dark"] *)
+    .djs-shape.diff-removed
+    .djs-visual
+    > :where(path):nth-child(1) {
     stroke: var(--modeler-danger, hsl(360, 100%, 45%)) !important;
     stroke-width: 3px !important;
 }
@@ -6989,7 +7016,11 @@ tbody tr.dmn-sim-candidate td {
 .dmn-diff:is([data-dmn-theme="dark"], [data-dmn-theme="dark"] *)
     .djs-shape.diff-changed
     .djs-visual
-    > :nth-child(1) {
+    > :where(rect):nth-child(1),
+.dmn-diff:is([data-dmn-theme="dark"], [data-dmn-theme="dark"] *)
+    .djs-shape.diff-changed
+    .djs-visual
+    > :where(path):nth-child(1) {
     stroke: var(--modeler-info, hsl(205, 100%, 40%)) !important;
     stroke-width: 3px !important;
 }
@@ -7030,10 +7061,10 @@ tbody tr.dmn-sim-candidate td {
     --dmn-diff-edge: var(--modeler-info, hsl(205, 100%, 40%));
 }
 
-.dmn-diff
-    .djs-connection:is(.diff-added, .diff-removed, .diff-changed, .diff-layout-changed)
-    .djs-visual
-    path {
+.dmn-diff .djs-connection.diff-added .djs-visual path,
+.dmn-diff .djs-connection.diff-removed .djs-visual path,
+.dmn-diff .djs-connection.diff-changed .djs-visual path,
+.dmn-diff .djs-connection.diff-layout-changed .djs-visual path {
     stroke: var(--dmn-diff-edge) !important;
     filter: drop-shadow(0 0 0.5px var(--dmn-diff-edge)) drop-shadow(0 0 0.5px var(--dmn-diff-edge));
 }

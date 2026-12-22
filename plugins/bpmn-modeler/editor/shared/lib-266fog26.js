@@ -1,4 +1,4 @@
-import { A as init_dist, E as forEach, I as isObject, _ as assign } from "./editorLayout-DUcla3zo.js";
+import { D as forEach, L as isObject, j as init_dist, v as assign } from "./editorLayout-DwEW11zY.js";
 // ../../node_modules/camunda-transaction-boundaries/lib/Util.js
 init_dist();
 function asTRBL(bounds) {

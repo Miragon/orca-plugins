@@ -1,5 +1,9 @@
-import { Jt as _defineProperty, jt as EDITING_LOCK_SERVICE } from "./editorLayout-DUcla3zo.js";
-import { I as SURFACE_MODE_SERVICE, n as DIAGRAM_TEXT_GUARD } from "../bpmn/main.js";
+import { Nt as EDITING_LOCK_SERVICE, Xt as _defineProperty } from "./editorLayout-DwEW11zY.js";
+import { L as SURFACE_MODE_SERVICE, n as DIAGRAM_TEXT_GUARD } from "../bpmn/main.js";
+// ../../libs/modeler-types/src/surface/domain/diagramPatched.ts
+var DIAGRAM_PATCHED = "diagram.patched";
+// ../../packages/bpmn-modeler/src/kernel/domain/diagramReloadsName.ts
+var DIAGRAM_RELOADS = "diagramReloads";
 // ../../packages/bpmn-modeler/src/kernel/domain/moddlePackages.ts
 var BPMN_JS_MODDLE_PACKAGES = [
 	{
@@ -251,6 +255,7 @@ var RESERVED_KERNEL_NAMES = [
 	SURFACE_MODE_SERVICE,
 	EDITING_LOCK_SERVICE,
 	DIAGRAM_TEXT_GUARD,
+	DIAGRAM_RELOADS,
 	SURFACE_ROOTS,
 	BOTTOM_LEFT_CORNER,
 	BOTTOM_RIGHT_CORNER
@@ -262,4 +267,4 @@ function kernelVocabularyOf(kernelModules) {
 	};
 }
 var BOTTOM_LEFT_CORNER_TEXTS = { label: "Canvas tools" };
-export { DIAGRAM_TEMPLATE as a, mergeFeatures as c, BPMN_JS_MODDLE_PACKAGES as d, DEBOUNCE_INPUT as i, moddlePrefixOf as l, BOTTOM_LEFT_CORNER_TEXTS as n, SURFACE_ROOTS as o, BOTTOM_RIGHT_CORNER as r, kernelVocabularyOf as s, BOTTOM_LEFT_CORNER as t, settleFeatures as u };
+export { DIAGRAM_TEMPLATE as a, mergeFeatures as c, BPMN_JS_MODDLE_PACKAGES as d, DIAGRAM_RELOADS as f, DEBOUNCE_INPUT as i, moddlePrefixOf as l, BOTTOM_LEFT_CORNER_TEXTS as n, SURFACE_ROOTS as o, DIAGRAM_PATCHED as p, BOTTOM_RIGHT_CORNER as r, kernelVocabularyOf as s, BOTTOM_LEFT_CORNER as t, settleFeatures as u };
