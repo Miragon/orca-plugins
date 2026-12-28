@@ -14576,7 +14576,7 @@ var require_client = __commonJS({
   }
 });
 
-// ../../../../packages/shell/dist/chunk-2NIHZDV6.js
+// ../../../../packages/shell/dist/chunk-B5KIGDFN.js
 var SHELL = {
   edge: 12,
   gap: 8,
@@ -15415,8 +15415,22 @@ function documentMode(choice, themes, colors) {
   return fixedMode(parsed, colors[parsed]);
 }
 var PRERENDERED_ATTRIBUTE = "data-cd-shell-prerendered";
+var PRESENCE_MAX_SELECTION = 50;
+function presenceLabel(name) {
+  if (typeof name !== "string") return "?";
+  const isShown2 = (character) => {
+    const code = character.charCodeAt(0);
+    return code > 31 && code !== 127 && character !== "\\" && character !== '"';
+  };
+  const clean = [...name].filter(isShown2).join("").trim();
+  return clean === "" ? "?" : clean.slice(0, 24);
+}
+var HEX_COLOR = /^#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
+function presenceColor(color) {
+  return typeof color === "string" && HEX_COLOR.test(color) ? color : void 0;
+}
 
-// ../../../../packages/shell/dist/chunk-4ER47ZWQ.js
+// ../../../../packages/shell/dist/chunk-URG3WQKG.js
 var TOOLS_GROUP = "tools";
 var READ_ONLY_ACTIONS = /* @__PURE__ */ new Set(["lasso-tool", "hand-tool"]);
 var TOOL_ACTION_SUFFIX = "-tool";
@@ -16450,7 +16464,7 @@ function connectDiagramJs(shell, diagram, options) {
   return { viewport, destroy };
 }
 
-// ../../../../packages/shell/dist/chunk-IYW536M6.js
+// ../../../../packages/shell/dist/chunk-5IBYZHD4.js
 function withBeforeDestroy(shell, beforeDestroy) {
   return {
     get root() {
@@ -16507,12 +16521,338 @@ function withBeforeDestroy(shell, beforeDestroy) {
     }
   };
 }
+var PRESENCE_LAYER_CLASS = "cd-shell-presence";
+var REDRAW_EVENTS = ["import.done", "elements.changed", "canvas.viewbox.changed"];
+var OUTLINE_GAP = 3;
+var PRESENCE_POINTER_MS = 33;
+var ARROW = "M0,0 L0,14 L4,10.5 L6.5,16 L9,15 L6.5,9.5 L11,9.5 Z";
+var SVG_NAMESPACE = "http://www.w3.org/2000/svg";
+var PeersLayer = class _PeersLayer {
+  #canvas;
+  #eventBus;
+  #elements;
+  #layer;
+  #stopPeers;
+  #peers = [];
+  #frame = 0;
+  constructor(diagram, elements, presence) {
+    this.#canvas = diagram.get("canvas");
+    this.#eventBus = diagram.get("eventBus");
+    this.#elements = elements;
+    this.#layer = _PeersLayer.#layerIn(this.#canvas.getContainer());
+    this.#eventBus.on(REDRAW_EVENTS, this.#schedule);
+    this.#stopPeers = presence.onRemote((peers) => {
+      this.#peers = Array.isArray(peers) ? peers : [];
+      this.#schedule();
+    });
+  }
+  destroy() {
+    this.#stopPeers();
+    this.#eventBus.off(REDRAW_EVENTS, this.#schedule);
+    if (this.#frame !== 0) cancelAnimationFrame(this.#frame);
+    this.#layer.remove();
+  }
+  static #layerIn(container) {
+    const layer = document.createElement("div");
+    layer.className = PRESENCE_LAYER_CLASS;
+    layer.setAttribute("aria-hidden", "true");
+    const svg = container.querySelector(":scope > svg");
+    if (svg) svg.after(layer);
+    else container.append(layer);
+    return layer;
+  }
+  #schedule = () => {
+    if (this.#frame === 0) this.#frame = requestAnimationFrame(this.#render);
+  };
+  #render = () => {
+    this.#frame = 0;
+    const drawn = [];
+    try {
+      const view = this.#canvas.viewbox();
+      for (const peer of this.#peers) {
+        if (!peer?.user || !peer.canvas) continue;
+        const element = this.#drawn(peer, view);
+        if (element) drawn.push(element);
+      }
+    } catch (error2) {
+      console.error("@miragon/modeler-shell: the peers could not be drawn", error2);
+      drawn.length = 0;
+    }
+    this.#layer.replaceChildren(...drawn);
+  };
+  #drawn(peer, view) {
+    const element = _PeersLayer.#peerElement(peer);
+    const outlines = this.#outlines(peer, view);
+    const label = _PeersLayer.#pointer(peer, view) ?? _PeersLayer.#nameAbove(peer, outlines[0]);
+    if (!label) return void 0;
+    element.append(...outlines.map((box) => _PeersLayer.#outline(box)), label);
+    return element;
+  }
+  /** The boxes on screen of the peer's selected elements. */
+  #outlines(peer, view) {
+    const selection = Array.isArray(peer.canvas?.selection) ? peer.canvas.selection : [];
+    return selection.slice(0, PRESENCE_MAX_SELECTION).flatMap((id) => {
+      const box = typeof id === "string" ? this.#elements.bounds?.(id) : void 0;
+      if (!box) return [];
+      return [
+        {
+          left: (box.x - view.x) * view.scale - OUTLINE_GAP,
+          top: (box.y - view.y) * view.scale - OUTLINE_GAP,
+          width: box.width * view.scale + 2 * OUTLINE_GAP,
+          height: box.height * view.scale + 2 * OUTLINE_GAP
+        }
+      ];
+    });
+  }
+  static #peerElement(peer) {
+    const element = document.createElement("div");
+    element.className = `${PRESENCE_LAYER_CLASS}__peer`;
+    element.dataset.peer = String(peer.clientId);
+    if (peer.user.kind === "agent") element.dataset.agent = "true";
+    const color = presenceColor(peer.user.color);
+    if (color) element.style.setProperty("--modeler-shell-presence-color", color);
+    return element;
+  }
+  static #pointer(peer, view) {
+    const cursor = peer.canvas?.cursor;
+    if (!cursor || !Number.isFinite(cursor.x) || !Number.isFinite(cursor.y)) return void 0;
+    const pointer = _PeersLayer.#placed("cursor", {
+      left: (cursor.x - view.x) * view.scale,
+      top: (cursor.y - view.y) * view.scale
+    });
+    pointer.append(_PeersLayer.#arrow(), _PeersLayer.#name(peer));
+    return pointer;
+  }
+  static #arrow() {
+    const arrow = document.createElementNS(SVG_NAMESPACE, "svg");
+    arrow.setAttribute("class", `${PRESENCE_LAYER_CLASS}__arrow`);
+    arrow.setAttribute("width", "12");
+    arrow.setAttribute("height", "17");
+    arrow.setAttribute("viewBox", "0 0 12 17");
+    const path = document.createElementNS(SVG_NAMESPACE, "path");
+    path.setAttribute("d", ARROW);
+    arrow.append(path);
+    return arrow;
+  }
+  static #nameAbove(peer, outline) {
+    if (!outline) return void 0;
+    const name = _PeersLayer.#name(peer);
+    _PeersLayer.#place(name, outline);
+    return name;
+  }
+  static #name(peer) {
+    const name = _PeersLayer.#part("name");
+    name.textContent = presenceLabel(peer.user.name);
+    return name;
+  }
+  static #outline(box) {
+    const outline = _PeersLayer.#placed("outline", box);
+    outline.style.width = `${box.width}px`;
+    outline.style.height = `${box.height}px`;
+    return outline;
+  }
+  static #placed(part, position) {
+    const element = _PeersLayer.#part(part);
+    _PeersLayer.#place(element, position);
+    return element;
+  }
+  static #part(part) {
+    const element = document.createElement("div");
+    element.className = `${PRESENCE_LAYER_CLASS}__${part}`;
+    return element;
+  }
+  static #place(element, { left, top }) {
+    element.style.left = `${left}px`;
+    element.style.top = `${top}px`;
+  }
+};
+var CanvasPointer = class {
+  #canvas;
+  #eventBus;
+  #container;
+  #onMove;
+  #onLeave;
+  #client = null;
+  #point = null;
+  constructor(diagram, onMove, onLeave) {
+    this.#canvas = diagram.get("canvas");
+    this.#eventBus = diagram.get("eventBus");
+    this.#container = this.#canvas.getContainer();
+    this.#onMove = onMove;
+    this.#onLeave = onLeave;
+    this.#eventBus.on("canvas.viewbox.changed", this.#viewMoved);
+    this.#container.addEventListener("pointermove", this.#moved, { passive: true });
+    this.#container.addEventListener("pointerleave", this.#left);
+  }
+  /** `null` while the pointer is off the canvas. */
+  get point() {
+    return this.#point;
+  }
+  destroy() {
+    this.#eventBus.off("canvas.viewbox.changed", this.#viewMoved);
+    this.#container.removeEventListener("pointermove", this.#moved);
+    this.#container.removeEventListener("pointerleave", this.#left);
+  }
+  #moved = ({ clientX, clientY }) => {
+    this.#client = { clientX, clientY };
+    this.#locate(this.#client);
+  };
+  // a wheel, a key or the fit moves the diagram under a pointer that stands still
+  #viewMoved = () => {
+    if (this.#point && this.#client) this.#locate(this.#client);
+  };
+  #left = () => {
+    this.#client = null;
+    if (!this.#point) return;
+    this.#point = null;
+    this.#onLeave();
+  };
+  #locate(client) {
+    try {
+      this.#point = this.#diagramPoint(client);
+    } catch {
+      this.#point = null;
+    }
+    this.#onMove();
+  }
+  /** To a tenth, as designIQ's web rounds it. */
+  #diagramPoint({ clientX, clientY }) {
+    const view = this.#canvas.viewbox();
+    const scale = view.scale || 1;
+    const frame = this.#container.getBoundingClientRect();
+    const x3 = Math.round((view.x + (clientX - frame.left) / scale) * 10) / 10;
+    const y3 = Math.round((view.y + (clientY - frame.top) / scale) * 10) / 10;
+    return Number.isFinite(x3) && Number.isFinite(y3) ? { x: x3, y: y3 } : null;
+  }
+};
+var EditorPresence = class {
+  #elements;
+  #presence;
+  #eventBus;
+  #pointer;
+  #peers;
+  #stopSelection;
+  #quiet = 0;
+  #destroyed = false;
+  #published;
+  #publishedAt = Number.NEGATIVE_INFINITY;
+  #trailing;
+  constructor(diagram, elements, presence) {
+    this.#elements = elements;
+    this.#presence = presence;
+    this.#eventBus = diagram.get("eventBus");
+    this.#stopSelection = elements.onSelection(this.#publish);
+    this.#eventBus.on("commandStack.changed", this.#publish);
+    this.#pointer = new CanvasPointer(diagram, this.#publishThrottled, this.#publish);
+    this.#peers = new PeersLayer(diagram, elements, presence);
+    this.#publish();
+  }
+  async quiet(task) {
+    this.#quiet += 1;
+    try {
+      return await task();
+    } finally {
+      this.#quiet -= 1;
+      this.#publish();
+    }
+  }
+  destroy() {
+    if (this.#destroyed) return;
+    this.#destroyed = true;
+    clearTimeout(this.#trailing);
+    this.#stopSelection();
+    this.#eventBus.off("commandStack.changed", this.#publish);
+    this.#pointer.destroy();
+    this.#peers.destroy();
+    this.#presence.setLocal(null);
+  }
+  #publishThrottled = () => {
+    const due = this.#publishedAt + PRESENCE_POINTER_MS - Date.now();
+    if (due <= 0) this.#publish();
+    else this.#trailing ??= setTimeout(this.#publish, due);
+  };
+  #publish = () => {
+    clearTimeout(this.#trailing);
+    this.#trailing = void 0;
+    if (this.#quiet > 0 || this.#destroyed) return;
+    let selection;
+    try {
+      selection = this.#elements.selection().slice(0, PRESENCE_MAX_SELECTION);
+    } catch {
+      return;
+    }
+    const cursor = this.#pointer.point;
+    const canvas = cursor ? { selection, cursor } : { selection };
+    const key = JSON.stringify(canvas);
+    if (key === this.#published) return;
+    this.#published = key;
+    this.#publishedAt = Date.now();
+    this.#presence.setLocal(canvas);
+  };
+};
+function attachIdePresence(diagram, elements, presence) {
+  if (!elements || !presence) return { quiet: (task) => task(), destroy: () => void 0 };
+  return new EditorPresence(diagram, elements, presence);
+}
+var KeptSelection = class _KeptSelection {
+  #selection;
+  #registry;
+  #surface;
+  constructor(diagram, surface) {
+    this.#selection = _KeptSelection.#selectionOf(diagram);
+    this.#registry = diagram.get("elementRegistry");
+    this.#surface = surface;
+  }
+  idsAcrossImport() {
+    const elements = this.#selection?.get() ?? [];
+    const surfaceIds = this.#surfaceIds();
+    const unmatched = elements.filter(({ id }) => !surfaceIds.includes(id));
+    if (unmatched.length === 0) return surfaceIds;
+    const boxes = surfaceIds.map((id) => this.#surface?.bounds?.(id));
+    const isReported = (element) => boxes.some((box) => box !== void 0 && _KeptSelection.#isBoxOf(element, box));
+    return [
+      ...surfaceIds,
+      ...unmatched.filter((element) => !isReported(element)).map(({ id }) => id)
+    ];
+  }
+  reselect(ids2) {
+    const elements = [...new Set(ids2)].map((id) => this.#registry.get(id)).filter((element) => element !== void 0);
+    if (elements.length) this.#selection?.select(elements);
+  }
+  /** Runs `task` with nothing selected, then selects the same elements again. */
+  async hiddenDuring(task) {
+    const ids2 = this.#selection?.get().map(({ id }) => id) ?? [];
+    this.#selection?.select(null);
+    try {
+      return await task();
+    } finally {
+      this.reselect(ids2);
+    }
+  }
+  #surfaceIds() {
+    try {
+      return this.#surface?.selection() ?? [];
+    } catch {
+      return [];
+    }
+  }
+  static #isBoxOf(element, box) {
+    return element.x === box.x && element.y === box.y && element.width === box.width && element.height === box.height;
+  }
+  static #selectionOf(diagram) {
+    try {
+      return diagram.get("selection");
+    } catch {
+      return void 0;
+    }
+  }
+};
 var IdeEditor = class _IdeEditor {
   #host;
   #definition;
   #modeler;
+  #presence;
   #selection;
-  #registry;
   #context;
   #shell;
   #connection;
@@ -16530,8 +16870,8 @@ var IdeEditor = class _IdeEditor {
     });
     const { diagram } = modeler;
     diagram.get("canvas");
-    this.#selection = _IdeEditor.#optionalService(diagram, "selection");
-    this.#registry = diagram.get("elementRegistry");
+    this.#presence = attachIdePresence(diagram, modeler.elements, host.presence);
+    this.#selection = new KeptSelection(diagram, modeler.elements);
     this.#context = this.#createContext();
     this.#shell = host.mountShell(root, {
       themes: definition.themes,
@@ -16553,6 +16893,7 @@ var IdeEditor = class _IdeEditor {
     eventBus.on("diagram.destroy", () => {
       stopExtras?.();
       stopPersistingView();
+      this.#presence.destroy();
       this.#documentConnection?.disconnect();
     });
     this.#document = this.#connectDocument();
@@ -16571,13 +16912,6 @@ var IdeEditor = class _IdeEditor {
       ready: this.#ready,
       document: this.#document
     };
-  }
-  static #optionalService(diagram, name) {
-    try {
-      return diagram.get(name);
-    } catch {
-      return void 0;
-    }
   }
   static #commandName(format2) {
     return `export${format2.split("-").map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join("")}`;
@@ -16625,21 +16959,8 @@ var IdeEditor = class _IdeEditor {
       withExampleInserted: definition.withExampleInserted
     });
   }
-  #selectedIds() {
-    return this.#selection?.get().map((element) => element.id) ?? [];
-  }
-  #reselect(ids2) {
-    const elements = ids2.map((id) => this.#registry.get(id)).filter((element) => element !== void 0);
-    if (elements.length) this.#selection?.select(elements);
-  }
-  async #withoutSelection(task) {
-    const ids2 = this.#selectedIds();
-    this.#selection?.select(null);
-    try {
-      return await task();
-    } finally {
-      this.#reselect(ids2);
-    }
+  #withoutSelection(task) {
+    return this.#presence.quiet(() => this.#selection.hiddenDuring(task));
   }
   async #runExport(format2) {
     const exported = this.#definition.exports[format2];
@@ -16687,14 +17008,16 @@ var IdeEditor = class _IdeEditor {
       return true;
     }
     const keep = first ? void 0 : viewport.getViewbox();
-    const selected = first ? [] : this.#selectedIds();
+    const selected = first ? [] : this.#selection.idsAcrossImport();
     const wasEmpty = definition.isEmpty(modeler);
     try {
-      await modeler.importText(text);
-      this.#showValid();
-      if (keep) viewport.restore(keep);
-      else if (first && this.#host.state.view) viewport.setState(this.#host.state.view);
-      this.#reselect(selected);
+      await this.#presence.quiet(async () => {
+        await modeler.importText(text);
+        this.#showValid();
+        if (keep) viewport.restore(keep);
+        else if (first && this.#host.state.view) viewport.setState(this.#host.state.view);
+        this.#selection.reselect(selected);
+      });
       viewport.afterImport();
       definition.imported?.(this.#context, { first, wasEmpty });
       this.#context.refreshMenu();
@@ -16710,7 +17033,7 @@ function mountIdeEditor(host, definition, root = document.getElementById("app"))
   return new IdeEditor(host, definition, root).handle();
 }
 
-// ../../../../packages/shell/dist/chunk-N2C5UZJ6.js
+// ../../../../packages/shell/dist/chunk-RS4SLGMO.js
 var ICONS = {
   menu: [
     ["path", { d: "M4 5h16" }],
@@ -16874,7 +17197,7 @@ var ICONS = {
 };
 var DEFAULT_SIZE = 16;
 var DEFAULT_STROKE_WIDTH = 2.5;
-var SVG_NAMESPACE = "http://www.w3.org/2000/svg";
+var SVG_NAMESPACE2 = "http://www.w3.org/2000/svg";
 var ICON_ELEMENTS = /* @__PURE__ */ new Set([
   "path",
   "circle",
@@ -16942,13 +17265,13 @@ var SanitizedIcon = class _SanitizedIcon {
   }
   markup() {
     const content = this.#children.map(([tag, attributes]) => `<${tag}${_SanitizedIcon.#attributeList(attributes)}/>`).join("");
-    return `<svg xmlns="${SVG_NAMESPACE}"${_SanitizedIcon.#attributeList(this.#root)}>${content}</svg>`;
+    return `<svg xmlns="${SVG_NAMESPACE2}"${_SanitizedIcon.#attributeList(this.#root)}>${content}</svg>`;
   }
   element() {
-    const svg = document.createElementNS(SVG_NAMESPACE, "svg");
+    const svg = document.createElementNS(SVG_NAMESPACE2, "svg");
     for (const [name, value] of this.#root) svg.setAttribute(name, value);
     for (const [tag, attributes] of this.#children) {
-      const child = document.createElementNS(SVG_NAMESPACE, tag);
+      const child = document.createElementNS(SVG_NAMESPACE2, tag);
       for (const [name, value] of attributes) child.setAttribute(name, value);
       svg.append(child);
     }
@@ -20824,7 +21147,7 @@ function mountShell(root, options) {
   }
 }
 
-// ../../../../packages/shell/dist/chunk-7DQT56S3.js
+// ../../../../packages/shell/dist/chunk-NTFFDGVG.js
 var NO_TRANSITION_CLASS2 = "cd-shell-no-transition";
 var latestSwitch = /* @__PURE__ */ new WeakMap();
 function applyAppearance(appearance, element) {
@@ -46281,7 +46604,7 @@ var TtViewport = class _TtViewport {
 // ../../packages/renderer/src/io/saveSvg.ts
 var MARGIN = 40;
 var EMPTY_CANVAS_BOUNDS = { minX: 0, minY: 0, maxX: 100, maxY: 100 };
-var SVG_NAMESPACE2 = "http://www.w3.org/2000/svg";
+var SVG_NAMESPACE3 = "http://www.w3.org/2000/svg";
 var INTERACTION_CHROME_SELECTOR = [
   ".djs-outline",
   ".djs-resizer",
@@ -46317,7 +46640,7 @@ var SvgSnapshot = class _SvgSnapshot {
       node3.classList.remove(...TRANSIENT_CLASSES);
     }
     _SvgSnapshot.#removeCanvasRoleClasses(clone3);
-    clone3.setAttribute("xmlns", SVG_NAMESPACE2);
+    clone3.setAttribute("xmlns", SVG_NAMESPACE3);
     clone3.setAttribute("viewBox", `${x3} ${y3} ${width} ${height}`);
     clone3.setAttribute("width", String(width));
     clone3.setAttribute("height", String(height));
@@ -51443,14 +51766,14 @@ function makeRoomForLegend(selection) {
 }
 
 // ../../../../packages/shell/dist/chunk-TLG6MTNV.js
-var SVG_NAMESPACE3 = "http://www.w3.org/2000/svg";
+var SVG_NAMESPACE4 = "http://www.w3.org/2000/svg";
 var SvgDocument = class _SvgDocument {
   #parsed;
   /** Throws when the SVG does not parse or its root is no `<svg>`. */
   constructor(svg) {
     const parsed = new DOMParser().parseFromString(svg, "image/svg+xml");
     const root = parsed.documentElement;
-    if (root.namespaceURI !== SVG_NAMESPACE3 || root.localName !== "svg" || parsed.getElementsByTagName("parsererror").length > 0) {
+    if (root.namespaceURI !== SVG_NAMESPACE4 || root.localName !== "svg" || parsed.getElementsByTagName("parsererror").length > 0) {
       throw new Error("@miragon/modeler-shell: the SVG does not parse.");
     }
     this.#parsed = parsed;
@@ -51466,7 +51789,7 @@ var SvgDocument = class _SvgDocument {
     return this.#parsed.documentElement;
   }
   createElement(name) {
-    return this.#parsed.createElementNS(SVG_NAMESPACE3, name);
+    return this.#parsed.createElementNS(SVG_NAMESPACE4, name);
   }
   /** The characters the SVG draws as text, each once, in document order. */
   textCodePoints() {

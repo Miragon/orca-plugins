@@ -2024,6 +2024,47 @@ html.cd-shell-reduce-motion .cd-shell :is(.cd-shell-toast, .cd-shell-problems-po
 html.cd-shell-reduce-motion .djs-palette[data-chrome=palette] .entry {
   transition: none;
 }
+.cd-shell-presence {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.cd-shell-presence__outline {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1.5px solid var(--modeler-shell-presence-color, var(--cd-ui-text-leise));
+  border-radius: 3px;
+}
+.cd-shell-presence__peer[data-agent=true] > .cd-shell-presence__outline {
+  border-style: dashed;
+}
+.cd-shell-presence__name {
+  position: absolute;
+  transform: translateY(calc(-100% - 4px));
+  height: 16px;
+  padding: 0 6px;
+  border-radius: var(--cd-radius-sm);
+  background: var(--modeler-shell-presence-color, var(--cd-ui-text-leise));
+  color: var(--cd-weiss);
+  font: 600 10px/16px var(--modeler-shell-font);
+  white-space: nowrap;
+}
+.cd-shell-presence__cursor {
+  position: absolute;
+}
+.cd-shell-presence__arrow {
+  display: block;
+  overflow: visible;
+  fill: var(--modeler-shell-presence-color, var(--cd-ui-text-leise));
+  stroke: var(--cd-weiss);
+  stroke-width: 0.75;
+}
+.cd-shell-presence__cursor > .cd-shell-presence__name {
+  top: 14px;
+  left: 12px;
+  transform: none;
+}
 
 /* ../../packages/renderer/src/theme/cd-tokens.generated.css */
 @layer event-storming-tokens {
