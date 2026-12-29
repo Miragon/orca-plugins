@@ -33,6 +33,17 @@ export class Publication {
     console.log(`published ${this.#labels()}`);
   }
 
+  dryRun() {
+    this.#refuseUnpublishable();
+    console.log(`dry run, nothing published: ${this.#labels()}`);
+    for (const { branch, title, body } of [
+      this.#bytesProposal(),
+      this.#catalogProposal(),
+    ]) {
+      console.log(`\nwould open and merge ${branch}\n${title}\n\n${body}`);
+    }
+  }
+
   #refuseUnpublishable() {
     const catalog = Catalog.read();
     const pluginFolderCheck = new PluginFolderCheck(this.#orca);
@@ -60,11 +71,7 @@ export class Publication {
       );
       return;
     }
-    await this.#propose({
-      branch: "plugins",
-      title: `feat: publish plugins from ${this.#source.label}`,
-      greeting: BYTES_GREETING,
-    });
+    await this.#propose(this.#bytesProposal());
   }
 
   async #listInCatalog() {
@@ -76,11 +83,7 @@ export class Publication {
     }
     catalog.write();
     this.#stageCatalog(catalog);
-    await this.#propose({
-      branch: "catalog",
-      title: `feat: list plugins from ${this.#source.label} in the catalog`,
-      greeting: CATALOG_GREETING,
-    });
+    await this.#propose(this.#catalogProposal());
   }
 
   #stageCatalog(catalog) {
@@ -90,16 +93,34 @@ export class Publication {
     }
   }
 
-  async #propose({ branch, title, greeting }) {
-    const body = this.#describe(greeting);
+  #bytesProposal() {
+    return {
+      branch: this.#branch("plugins"),
+      title: `feat: publish plugins from ${this.#source.label}`,
+      body: this.#describe(BYTES_GREETING),
+    };
+  }
+
+  #catalogProposal() {
+    return {
+      branch: this.#branch("catalog"),
+      title: `feat: list plugins from ${this.#source.label} in the catalog`,
+      body: this.#describe(CATALOG_GREETING),
+    };
+  }
+
+  #branch(change) {
+    return `publish/${this.#source.shortCommit}-${this.#runKey}-${change}`;
+  }
+
+  async #propose({ branch, title, body }) {
     const head = await this.#api.createSignedCommit({
       parent: this.#repository.head(),
       message: `${title}\n\n${body}`,
       ...this.#repository.stagedChanges(),
     });
-    const branchName = `publish/${this.#source.shortCommit}-${this.#runKey}-${branch}`;
-    await this.#api.createBranch(branchName, head);
-    const pullRequest = PullRequest.open({ branch: branchName, title, body });
+    await this.#api.createBranch(branch, head);
+    const pullRequest = PullRequest.open({ branch, title, body });
     try {
       await pullRequest.waitForRequiredChecks();
       await pullRequest.squashMerge(head);

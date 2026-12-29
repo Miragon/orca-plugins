@@ -13,6 +13,7 @@ const { values } = parseArgs({
     "plugins-dir": { type: "string" },
     "source-repo": { type: "string" },
     "source-ref": { type: "string" },
+    "dry-run": { type: "boolean", default: false },
   },
 });
 for (const name of ["plugins-dir", "source-repo", "source-ref"]) {
@@ -23,7 +24,7 @@ for (const name of ["GH_TOKEN", "RUN_KEY"]) {
 }
 
 const repository = new GitRepository();
-await new Publication({
+const publication = new Publication({
   plugins: BuiltPlugin.loadAll(values["plugins-dir"]),
   source: new ReleaseSource({
     repository: values["source-repo"],
@@ -38,4 +39,6 @@ await new Publication({
     repository: repository.githubRepository,
   }),
   orca: Orca.fromEnvironment(),
-}).run();
+});
+if (values["dry-run"]) publication.dryRun();
+else await publication.run();
