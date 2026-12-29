@@ -1075,6 +1075,85 @@
       ],
       "releases": [
         {
+          "version": "0.5.2",
+          "commit": "8301c1f31638ad6ea2ee8066b9c0eb6b9355d389",
+          "contentHash": "d4beeb8306c87964384fa4d436f0fd6d646add8353d7a9b1bb600103a55d5ea1",
+          "execution": "sandboxed-ui",
+          "minimumOrca": "1.4.252",
+          "name": "Wardley Maps Modeler",
+          "contributes": [
+            {
+              "kind": "customEditors",
+              "name": "Wardley Map",
+              "detail": ".wmap, .owm"
+            },
+            {
+              "kind": "newFiles",
+              "name": "New Wardley map from example",
+              "detail": ".wmap"
+            }
+          ],
+          "fileTypes": [
+            "wmap",
+            "owm"
+          ],
+          "editorFileTypes": [
+            "wmap",
+            "owm"
+          ],
+          "images": {
+            "icon": {
+              "path": "assets/miragon.wardley-maps-modeler/76fda4a378f199ca.png",
+              "alt": "Wardley Maps Modeler",
+              "sha256": "76fda4a378f199ca8032ab969561df1a8cec1379e1ece1951ad5a234577d2fef",
+              "width": 256,
+              "height": 256
+            },
+            "cover": {
+              "path": "assets/miragon.wardley-maps-modeler/472ced7a0568301c.webp",
+              "alt": "Miragon Modeler for Wardley Maps: Wardley maps from plain .wmap files, edited by you and your agents.",
+              "sha256": "472ced7a0568301c8dd86debfe29266ba16768f6671f2e75722bb56598cdb3ef",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/miragon.wardley-maps-modeler/472ced7a0568301c.webp",
+                "alt": "Miragon Modeler for Wardley Maps: Wardley maps from plain .wmap files, edited by you and your agents.",
+                "sha256": "472ced7a0568301c8dd86debfe29266ba16768f6671f2e75722bb56598cdb3ef",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/miragon.wardley-maps-modeler/c93f499204e29fd0.webp",
+                "alt": "Orca with the strategy-workshop folder open and online-grocery.wmap in the Wardley Maps editor, next to the project sidebar and the file tree",
+                "sha256": "c93f499204e29fd05153c146f716f57433ad074e446dce9eb47a7a592af5bdb5",
+                "width": 1919,
+                "height": 1199
+              },
+              {
+                "path": "assets/miragon.wardley-maps-modeler/969e260ca6e25756.webp",
+                "alt": "Orca with the Wardley Maps editor and Product Catalogue selected and its settings open: type, sourcing (build, buy, outsource) and inertia",
+                "sha256": "969e260ca6e257564076d28fc9283143da4294c19128257aa6802a74aeb08c5a",
+                "width": 1919,
+                "height": 1199
+              },
+              {
+                "path": "assets/miragon.wardley-maps-modeler/58fca62b190f6f83.webp",
+                "alt": "Orca with the Wardley Maps editor and the X-axis labels dialog open, showing a preset and the four evolution stages",
+                "sha256": "58fca62b190f6f83bf4166ae42d2cfbbdf5330127aa7673dc8a5e5840b7dbf60",
+                "width": 1919,
+                "height": 1199
+              }
+            ]
+          },
+          "license": "MIT",
+          "repository": "https://github.com/Miragon/modeler-suite",
+          "homepage": "https://miragon.github.io/modeler-suite/",
+          "updatedAt": "2026-12-29",
+          "changelog": "\n\n### Dependencies\n\n* The following workspace dependencies were updated\n  * dependencies\n    * wardley-maps-ide-editor bumped from 0.3.1 to 0.3.2"
+        },
+        {
           "version": "0.5.1",
           "commit": "f2959f702ce791631f3fe096db0f50238f39765b",
           "contentHash": "801b9d1a37966d90a59f1371ea5c0ad619020858133ed87b4086402ef5e0d841",
@@ -2163,6 +2242,83 @@
       ],
       "releases": [
         {
+          "version": "0.5.2",
+          "commit": "8301c1f31638ad6ea2ee8066b9c0eb6b9355d389",
+          "contentHash": "a450f1d5e25553cad3653eee3d9bfd56aa04b196ca10f1e190fdbbfb65a9a3a1",
+          "execution": "sandboxed-ui",
+          "minimumOrca": "1.4.252",
+          "name": "Event Storming Modeler",
+          "contributes": [
+            {
+              "kind": "customEditors",
+              "name": "Event Storming",
+              "detail": ".storm"
+            },
+            {
+              "kind": "newFiles",
+              "name": "New Event Storming board from example",
+              "detail": ".storm"
+            }
+          ],
+          "fileTypes": [
+            "storm"
+          ],
+          "editorFileTypes": [
+            "storm"
+          ],
+          "images": {
+            "icon": {
+              "path": "assets/miragon.event-storming-modeler/99809fe3d5de90d8.png",
+              "alt": "Event Storming Modeler",
+              "sha256": "99809fe3d5de90d8bc1ff143795cc78c9911c152da6b2ed6b4a25fa0a771c3bb",
+              "width": 256,
+              "height": 256
+            },
+            "cover": {
+              "path": "assets/miragon.event-storming-modeler/45c58540c0fc799e.webp",
+              "alt": "Miragon Modeler for Event Storming: Event Storming boards from plain .storm files, edited by you and your agents.",
+              "sha256": "45c58540c0fc799ec71f3a23cc630f5da692c269ff69f59978c59c3b58e52d28",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/miragon.event-storming-modeler/45c58540c0fc799e.webp",
+                "alt": "Miragon Modeler for Event Storming: Event Storming boards from plain .storm files, edited by you and your agents.",
+                "sha256": "45c58540c0fc799ec71f3a23cc630f5da692c269ff69f59978c59c3b58e52d28",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/miragon.event-storming-modeler/ef7c7d00feacc5c6.webp",
+                "alt": "Orca with the strategy-workshop folder open and order-checkout.storm in the Event Storming editor, next to the project sidebar and the file tree",
+                "sha256": "ef7c7d00feacc5c642f702182ba5a5543d66a2e5b2f22a632906af70fc70f774",
+                "width": 1919,
+                "height": 1199
+              },
+              {
+                "path": "assets/miragon.event-storming-modeler/a412be0163b63065.webp",
+                "alt": "Orca with the Event Storming editor and the Aggregates dialog listing each aggregate with its commands and events",
+                "sha256": "a412be0163b63065a6b5b0d60e567a272baab026f385ca79a6e94040def76e6a",
+                "width": 1919,
+                "height": 1199
+              },
+              {
+                "path": "assets/miragon.event-storming-modeler/ed7a8e547040095b.webp",
+                "alt": "Orca with the Event Storming editor and its menu open at the levels big picture, process modeling and software design",
+                "sha256": "ed7a8e547040095be7ee3aad4dcb1eddaa209aef5036ad006984c7c7dc4d150b",
+                "width": 1919,
+                "height": 1199
+              }
+            ]
+          },
+          "license": "MIT",
+          "repository": "https://github.com/Miragon/modeler-suite",
+          "homepage": "https://miragon.github.io/modeler-suite/",
+          "updatedAt": "2026-12-29",
+          "changelog": "\n\n### Dependencies\n\n* The following workspace dependencies were updated\n  * dependencies\n    * @miragon/event-storming-dsl bumped from 0.6.0 to 0.6.1\n    * event-storming-ide-editor bumped from 0.1.1 to 0.1.2"
+        },
+        {
           "version": "0.5.1",
           "commit": "f2959f702ce791631f3fe096db0f50238f39765b",
           "contentHash": "ee31cc765f14955b5d6157f4574a83919a311e4d708fe9e059f440fedea09976",
@@ -3218,6 +3374,82 @@
         "diagrams"
       ],
       "releases": [
+        {
+          "version": "0.28.0",
+          "commit": "8301c1f31638ad6ea2ee8066b9c0eb6b9355d389",
+          "contentHash": "a936ee4b2c3e9eb9b0b0adb139f746071e3121d0c1ed765bff6cbd677f58cb0b",
+          "execution": "sandboxed-ui",
+          "minimumOrca": "1.4.252",
+          "name": "Team Topologies Modeler",
+          "contributes": [
+            {
+              "kind": "customEditors",
+              "name": "Team Topologies",
+              "detail": ".tt, .ttm.json"
+            },
+            {
+              "kind": "newFiles",
+              "name": "New team topology from example",
+              "detail": ".tt"
+            }
+          ],
+          "fileTypes": [
+            "tt"
+          ],
+          "editorFileTypes": [
+            "tt"
+          ],
+          "images": {
+            "icon": {
+              "path": "assets/miragon.team-topologies-modeler/5baee532eae5ca5a.png",
+              "alt": "Team Topologies Modeler",
+              "sha256": "5baee532eae5ca5a41154494d9c125470667d7a9c156d4e6040a62094f754b1a",
+              "width": 512,
+              "height": 512
+            },
+            "cover": {
+              "path": "assets/miragon.team-topologies-modeler/abc57806d08036f1.webp",
+              "alt": "Miragon Modeler for Team Topologies: Team Topologies diagrams from plain .tt files, edited by you and your agents.",
+              "sha256": "abc57806d08036f1e0a3c9e17b45d5458ab0e379ddf371edffd492e945756e6f",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/miragon.team-topologies-modeler/abc57806d08036f1.webp",
+                "alt": "Miragon Modeler for Team Topologies: Team Topologies diagrams from plain .tt files, edited by you and your agents.",
+                "sha256": "abc57806d08036f1e0a3c9e17b45d5458ab0e379ddf371edffd492e945756e6f",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/miragon.team-topologies-modeler/a547bc66c7a0dab7.webp",
+                "alt": "Orca with the strategy-workshop folder open and ride-hailing.tt in the Team Topologies editor, next to the project sidebar and the file tree",
+                "sha256": "a547bc66c7a0dab717ce583412f9213d74e76be4c9f923f8dba04a9030d4fda5",
+                "width": 1919,
+                "height": 1199
+              },
+              {
+                "path": "assets/miragon.team-topologies-modeler/bf364ccfa073d1ef.webp",
+                "alt": "Orca with the Team Topologies editor and the Booking & Dispatch team selected and its properties open: type, name, description and colours",
+                "sha256": "bf364ccfa073d1ef1fd9dd2fe715bc720cabb6e7fa8b2bf398eeb757785ffd22",
+                "width": 1919,
+                "height": 1199
+              },
+              {
+                "path": "assets/miragon.team-topologies-modeler/dc3ae1d85cb00e10.webp",
+                "alt": "Orca with the Team Topologies editor and its legend open, explaining the team types, interaction modes and other elements",
+                "sha256": "dc3ae1d85cb00e107de0cd82deb83a416672e0cb694e6e2bd93fe9f4ad9eb705",
+                "width": 1919,
+                "height": 1199
+              }
+            ]
+          },
+          "license": "MIT",
+          "repository": "https://github.com/Miragon/modeler-suite",
+          "homepage": "https://miragon.github.io/modeler-suite/",
+          "updatedAt": "2026-12-29"
+        },
         {
           "version": "0.27.0",
           "commit": "f2959f702ce791631f3fe096db0f50238f39765b",
