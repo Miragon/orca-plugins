@@ -88,6 +88,22 @@ Publishes from different source repositories may overlap: a GitHub concurrency g
 within one repository, so it can't serialize them. A pull request that conflicts with one merged
 in the meantime fails; run the job again.
 
+## Try a publish without publishing
+
+With `--dry-run`, `publish-plugin.mjs` runs its checks (arguments, environment, `sources.json`, each
+plugin folder, versions listed already) and prints the two pull requests it would open. It stops
+before the first write: no commit, branch or pull request, and your checkout stays as it is.
+
+```sh
+GH_TOKEN=unused RUN_KEY=local ORCA_APP=<folder of the installed Orca> ORCA_VERSION=$(cat .orca-version) \
+  node scripts/publish-plugin.mjs --dry-run \
+  --plugins-dir <folder> --source-repo Miragon/modeler-suite --source-ref <commit>
+```
+
+`GH_TOKEN` must be set, as in a real run, but is never used. A dry run doesn't cover what comes
+after the checks: the token's rights, the release entry Orca computes, and opening and merging the
+pull requests.
+
 ## Orca for a smoke test
 
 A source repository runs its plugins in a real Orca with
