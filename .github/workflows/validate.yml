@@ -28,7 +28,7 @@ jobs:
       - id: pin
         run: echo "orca=$(tr -d '[:space:]' < .orca-version)" >> "$GITHUB_OUTPUT"
       - id: orca
-        uses: Miragon/orca-plugin-kit/actions/setup-orca@342bd3cace64773b2502531cd8e12c08baac61a2 # v2.1.0
+        uses: Miragon/orca-plugin-kit/actions/setup-orca@bd793f26b2b12efa7bb07d4019aa3ebeae5dbe7c # v4.0.1
         with:
           version: ${{ steps.pin.outputs.orca }}
       - name: Validate every plugin folder
